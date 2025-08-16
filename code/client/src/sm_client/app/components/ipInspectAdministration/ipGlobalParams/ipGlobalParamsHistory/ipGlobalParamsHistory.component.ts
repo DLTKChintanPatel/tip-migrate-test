@@ -18,7 +18,8 @@ import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDT
 
 @Component({
     selector: 'ip-global-params-history',
-    templateUrl: './ipGlobalParamsHistory.html'
+    templateUrl: './ipGlobalParamsHistory.html',
+    standalone: false
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 

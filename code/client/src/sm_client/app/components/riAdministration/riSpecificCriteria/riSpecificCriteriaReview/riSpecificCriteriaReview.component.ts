@@ -14,7 +14,8 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'specific-criteria-review',
-    templateUrl: './riSpecificCriteriaReview.html'
+    templateUrl: './riSpecificCriteriaReview.html',
+    standalone: false
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -31,7 +31,8 @@ import { GDashboardConfigWebQuery } from "../../../common/dataservice/util/gDash
 
 @Component({
     selector: 'data-manager',
-	templateUrl: './dataManager.html'
+	templateUrl: './dataManager.html',
+    standalone: false
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
     dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;

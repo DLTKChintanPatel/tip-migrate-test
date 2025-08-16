@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
+
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
@@ -165,9 +166,7 @@ import { LocationToFactoryRelationModule } from "./nonconformance/ncAdministrati
 import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.module";
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    MassDocReassignmentModule,
+  imports: [MassDocReassignmentModule,
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
@@ -332,8 +331,8 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,
     LocationToFactoryRelationModule,
-    LocationToWorkCenterRelationModule,
-  ],
+    LocationToWorkCenterRelationModule
+    ],
   
 })
 class ComponentModule { }

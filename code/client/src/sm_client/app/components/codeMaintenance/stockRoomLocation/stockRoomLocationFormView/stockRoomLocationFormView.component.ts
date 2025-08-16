@@ -21,7 +21,8 @@ import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocat
 
 @Component({
     selector: 'stock-room-location-form-view',
-    templateUrl: './stockRoomLocationFormView.html'
+    templateUrl: './stockRoomLocationFormView.html',
+    standalone: false
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationFormViewService: StockRoomLocationFormViewService;

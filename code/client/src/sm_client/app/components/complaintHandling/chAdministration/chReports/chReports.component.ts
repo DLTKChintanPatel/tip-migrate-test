@@ -11,7 +11,8 @@ import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDT
 
 @Component({
 	selector: 'ch-reports',
-	templateUrl: './chReports.html'
+	templateUrl: './chReports.html',
+    standalone: false
 })
 export class ChReports extends ChReportsCommonController implements OnInit, OnDestroy {
 

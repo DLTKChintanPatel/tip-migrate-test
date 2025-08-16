@@ -30,7 +30,8 @@ import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     selector: "ch-list",
-    templateUrl: "./chList.html"
+    templateUrl: "./chList.html",
+    standalone: false
 })
 
 export class ChListComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

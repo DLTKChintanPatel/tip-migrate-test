@@ -14,6 +14,7 @@ import { MemoRequestDTO } from "../../../../../../common/dataservice/dto/memoReq
 @Component({
     selector: 'ch-letter-type-closing',
     templateUrl: './chLetterTypeClosing.html',
+    standalone: false
 })
 
 export class ChLetterTypeClosing extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{

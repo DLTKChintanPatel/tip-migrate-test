@@ -21,8 +21,9 @@ import { ApqTypeRequestDTO } from '../../../../common/dataservice/dto/apqTypeReq
 
 @Component({
 	selector: 'apq-void-form-view',
-	templateUrl: './apqVoidForm.html'
-  })
+	templateUrl: './apqVoidForm.html',
+    standalone: false
+})
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;

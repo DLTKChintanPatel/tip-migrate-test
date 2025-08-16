@@ -14,7 +14,8 @@ import { ApprGroupsRequestDTO } from "../../../../../common/dataservice/dto/appr
 
 @Component({
     selector: 'appr-grp-relation-overview',
-    templateUrl: './apprGrpRelationOverview.html'
+    templateUrl: './apprGrpRelationOverview.html',
+    standalone: false
 })
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

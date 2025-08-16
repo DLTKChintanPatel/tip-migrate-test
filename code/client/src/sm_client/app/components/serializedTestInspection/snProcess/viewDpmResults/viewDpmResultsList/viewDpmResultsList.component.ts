@@ -15,8 +15,9 @@ import { ViewDpmResultsResponse } from '../../../../../common/dataservice/dto/vi
 
 @Component({
 	selector: 'view-dpm-results-list',
-	templateUrl: './viewDpmResultsList.html'
-  })
+	templateUrl: './viewDpmResultsList.html',
+    standalone: false
+})
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;
     domain: ViewDpmResultsDomain;

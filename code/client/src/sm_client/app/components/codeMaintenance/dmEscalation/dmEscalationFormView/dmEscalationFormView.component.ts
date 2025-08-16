@@ -18,7 +18,8 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 
 @Component({
     selector: 'dm-escalation-form-view',
-    templateUrl: './dmEscalationFormView.html'
+    templateUrl: './dmEscalationFormView.html',
+    standalone: false
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationFormViewService: DmEscalationFormViewService;

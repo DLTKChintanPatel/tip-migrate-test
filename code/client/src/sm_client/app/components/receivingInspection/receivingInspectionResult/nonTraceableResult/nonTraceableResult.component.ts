@@ -47,7 +47,8 @@ import { isNullOrEmptyString, objectIsEmpty } from '../../../../utils/objectUtil
 
 @Component({
     templateUrl: './nonTraceableResult.html',
-    selector: 'non-traceable-result'
+    selector: 'non-traceable-result',
+    standalone: false
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     previousState: string;

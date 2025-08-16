@@ -16,8 +16,9 @@ import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToo
 
 @Component({
 	selector: 'asset-family-query',
-	templateUrl: './assetFamilyQuery.html'
-  })
+	templateUrl: './assetFamilyQuery.html',
+    standalone: false
+})
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
     angularDataService: AngularDataService;

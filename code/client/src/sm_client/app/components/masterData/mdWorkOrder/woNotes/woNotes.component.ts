@@ -13,7 +13,8 @@ import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
 
 @Component({
     selector: 'work-order-notes',
-    templateUrl: './woNotes.html'
+    templateUrl: './woNotes.html',
+    standalone: false
 })
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

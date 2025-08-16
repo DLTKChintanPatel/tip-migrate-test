@@ -15,8 +15,9 @@ import { RiSkipLotTmplUpdateRequestDTO } from '../../../common/dataservice/dto/r
 
 @Component({
 	selector: 'ri-skip-lot-general',
-    templateUrl: './riSkipLotGeneral.html'
-  })
+    templateUrl: './riSkipLotGeneral.html',
+    standalone: false
+})
 export class RiSkipLotGeneral extends BaseComponentController implements OnInit, OnDestroy{
     riSkipLotGeneralService: RiSkipLotGeneralService;
     angularDataService: AngularDataService;

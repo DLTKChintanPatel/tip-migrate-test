@@ -27,7 +27,8 @@ import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
     selector: 'ri-master-relation-sampling',
-    templateUrl: './riMasterRelationSampling.html'
+    templateUrl: './riMasterRelationSampling.html',
+    standalone: false
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMasterRelationSamplingService: RiMasterRelationSamplingService;

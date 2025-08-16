@@ -17,8 +17,9 @@ import { FactoryFindFormComponent } from '../../../../../common/findFormAngular/
 
 @Component({
 	selector: 'factory-to-operation-relation-query',
-	templateUrl: './factoryToOperationRelationQuery.html'
-  })
+	templateUrl: './factoryToOperationRelationQuery.html',
+    standalone: false
+})
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;
     angularDataService: AngularDataService;

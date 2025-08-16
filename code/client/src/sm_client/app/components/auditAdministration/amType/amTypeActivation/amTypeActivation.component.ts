@@ -11,7 +11,8 @@ import { FindFormLoginIdDTO } from '../../../../common/dataservice/dto/findFormL
 
 @Component({
     selector: 'am-type-activation',
-    templateUrl: './amTypeActivation.html' 
+    templateUrl: './amTypeActivation.html',
+    standalone: false
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];

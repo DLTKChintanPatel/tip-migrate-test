@@ -16,8 +16,9 @@ import { GtInventory } from '../../../common/dataservice/domain/gtInventory.mode
 
 @Component({
 	selector: 'reorder-point',
-    templateUrl: './reorderPoint.html'
-  })
+    templateUrl: './reorderPoint.html',
+    standalone: false
+})
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         toolType?: boolean;

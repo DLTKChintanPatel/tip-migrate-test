@@ -13,8 +13,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'contract-to-location-relation',
-    templateUrl: './contractToLocationRelation.html'
-  })
+    templateUrl: './contractToLocationRelation.html',
+    standalone: false
+})
 export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
     contractToLocationRelationService: ContractToLocationRelationService;
     angularDataService: AngularDataService;

@@ -11,6 +11,7 @@ import { GageRRAnalysisService } from "./gageRRAnalysis.service";
 @Component({
     selector: 'gage-rr-analysis',
     templateUrl: './gageRRAnalysis.html',
+    standalone: false
 })
 
 export class GageRRAnalysis extends GageRRCommonController implements OnInit, OnDestroy{

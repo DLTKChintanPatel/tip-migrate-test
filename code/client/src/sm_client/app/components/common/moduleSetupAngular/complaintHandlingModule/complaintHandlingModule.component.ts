@@ -50,7 +50,8 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
 
 @Component({
     selector: 'complaint-handling-module',
-    templateUrl: './complaintHandlingModule.html'
+    templateUrl: './complaintHandlingModule.html',
+    standalone: false
 })
 export class ComplaintHandlingModuleComponent {
     @Input() lang: any;

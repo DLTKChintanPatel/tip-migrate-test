@@ -15,6 +15,7 @@ import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservic
 @Component({
     selector: 'part-criticality-code-query',
     templateUrl: './partCriticalityCodeQuery.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

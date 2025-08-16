@@ -16,8 +16,9 @@ import { ViewAllocationsCommonController } from './viewAllocationsCommon.control
 
 @Component({
 	selector: 'view-allocations',
-    templateUrl: './viewAllocations.html'
-  })
+    templateUrl: './viewAllocations.html',
+    standalone: false
+})
 export class ViewAllocations extends ViewAllocationsCommonController implements OnInit, OnDestroy{
     viewAllocationsService: ViewAllocationsService;
     domain: ViewAllocationsDomain;

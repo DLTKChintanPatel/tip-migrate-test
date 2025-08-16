@@ -26,8 +26,9 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-pm-schedule',
-    templateUrl: './gtPMSchedule.html'
-  })
+    templateUrl: './gtPMSchedule.html',
+    standalone: false
+})
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
     workCenterMRUValues: string[];

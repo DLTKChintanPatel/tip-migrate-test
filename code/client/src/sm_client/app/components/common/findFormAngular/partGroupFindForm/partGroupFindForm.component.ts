@@ -11,7 +11,8 @@ import { GPartGroup } from '../../../../common/dataservice/domain/gPartGroup.mod
 
 @Component({
   selector: 'tip-part-group-find-form',
-  templateUrl: './partGroupFindForm.html'
+  templateUrl: './partGroupFindForm.html',
+    standalone: false
 })
 
 export class PartGroupFindFormComponent implements OnInit {

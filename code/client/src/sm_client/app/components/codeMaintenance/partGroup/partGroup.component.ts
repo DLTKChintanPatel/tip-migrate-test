@@ -16,8 +16,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'part-group',
-    templateUrl: './partGroup.html'
-  })
+    templateUrl: './partGroup.html',
+    standalone: false
+})
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
     angularDataService: AngularDataService;

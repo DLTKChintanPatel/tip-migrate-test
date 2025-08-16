@@ -11,7 +11,8 @@ import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.
 
 @Component({
     selector: 'cm-process-report-type-general',
-    templateUrl: './cmProcessReportTypeGeneral.html'
+    templateUrl: './cmProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class CmProcessReportTypeGeneral extends CmProcessReportTypeCommonController implements OnInit, OnDestroy {
     cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService;

@@ -32,7 +32,8 @@ import { DomSanitizer } from "@angular/platform-browser";
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
-    templateUrl: './workinstructionspecificinstructionsdata.html'
+    templateUrl: './workinstructionspecificinstructionsdata.html',
+    standalone: false
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 

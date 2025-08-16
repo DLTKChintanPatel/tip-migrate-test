@@ -15,8 +15,9 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 
 @Component({
 	selector: 'cm-process-report-type',
-    templateUrl: './cmProcessReportType.html'
-  })
+    templateUrl: './cmProcessReportType.html',
+    standalone: false
+})
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
     angularDataService: AngularDataService;

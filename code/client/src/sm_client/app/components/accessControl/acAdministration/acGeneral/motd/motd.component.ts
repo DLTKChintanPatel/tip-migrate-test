@@ -14,6 +14,7 @@ import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-at
 @Component({
     selector: 'motd',
     templateUrl: './motd.html',
+    standalone: false
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

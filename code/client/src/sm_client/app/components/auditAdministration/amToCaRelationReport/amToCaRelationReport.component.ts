@@ -26,6 +26,7 @@ import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-
 @Component({
     selector: 'am-to-ca-relation-report',
     templateUrl: './amToCaRelationReport.html',
+    standalone: false
 })
 
 export class AmToCaRelationReport extends AmToCaRelationReportCommonController implements OnInit, OnDestroy{

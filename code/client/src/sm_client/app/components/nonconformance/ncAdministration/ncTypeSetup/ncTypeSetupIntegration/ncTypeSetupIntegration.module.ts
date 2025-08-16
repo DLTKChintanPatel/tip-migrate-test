@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { NcTypeSetupIntegration }  from './ncTypeSetupIntegration.component';
 import { ncTypeSetupIntegrationState } from './ncTypeSetupIntegration.state';
-import { NcTypeSetupIntegrationModuleModule } from "./ncTypeSetupIntegrationModule/ncTypeSetupIntegrationModule.module";
+import { NcTypeSetupIntegrationModule as NcTypeSetupIntegrationSubModule } from "./ncTypeSetupIntegrationModule/ncTypeSetupIntegrationModule.module";
 import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/ncTypeSetupIntegrationType.module";
 
 @NgModule({
@@ -17,7 +17,7 @@ import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/n
         ncTypeSetupIntegrationState
       ]
     }),
-    NcTypeSetupIntegrationModuleModule,
+    NcTypeSetupIntegrationSubModule,
     NcTypeSetupIntegrationTypeModule,
   ],
   declarations: [ NcTypeSetupIntegration ],

@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 @Component({
 	selector: 'tm-survey-follow-up-freq',
-    templateUrl: './tmSurveyFollowUpFreq.html'
-  })
+    templateUrl: './tmSurveyFollowUpFreq.html',
+    standalone: false
+})
 export class TmSurveyFollowUpFreq extends BaseComponentController implements OnInit, OnDestroy{
     tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService;
     angularDataService: AngularDataService;

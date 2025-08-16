@@ -19,8 +19,9 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'cm-process-report-type-introduction',
-	templateUrl: './cmProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './cmProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

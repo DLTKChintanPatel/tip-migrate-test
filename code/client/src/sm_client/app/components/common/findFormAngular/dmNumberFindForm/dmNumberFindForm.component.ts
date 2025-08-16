@@ -11,7 +11,8 @@ import { FindFormDmNumberRecordDTO } from '../../../../common/dataservice/dto/fi
 
 @Component({
   selector: 'tip-dm-number-find-form',
-  templateUrl: './dmNumberFindForm.html'
+  templateUrl: './dmNumberFindForm.html',
+    standalone: false
 })
 
 export class DmNumberFindFormComponent implements OnInit {

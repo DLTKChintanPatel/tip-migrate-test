@@ -11,7 +11,8 @@ import {SupplierRIQuality} from "../../../common/dataservice/domain/supplierRIQu
 
 @Component({
     selector: 'pmr-receiving-quality',
-    templateUrl: './receivingQuality.html'
+    templateUrl: './receivingQuality.html',
+    standalone: false
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

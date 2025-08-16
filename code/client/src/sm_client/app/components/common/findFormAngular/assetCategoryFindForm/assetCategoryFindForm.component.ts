@@ -11,7 +11,8 @@ import { CaCategory } from '../../../../common/dataservice/domain/caCategory.mod
 
 @Component({
   selector: 'tip-asset-category-find-form',
-  templateUrl: './assetCategoryFindForm.html'
+  templateUrl: './assetCategoryFindForm.html',
+    standalone: false
 })
 
 export class AssetCategoryFindFormComponent implements OnInit {

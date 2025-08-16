@@ -18,8 +18,9 @@ import { GPartGroup } from '../../../../common/dataservice/domain/gPartGroup.mod
 
 @Component({
 	selector: 'part-group-to-common-crit-list',
-	templateUrl: './amPartGroupList.html'
-  })
+	templateUrl: './amPartGroupList.html',
+    standalone: false
+})
 export class AmPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPartGroupListService: AmPartGroupListService;
     domain: PartGroupToCommonCritDomain;

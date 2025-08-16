@@ -23,8 +23,9 @@ import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
 	selector: 'ri-master-relation-query',
-	templateUrl: './riMasterRelationQuery.html'
-  })
+	templateUrl: './riMasterRelationQuery.html',
+    standalone: false
+})
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

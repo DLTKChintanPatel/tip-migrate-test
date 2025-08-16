@@ -20,7 +20,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'standard-text-form-view',
-    templateUrl: './standardTextFormView.html'
+    templateUrl: './standardTextFormView.html',
+    standalone: false
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
     standardTextFormViewService: StandardTextFormViewService;

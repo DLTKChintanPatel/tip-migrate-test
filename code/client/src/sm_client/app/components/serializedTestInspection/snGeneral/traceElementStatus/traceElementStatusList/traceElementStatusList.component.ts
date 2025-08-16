@@ -15,8 +15,9 @@ import { TraceElementQueryResponseObj } from '../../../../../common/dataservice/
 
 @Component({
 	selector: 'trace-element-status-list',
-	templateUrl: './traceElementStatusList.html'
-  })
+	templateUrl: './traceElementStatusList.html',
+    standalone: false
+})
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;

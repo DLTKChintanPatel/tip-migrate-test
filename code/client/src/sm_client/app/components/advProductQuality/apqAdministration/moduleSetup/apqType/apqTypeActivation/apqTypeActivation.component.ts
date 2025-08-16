@@ -11,8 +11,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-activation',
-	templateUrl: './apqTypeActivation.html'
-  })
+	templateUrl: './apqTypeActivation.html',
+    standalone: false
+})
 export class ApqTypeActivation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeActivationService: ApqTypeActivationService;
     apqTypeService: ApqTypeService;

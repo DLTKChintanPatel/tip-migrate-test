@@ -120,7 +120,8 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
 
 @Component({
   selector: 'tip-linked-nc-creation-prompt',
-  templateUrl: './linkedNcCreationPrompt.html'
+  templateUrl: './linkedNcCreationPrompt.html',
+    standalone: false
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {

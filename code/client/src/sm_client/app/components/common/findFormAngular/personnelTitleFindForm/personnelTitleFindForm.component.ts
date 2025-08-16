@@ -11,7 +11,8 @@ import { AcPersonnelTitle } from '../../../../common/dataservice/domain/acPerson
 
 @Component({
   selector: 'tip-personnel-title-find-form',
-  templateUrl: './personnelTitleFindForm.html'
+  templateUrl: './personnelTitleFindForm.html',
+    standalone: false
 })
 
 export class PersonnelTitleFindFormComponent implements OnInit {

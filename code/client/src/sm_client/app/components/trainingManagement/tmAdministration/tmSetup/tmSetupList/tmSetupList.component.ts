@@ -15,6 +15,7 @@ import { StateParams } from '@uirouter/core/lib/params/stateParams';
 @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
+    standalone: false
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

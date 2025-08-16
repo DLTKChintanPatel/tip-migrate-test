@@ -21,6 +21,7 @@ const ModalId = "exportImportLogModal";
 @Component({
     selector: 'export-import-log',
     templateUrl: './exportImportLog.html',
+    standalone: false
 })
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {

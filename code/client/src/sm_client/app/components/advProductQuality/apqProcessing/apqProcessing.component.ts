@@ -43,7 +43,8 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
 
 @Component({
     templateUrl: './apqProcessing.html',
-    selector: 'apq-processing'
+    selector: 'apq-processing',
+    standalone: false
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqProcessingRecord;

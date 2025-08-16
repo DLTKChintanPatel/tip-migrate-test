@@ -14,8 +14,9 @@ import { AcExportLicense } from '../../../common/dataservice/domain/acExportLice
 
 @Component({
 	selector: 'export-license',
-    templateUrl: './exportLicense.html'
-  })
+    templateUrl: './exportLicense.html',
+    standalone: false
+})
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;
     messageDialogBoxService: MessageDialogBoxService;

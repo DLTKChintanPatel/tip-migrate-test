@@ -18,7 +18,8 @@ import { GDesignAuthority } from '../../../../common/dataservice/domain/gDesignA
 
 @Component({
     selector: 'design-authority-list',
-    templateUrl: './designAuthorityList.html'
+    templateUrl: './designAuthorityList.html',
+    standalone: false
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
     designAuthorityListService: DesignAuthorityListService;

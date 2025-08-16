@@ -18,8 +18,9 @@ import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRel
 
 @Component({
 	selector: 'commodity-to-common-relation-list',
-	templateUrl: './commodityToCommonRelationList.html'
-  })
+	templateUrl: './commodityToCommonRelationList.html',
+    standalone: false
+})
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
     commodityToCommonListService: CommodityToCommonListService;
     domain: IpCommodityToCommonRelationDomain;

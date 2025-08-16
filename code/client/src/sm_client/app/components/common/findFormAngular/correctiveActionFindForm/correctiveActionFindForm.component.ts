@@ -24,7 +24,8 @@ import { Correct } from '../../../../common/dataservice/domain/correct.model';
 
 @Component({
   selector: 'tip-corrective-action-find-form',
-  templateUrl: './correctiveActionFindForm.html'
+  templateUrl: './correctiveActionFindForm.html',
+    standalone: false
 })
 
 export class CorrectiveActionFindFormComponent implements OnInit {

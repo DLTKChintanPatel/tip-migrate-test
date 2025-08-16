@@ -17,7 +17,8 @@ import { GOperation } from '../../../../common/dataservice/domain/gOperation.mod
 
 @Component({
   selector: 'tip-operation-find-form',
-  templateUrl: './operationFindForm.html'
+  templateUrl: './operationFindForm.html',
+    standalone: false
 })
 
 export class OperationFindFormComponent implements OnInit {

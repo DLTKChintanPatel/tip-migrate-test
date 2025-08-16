@@ -21,7 +21,8 @@ import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 @Component({
 	selector: 'md-manufacturing-plan-list',
-    templateUrl: './mdManufacturingPlanList.html'
+    templateUrl: './mdManufacturingPlanList.html',
+    standalone: false
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;

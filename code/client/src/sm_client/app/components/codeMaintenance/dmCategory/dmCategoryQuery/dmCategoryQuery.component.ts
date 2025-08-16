@@ -14,8 +14,9 @@ import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCateg
 
 @Component({
 	selector: 'dm-category-query',
-	templateUrl: './dmCategoryQuery.html'
-  })
+	templateUrl: './dmCategoryQuery.html',
+    standalone: false
+})
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryQueryService: DmCategoryQueryService;
     angularDataService: AngularDataService;

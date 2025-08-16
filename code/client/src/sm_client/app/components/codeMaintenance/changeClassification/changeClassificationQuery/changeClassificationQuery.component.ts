@@ -15,8 +15,9 @@ import {ChangeClassificationListRequestDTO} from "../../../../common/dataservice
 
 @Component({
 	selector: 'change-classification-query',
-	templateUrl: './changeClassificationQuery.html'
-  })
+	templateUrl: './changeClassificationQuery.html',
+    standalone: false
+})
 export class ChangeClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationQueryService: ChangeClassificationQueryService;
     angularDataService: AngularDataService;

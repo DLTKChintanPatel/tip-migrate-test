@@ -9,7 +9,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { PersonnelIdFindFormModule } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -17,7 +17,6 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,
@@ -27,7 +26,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
             states: [
                 tmCourseTemplateCourseState
             ]
-        }),
+        })
     ],
     declarations: [TmCourseTemplateCourse],
     

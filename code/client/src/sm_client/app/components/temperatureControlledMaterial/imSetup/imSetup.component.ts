@@ -12,7 +12,8 @@ import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'imsetup',
-    templateUrl: './imSetup.html'
+    templateUrl: './imSetup.html',
+    standalone: false
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
     imSetupService: ImSetupService;

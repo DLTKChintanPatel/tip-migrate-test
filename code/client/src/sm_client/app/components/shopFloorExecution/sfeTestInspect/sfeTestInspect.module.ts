@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 import { SfeTestInspectCreateModule } from "./sfeTestInspectCreate/sfeTestInspectCreate.module";
@@ -13,7 +13,6 @@ import { SfeTestInspectNcCreateModule } from "./sfeTestInspectNcCreate/sfeTestIn
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         SfeTestInspectCreateModule,
         SfeTestInspectListModule,
         SfeTestInspectNcCreateModule,
@@ -21,7 +20,7 @@ import { SfeTestInspectNcCreateModule } from "./sfeTestInspectNcCreate/sfeTestIn
             states: [
                 sfeTestInspectState
             ]
-          }),
+          })
     ],
     declarations: [SfeTestInspectComponent],
 })

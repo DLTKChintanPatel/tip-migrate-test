@@ -15,6 +15,7 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
 @Component({
     selector: 'work-order-type-query',
     templateUrl: './workOrderTypeQuery.html',
+    standalone: false
 })
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

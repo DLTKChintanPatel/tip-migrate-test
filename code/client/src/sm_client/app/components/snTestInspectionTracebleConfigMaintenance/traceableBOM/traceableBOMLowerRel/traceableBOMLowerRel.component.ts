@@ -23,7 +23,8 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'traceableBOM-lower-rel',
-    templateUrl: './traceableBOMLowerRel.html'
+    templateUrl: './traceableBOMLowerRel.html',
+    standalone: false
 })
 export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 

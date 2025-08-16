@@ -16,8 +16,9 @@ import { ClauseCodeListRequestDTO } from '../../../../common/dataservice/dto/cla
 
 @Component({
 	selector: 'clause-to-common-crit-query',
-	templateUrl: './clauseToCommonCritQuery.html'
-  })
+	templateUrl: './clauseToCommonCritQuery.html',
+    standalone: false
+})
 export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;

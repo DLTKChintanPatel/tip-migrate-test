@@ -20,8 +20,9 @@ import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'gt-type',
-    templateUrl: './gtType.html'
-  })
+    templateUrl: './gtType.html',
+    standalone: false
+})
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

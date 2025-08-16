@@ -11,8 +11,9 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'ri-warning-schedule',
-    templateUrl: './riWarningSchedule.html'
-  })
+    templateUrl: './riWarningSchedule.html',
+    standalone: false
+})
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
     riWarningScheduleService: RiWarningScheduleService;
     domain: RiWarningDomain;

@@ -17,8 +17,9 @@ import { GtStockRoomRequestDTO } from '../../../common/dataservice/dto/gtStockRo
 
 @Component({
 	selector: 'stockroom',
-    templateUrl: './stockroom.html'
-  })
+    templateUrl: './stockroom.html',
+    standalone: false
+})
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
     stockroomService: StockroomService;
     angularDataService: AngularDataService;

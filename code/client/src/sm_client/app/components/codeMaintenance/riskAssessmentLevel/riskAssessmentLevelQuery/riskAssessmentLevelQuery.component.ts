@@ -12,8 +12,9 @@ import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.serv
 
 @Component({
     selector: 'risk-assessment-level-query',
-    templateUrl: './riskAssessmentLevelQuery.html'
-  })
+    templateUrl: './riskAssessmentLevelQuery.html',
+    standalone: false
+})
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
     dataSerice: AngularDataService;

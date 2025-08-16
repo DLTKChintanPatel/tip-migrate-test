@@ -18,7 +18,8 @@ import lodash from 'lodash';
 
 @Component({
     selector: 'ri-parameters-revision-history',
-    templateUrl: './revisionHistory.html'
+    templateUrl: './revisionHistory.html',
+    standalone: false
 })
 export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;

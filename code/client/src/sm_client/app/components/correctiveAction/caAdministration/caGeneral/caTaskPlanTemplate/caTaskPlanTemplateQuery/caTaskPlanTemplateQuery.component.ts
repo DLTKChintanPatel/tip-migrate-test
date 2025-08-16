@@ -15,8 +15,9 @@ import { dateToFrmtDate, frmtDateToDate } from '../../../../../../utils/dateUtil
 
 @Component({
 	selector: 'ca-task-plan-template-query',
-	templateUrl: './caTaskPlanTemplateQuery.html'
-  })
+	templateUrl: './caTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

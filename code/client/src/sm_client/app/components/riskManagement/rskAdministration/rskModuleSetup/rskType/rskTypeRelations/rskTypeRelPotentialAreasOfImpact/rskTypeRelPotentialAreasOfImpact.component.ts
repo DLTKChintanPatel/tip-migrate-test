@@ -23,7 +23,8 @@ import { RskPotAreaOfImpact } from '../../../../../../../common/dataservice/doma
 
 @Component({
     selector: 'rsk-type-rel-potential-areas-of-impact',
-    templateUrl: './rskTypeRelPotentialAreasOfImpact.html'
+    templateUrl: './rskTypeRelPotentialAreasOfImpact.html',
+    standalone: false
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypePotAreaOfImpactRelDTO, RskTypeDomain, RskTypeRelPotentialAreasOfImpactService> {

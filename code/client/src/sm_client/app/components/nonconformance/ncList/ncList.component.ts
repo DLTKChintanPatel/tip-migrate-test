@@ -42,7 +42,8 @@ import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
     templateUrl: './ncList.html',
-    selector: 'nc-list'
+    selector: 'nc-list',
+    standalone: false
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

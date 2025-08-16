@@ -49,7 +49,8 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
 }
 @Component({
     templateUrl: './rskIdentification.html',
-    selector: 'rsk-identification'
+    selector: 'rsk-identification',
+    standalone: false
 })
 export class RskIdentificationComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];

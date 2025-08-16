@@ -15,7 +15,8 @@ import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
     selector: 'data-segment-query',
-    templateUrl: './dataSegmentQuery.html'
+    templateUrl: './dataSegmentQuery.html',
+    standalone: false
 })
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;

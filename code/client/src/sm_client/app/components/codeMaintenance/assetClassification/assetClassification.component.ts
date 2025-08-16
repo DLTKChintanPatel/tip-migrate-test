@@ -11,8 +11,9 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 @Component({
 	selector: 'asset-classification',
-    templateUrl: './assetClassification.html'
-  })
+    templateUrl: './assetClassification.html',
+    standalone: false
+})
 export class AssetClassification extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

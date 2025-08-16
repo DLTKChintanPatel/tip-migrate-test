@@ -13,7 +13,8 @@ import { GWarehouse } from '../../../../common/dataservice/domain/gWarehouse.mod
 
 @Component({
   selector: 'tip-warehouse-find-form',
-  templateUrl: './warehouseFindForm.html'
+  templateUrl: './warehouseFindForm.html',
+    standalone: false
 })
 
 export class WarehouseFindFormComponent implements OnInit {

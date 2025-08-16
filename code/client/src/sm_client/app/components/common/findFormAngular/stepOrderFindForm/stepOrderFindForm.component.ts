@@ -12,7 +12,8 @@ import { FindFormGWorkOrderOperationStepsDTO } from '../../../../common/dataserv
 
 @Component({
   selector: 'tip-step-order-find-form',
-  templateUrl: './stepOrderFindForm.html'
+  templateUrl: './stepOrderFindForm.html',
+    standalone: false
 })
 
 export class StepOrderFindFormComponent implements OnInit {

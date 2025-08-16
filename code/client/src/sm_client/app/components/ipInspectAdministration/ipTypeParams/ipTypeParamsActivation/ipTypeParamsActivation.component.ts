@@ -15,8 +15,9 @@ import { FindFormLoginIdDTO } from '../../../../common/dataservice/dto/findFormL
 
 @Component({
 	selector: 'ip-type-params-activation',
-	templateUrl: './ipTypeParamsActivation.html'
-  })
+	templateUrl: './ipTypeParamsActivation.html',
+    standalone: false
+})
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
     findFormField: string;

@@ -29,7 +29,8 @@ import { isNullOrEmpty } from '../../../../../../../utils/objectUtils';
 
 @Component({
     selector: 'ch-type-rel-cause-code',
-    templateUrl: './ChTypeRelCauseCode.html'
+    templateUrl: './ChTypeRelCauseCode.html',
+    standalone: false
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {

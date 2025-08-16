@@ -13,7 +13,8 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
 
 @Component({
     selector: 'cm-type-notifications-notification',
-	templateUrl: './cmTypeNotification.html'
+	templateUrl: './cmTypeNotification.html',
+    standalone: false
 })
 export class CmTypeNotificationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

@@ -22,6 +22,7 @@ import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/rout
 @Component({
     selector: 'query-build',
     templateUrl: './queryBuild.html',
+    standalone: false
 })
 
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{

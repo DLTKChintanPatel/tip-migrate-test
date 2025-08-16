@@ -14,8 +14,9 @@ import { GStandardClosure } from '../../../../common/dataservice/domain/gStandar
 
 @Component({
 	selector: 'standard-closure-list',
-	templateUrl: './standardClosureList.html'
-  })
+	templateUrl: './standardClosureList.html',
+    standalone: false
+})
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;

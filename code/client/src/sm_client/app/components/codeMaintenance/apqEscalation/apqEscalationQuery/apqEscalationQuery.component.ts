@@ -20,8 +20,9 @@ import { ApqListEscalationRequestDTO } from '../../../../common/dataservice/dto/
 
 @Component({
 	selector: 'apq-escalation-query',
-	templateUrl: './apqEscalationQuery.html'
-  })
+	templateUrl: './apqEscalationQuery.html',
+    standalone: false
+})
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;

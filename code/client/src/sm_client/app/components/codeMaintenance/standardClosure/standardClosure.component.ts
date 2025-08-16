@@ -11,8 +11,9 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 @Component({
 	selector: 'standard-closure',
-    templateUrl: './standardClosure.html'
-  })
+    templateUrl: './standardClosure.html',
+    standalone: false
+})
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

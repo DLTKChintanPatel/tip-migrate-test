@@ -15,8 +15,9 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 
 @Component({
 	selector: 'fme-process-report-type',
-    templateUrl: './fmeProcessReportType.html'
-  })
+    templateUrl: './fmeProcessReportType.html',
+    standalone: false
+})
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
     fmeProcessReportTypeService: FmeProcessReportTypeService;
     angularDataService: AngularDataService;

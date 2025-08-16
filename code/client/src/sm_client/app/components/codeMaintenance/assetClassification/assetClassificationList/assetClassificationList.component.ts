@@ -14,8 +14,9 @@ import { GtToolClass } from '../../../../common/dataservice/domain/gtToolClass.m
 
 @Component({
 	selector: 'asset-classification-list',
-	templateUrl: './assetClassificationList.html'
-  })
+	templateUrl: './assetClassificationList.html',
+    standalone: false
+})
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetClassificationListService: AssetClassificationListService;
     domain: AssetClassificationDomain;

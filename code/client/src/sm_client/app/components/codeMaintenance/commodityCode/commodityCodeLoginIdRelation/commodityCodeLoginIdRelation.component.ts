@@ -23,7 +23,8 @@ import { CommCodeLoginIdRelationUpdateRequestDTO } from '../../../../common/data
 
 @Component({
     selector: 'commodity-code-login-id-relation',
-    templateUrl: './commodityCodeLoginIdRelation.html'
+    templateUrl: './commodityCodeLoginIdRelation.html',
+    standalone: false
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService;

@@ -8,8 +8,9 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
 
 @Component({
 	selector: 'sn-params-traceable-config',
-    templateUrl: './snParamsTraceableConfig.html'
-  })
+    templateUrl: './snParamsTraceableConfig.html',
+    standalone: false
+})
 export class SnParamsTraceableConfig extends SnParamsCommonController {
     constructor(snParamsDomain: SnParamsDomain, snParamsService: SnParamsService,
             tipSharedService: TipSharedService) {

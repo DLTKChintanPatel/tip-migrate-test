@@ -17,8 +17,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'environment-list',
-	templateUrl: './environmentList.html'
-  })
+	templateUrl: './environmentList.html',
+    standalone: false
+})
 export class EnvironmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     environmentListService: EnvironmentListService;
     domain: EnvironmentDomain;

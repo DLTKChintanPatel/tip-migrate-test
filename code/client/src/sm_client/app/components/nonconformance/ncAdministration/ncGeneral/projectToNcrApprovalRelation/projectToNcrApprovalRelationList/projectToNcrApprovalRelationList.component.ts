@@ -15,8 +15,9 @@ import { NcGeneralProjectDataDTO } from '../../../../../../common/dataservice/dt
 
 @Component({
 	selector: 'project-to-ncr-approval-relation-list',
-	templateUrl: './projectToNcrApprovalRelationList.html'
-  })
+	templateUrl: './projectToNcrApprovalRelationList.html',
+    standalone: false
+})
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService;
     domain: ProjectToNcrApprovalRelationDomain;

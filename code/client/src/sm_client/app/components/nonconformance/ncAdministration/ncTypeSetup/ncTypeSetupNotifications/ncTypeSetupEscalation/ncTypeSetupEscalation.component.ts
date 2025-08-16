@@ -12,8 +12,9 @@ import { NotificationTemplateFindFormComponent } from '../../../../../common/fin
 
 @Component({
 	selector: 'nc-type-setup-notifications-escalation',
-	templateUrl: './ncTypeSetupEscalation.html'
-  })
+	templateUrl: './ncTypeSetupEscalation.html',
+    standalone: false
+})
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

@@ -27,7 +27,8 @@ import { ChProductGroup } from '../../../../../../../common/dataservice/domain/c
 
 @Component({
     selector: 'ch-type-rel-product-group',
-    templateUrl: './ChTypeRelProductGroup.html'
+    templateUrl: './ChTypeRelProductGroup.html',
+    standalone: false
 })
 export class ChTypeRelProductGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductGroupDTO, ChTypeDomain, ChTypeRelProductGroupService> {

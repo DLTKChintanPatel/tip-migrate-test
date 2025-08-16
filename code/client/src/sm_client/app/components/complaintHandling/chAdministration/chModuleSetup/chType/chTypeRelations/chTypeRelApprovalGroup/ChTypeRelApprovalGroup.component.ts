@@ -27,7 +27,8 @@ import { AssigneeRecordDataDTO } from '../../../../../../../common/dataservice/d
 
 @Component({
     selector: 'ch-type-rel-approval-group',
-    templateUrl: './ChTypeRelApprovalGroup.html'
+    templateUrl: './ChTypeRelApprovalGroup.html',
+    standalone: false
 })
 export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToApprovalGroupDTO, ChTypeDomain, ChTypeRelApprovalGroupService> {

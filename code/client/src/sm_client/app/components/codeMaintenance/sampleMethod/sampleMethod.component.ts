@@ -15,8 +15,9 @@ import { SampleMethodUpdateRequestDTO } from '../../../common/dataservice/dto/sa
 
 @Component({
 	selector: 'sample-method',
-    templateUrl: './sampleMethod.html'
-  })
+    templateUrl: './sampleMethod.html',
+    standalone: false
+})
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
     sampleMethodService: SampleMethodService;
     angularDataService: AngularDataService;

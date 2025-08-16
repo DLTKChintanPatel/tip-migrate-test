@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DocumentManagement } from "./documentManagement.component";
@@ -11,9 +11,7 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
     CommonModule,
     DxHtmlEditorModule,
     SessionVariablesModule,
@@ -22,8 +20,8 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
         states: [
           documentManagementState
         ]
-      }),
-  ],
+      })
+    ],
   declarations: [ DocumentManagement ],
   
 })

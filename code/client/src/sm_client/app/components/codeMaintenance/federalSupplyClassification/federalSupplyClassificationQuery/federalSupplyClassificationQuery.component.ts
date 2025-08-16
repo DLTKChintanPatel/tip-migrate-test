@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'federal-supply-classification-query',
-	templateUrl: './federalSupplyClassificationQuery.html'
-  })
+	templateUrl: './federalSupplyClassificationQuery.html',
+    standalone: false
+})
 export class FederalSupplyClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
     angularDataService: AngularDataService;

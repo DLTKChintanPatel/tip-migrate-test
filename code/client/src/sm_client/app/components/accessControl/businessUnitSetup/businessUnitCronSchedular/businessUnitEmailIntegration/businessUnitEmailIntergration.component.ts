@@ -10,6 +10,7 @@ import { BusinessUnitEmailIntegrationCommonController } from "./businessUnitEmai
 @Component({
     selector: 'business-unit-email-integration',
     templateUrl: './businessUnitEmailIntergration.html',
+    standalone: false
 })
 export class BusinessUnitEmailIntegrationComponent extends BusinessUnitEmailIntegrationCommonController 
 implements OnInit, OnDestroy {

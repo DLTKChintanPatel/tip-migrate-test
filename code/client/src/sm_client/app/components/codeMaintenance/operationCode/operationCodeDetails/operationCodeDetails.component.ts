@@ -35,8 +35,9 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { NotificationService } from '../../../../common/notification/notification.service';
 @Component({
 	selector: 'operation-code-details',
-    templateUrl: './operationCodeDetails.html'
-  })
+    templateUrl: './operationCodeDetails.html',
+    standalone: false
+})
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;
     domain: OperationCodeDomain;

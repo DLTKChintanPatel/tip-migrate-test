@@ -1,16 +1,15 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipCritRecMeasurementPopUpComponent } from "./critRecMeasurementsPopUp.component";
 
 
 
 
 @NgModule({
-    imports: [
-        BrowserModule,
-        FormsModule
+    imports: [FormsModule
     ,
 		TipTrimSpaceModule],
     declarations: [

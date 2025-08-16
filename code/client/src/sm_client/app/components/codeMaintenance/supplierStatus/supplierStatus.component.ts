@@ -15,8 +15,9 @@ import {SupplierStatusCodeUpdateRequestDTO} from "../../../common/dataservice/dt
 
 @Component({
 	selector: 'supplier-status',
-    templateUrl: './supplierStatus.html'
-  })
+    templateUrl: './supplierStatus.html',
+    standalone: false
+})
 export class SupplierStatus extends BaseComponentController implements OnInit, OnDestroy{
     supplierStatusService: SupplierStatusService;
     angularDataService: AngularDataService;

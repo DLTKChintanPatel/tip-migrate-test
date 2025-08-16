@@ -25,7 +25,8 @@ import { firstValueFrom } from '../../../../../utils/observableUtils';
 
 @Component({
     selector: 'pass-or-fail-code-relation',
-    templateUrl: './passOrFailCodeRelation.html'
+    templateUrl: './passOrFailCodeRelation.html',
+    standalone: false
 })
 
 export class PassOrFailCodeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

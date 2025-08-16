@@ -32,8 +32,9 @@ import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'ri-default-criteria',
-    templateUrl: './riDefaultCriteria.html'
-  })
+    templateUrl: './riDefaultCriteria.html',
+    standalone: false
+})
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
     riDefaultCriteriaService: RiDefaultCriteriaService;
     angularDataService: AngularDataService;

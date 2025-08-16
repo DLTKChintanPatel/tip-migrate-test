@@ -9,7 +9,8 @@ import { generateRecordLockInfoMessage } from "../../../../utils/recordLockUtils
 
 @Component({
     selector: 'dmEvaluation',
-    templateUrl: './dmEvaluation.html'
+    templateUrl: './dmEvaluation.html',
+    standalone: false
 })
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 

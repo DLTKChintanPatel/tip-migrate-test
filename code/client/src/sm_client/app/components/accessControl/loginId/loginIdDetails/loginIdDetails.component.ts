@@ -26,7 +26,8 @@ import { LoginIdRequestDTO } from "../../../../common/dataservice/dto/loginIdReq
 
 @Component({
     selector: 'login-id-details',
-    templateUrl: './loginIdDetails.html'
+    templateUrl: './loginIdDetails.html',
+    standalone: false
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

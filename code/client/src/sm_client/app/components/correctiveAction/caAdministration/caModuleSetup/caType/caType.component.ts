@@ -17,8 +17,9 @@ import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
 	selector: 'ca-type',
-    templateUrl: './caType.html'
-  })
+    templateUrl: './caType.html',
+    standalone: false
+})
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeService: CaTypeService;
     caTypeDomain: CaTypeDomain;

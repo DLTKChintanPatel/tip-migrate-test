@@ -18,8 +18,9 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from '../../../../common/dat
 
 @Component({
 	selector: 'trace-element-status',
-    templateUrl: './traceElementStatus.html'
-  })
+    templateUrl: './traceElementStatus.html',
+    standalone: false
+})
 export class TraceElementStatus extends BaseComponentController implements OnInit, OnDestroy{
     traceElementStatusService: TraceElementStatusService;
     angularDataService: AngularDataService;

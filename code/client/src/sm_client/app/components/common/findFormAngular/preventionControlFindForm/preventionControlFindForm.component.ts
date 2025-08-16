@@ -11,7 +11,8 @@ import { FmePreventionControl } from '../../../../common/dataservice/domain/fmeP
 
 @Component({
   selector: 'tip-prevention-control-find-form',
-  templateUrl: './preventionControlFindForm.html'
+  templateUrl: './preventionControlFindForm.html',
+    standalone: false
 })
 export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;

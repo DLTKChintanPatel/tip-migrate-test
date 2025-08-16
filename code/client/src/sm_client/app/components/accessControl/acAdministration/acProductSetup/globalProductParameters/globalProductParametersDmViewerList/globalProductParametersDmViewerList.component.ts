@@ -11,7 +11,8 @@ import { DocumentViewerListService } from '../../../../../documentViewer/documen
 
 @Component({
     selector: 'GPP-dm-viewer-list',
-    templateUrl: './globalProductParametersDmViewerList.html'
+    templateUrl: './globalProductParametersDmViewerList.html',
+    standalone: false
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain;

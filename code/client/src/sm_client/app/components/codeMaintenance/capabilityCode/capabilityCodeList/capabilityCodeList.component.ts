@@ -17,8 +17,9 @@ import { SrPCodeStatus } from '../../../../common/dataservice/domain/SrPCodeStat
 
 @Component({
 	selector: 'capability-code-list',
-	templateUrl: './capabilityCodeList.html'
-  })
+	templateUrl: './capabilityCodeList.html',
+    standalone: false
+})
 export class CapabilityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     capabilityCodeListService: CapabilityCodeListService;
     domain: CapabilityCodeDomain;

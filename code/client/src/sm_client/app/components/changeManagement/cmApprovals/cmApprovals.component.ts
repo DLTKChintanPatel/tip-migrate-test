@@ -40,7 +40,8 @@ interface CmApprovalsData extends CmData {
 
 @Component({
     selector: 'cm-approvals',
-    templateUrl: './cmApprovals.html'
+    templateUrl: './cmApprovals.html',
+    standalone: false
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmData: CmApprovalsData;

@@ -12,6 +12,7 @@ import { isNullOrUndefined } from '../../../../../../utils/objectUtils';
 @Component({
     selector: 'motd-query',
     templateUrl: './motdquery.html',
+    standalone: false
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{

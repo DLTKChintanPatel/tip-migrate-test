@@ -11,7 +11,8 @@ import { GInspSkillClass } from '../../../../common/dataservice/domain/gInspSkil
 
 @Component({
   selector: 'tip-skill-classification-find-form',
-  templateUrl: './skillClassificationFindForm.html'
+  templateUrl: './skillClassificationFindForm.html',
+    standalone: false
 })
 
 export class SkillClassificationFindFormComponent implements OnInit {

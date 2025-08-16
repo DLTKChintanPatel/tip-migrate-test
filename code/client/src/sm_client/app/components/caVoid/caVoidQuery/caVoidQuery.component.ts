@@ -24,8 +24,9 @@ import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassi
 
 @Component({
 	selector: 'ca-void-query',
-	templateUrl: './caVoidQuery.html'
-  })
+	templateUrl: './caVoidQuery.html',
+    standalone: false
+})
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
     angularDataService: AngularDataService;

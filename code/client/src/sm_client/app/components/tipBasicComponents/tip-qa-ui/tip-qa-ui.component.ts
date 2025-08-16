@@ -12,7 +12,8 @@ import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html'
+  templateUrl: './tip-qa-ui.html',
+    standalone: false
 })
 
 export class TipQaUiComponent implements AfterViewInit {

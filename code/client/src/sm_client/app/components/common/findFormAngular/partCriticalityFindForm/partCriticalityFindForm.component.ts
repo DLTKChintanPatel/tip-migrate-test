@@ -12,7 +12,8 @@ import { FindFormPartCriticalityResponseDTO } from '../../../../common/dataservi
 
 @Component({
   selector: 'tip-part-criticality-find-form',
-  templateUrl: './partCriticalityFindForm.html'
+  templateUrl: './partCriticalityFindForm.html',
+    standalone: false
 })
 
 export class PartCriticalityFindFormComponent implements OnInit {

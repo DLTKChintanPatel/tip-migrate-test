@@ -23,8 +23,9 @@ import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-pm-history',
-    templateUrl: './gtPmHistory.html'
-  })
+    templateUrl: './gtPmHistory.html',
+    standalone: false
+})
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     workCenterMRUValues: string[];

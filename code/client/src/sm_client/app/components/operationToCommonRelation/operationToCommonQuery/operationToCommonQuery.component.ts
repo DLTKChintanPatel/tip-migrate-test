@@ -15,7 +15,8 @@ import {
 } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
 @Component({
     selector: 'operation-to-common-query',
-    templateUrl: 'operationToCommonQuery.html'
+    templateUrl: 'operationToCommonQuery.html',
+    standalone: false
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
 

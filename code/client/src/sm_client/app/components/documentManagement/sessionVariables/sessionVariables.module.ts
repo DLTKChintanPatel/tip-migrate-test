@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -12,9 +12,7 @@ import { sessionVariablesState } from "./sessionVariables.state";
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
 		TipTrimSpaceModule,
     CommonModule,
     DxHtmlEditorModule,
@@ -24,8 +22,8 @@ import { sessionVariablesState } from "./sessionVariables.state";
         states: [
            sessionVariablesState
         ]
-      }),
-  ],
+      })
+    ],
   declarations: [ SessionVariables ],
   
 })

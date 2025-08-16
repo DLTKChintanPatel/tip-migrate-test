@@ -11,7 +11,8 @@ import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber
 
 @Component({
   selector: 'tip-model-number-find-form',
-  templateUrl: './modelNumberFindForm.html'
+  templateUrl: './modelNumberFindForm.html',
+    standalone: false
 })
 
 export class ModelNumberFindFormComponent implements OnInit {

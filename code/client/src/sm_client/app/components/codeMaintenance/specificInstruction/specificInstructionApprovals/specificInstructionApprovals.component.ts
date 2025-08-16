@@ -14,7 +14,8 @@ import { NotificationService } from '../../../../common/notification/notificatio
 import $log from 'hlog';
 @Component({
 	selector: 'specific-instruction-approvals',
-    templateUrl: './specificInstructionApprovals.html'
+    templateUrl: './specificInstructionApprovals.html',
+    standalone: false
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;

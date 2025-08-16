@@ -19,7 +19,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'bin-location-list',
-	templateUrl: './binLocationList.html'
+	templateUrl: './binLocationList.html',
+    standalone: false
 })
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {

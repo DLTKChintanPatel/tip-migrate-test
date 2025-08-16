@@ -12,7 +12,8 @@ import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes
 
 @Component({
   selector: 'tip-defect-code-find-form',
-  templateUrl: './defectCodeFindForm.html'
+  templateUrl: './defectCodeFindForm.html',
+    standalone: false
 })
 
 export class DefectCodeFindFormComponent implements OnInit {

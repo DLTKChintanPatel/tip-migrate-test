@@ -22,7 +22,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-an
 
 @Component({
     selector: 'apq-type-rel-approval-group',
-    templateUrl: './apqTypeRelApprovalGroup.html'
+    templateUrl: './apqTypeRelApprovalGroup.html',
+    standalone: false
 })
 export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeApprGroupRelDTO, ApqTypeDomain, ApqTypeRelApprovalGroupService> {

@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { SnParamsTraceableConfigDetails }  from './snParamsTraceableConfigDetails.component';
 import { snParamsTraceableConfigDetailsState } from './snParamsTraceableConfigDetails.state';
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { OperationFindFormModule } from "../../../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { NotificationTemplateFindFormModule } from "../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
@@ -15,8 +15,7 @@ import { NotificationTemplateFindFormModule } from "../../../../../common/findFo
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    NotificationTemplateFindFormModule,
+        NotificationTemplateFindFormModule,
     TipAttributeDirectivesModule,
     OperationFindFormModule,
     UIRouterModule.forChild({

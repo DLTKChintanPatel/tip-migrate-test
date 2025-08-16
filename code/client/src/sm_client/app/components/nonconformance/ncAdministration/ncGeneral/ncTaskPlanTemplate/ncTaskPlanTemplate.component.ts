@@ -11,8 +11,9 @@ import { NcTaskPlanTemplateService } from "./ncTaskPlanTemplate.service";
 
 @Component({
 	selector: 'nc-task-plan-template',
-    templateUrl: './ncTaskPlanTemplate.html'
-  })
+    templateUrl: './ncTaskPlanTemplate.html',
+    standalone: false
+})
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

@@ -12,8 +12,9 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'mdcategory-code-query',
-	templateUrl: './mdCategoryCodeQuery.html'
-  })
+	templateUrl: './mdCategoryCodeQuery.html',
+    standalone: false
+})
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
     angularDataService: AngularDataService;

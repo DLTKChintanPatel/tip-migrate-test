@@ -15,8 +15,9 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'change-priority-query',
-	templateUrl: './changePriorityQuery.html'
-  })
+	templateUrl: './changePriorityQuery.html',
+    standalone: false
+})
 export class ChangePriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityQueryService: ChangePriorityQueryService;
     angularDataService: AngularDataService;

@@ -16,7 +16,8 @@ import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToo
 
 @Component({
     selector: 'asset-family-form-view',
-    templateUrl: './assetFamilyFormView.html'
+    templateUrl: './assetFamilyFormView.html',
+    standalone: false
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;

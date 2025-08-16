@@ -17,6 +17,7 @@ import { SaveWarehouseRecordRequestDTO } from "../../../../common/dataservice/dt
 @Component({
     selector: 'warehouse-form-view',
     templateUrl: './warehouseFormView.html',
+    standalone: false
 })
 
 export class WarehouseFormView extends WarehouseCommonController implements OnInit, OnDestroy{

@@ -14,7 +14,8 @@ import { FactoryToDispositionRelationService } from '../factoryToDispositionRela
 
 @Component({
 	selector: 'factory-to-disposition-relation-list',
-	templateUrl: './factoryToDispositionRelationList.html'
+	templateUrl: './factoryToDispositionRelationList.html',
+    standalone: false
 })
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

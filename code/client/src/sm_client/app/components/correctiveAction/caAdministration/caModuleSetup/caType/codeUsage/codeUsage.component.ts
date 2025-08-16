@@ -25,7 +25,8 @@ import { UserData } from '../../../../../../common/user/user';
 
 @Component({
 	selector: 'code-usage',
-	templateUrl: './codeusage.html'
+	templateUrl: './codeusage.html',
+    standalone: false
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService;

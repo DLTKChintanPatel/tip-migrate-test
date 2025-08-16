@@ -12,7 +12,8 @@ import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
 
 @Component({
   selector: 'tip-info-drill-down',
-  templateUrl: './tipInfoDrilldown.html'
+  templateUrl: './tipInfoDrilldown.html',
+    standalone: false
 })
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	

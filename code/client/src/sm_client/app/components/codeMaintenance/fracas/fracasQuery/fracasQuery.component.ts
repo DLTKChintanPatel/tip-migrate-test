@@ -15,6 +15,7 @@ import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 @Component({
     selector: 'fracas-query',
     templateUrl: './fracasQuery.html',
+    standalone: false
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
     fracasQueryService: FracasQueryService;

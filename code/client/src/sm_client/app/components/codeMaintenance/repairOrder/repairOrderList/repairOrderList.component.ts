@@ -14,8 +14,9 @@ import { GRepairOrders } from '../../../../common/dataservice/domain/gRepairOrde
 
 @Component({
 	selector: 'repair-order-list',
-	templateUrl: './repairOrderList.html'
-  })
+	templateUrl: './repairOrderList.html',
+    standalone: false
+})
 export class RepairOrderList extends RepairOrderCommonController implements OnInit, OnDestroy, AfterViewInit {
     repairOrderListService: RepairOrderListService;
     domain: RepairOrderDomain;

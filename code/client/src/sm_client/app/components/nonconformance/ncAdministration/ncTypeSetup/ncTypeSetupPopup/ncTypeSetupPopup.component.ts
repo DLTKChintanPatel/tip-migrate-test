@@ -20,8 +20,9 @@ import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Component({
 	selector: 'nc-type-setup-popup',
-	templateUrl: './ncTypeSetupPopup.html'
-  })
+	templateUrl: './ncTypeSetupPopup.html',
+    standalone: false
+})
 export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

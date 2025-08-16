@@ -14,7 +14,8 @@ import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'tip-5why-audit-trail',
-    templateUrl: './5whyAuditTrail.html'
+    templateUrl: './5whyAuditTrail.html',
+    standalone: false
   })
 export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit {
 

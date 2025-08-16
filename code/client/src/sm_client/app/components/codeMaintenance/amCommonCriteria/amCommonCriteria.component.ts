@@ -15,8 +15,9 @@ import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.contr
 
 @Component({
 	selector: 'am-common-criteria',
-    templateUrl: './amCommonCriteria.html'
-  })
+    templateUrl: './amCommonCriteria.html',
+    standalone: false
+})
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
     angularDataService: AngularDataService;

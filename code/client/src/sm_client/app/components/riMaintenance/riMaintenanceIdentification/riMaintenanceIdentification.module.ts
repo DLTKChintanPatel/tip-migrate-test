@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
@@ -38,8 +38,7 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    UIRouterModule.forChild({
+        UIRouterModule.forChild({
       states: [
         RiMaintenanceIdentificationState
       ]
@@ -72,8 +71,8 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
     TipUiSortableModule,
     DragDropModule,
     TipQaUiModule,
-    RiAuditTrailModule,
-  ],
+    RiAuditTrailModule
+    ],
   declarations: [ RiMaintenanceIdentification ]
 })
 class RiMaintenanceIdentModule { }

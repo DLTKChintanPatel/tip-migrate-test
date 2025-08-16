@@ -14,8 +14,9 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
 
 @Component({
     selector: 'work-center-form-view',
-    templateUrl: './workCenterFormView.html'
-  })
+    templateUrl: './workCenterFormView.html',
+    standalone: false
+})
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterFormViewService: WorkCenterFormViewService;
     dataSerice: AngularDataService;

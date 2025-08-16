@@ -18,8 +18,9 @@ import { ContractToLocationRelationService } from '../contractToLocationRelation
 
 @Component({
 	selector: 'contract-to-location-relation-query',
-	templateUrl: './contractToLocationRelationQuery.html'
-  })
+	templateUrl: './contractToLocationRelationQuery.html',
+    standalone: false
+})
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
     angularDataService: AngularDataService;

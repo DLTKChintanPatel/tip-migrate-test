@@ -17,8 +17,9 @@ import { ConsumableInventoryFindFormComponent } from '../../../../common/findFor
 
 @Component({
 	selector: 'view-consumable-transactions-query',
-	templateUrl: './viewConsumableTransactionsQuery.html'
-  })
+	templateUrl: './viewConsumableTransactionsQuery.html',
+    standalone: false
+})
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
     angularDataService: AngularDataService;

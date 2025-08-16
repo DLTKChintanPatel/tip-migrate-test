@@ -15,7 +15,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'corrective-action-code-form-view',
-    templateUrl: './correctiveActionCodeFormView.html'
+    templateUrl: './correctiveActionCodeFormView.html',
+    standalone: false
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;

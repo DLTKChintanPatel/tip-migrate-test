@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 
-import { NcTypeSetupIntegrationModule }  from './ncTypeSetupIntegrationModule.component';
+import { NcTypeSetupIntegrationModule as NcTypeSetupIntegrationComponent }  from './ncTypeSetupIntegrationModule.component';
 import { ncTypeSetupIntegrationModuleState } from './ncTypeSetupIntegrationModule.state';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -21,9 +21,9 @@ import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttrib
       ]
     }),
   ],
-  declarations: [ NcTypeSetupIntegrationModule ],
+  declarations: [ NcTypeSetupIntegrationComponent ],
   
 })
-class NcTypeSetupIntegrationModuleModule { }
+class NcTypeSetupIntegrationModule { }
 
-export { NcTypeSetupIntegrationModuleModule };
+export { NcTypeSetupIntegrationModule };

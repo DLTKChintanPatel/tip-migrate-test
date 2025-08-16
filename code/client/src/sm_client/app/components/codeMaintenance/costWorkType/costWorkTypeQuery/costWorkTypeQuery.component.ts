@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'cost-work-type-query',
-	templateUrl: './costWorkTypeQuery.html'
-  })
+	templateUrl: './costWorkTypeQuery.html',
+    standalone: false
+})
 export class CostWorkTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeQueryService: CostWorkTypeQueryService;
     angularDataService: AngularDataService;

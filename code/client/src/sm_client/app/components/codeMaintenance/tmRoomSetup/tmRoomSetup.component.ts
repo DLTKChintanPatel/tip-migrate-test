@@ -15,8 +15,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'tm-room-setup',
-    templateUrl: './tmRoomSetup.html'
-  })
+    templateUrl: './tmRoomSetup.html',
+    standalone: false
+})
 export class TmRoomSetup extends BaseComponentController implements OnInit, OnDestroy{
     tmRoomSetupService: TmRoomSetupService;
     angularDataService: AngularDataService;

@@ -9,7 +9,8 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
 
 @Component({
     selector: 'fme-notification',
-    templateUrl: './fmeNotification.html' 
+    templateUrl: './fmeNotification.html',
+    standalone: false
 })
 export class FmeNotificationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;

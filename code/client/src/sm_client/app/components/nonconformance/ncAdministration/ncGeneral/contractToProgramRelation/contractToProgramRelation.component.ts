@@ -14,8 +14,9 @@ import { ContractToProgramRelationCommonController } from './contractToProgramRe
 
 @Component({
 	selector: 'contract-to-program-relation',
-    templateUrl: './contractToProgramRelation.html'
-  })
+    templateUrl: './contractToProgramRelation.html',
+    standalone: false
+})
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
     contractToProgramRelationService: ContractToProgramRelationService;
     angularDataService: AngularDataService;

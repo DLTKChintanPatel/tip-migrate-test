@@ -6,7 +6,8 @@ import { LocationToFactoryRelationCommonController } from "./locationToFactoryRe
 
 @Component({
     selector: 'location-to-factory-relation',
-    templateUrl: './locationToFactoryRelation.html'
+    templateUrl: './locationToFactoryRelation.html',
+    standalone: false
 })
 export class LocationToFactoryRelationComponent extends LocationToFactoryRelationCommonController  implements OnInit, OnDestroy {
     

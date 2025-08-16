@@ -21,8 +21,9 @@ import { TCMAllocationStatus } from '../../../../common/dataservice/domain/tcmAl
 
 @Component({
 	selector: 'allocation-status-list',
-	templateUrl: './allocationStatusList.html'
-  })
+	templateUrl: './allocationStatusList.html',
+    standalone: false
+})
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     allocationStatusListService: AllocationStatusListService;
     domain: AllocationStatusDomain;

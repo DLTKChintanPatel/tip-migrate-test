@@ -16,6 +16,7 @@ import lodash from "lodash";
 @Component({
     selector: 'shipments',
     templateUrl: './shipments.html',
+    standalone: false
 })
 
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

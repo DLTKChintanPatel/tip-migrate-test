@@ -19,6 +19,7 @@ import { StateTransitionInfo } from "../../../../../baseComponent.controller";
 @Component({
     selector: 'gage-rr-appraiser',
     templateUrl: './gageRRAppraiser.html',
+    standalone: false
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{

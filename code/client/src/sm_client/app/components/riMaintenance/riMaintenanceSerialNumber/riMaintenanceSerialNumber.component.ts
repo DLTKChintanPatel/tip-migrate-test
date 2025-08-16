@@ -17,8 +17,8 @@ import { TraceableElementDTO } from '../../../common/dataservice/dto/traceableEl
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
-    templateUrl: './riMaintenanceSerialNumber.html'
-    
+    templateUrl: './riMaintenanceSerialNumber.html',
+    standalone: false
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
     @Input() lang: any;

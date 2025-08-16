@@ -14,8 +14,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'tm-training-method-query',
-	templateUrl: './tmTrainingMethodQuery.html'
-  })
+	templateUrl: './tmTrainingMethodQuery.html',
+    standalone: false
+})
 export class TmTrainingMethodQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
     angularDataService: AngularDataService;

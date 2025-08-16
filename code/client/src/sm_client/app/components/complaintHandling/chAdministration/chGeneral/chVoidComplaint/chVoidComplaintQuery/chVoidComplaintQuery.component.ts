@@ -23,8 +23,9 @@ import { ComplaintFindFormComponent } from '../../../../../common/findFormAngula
 
 @Component({
 	selector: 'ch-void-complaint-query',
-	templateUrl: './chVoidComplaintQuery.html'
-  })
+	templateUrl: './chVoidComplaintQuery.html',
+    standalone: false
+})
 export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;
     angularDataService: AngularDataService;

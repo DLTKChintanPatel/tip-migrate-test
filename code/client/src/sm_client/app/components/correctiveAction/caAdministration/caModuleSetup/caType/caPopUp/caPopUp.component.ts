@@ -30,8 +30,9 @@ import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from '../../../../..
 
 @Component({
 	selector: 'ca-pop-up',
-	templateUrl: './capopup.html'
-  })
+	templateUrl: './capopup.html',
+    standalone: false
+})
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;
     caTypeService: CaTypeService;

@@ -17,8 +17,9 @@ import { AmCommCrit } from '../../../../common/dataservice/domain/AmCommCrit.mod
 
 @Component({
 	selector: 'am-common-criteria-list',
-	templateUrl: './amCommonCriteriaList.html'
-  })
+	templateUrl: './amCommonCriteriaList.html',
+    standalone: false
+})
 export class AmCommonCriteriaList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amCommonCriteriaListService: AmCommonCriteriaListService;
     domain: AmCommonCriteriaDomain;

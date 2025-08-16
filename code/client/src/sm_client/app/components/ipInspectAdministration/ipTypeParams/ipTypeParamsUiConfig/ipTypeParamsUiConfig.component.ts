@@ -9,8 +9,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-ui-config',
-    templateUrl: './ipTypeParamsUiConfig.html'
-  })
+    templateUrl: './ipTypeParamsUiConfig.html',
+    standalone: false
+})
 export class IpTypeParamsUiConfig extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 

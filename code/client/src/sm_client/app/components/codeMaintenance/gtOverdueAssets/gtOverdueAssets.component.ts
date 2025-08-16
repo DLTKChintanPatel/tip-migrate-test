@@ -21,8 +21,9 @@ import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-overdue-assets',
-    templateUrl: './gtOverdueAssets.html'
-  })
+    templateUrl: './gtOverdueAssets.html',
+    standalone: false
+})
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     siteCodeList: string[];

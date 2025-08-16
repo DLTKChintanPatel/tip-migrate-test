@@ -8,7 +8,8 @@ import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
   selector: 'tip-help-modal',
-  templateUrl: './tipHelpModal.html'
+  templateUrl: './tipHelpModal.html',
+    standalone: false
 })
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;

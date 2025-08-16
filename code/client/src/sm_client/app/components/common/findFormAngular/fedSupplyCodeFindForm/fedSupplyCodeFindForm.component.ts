@@ -13,7 +13,8 @@ import { GtFedSupplyCodeResponseDTO } from '../../../../common/dataservice/dto/g
 
 @Component({
   selector: 'tip-fed-supply-code-find-form',
-  templateUrl: './fedSupplyCodeFindForm.html'
+  templateUrl: './fedSupplyCodeFindForm.html',
+    standalone: false
 })
 
 export class FedSupplyCodeFindFormComponent implements OnInit {

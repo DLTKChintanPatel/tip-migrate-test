@@ -12,7 +12,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
   selector: 'tip-criteria-class-code-find-form',
-  templateUrl: './criteriaClassCodeFindForm.html'
+  templateUrl: './criteriaClassCodeFindForm.html',
+    standalone: false
 })
 
 export class CriteriaClassCodeFindFormComponent implements OnInit {

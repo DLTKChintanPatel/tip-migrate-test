@@ -26,7 +26,8 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 
 @Component({
 	selector:    'program-to-notification-relation-form-view',
-	templateUrl: './programToNotificationRelationFormView.html'
+	templateUrl: './programToNotificationRelationFormView.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

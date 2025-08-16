@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+
 import { UIRouterModule } from "@uirouter/angular";
 import { NonTraceableResultState } from "./nonTraceableResult.state";
 import { NonTraceableResult } from "./nonTraceableResult.component";
@@ -31,9 +32,7 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
 		TipTrimSpaceModule,
     UIRouterModule.forChild({
       states: [
@@ -64,8 +63,8 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     DxHtmlEditorModule,
     DataSegmentFindFormModule,
     SpcPastResultsDetailsModule,
-    MemoTextFindFormModule,
-  ],
+    MemoTextFindFormModule
+    ],
   
   declarations: [NonTraceableResult]
   

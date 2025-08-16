@@ -13,8 +13,9 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-code-usage',
-	templateUrl: './codeusage.html'
-  })
+	templateUrl: './codeusage.html',
+    standalone: false
+})
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;

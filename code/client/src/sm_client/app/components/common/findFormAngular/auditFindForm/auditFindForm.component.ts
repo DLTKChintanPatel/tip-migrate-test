@@ -24,7 +24,8 @@ import { AuditFindFormDTO } from '../../../../common/dataservice/dto/auditFindFo
 
 @Component({
   selector: 'tip-audit-find-form',
-  templateUrl: './auditFindForm.html'
+  templateUrl: './auditFindForm.html',
+    standalone: false
 })
 
 export class AuditFindFormComponent implements OnInit {

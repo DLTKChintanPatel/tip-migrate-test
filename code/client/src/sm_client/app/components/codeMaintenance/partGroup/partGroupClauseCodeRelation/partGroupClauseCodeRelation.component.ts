@@ -25,6 +25,7 @@ import { PartGroupClauseCodeRelationDTO } from "../../../../common/dataservice/d
 @Component({
     selector: 'part-group-clause-code-relation',
     templateUrl: './partGroupClauseCodeRelation.html',
+    standalone: false
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{

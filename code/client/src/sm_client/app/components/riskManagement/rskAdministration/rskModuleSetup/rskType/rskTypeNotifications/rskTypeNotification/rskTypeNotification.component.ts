@@ -10,7 +10,8 @@ import { RskTypeNotificationService } from "./rskTypeNotification.svc";
 
 @Component({
     selector: 'rsk-type-notifications-notification',
-	templateUrl: './rskTypeNotification.html'
+	templateUrl: './rskTypeNotification.html',
+    standalone: false
 })
 export class RskTypeNotificationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

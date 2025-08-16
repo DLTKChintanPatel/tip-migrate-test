@@ -19,7 +19,8 @@ import { LoginIdQueryRequestDTO } from "../../../../common/dataservice/dto/login
 
 @Component({
     selector: 'login-id-query',
-    templateUrl: './loginIdQuery.html'
+    templateUrl: './loginIdQuery.html',
+    standalone: false
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       

@@ -14,8 +14,9 @@ import { GtTypeService } from "../gtType.service";
 
 @Component({
 	selector: 'gt-type-activation',
-    templateUrl: './gtTypeActivation.html'
-  })
+    templateUrl: './gtTypeActivation.html',
+    standalone: false
+})
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];

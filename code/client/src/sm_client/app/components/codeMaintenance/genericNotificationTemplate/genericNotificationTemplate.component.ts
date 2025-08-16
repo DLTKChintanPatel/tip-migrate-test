@@ -26,7 +26,8 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
 
 @Component({
 	selector: 'generic-notification-template',
-	templateUrl: './genericNotificationTemplate.html'
+	templateUrl: './genericNotificationTemplate.html',
+    standalone: false
 })
 export class GenericNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy  {
 

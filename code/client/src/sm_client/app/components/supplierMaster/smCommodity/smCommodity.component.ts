@@ -24,7 +24,8 @@ import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
     selector: 'sm-commodity',
-    templateUrl: './smCommodity.html'
+    templateUrl: './smCommodity.html',
+    standalone: false
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -11,7 +11,8 @@ import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoad
 
 @Component({
     selector: 'cm-type-notifications-escalation',
-	templateUrl: './cmTypeEscalation.html'
+	templateUrl: './cmTypeEscalation.html',
+    standalone: false
 })
 export class CmTypeEscalationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

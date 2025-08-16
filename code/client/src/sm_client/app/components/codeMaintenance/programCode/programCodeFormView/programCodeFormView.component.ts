@@ -15,6 +15,7 @@ import $log from "hlog";
 @Component({
     selector: 'program-code-form-view',
     templateUrl: './programCodeFormView.html',
+    standalone: false
 })
 
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{

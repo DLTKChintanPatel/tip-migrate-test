@@ -18,8 +18,9 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'title-occupation-list',
-	templateUrl: './titleOccupationList.html'
-  })
+	templateUrl: './titleOccupationList.html',
+    standalone: false
+})
 export class TitleOccupationList extends TitleOccupationCommonController implements OnInit, OnDestroy, AfterViewInit {
     titleOccupationListService: TitleOccupationListService;
     titleOccupationListGridContainer: string;

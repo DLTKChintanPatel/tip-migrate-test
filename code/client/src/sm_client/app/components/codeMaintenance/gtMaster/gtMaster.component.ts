@@ -28,7 +28,8 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'gt-master',
-    templateUrl: './gtMaster.html'
+    templateUrl: './gtMaster.html',
+    standalone: false
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};

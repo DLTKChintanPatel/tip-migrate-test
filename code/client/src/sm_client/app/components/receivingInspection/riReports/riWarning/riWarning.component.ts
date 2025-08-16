@@ -9,8 +9,9 @@ import { RiWarningService } from './riWarning.service';
 
 @Component({
     selector: 'ri-warning',
-    templateUrl: './riWarning.html'
-  })
+    templateUrl: './riWarning.html',
+    standalone: false
+})
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
     riWarningService: RiWarningService;
     domain: RiWarningDomain;

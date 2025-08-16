@@ -13,8 +13,9 @@ import { DispositionCodeFindFormComponent } from '../../../../../common/findForm
 
 @Component({
 	selector: 'nc-type-setup-code-usage-general',
-	templateUrl: './ncTypeSetupCodeUsageGeneral.html'
-  })
+	templateUrl: './ncTypeSetupCodeUsageGeneral.html',
+    standalone: false
+})
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

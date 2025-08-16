@@ -22,8 +22,9 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 
 @Component({
 	selector: 'ip-type-parmas-list',
-	templateUrl: './ipTypeParamsList.html'
-  })
+	templateUrl: './ipTypeParamsList.html',
+    standalone: false
+})
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipTypeParamsService: IpTypeParamsService;
     ipTypeParamsListGridContainer: string;

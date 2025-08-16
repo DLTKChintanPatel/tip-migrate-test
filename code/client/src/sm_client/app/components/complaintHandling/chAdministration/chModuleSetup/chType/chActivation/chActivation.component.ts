@@ -27,7 +27,8 @@ interface ReassigneeFindFormSettings  {
 }
 @Component({
     selector: 'ch-activation',
-    templateUrl: './chActivation.html'
+    templateUrl: './chActivation.html',
+    standalone: false
 })
 
 

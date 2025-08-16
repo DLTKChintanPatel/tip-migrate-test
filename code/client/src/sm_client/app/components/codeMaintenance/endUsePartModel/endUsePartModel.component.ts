@@ -14,8 +14,9 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
 	selector: 'end-use-part-model',
-    templateUrl: './endUsePartModel.html'
-  })
+    templateUrl: './endUsePartModel.html',
+    standalone: false
+})
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelService: EndUsePartModelService;
     angularDataService: AngularDataService;

@@ -16,7 +16,8 @@ import { isNullOrEmptyString } from '../../../../utils/objectUtils';
 import { TraceableElementDTO } from '../../../../common/dataservice/dto/traceableElementDTO.model';
 @Component({
     selector: 'ri-serial-number-modal',
-    templateUrl: './RISerialNumber.html'
+    templateUrl: './RISerialNumber.html',
+    standalone: false
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumberParams: any;

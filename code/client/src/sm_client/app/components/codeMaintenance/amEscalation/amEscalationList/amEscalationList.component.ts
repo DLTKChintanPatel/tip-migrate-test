@@ -17,8 +17,9 @@ import { AmEscalationDTO } from '../../../../common/dataservice/dto/amEscalation
 
 @Component({
 	selector: 'am-escalation-list',
-	templateUrl: './amEscalationList.html'
-  })
+	templateUrl: './amEscalationList.html',
+    standalone: false
+})
 export class AmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amEscalationListService: AmEscalationListService;
     domain: AmEscalationDomain;

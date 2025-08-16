@@ -36,7 +36,8 @@ import { DmWhereUsedRequestDTO } from '../../../../../../common/dataservice/dto/
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
-    templateUrl: './caTaskPlanTemplateFormView.html'
+    templateUrl: './caTaskPlanTemplateFormView.html',
+    standalone: false
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;

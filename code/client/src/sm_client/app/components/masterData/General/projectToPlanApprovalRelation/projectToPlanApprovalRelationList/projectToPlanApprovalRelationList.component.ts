@@ -16,8 +16,9 @@ import { GProject } from '../../../../../common/dataservice/domain/gProject.mode
 
 @Component({
 	selector: 'project-to-plan-approval-relation-list',
-	templateUrl: './projectToPlanApprovalRelationList.html'
-  })
+	templateUrl: './projectToPlanApprovalRelationList.html',
+    standalone: false
+})
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
     domain: ProjectToPlanApprovalRelationDomain;

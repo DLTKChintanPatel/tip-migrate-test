@@ -21,8 +21,9 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'operation-code-approvals',
-    templateUrl: './operationCodeApprovals.html'
-  })
+    templateUrl: './operationCodeApprovals.html',
+    standalone: false
+})
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;
     domain: OperationCodeDomain;

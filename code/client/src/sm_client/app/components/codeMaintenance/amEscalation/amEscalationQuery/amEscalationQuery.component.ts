@@ -18,8 +18,9 @@ import { AmEscalationListRequestDTO } from '../../../../common/dataservice/dto/a
 
 @Component({
 	selector: 'am-escalation-query',
-	templateUrl: './amEscalationQuery.html'
-  })
+	templateUrl: './amEscalationQuery.html',
+    standalone: false
+})
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationQueryService: AmEscalationQueryService;
     angularDataService: AngularDataService;

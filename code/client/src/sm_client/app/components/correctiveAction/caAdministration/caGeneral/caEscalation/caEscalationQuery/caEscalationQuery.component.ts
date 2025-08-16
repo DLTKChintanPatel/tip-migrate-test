@@ -17,8 +17,9 @@ import { CorrectiveActionFindFormComponent } from '../../../../../common/findFor
 
 @Component({
 	selector: 'ca-escalation-query',
-	templateUrl: './caEscalationQuery.html'
-  })
+	templateUrl: './caEscalationQuery.html',
+    standalone: false
+})
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     domain: CaEscalationDomain;

@@ -18,8 +18,9 @@ import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-inactive-tools',
-    templateUrl: './gtInactiveTools.html'
-  })
+    templateUrl: './gtInactiveTools.html',
+    standalone: false
+})
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     record: QueryValues = {};

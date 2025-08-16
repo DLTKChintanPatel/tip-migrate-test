@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { ChLetterModule } from "./chLetter/chLetter.module";
 import { ChListingModule } from "./chListing/chListing.module";
@@ -15,19 +15,17 @@ import { ChToNcRelationModule } from "./chToNcRelation/chToNcRelation.module";
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    ChLetterModule,
+        ChLetterModule,
     ChListingModule,
     ChParetoModule,
     ChToCaRelationModule,
     ChToNcRelationModule,
     UIRouterModule.forChild({
       states: [
-        chReportsState,
-      ]
-    }),
-  
-  ],
+        chReportsState
+    ]
+    })
+    ],
   declarations: [ ChReports],
   
 })

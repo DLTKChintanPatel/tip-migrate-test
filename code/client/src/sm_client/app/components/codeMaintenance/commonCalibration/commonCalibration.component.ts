@@ -11,7 +11,8 @@ import { DefaultListsForCriteriaRequestDTO } from '../../../common/dataservice/d
 
 @Component({
     selector: 'common-calibration',
-    templateUrl: './commonCalibration.html'
+    templateUrl: './commonCalibration.html',
+    standalone: false
 })
 export class CommonCalibrationComponent extends CommonCalibrationCommonController  implements OnInit, OnDestroy {
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;

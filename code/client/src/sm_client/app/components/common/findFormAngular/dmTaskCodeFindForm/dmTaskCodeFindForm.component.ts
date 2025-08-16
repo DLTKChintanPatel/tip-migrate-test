@@ -15,7 +15,8 @@ import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model
 
 @Component({
   selector: 'tip-dm-task-code-find-form',
-  templateUrl: './dmTaskCodeFindForm.html'
+  templateUrl: './dmTaskCodeFindForm.html',
+    standalone: false
 })
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

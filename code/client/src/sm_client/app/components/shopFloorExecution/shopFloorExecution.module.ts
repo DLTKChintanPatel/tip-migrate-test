@@ -13,7 +13,7 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { shopFloorExecutionState } from "./shopFloorExecution.state";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -49,7 +49,6 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         TipDownloadFileModule,
         TipSfeClockModule,
         GridModule,
@@ -92,7 +91,7 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
             states: [
                 shopFloorExecutionState
             ]
-          }),
+          })
     ],
     declarations: [ShopFloorExecutionComponent]
 })

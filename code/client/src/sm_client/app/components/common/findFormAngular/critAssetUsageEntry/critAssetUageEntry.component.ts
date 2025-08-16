@@ -25,6 +25,7 @@ import { isNullOrEmpty } from '../../../../utils/objectUtils';
 @Component({
   selector: 'crit-asset-usage-entry',
   templateUrl: './critAssetUsageEntry.component.html',
+    standalone: false
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: any;

@@ -20,8 +20,9 @@ import { ContractFindFormComponent } from '../../../../common/findFormAngular/co
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
-	templateUrl: './projectToPlanApprovalRelationQuery.html'
-  })
+	templateUrl: './projectToPlanApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
     vari: any[];

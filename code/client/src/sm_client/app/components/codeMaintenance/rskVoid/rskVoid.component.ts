@@ -14,8 +14,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'rsk-void',
-    templateUrl: './rskVoid.html'
-  })
+    templateUrl: './rskVoid.html',
+    standalone: false
+})
 export class RskVoid extends BaseComponentController implements OnInit, OnDestroy{
     rskVoidService: RskVoidService;
     angularDataService: AngularDataService;

@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 @Component({
 	selector: 'tm-training-method',
-    templateUrl: './tmTrainingMethod.html'
-  })
+    templateUrl: './tmTrainingMethod.html',
+    standalone: false
+})
 export class TmTrainingMethod extends BaseComponentController implements OnInit, OnDestroy{
     tmTrainingMethodService: TmTrainingMethodService;
     angularDataService: AngularDataService;

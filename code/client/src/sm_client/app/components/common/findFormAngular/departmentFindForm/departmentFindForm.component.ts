@@ -12,7 +12,8 @@ import { GDepartments } from '../../../../common/dataservice/domain/gDepartments
 
 @Component({
   selector: 'tip-department-find-form',
-  templateUrl: './departmentFindForm.html'
+  templateUrl: './departmentFindForm.html',
+    standalone: false
 })
 
 export class DepartmentFindFormComponent implements OnInit {

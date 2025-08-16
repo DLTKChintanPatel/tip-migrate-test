@@ -15,6 +15,7 @@ import { SupplierRating } from "../../../../common/dataservice/domain/supplierRa
 @Component({
     selector: 'by-part-number',
     templateUrl: './byPartNumber.html',
+    standalone: false
 })
 export class ByPartNumber extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byPartNumberService: ByPartNumberService;

@@ -13,8 +13,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'standard-closure-query',
-	templateUrl: './standardClosureQuery.html'
-  })
+	templateUrl: './standardClosureQuery.html',
+    standalone: false
+})
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

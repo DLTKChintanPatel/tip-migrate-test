@@ -14,8 +14,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'apq-escalation',
-    templateUrl: './apqEscalation.html'
-  })
+    templateUrl: './apqEscalation.html',
+    standalone: false
+})
 export class ApqEscalation extends BaseComponentController implements OnInit, OnDestroy{
     apqEscalationService: ApqEscalationService;
     angularDataService: AngularDataService;

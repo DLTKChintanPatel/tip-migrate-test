@@ -15,7 +15,8 @@ import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChil
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
-    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss']
+    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;

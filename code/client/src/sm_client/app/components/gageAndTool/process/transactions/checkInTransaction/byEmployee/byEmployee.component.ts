@@ -21,7 +21,8 @@ import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-li
 
 @Component({
     selector: 'check-in-transaction-by-employee',
-    templateUrl: './byEmployee.html'
+    templateUrl: './byEmployee.html',
+    standalone: false
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 

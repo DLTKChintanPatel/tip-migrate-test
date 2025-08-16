@@ -16,7 +16,8 @@ import { InspectionLevelUpdateRequestDTO } from '../../../../common/dataservice/
 
 @Component({
     selector: 'inspection-level-form-view',
-    templateUrl: './inspectionLevelFormView.html'
+    templateUrl: './inspectionLevelFormView.html',
+    standalone: false
 })
 export class InspectionLevelFormView extends BaseComponentController implements OnInit, OnDestroy {
     inspectionLevelFormViewService: InspectionLevelFormViewService;

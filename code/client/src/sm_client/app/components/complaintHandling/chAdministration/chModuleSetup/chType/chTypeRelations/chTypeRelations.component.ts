@@ -10,7 +10,8 @@ import { CaTypeRelationsService } from './chTypeRelations.service';
 
 @Component({
     selector: 'ch-type-relations',
-    templateUrl: './chTypeRelations.html'
+    templateUrl: './chTypeRelations.html',
+    standalone: false
 })
 export class ChTypeRelationsComponent extends ChTypeCommonController {
     messageDialogBoxService: MessageDialogBoxService;

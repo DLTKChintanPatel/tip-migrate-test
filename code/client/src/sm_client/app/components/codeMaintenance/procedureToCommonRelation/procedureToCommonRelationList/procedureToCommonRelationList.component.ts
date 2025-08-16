@@ -16,8 +16,9 @@ import { GtCommCodeReponseDTO } from '../../../../common/dataservice/dto/gtCommC
 
 @Component({
 	selector: 'procedure-to-common-relation-list',
-	templateUrl: './procedureToCommonRelationList.html'
-  })
+	templateUrl: './procedureToCommonRelationList.html',
+    standalone: false
+})
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;
     domain: ProcedureToCommonRelationDomain;

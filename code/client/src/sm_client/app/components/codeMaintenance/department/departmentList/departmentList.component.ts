@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'department-list',
     templateUrl: './departmentList.html',
+    standalone: false
 })
 
 export class DepartmentList extends DepartmentCommonController implements OnInit, OnDestroy, AfterViewInit {

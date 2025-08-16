@@ -27,7 +27,8 @@ import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToS
 
 @Component({
     selector: 'tm-personnel-master',
-    templateUrl: './tmPersonnelMaster.html'
+    templateUrl: './tmPersonnelMaster.html',
+    standalone: false
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;

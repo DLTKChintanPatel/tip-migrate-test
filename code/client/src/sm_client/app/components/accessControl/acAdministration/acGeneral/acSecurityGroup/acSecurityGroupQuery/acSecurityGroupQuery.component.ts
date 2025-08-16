@@ -14,6 +14,7 @@ import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheck
 @Component({
     selector: 'ac-security-group-query',
     templateUrl: './acSecurityGroupQuery.html',
+    standalone: false
 })
 export class AcSecurityGroupQueryComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

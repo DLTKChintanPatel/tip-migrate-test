@@ -22,7 +22,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-an
 
 @Component({
     selector: 'ca-type-rel-standard-text',
-    templateUrl: './catypeRelStandardText.html'
+    templateUrl: './catypeRelStandardText.html',
+    standalone: false
 })
 
 export class CaTypeRelStandardText extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

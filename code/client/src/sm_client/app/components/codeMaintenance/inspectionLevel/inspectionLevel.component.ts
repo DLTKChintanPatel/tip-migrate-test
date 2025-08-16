@@ -15,8 +15,9 @@ import { InspectionLevelUpdateRequestDTO } from '../../../common/dataservice/dom
 
 @Component({
 	selector: 'inspection-level',
-    templateUrl: './inspectionLevel.html'
-  })
+    templateUrl: './inspectionLevel.html',
+    standalone: false
+})
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
     inspectionLevelService: InspectionLevelService;
     angularDataService: AngularDataService;

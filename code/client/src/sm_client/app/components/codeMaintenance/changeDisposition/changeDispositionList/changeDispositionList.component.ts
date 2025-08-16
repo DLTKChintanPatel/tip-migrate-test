@@ -14,8 +14,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'change-disposition-list',
-	templateUrl: './changeDispositionList.html'
-  })
+	templateUrl: './changeDispositionList.html',
+    standalone: false
+})
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeDispositionListService: ChangeDispositionListService;
     domain: ChangeDispositionDomain;

@@ -11,7 +11,8 @@ import { GApprGroups } from '../../../../common/dataservice/domain/gApprGroups.m
 
 @Component({
   selector: 'tip-approval-ids',
-  templateUrl: './approvalIds.html'
+  templateUrl: './approvalIds.html',
+    standalone: false
 })
 
 export class ApprovalIdsComponent implements OnInit {

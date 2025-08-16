@@ -19,7 +19,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 
 @Component({
     selector: 'rsk-type-list',
-	templateUrl: './rskTypeList.html'
+	templateUrl: './rskTypeList.html',
+    standalone: false
 })
 export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

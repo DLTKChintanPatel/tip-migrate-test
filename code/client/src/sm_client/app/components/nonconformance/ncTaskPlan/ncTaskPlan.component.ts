@@ -45,6 +45,7 @@ import { TaskPlanEmailRequestDTO } from "../../../common/dataservice/dto/TaskPla
 @Component({
     selector: 'nc-task-plan',
     templateUrl: './ncTaskPlan.html',
+    standalone: false
 })
 export class NcTaskPlanComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

@@ -24,7 +24,8 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "../../../../common/data
 
 @Component({
     selector: 'security-group-list',
-    templateUrl: './securityGroupList.html'
+    templateUrl: './securityGroupList.html',
+    standalone: false
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

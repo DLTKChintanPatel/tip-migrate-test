@@ -40,8 +40,9 @@ import { isNullOrEmptyString } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'ip-common-criteria-detail',
-    templateUrl: './ipCommonCriteriaDetail.html'
-  })
+    templateUrl: './ipCommonCriteriaDetail.html',
+    standalone: false
+})
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
 

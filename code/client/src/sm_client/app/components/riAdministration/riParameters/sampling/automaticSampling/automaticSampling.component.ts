@@ -15,7 +15,8 @@ import { RiParametersService } from '../../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
-    templateUrl: './automaticSampling.html'
+    templateUrl: './automaticSampling.html',
+    standalone: false
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;

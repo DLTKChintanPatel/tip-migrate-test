@@ -20,7 +20,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-an
 
 @Component({
     selector: 'ca-type-rel-report-type',
-    templateUrl: './catypeRelReportType.html'
+    templateUrl: './catypeRelReportType.html',
+    standalone: false
 })
 
 export class CaTypeRelReportType extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

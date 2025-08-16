@@ -17,7 +17,8 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 
 @Component({
     selector: 'fme-escalation-form-view',
-    templateUrl: './fmeEscalationFormView.html'
+    templateUrl: './fmeEscalationFormView.html',
+    standalone: false
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationFormViewService: FmeEscalationFormViewService;

@@ -14,8 +14,9 @@ import { GDispCodes } from '../../../../common/dataservice/domain/gDispCodes.mod
 
 @Component({
 	selector: 'disposition-code-list',
-	templateUrl: './dispositionCodeList.html'
-  })
+	templateUrl: './dispositionCodeList.html',
+    standalone: false
+})
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;

@@ -33,8 +33,9 @@ import { CaParetoRequestDTO } from '../../../../../common/dataservice/dto/caPare
 
 @Component({
 	selector: 'ca-reports-pareto',
-    templateUrl: './caReportsPareto.html'
-  })
+    templateUrl: './caReportsPareto.html',
+    standalone: false
+})
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
         contract?: boolean;

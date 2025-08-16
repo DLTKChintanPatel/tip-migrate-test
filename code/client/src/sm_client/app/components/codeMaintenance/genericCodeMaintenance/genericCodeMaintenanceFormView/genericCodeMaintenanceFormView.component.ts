@@ -14,7 +14,8 @@ import { EventQueueService } from '../../../../appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',
-    templateUrl: './genericCodeMaintenanceFormView.html'
+    templateUrl: './genericCodeMaintenanceFormView.html',
+    standalone: false
 })
 export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;

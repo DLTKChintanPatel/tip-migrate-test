@@ -21,8 +21,9 @@ import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservic
 
 @Component({
 	selector: 'ch-process-report-type-list',
-	templateUrl: './chProcessReportTypeList.html'
-  })
+	templateUrl: './chProcessReportTypeList.html',
+    standalone: false
+})
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeListService: ChProcessReportTypeListService;
     domain: ChProcessReportTypeDomain;

@@ -15,8 +15,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
 
 @Component({
 	selector: 'tm-job-to-skill',
-    templateUrl: './tmJobToSkill.html'
-  })
+    templateUrl: './tmJobToSkill.html',
+    standalone: false
+})
 export class TmJobToSkill extends BaseComponentController implements OnInit, OnDestroy{
     tmJobToSkillService: TmJobToSkillService;
     vari: any[];

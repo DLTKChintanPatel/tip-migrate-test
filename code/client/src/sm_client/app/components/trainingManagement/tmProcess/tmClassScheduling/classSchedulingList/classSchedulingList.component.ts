@@ -19,7 +19,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'class-scheduling-list',
-    templateUrl: './classSchedulingList.html'
+    templateUrl: './classSchedulingList.html',
+    standalone: false
 })
 export class ClassSchedulingListComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

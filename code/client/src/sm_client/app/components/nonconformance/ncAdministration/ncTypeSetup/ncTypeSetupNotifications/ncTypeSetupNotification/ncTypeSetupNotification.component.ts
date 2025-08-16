@@ -12,8 +12,9 @@ import { NotificationTemplateFindFormComponent } from '../../../../../common/fin
 
 @Component({
 	selector: 'nc-type-setup-notifications-notification',
-	templateUrl: './ncTypeSetupNotification.html'
-  })
+	templateUrl: './ncTypeSetupNotification.html',
+    standalone: false
+})
 export class NcTypeSetupNotification extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

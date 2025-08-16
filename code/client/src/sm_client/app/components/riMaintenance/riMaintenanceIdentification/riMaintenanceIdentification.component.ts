@@ -42,8 +42,9 @@ import { LocationFactoryRelDTO } from '../../../common/dataservice/dto/locationF
 import { getCustomerName, populateCustomerName } from '../../../utils/customerUtils';
 @Component({
 	selector: 'ri-maintenance-identification',
-	templateUrl: './riMaintenanceIdentification.html'
-  })
+	templateUrl: './riMaintenanceIdentification.html',
+    standalone: false
+})
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;

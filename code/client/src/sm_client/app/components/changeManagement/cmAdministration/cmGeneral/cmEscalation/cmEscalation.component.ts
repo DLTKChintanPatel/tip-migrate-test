@@ -11,8 +11,9 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'cm-escalation',
-    templateUrl: './cmEscalation.html'
-  })
+    templateUrl: './cmEscalation.html',
+    standalone: false
+})
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

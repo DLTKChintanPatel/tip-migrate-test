@@ -38,7 +38,8 @@ import { GWarehouse } from "../../../common/dataservice/domain/gWarehouse.model"
 
 @Component({
     selector: 'work-instruction-query',
-    templateUrl: './workInstructionQuery.html'
+    templateUrl: './workInstructionQuery.html',
+    standalone: false
 })
 export class WorkInstructionQueryComponent extends WorkInstructionCommonController implements OnInit {
 

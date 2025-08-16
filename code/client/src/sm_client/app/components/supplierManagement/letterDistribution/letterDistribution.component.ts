@@ -12,7 +12,8 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
     selector: 'letter-distribution',
-    templateUrl: './letterDistribution.html'
+    templateUrl: './letterDistribution.html',
+    standalone: false
 })
 export class LetterDistributionComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     letterDistributionService: LetterDistributionService;

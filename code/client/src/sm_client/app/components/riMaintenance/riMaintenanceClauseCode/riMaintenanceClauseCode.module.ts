@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -14,8 +14,7 @@ import { RiMaintenanceClauseCodeState } from "./riMaintenanceClauseCode.state";
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    UIRouterModule.forChild({
+        UIRouterModule.forChild({
       states: [
         RiMaintenanceClauseCodeState
       ]
@@ -23,10 +22,8 @@ import { RiMaintenanceClauseCodeState } from "./riMaintenanceClauseCode.state";
     
     GridModule,
     DxHtmlEditorModule,
-    TipAttachmentBarModule,
-   
- 
-  ],
+    TipAttachmentBarModule
+    ],
   declarations: [ RiMaintenanceClauseCodeComponent ]
 })
 class RiMaintenanceClauseCodeModule { }

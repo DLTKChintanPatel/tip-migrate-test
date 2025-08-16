@@ -15,6 +15,7 @@ import { SupplierRating } from "../../../../common/dataservice/domain/supplierRa
 @Component({
     selector: 'by-commodity-code',
     templateUrl: './byCommodityCode.html',
+    standalone: false
 })
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byCommodityCodeService: ByCommodityCodeService;

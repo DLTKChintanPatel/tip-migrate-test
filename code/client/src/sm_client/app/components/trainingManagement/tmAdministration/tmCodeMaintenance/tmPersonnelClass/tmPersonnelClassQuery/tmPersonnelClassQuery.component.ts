@@ -12,8 +12,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-personnel-class-query',
-	templateUrl: './tmPersonnelClassQuery.html'
-  })
+	templateUrl: './tmPersonnelClassQuery.html',
+    standalone: false
+})
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassQueryService: TmPersonnelClassQueryService;

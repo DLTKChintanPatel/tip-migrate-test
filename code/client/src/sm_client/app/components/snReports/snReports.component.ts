@@ -8,8 +8,9 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
 
 @Component({
 	selector: 'sn-reports',
-    templateUrl: './snReports.html'
-  })
+    templateUrl: './snReports.html',
+    standalone: false
+})
 export class SnReports extends SnReportsCommonController implements OnInit, OnDestroy{
 
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService) {

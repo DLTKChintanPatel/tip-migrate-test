@@ -163,7 +163,8 @@ import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model
 
 @Component({
     selector: 'shop-floor-execution',
-    templateUrl: './shopFloorExecution.html'
+    templateUrl: './shopFloorExecution.html',
+    standalone: false
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;

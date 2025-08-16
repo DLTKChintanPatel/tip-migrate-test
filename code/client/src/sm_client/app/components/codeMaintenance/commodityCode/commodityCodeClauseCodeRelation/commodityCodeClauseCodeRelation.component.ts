@@ -26,7 +26,8 @@ import { CommCodeClauseCodeRelationListRequestDTO } from '../../../../common/dat
 
 @Component({
     selector: 'commodity-code-form-view',
-    templateUrl: './commodityCodeClauseCodeRelation.html'
+    templateUrl: './commodityCodeClauseCodeRelation.html',
+    standalone: false
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService;

@@ -30,8 +30,9 @@ import { CaListingReportRequestDTO } from '../../../../../common/dataservice/dto
 
 @Component({
 	selector: 'ca-reports-listing',
-    templateUrl: './caReportsListing.html'
-  })
+    templateUrl: './caReportsListing.html',
+    standalone: false
+})
 export class CaReportsListing extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {
         contract?: boolean;

@@ -24,8 +24,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'project-list',
-	templateUrl: './projectList.html'
-  })
+	templateUrl: './projectList.html',
+    standalone: false
+})
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;
     projectListGridContainer: string;

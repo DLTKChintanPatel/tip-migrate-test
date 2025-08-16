@@ -17,7 +17,8 @@ import { ScheduleService } from "./schedule.service";
 
 @Component({
     selector: 'schedule',
-    templateUrl: './schedule.html'
+    templateUrl: './schedule.html',
+    standalone: false
 })
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

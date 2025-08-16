@@ -28,7 +28,8 @@ import { SupplierListResultDTO } from "../../../common/dataservice/dto/supplierL
 
 @Component({
     templateUrl: './supplierQuery.html',
-    selector: 'supplier-query'
+    selector: 'supplier-query',
+    standalone: false
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

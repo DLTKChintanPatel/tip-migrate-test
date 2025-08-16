@@ -20,7 +20,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 
 @Component({
     selector: 'ch-type-list',
-    templateUrl: './chTypeList.html'
+    templateUrl: './chTypeList.html',
+    standalone: false
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 

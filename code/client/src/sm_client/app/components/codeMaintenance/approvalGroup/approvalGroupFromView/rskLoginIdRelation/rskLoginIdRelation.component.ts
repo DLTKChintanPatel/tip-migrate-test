@@ -30,7 +30,8 @@ import { InfoDrilldownRequestDTO } from '../../../../../common/dataservice/dto/i
 
 @Component({
     selector: 'rsk-login-id-relation',
-    templateUrl: './rskLoginIdRelation.html'
+    templateUrl: './rskLoginIdRelation.html',
+    standalone: false
 })
 export class RskLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, RskLoginIdRelationService> {

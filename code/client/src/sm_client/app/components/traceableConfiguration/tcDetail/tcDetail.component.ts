@@ -59,7 +59,8 @@ import { TcGetResponseDTO } from '../../../common/dataservice/dto/tcGetResponseD
 
 @Component({
 	selector: 'tc-detail',
-    templateUrl: './tcDetail.html'
+    templateUrl: './tcDetail.html',
+    standalone: false
 })
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
     stateParams: any;

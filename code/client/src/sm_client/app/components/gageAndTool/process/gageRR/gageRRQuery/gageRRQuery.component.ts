@@ -20,6 +20,7 @@ import { AssetFamilyFindFormComponent } from "../../../../common/findFormAngular
 @Component({
     selector: 'gage-rr-query',
     templateUrl: './gageRRQuery.html',
+    standalone: false
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{

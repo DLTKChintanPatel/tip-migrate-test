@@ -16,6 +16,7 @@ import { firstValueFrom } from '../../../../utils/observableUtils';
 @Component({
   selector: 'tip-item-master-control-find-form',
   templateUrl: './itemMasterControlForm.html',
+    standalone: false
 })
 
 export class ItemMasterControlFindFormComponent implements OnInit {

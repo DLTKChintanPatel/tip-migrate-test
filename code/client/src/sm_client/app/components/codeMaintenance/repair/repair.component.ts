@@ -14,8 +14,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'repair',
-    templateUrl: './repair.html'
-  })
+    templateUrl: './repair.html',
+    standalone: false
+})
 export class Repair extends BaseComponentController implements OnInit, OnDestroy{
     repairService: RepairService;
     angularDataService: AngularDataService;

@@ -14,7 +14,8 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
 
 @Component({
     selector: 'serial-number-module',
-    templateUrl: './serialNumberModule.html'
+    templateUrl: './serialNumberModule.html',
+    standalone: false
 })
 export class SerialNumberModuleComponent {
 

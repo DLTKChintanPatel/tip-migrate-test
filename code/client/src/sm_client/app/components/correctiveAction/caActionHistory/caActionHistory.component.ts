@@ -22,6 +22,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 @Component({
 	selector: 'ca-action-history',
 	templateUrl: './caActionHistory.html',
+    standalone: false
 })
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

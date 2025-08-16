@@ -15,7 +15,8 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../../../utils/obje
 
 @Component({
     selector: 'customer-master-address',
-    templateUrl: './customerMasterAddress.html'
+    templateUrl: './customerMasterAddress.html',
+    standalone: false
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;

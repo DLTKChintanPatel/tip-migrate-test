@@ -19,8 +19,9 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'ch-process-report-type-introduction',
-	templateUrl: './chProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './chProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

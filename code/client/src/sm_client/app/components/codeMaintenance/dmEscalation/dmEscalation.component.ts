@@ -13,8 +13,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'dm-escalation',
-    templateUrl: './dmEscalation.html'
-  })
+    templateUrl: './dmEscalation.html',
+    standalone: false
+})
 export class DmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     dmEscalationService: DmEscalationService;
     angularDataService: AngularDataService;

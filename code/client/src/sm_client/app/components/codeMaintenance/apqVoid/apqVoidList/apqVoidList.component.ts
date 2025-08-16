@@ -24,8 +24,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'apq-void-list',
-	templateUrl: './apqVoidList.html'
-  })
+	templateUrl: './apqVoidList.html',
+    standalone: false
+})
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;

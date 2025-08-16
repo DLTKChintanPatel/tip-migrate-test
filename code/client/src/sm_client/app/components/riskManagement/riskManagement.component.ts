@@ -43,7 +43,8 @@ type ProcessReportOption = {
 }
 @Component({
     selector: 'risk-management',
-    templateUrl: './riskManagement.html'
+    templateUrl: './riskManagement.html',
+    standalone: false
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: any;

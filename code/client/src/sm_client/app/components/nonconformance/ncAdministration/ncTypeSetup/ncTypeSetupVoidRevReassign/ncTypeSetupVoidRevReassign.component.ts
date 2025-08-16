@@ -11,8 +11,9 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 
 @Component({
 	selector: 'nc-type-setup-void-rev-reassign',
-	templateUrl: './ncTypeSetupVoidRevReassign.html'
-  })
+	templateUrl: './ncTypeSetupVoidRevReassign.html',
+    standalone: false
+})
 export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

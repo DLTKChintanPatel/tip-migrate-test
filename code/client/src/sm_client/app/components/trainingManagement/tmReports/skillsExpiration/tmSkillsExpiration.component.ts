@@ -20,7 +20,8 @@ import { fillUpFromToDatesIfNull } from '../../../../utils/tipElementUtils';
 
 @Component({
     selector: 'tm-skills-expiration',
-    templateUrl: './tmSkillsExpiration.html'
+    templateUrl: './tmSkillsExpiration.html',
+    standalone: false
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;

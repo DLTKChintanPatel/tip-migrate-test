@@ -1,5 +1,5 @@
 // LINT_TAG 595E7D36CC83A32F0DB955AC5D2DF5BA98223B5B66AC1E46767B50DC4320005F
-import { BrowserModule } from '@angular/platform-browser';
+
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -17,13 +17,12 @@ import { SpcPastResultsDetailsComponent } from "./spcPastResultsDetails.componen
       FormsModule,
       GridModule,
       FindFormModule,
-      BrowserModule,
-      DxChartModule,
+        DxChartModule,
       UIRouterModule.forChild({
         states: [
             spcPastResultsDetailsState
         ]
-      }),
+      })
     ],
     declarations: [SpcPastResultsDetailsComponent]
   })

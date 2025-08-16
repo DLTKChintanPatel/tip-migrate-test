@@ -38,7 +38,8 @@ import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 
 @Component({
     selector: 'ch-identification',
-    templateUrl: './chClosure.html'
+    templateUrl: './chClosure.html',
+    standalone: false
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;

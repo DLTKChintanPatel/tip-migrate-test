@@ -18,6 +18,7 @@ import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util"
 @Component({
     selector: 'view-dpm-results-ip-record',
     templateUrl: './viewDpmResultsIpRecord.html',
+    standalone: false
 })
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

@@ -15,7 +15,8 @@ import $log from 'hlog';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './defectCodeFormView.html'
+    templateUrl: './defectCodeFormView.html',
+    standalone: false
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;

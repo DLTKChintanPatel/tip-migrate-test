@@ -29,8 +29,9 @@ import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'nc-daily-activity-log',
-    templateUrl: './ncDailyActivityLog.html'
-  })
+    templateUrl: './ncDailyActivityLog.html',
+    standalone: false
+})
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
     angularDataService: AngularDataService;

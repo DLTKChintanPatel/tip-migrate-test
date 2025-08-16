@@ -36,7 +36,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     templateUrl: './ipInspectList.html',
-    selector: 'ip-inspect-list'
+    selector: 'ip-inspect-list',
+    standalone: false
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

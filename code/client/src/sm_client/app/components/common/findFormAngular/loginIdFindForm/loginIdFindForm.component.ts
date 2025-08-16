@@ -16,7 +16,8 @@ import { FindFormLoginIdDTO } from '../../../../common/dataservice/dto/findFormL
 
 @Component({
   selector: 'tip-login-id-find-form',
-  templateUrl: './loginIdFindForm.html'
+  templateUrl: './loginIdFindForm.html',
+    standalone: false
 })
 
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {

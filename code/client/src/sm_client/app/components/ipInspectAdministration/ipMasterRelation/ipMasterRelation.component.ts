@@ -19,8 +19,9 @@ import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDri
 
 @Component({
 	selector: 'ip-master-relation',
-    templateUrl: './ipMasterRelation.html'
-  })
+    templateUrl: './ipMasterRelation.html',
+    standalone: false
+})
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
     ipMasterRelationService: IpMasterRelationService;
     angularDataService: AngularDataService;

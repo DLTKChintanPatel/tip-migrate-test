@@ -15,8 +15,9 @@ import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/c
 
 @Component({
 	selector: 'ca-process-report-type',
-    templateUrl: './caProcessReportType.html'
-  })
+    templateUrl: './caProcessReportType.html',
+    standalone: false
+})
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService;
     angularDataService: AngularDataService;

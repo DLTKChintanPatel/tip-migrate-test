@@ -96,7 +96,8 @@ export interface NonconformanceListDto  {
 }
 @Component({
     templateUrl: './ipInspectResult.html',
-    selector: 'ip-inspect-result'
+    selector: 'ip-inspect-result',
+    standalone: false
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
     angularDataService: AngularDataService;

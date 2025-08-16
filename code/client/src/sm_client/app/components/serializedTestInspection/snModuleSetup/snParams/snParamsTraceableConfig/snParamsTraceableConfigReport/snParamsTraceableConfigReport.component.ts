@@ -13,8 +13,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent
 
 @Component({
 	selector: 'sn-params-traceable-config-report',
-    templateUrl: './snParamsTraceableConfigReport.html'
-  })
+    templateUrl: './snParamsTraceableConfigReport.html',
+    standalone: false
+})
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	snTraceTemplateContainer: string;
 	snTraceTemplateGridGenericName: string;

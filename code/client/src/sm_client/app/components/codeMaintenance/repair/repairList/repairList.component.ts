@@ -18,8 +18,9 @@ import { GtRepairCdResponseDTO } from '../../../../common/dataservice/dto/gtRepa
 
 @Component({
 	selector: 'repair-list',
-	templateUrl: './repairList.html'
-  })
+	templateUrl: './repairList.html',
+    standalone: false
+})
 export class RepairList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     repairListService: RepairListService;
     domain: RepairDomain;

@@ -16,7 +16,8 @@ import { TmRoomSetup } from '../../../../common/dataservice/domain/tmRoomSetup.m
 
 @Component({
     selector: 'tm-room-setup-form-view',
-    templateUrl: './tmRoomSetupFormView.html'
+    templateUrl: './tmRoomSetupFormView.html',
+    standalone: false
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupFormViewService: TmRoomSetupFormViewService;

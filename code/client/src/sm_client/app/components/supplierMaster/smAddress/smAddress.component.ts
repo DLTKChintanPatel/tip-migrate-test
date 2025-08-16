@@ -35,7 +35,8 @@ import { SrCategoryRequestDTO } from "../../../common/dataservice/dto/srCategory
 
 @Component({
     templateUrl: './smAddress.html',
-    selector: 'sm-address'
+    selector: 'sm-address',
+    standalone: false
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     receiving: boolean;

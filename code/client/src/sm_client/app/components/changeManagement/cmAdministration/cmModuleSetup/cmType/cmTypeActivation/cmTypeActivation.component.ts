@@ -12,7 +12,8 @@ import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngul
 
 @Component({
     selector: 'cm-type-activation',
-	templateUrl: './cmTypeActivation.html'
+	templateUrl: './cmTypeActivation.html',
+    standalone: false
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];

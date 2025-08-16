@@ -16,7 +16,8 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
     selector: 'ri-label-modal',
-    templateUrl: './riLabel.html'
+    templateUrl: './riLabel.html',
+    standalone: false
 })
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     

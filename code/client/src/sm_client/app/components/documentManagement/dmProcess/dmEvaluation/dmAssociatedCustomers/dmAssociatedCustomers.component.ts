@@ -30,7 +30,8 @@ import { NotificationService } from '../../../../../common/notification/notifica
 
 @Component({
     selector: 'dm-associated-customers',
-    templateUrl: './dmAssociatedCustomers.html'
+    templateUrl: './dmAssociatedCustomers.html',
+    standalone: false
 })
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {

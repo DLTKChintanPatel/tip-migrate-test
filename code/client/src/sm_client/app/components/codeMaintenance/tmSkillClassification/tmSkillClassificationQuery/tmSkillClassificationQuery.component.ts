@@ -14,8 +14,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'tm-skill-classification-query',
-	templateUrl: './tmSkillClassificationQuery.html'
-  })
+	templateUrl: './tmSkillClassificationQuery.html',
+    standalone: false
+})
 export class TmSkillClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;
     angularDataService: AngularDataService;

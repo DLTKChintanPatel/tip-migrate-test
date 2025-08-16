@@ -50,7 +50,8 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
 
 @Component({
     selector: 'corrective-action-module',
-    templateUrl: './correctiveActionModule.html'
+    templateUrl: './correctiveActionModule.html',
+    standalone: false
 })
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;

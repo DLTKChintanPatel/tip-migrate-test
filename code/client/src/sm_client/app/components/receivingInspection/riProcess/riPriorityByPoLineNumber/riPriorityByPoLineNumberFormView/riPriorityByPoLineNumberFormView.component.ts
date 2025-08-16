@@ -16,7 +16,8 @@ import { RiPriorityUpdateRequestDTO } from '../../../../../common/dataservice/dt
 
 @Component({
     selector: 'ri-priority-by-po-line-number-form-view',
-    templateUrl: './riPriorityByPoLineNumberFormView.html'
+    templateUrl: './riPriorityByPoLineNumberFormView.html',
+    standalone: false
 })
 export class RiPriorityByPoLineNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;

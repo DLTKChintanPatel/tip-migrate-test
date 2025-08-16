@@ -30,7 +30,8 @@ import { InfoDrilldownRequestDTO } from '../../../../../common/dataservice/dto/i
 
 @Component({
     selector: 'cm-login-id-relation',
-    templateUrl: './cmLoginIdRelation.html'
+    templateUrl: './cmLoginIdRelation.html',
+    standalone: false
 })
 export class CmLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, CmLoginIdRelationService> {

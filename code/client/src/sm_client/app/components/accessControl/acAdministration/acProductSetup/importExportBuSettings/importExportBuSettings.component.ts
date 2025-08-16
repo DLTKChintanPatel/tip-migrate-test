@@ -20,6 +20,7 @@ import { RefactorBuSettingsRequestDTO } from '../../../../../common/dataservice/
 @Component({
     selector: 'import-export-bu-settings',
     templateUrl: './importExportBuSettings.html',
+    standalone: false
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

@@ -27,8 +27,9 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
-    templateUrl: './operationCodeSkillLevelRelation.html'
-  })
+    templateUrl: './operationCodeSkillLevelRelation.html',
+    standalone: false
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService; 

@@ -17,8 +17,9 @@ import { GDepartments } from '../../../../common/dataservice/domain/gDepartments
 
 @Component({
 	selector: 'dm-department-to-approval-relation-list',
-	templateUrl: './dmDepartmentToApprovalRelationList.html'
-  })
+	templateUrl: './dmDepartmentToApprovalRelationList.html',
+    standalone: false
+})
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;

@@ -11,7 +11,8 @@ import { GAppClass } from '../../../../common/dataservice/domain/gAppClass.model
 
 @Component({
   selector: 'tip-survey-approval-find-form',
-  templateUrl: './surveyApprovalFindForm.html'
+  templateUrl: './surveyApprovalFindForm.html',
+    standalone: false
 })
 
 export class SurveyApprovalFindFormComponent implements OnInit {

@@ -14,8 +14,9 @@ import { prepareCheckboxParams } from '../../../../utils/dxUtils/dxCheckboxUtils
 
 @Component({
 	selector: 'asset-criticality-code-query',
-	templateUrl: './assetCriticalityCodeQuery.html'
-  })
+	templateUrl: './assetCriticalityCodeQuery.html',
+    standalone: false
+})
 export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

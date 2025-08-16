@@ -15,8 +15,9 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-certification-letter',
-    templateUrl: './gtCertificationLetter.html'
-  })
+    templateUrl: './gtCertificationLetter.html',
+    standalone: false
+})
 export class GtCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
 

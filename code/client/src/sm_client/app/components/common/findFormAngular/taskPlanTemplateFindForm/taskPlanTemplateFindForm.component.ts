@@ -11,7 +11,8 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 @Component({
   selector: 'tip-task-plan-template-find-form',
-  templateUrl: './taskPlanTemplateFindForm.html'
+  templateUrl: './taskPlanTemplateFindForm.html',
+    standalone: false
 })
 
 export class TaskPlanTemplateFindFormComponent implements OnInit {

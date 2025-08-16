@@ -14,7 +14,8 @@ import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes
 
 @Component({
     selector: 'action-form-view',
-    templateUrl: './actionFormView.html'
+    templateUrl: './actionFormView.html',
+    standalone: false
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;

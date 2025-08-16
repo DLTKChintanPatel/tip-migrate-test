@@ -9,7 +9,8 @@ import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelatio
 
 @Component({
     selector: 'am-commodity-to-common-relation',
-    templateUrl: './amCommodityToCommonRelation.html'
+    templateUrl: './amCommodityToCommonRelation.html',
+    standalone: false
 })
 export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityToCommonRelationService: AmCommodityToCommonRelationService;

@@ -18,7 +18,8 @@ import { GSamplePlans } from '../../../../common/dataservice/domain/GSamplePlans
 
 @Component({
     selector: 'sample-method-to-sample-size-list',
-    templateUrl: './sampleMethodToSampleSizeList.html'
+    templateUrl: './sampleMethodToSampleSizeList.html',
+    standalone: false
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SampleMethodToSampleSizeDomain;

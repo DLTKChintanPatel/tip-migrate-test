@@ -13,7 +13,8 @@ import { LoggedInUserHistObjDTO } from '../../../../../../common/dataservice/dto
 
 @Component({
     selector: 'logged-in-users-chart',
-    templateUrl: './loggedInUsersChart.html'
+    templateUrl: './loggedInUsersChart.html',
+    standalone: false
 })
 
 export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {

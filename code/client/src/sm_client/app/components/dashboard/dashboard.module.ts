@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
-import { BrowserModule } from '@angular/platform-browser';
+
 import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
 import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -21,7 +21,6 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         GridModule,
         TipAttributeDirectivesModule,
         DxChartModule,
@@ -36,7 +35,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
             states: [
                 dashboardState
             ]
-        }),
+        })
     ],
     declarations: [DashboardComponent]
 })

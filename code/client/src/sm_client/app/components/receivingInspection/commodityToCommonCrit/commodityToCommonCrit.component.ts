@@ -13,8 +13,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'commodity-to-common-crit',
-    templateUrl: './commodityToCommonCrit.html'
-  })
+    templateUrl: './commodityToCommonCrit.html',
+    standalone: false
+})
 export class CommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     commodityToCommonCritService: CommodityToCommonCritService;
     angularDataService: AngularDataService;

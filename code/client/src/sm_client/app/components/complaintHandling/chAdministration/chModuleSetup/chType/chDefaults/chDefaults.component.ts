@@ -17,7 +17,8 @@ import { EventLocationListRequestDTO } from '../../../../../../common/dataservic
 
 @Component({
     selector: 'ch-defaults',
-    templateUrl: './chDefaults.html'
+    templateUrl: './chDefaults.html',
+    standalone: false
 })
 export class ChDefaultsComponent extends ChTypeCommonController implements OnInit, OnDestroy {
 

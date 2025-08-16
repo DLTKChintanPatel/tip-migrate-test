@@ -18,8 +18,9 @@ import { GtIntervalResponseDTO } from '../../../../common/dataservice/dto/gtInte
 
 @Component({
 	selector: 'interval-type-list',
-	templateUrl: './intervalTypeList.html'
-  })
+	templateUrl: './intervalTypeList.html',
+    standalone: false
+})
 export class IntervalTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     intervalTypeListService: IntervalTypeListService;
     domain: IntervalTypeDomain;

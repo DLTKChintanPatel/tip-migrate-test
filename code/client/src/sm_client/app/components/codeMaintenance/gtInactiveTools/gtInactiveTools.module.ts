@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -18,8 +18,7 @@ import { gtInactiveToolsState } from './gtInactiveTools.state';
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    ToolTypeFindFormModule,
+        ToolTypeFindFormModule,
     StockRoomFindFormModule,
     TipDateFieldModule,
     TipDownloadFileModule,

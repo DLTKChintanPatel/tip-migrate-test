@@ -5,7 +5,8 @@ import { RestService } from './common/dataservice/restService.service';
 @Component({
   selector: 'handheld-asset-app',
   templateUrl: './app.html',
-  styleUrls: ['./app.css']
+  styleUrls: ['./app.css'],
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
 

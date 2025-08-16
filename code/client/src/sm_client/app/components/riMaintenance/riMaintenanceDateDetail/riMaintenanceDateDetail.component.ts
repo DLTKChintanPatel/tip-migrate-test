@@ -28,7 +28,8 @@ import { SrReceiver } from '../../../common/dataservice/domain/srReceiver.model'
 
 @Component({
     templateUrl: './riMaintenanceDateDetail.html',
-    selector: 'ri-maintenance-date-detail'
+    selector: 'ri-maintenance-date-detail',
+    standalone: false
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

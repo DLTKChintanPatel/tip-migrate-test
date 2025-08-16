@@ -13,8 +13,9 @@ import { convertToNonnegativeInteger } from '../../../../../../../utils/numberUt
 
 @Component({
 	selector: 'escalation',
-	templateUrl: './escalation.html'
-  })
+	templateUrl: './escalation.html',
+    standalone: false
+})
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {
     caEscalationService: CaEscalationService;
     caTypeService: CaTypeService;

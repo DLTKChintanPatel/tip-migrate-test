@@ -14,8 +14,9 @@ import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
 @Component({
 	selector: 'defect-code-query',
-	templateUrl: './defectCodeQuery.html'
-  })
+	templateUrl: './defectCodeQuery.html',
+    standalone: false
+})
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
     angularDataService: AngularDataService;

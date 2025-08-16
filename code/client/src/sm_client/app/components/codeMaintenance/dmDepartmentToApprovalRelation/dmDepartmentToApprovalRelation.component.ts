@@ -10,8 +10,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'dm-department-to-approval-relation',
-    templateUrl: './dmDepartmentToApprovalRelation.html'
-  })
+    templateUrl: './dmDepartmentToApprovalRelation.html',
+    standalone: false
+})
 export class DmDepartmentToApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;

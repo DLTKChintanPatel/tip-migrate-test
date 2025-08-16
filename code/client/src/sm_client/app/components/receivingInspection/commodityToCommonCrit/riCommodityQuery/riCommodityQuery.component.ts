@@ -18,8 +18,9 @@ import { ListCommCodeRequestDTO } from '../../../../common/dataservice/dto/listC
 
 @Component({
 	selector: 'commodity-to-common-crit-query',
-	templateUrl: './riCommodityQuery.html'
-  })
+	templateUrl: './riCommodityQuery.html',
+    standalone: false
+})
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;
     angularDataService: AngularDataService;

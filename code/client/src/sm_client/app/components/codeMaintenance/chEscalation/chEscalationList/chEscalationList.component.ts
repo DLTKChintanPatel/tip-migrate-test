@@ -17,8 +17,9 @@ import { ChIdentification } from '../../../../common/dataservice/domain/ChIdenti
 
 @Component({
 	selector: 'ch-escalation-list',
-	templateUrl: './chEscalationList.html'
-  })
+	templateUrl: './chEscalationList.html',
+    standalone: false
+})
 export class ChEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chEscalationListService: ChEscalationListService;
     domain: ChEscalationDomain;

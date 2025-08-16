@@ -11,6 +11,7 @@ import $log from 'hlog';
 @Component({
     selector: 'business-unit-interface',
     templateUrl: './businessUnitInterface.html',
+    standalone: false
 })
 export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     

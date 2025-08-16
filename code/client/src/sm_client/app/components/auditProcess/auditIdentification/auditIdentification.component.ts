@@ -79,7 +79,8 @@ type SetParamsType = {
 
 @Component({
     selector: 'audit-identification',
-    templateUrl: './auditIdentification.html'
+    templateUrl: './auditIdentification.html',
+    standalone: false
 })
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateParams: StateParams;

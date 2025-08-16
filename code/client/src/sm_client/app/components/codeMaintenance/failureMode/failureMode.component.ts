@@ -15,8 +15,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'failure-mode',
-    templateUrl: './failureMode.html'
-  })
+    templateUrl: './failureMode.html',
+    standalone: false
+})
 export class FailureMode extends BaseComponentController implements OnInit, OnDestroy{
     failureModeService: FailureModeService;
     angularDataService: AngularDataService;

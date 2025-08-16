@@ -19,7 +19,8 @@ import {SrVendorLetter} from "../../../../common/dataservice/domain/srVendorLett
 
 @Component({
     selector: 'supplier-comm-admin-letter-list',
-    templateUrl: './letterList.html'
+    templateUrl: './letterList.html',
+    standalone: false
 })
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminListService: LetterListService;

@@ -7,7 +7,8 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
 
 @Component({
     selector: 'supplier-comm-admin-closing',
-    templateUrl: './closing.html'
+    templateUrl: './closing.html',
+    standalone: false
 })
 export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;

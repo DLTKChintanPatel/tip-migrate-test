@@ -47,7 +47,8 @@ import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 
 @Component({
     selector: 'supplier-category',
-    templateUrl: './supplierCategory.html'
+    templateUrl: './supplierCategory.html',
+    standalone: false
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
     goingToState: string;

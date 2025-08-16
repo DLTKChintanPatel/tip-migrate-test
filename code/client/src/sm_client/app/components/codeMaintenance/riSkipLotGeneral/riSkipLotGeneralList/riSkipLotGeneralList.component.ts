@@ -17,8 +17,9 @@ import { RiSkipLotTmpl } from '../../../../common/dataservice/domain/RiSkipLotTm
 
 @Component({
 	selector: 'ri-skip-lot-general-list',
-	templateUrl: './riSkipLotGeneralList.html'
-  })
+	templateUrl: './riSkipLotGeneralList.html',
+    standalone: false
+})
 export class RiSkipLotGeneralList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riSkipLotGeneralListService: RiSkipLotGeneralListService;
     domain: RiSkipLotGeneralDomain;

@@ -22,7 +22,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-an
 
 @Component({
 	selector: 'ca-type-rel-approval-group',
-	templateUrl: './catypeRelApprovalGroup.html'
+	templateUrl: './catypeRelApprovalGroup.html',
+    standalone: false
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {

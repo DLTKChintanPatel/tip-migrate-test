@@ -32,7 +32,8 @@ import { NonconformanceGetRequestDTO } from "../../../../common/dataservice/dto/
 
 @Component({
     selector: 'work-order-',
-    templateUrl: './workOrder.html'
+    templateUrl: './workOrder.html',
+    standalone: false
 })
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 

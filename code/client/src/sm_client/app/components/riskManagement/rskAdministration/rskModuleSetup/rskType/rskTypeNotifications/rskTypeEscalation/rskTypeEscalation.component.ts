@@ -10,7 +10,8 @@ import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoad
 
 @Component({
     selector: 'rsk-type-notifications-escalation',
-	templateUrl: './rskTypeEscalation.html'
+	templateUrl: './rskTypeEscalation.html',
+    standalone: false
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

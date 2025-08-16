@@ -14,8 +14,9 @@ import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.
 
 @Component({
 	selector: 'am-specific-criteria-list',
-	templateUrl: './amSpecificCriteriaList.html'
-  })
+	templateUrl: './amSpecificCriteriaList.html',
+    standalone: false
+})
 export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     amSpecificCriteriaListService: AmSpecificCriteriaListService;
     domain: AmSpecificCriteriaDomain;

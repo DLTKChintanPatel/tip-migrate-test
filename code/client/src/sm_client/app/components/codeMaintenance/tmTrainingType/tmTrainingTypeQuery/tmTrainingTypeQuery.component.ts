@@ -16,8 +16,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-training-type-query',
-	templateUrl: './tmTrainingTypeQuery.html'
-  })
+	templateUrl: './tmTrainingTypeQuery.html',
+    standalone: false
+})
 export class TmTrainingTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;
     angularDataService: AngularDataService;

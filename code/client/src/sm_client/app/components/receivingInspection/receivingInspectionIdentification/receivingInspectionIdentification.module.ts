@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+
 import { UIRouterModule } from "@uirouter/angular";
 import { ReceivingInspectionIdentificationState } from "./receivingInspectionIdentification.state";
 import { ReceivingInspectionIdentification } from "./receivingInspectionIdentification.component";
@@ -35,9 +36,7 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
     UIRouterModule.forChild({
       states: [
         ReceivingInspectionIdentificationState
@@ -67,8 +66,8 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
     ReceivingInspectionCriteriaModule,
     DataSegmentFindFormModule,
     RISerialNumberModule,
-    RITraceabilityModule,
-  ],
+    RITraceabilityModule
+    ],
   
   declarations: [ReceivingInspectionIdentification]
   

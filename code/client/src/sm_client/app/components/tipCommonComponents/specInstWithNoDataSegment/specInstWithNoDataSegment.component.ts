@@ -5,7 +5,8 @@ import { SafeHtml } from "@angular/platform-browser";
 
 @Component({
     selector: "spec-inst-with-no-data-segment",
-    templateUrl: "./specInstWithNoDataSegment.html"
+    templateUrl: "./specInstWithNoDataSegment.html",
+    standalone: false
 })
 export class SpecInstWithNoDataSegmentComponent extends BaseComponentController {
     @Input() innerHtmlContent: string | SafeHtml;

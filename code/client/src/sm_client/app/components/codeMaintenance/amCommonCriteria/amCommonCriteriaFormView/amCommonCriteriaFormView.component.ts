@@ -31,7 +31,8 @@ import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
     selector: 'am-common-criteria-form-view',
-    templateUrl: './amCommonCriteriaFormView.html'
+    templateUrl: './amCommonCriteriaFormView.html',
+    standalone: false
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
     amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;

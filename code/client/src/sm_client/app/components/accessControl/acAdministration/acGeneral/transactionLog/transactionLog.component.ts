@@ -14,8 +14,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/en
 
 @Component({
 	selector: 'transaction-log',
-    templateUrl: './transactionLog.html'
-  })
+    templateUrl: './transactionLog.html',
+    standalone: false
+})
 export class TransactionLog extends BaseComponentController implements OnInit, OnDestroy{
     transactionLogService: TransactionLogService;
     angularDataService: AngularDataService;

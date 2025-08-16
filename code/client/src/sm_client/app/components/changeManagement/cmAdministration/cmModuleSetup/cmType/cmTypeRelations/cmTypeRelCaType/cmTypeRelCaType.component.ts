@@ -22,7 +22,8 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../../../../baseCompon
 
 @Component({
     selector: 'cm-type-rel-ca-type',
-    templateUrl: './cmTypeRelCaType.html'
+    templateUrl: './cmTypeRelCaType.html',
+    standalone: false
 })
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeCaTypeRel, CmTypeDomain, CmTypeRelCaTypeService> {

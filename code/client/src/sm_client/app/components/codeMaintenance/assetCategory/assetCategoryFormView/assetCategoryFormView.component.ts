@@ -13,7 +13,8 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
     selector: 'asset-category-form-view',
-    templateUrl: './assetCategoryFormView.html'
+    templateUrl: './assetCategoryFormView.html',
+    standalone: false
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

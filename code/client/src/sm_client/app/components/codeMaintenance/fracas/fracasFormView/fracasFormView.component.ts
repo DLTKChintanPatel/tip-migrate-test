@@ -14,6 +14,7 @@ import lodash from "lodash";
 @Component({
     selector: 'fracas-form-view',
     templateUrl: './fracasFormView.html',
+    standalone: false
 })
 
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {

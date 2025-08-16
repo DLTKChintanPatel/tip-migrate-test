@@ -15,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 @Component({
     selector: 'ch-letter-type',
     templateUrl: './chLetterType.html',
+    standalone: false
 })
 
 export class ChLetterType extends ChLetterTypeCommonController implements OnInit, OnDestroy{

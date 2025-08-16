@@ -14,6 +14,7 @@ import lodash from "lodash";
 @Component({
     selector: 'complaint-code-form-view',
     templateUrl: './complaintCodeFormView.html',
+    standalone: false
 })
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{

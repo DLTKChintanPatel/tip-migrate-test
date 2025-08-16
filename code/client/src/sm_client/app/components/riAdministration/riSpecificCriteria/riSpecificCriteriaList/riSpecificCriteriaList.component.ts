@@ -15,8 +15,9 @@ import { IpSpecificCriteriaRequestDTO } from '../../../../common/dataservice/dto
 
 @Component({
 	selector: 'specific-criteria-list',
-	templateUrl: './riSpecificCriteriaList.html'
-  })
+	templateUrl: './riSpecificCriteriaList.html',
+    standalone: false
+})
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaListService: RiSpecificCriteriaListService;
     domain: RiSpecificCriteriaDomain;

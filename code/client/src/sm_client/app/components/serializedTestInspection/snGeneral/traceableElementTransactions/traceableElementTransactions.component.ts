@@ -16,8 +16,9 @@ import { dateToFrmtDate } from '../../../../utils/dateUtils';
 
 @Component({
 	selector: 'traceable-element-transactions',
-    templateUrl: './traceableElementTransactions.html'
-  })
+    templateUrl: './traceableElementTransactions.html',
+    standalone: false
+})
 export class TraceableElementTransactions extends BaseComponentController implements OnInit, OnDestroy{
     traceableElementTransactionsService: TraceableElementTransactionsService;
     angularDataService: AngularDataService;

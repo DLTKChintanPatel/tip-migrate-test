@@ -26,7 +26,8 @@ import { CmTypeRequestDTO } from '../../../../../../../common/dataservice/dto/cm
 
 @Component({
     selector: 'cm-type-rel-task-plan-template',
-    templateUrl: './cmTypeRelTaskPlanTemplate.html'
+    templateUrl: './cmTypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {

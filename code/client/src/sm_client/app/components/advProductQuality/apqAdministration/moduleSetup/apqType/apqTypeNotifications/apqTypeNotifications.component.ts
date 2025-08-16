@@ -10,8 +10,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-notifications',
-	templateUrl: './apqTypeNotifications.html'
-  })
+	templateUrl: './apqTypeNotifications.html',
+    standalone: false
+})
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeNotificationsService: ApqTypeNotificationsService;
     apqTypeService: ApqTypeService;

@@ -14,6 +14,7 @@ import DataSource from 'devextreme/data/data_source';
 @Component({
     selector: 'motd-list',
     templateUrl: './motdlist.html',
+    standalone: false
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
     motdListService: MotdListService;

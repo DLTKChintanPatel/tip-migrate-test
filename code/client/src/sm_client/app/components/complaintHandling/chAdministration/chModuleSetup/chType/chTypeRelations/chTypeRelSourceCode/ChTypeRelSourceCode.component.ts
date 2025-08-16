@@ -27,7 +27,8 @@ import { ChSource } from '../../../../../../../common/dataservice/domain/chSourc
 
 @Component({
     selector: 'ch-type-rel-source-code',
-    templateUrl: './ChTypeRelSourceCode.html'
+    templateUrl: './ChTypeRelSourceCode.html',
+    standalone: false
 })
 export class ChTypeRelSourceCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToSourceDTO, ChTypeDomain, ChTypeRelSourceCodeService> {

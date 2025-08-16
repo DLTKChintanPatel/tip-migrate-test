@@ -7,6 +7,7 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 @Component({
   selector: 'tip-model-number-info-form',
   templateUrl: './tipModelNumberInfoForm.html',
+    standalone: false
 })
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 
