@@ -1,10 +1,10 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { TabInfo } from './genericCodeMaintenance.types';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
  
  
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {

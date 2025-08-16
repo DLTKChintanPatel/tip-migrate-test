@@ -1,13 +1,13 @@
 
 import lodash from "lodash";
-import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
-import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
-import { IpRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordDeleteRequestDTO.model";
-import { IpReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model";
-import { IPWorkOrderSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
-import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { copyProperties } from "src/sm_client/app/utils/objectUtils";
+import { IPInspectDetailRequestDTO } from "../../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
+import { IPInspectionResponseDTO } from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import { IpRecordDeleteRequestDTO } from "../../../common/dataservice/dto/ipRecordDeleteRequestDTO.model";
+import { IpReverseRequestDTO } from "../../../common/dataservice/dto/ipReverseRequestDTO.model";
+import { IPWorkOrderSerialListRequestDTO } from "../../../common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
+import { SerialDTO } from "../../../common/dataservice/dto/serialDTO.model";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import { copyProperties } from '../../../utils/objectUtils';
 import BaseComponentController from "../../baseComponent.controller";
 import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";

@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApqApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListRequestDTO.model";
-import { ApqApprovalsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsCreateOrUpdateRequestDTO.model";
-import { ApqApprovalCommentsAttachRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalCommentsAttachRequestDTO.model";
-import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApqApprovalsListRequestDTO } from "../../../common/dataservice/dto/apqApprovalsListRequestDTO.model";
+import { ApqApprovalsCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/apqApprovalsCreateOrUpdateRequestDTO.model";
+import { ApqApprovalCommentsAttachRequestDTO } from "../../../common/dataservice/dto/apqApprovalCommentsAttachRequestDTO.model";
+import { ApqApprovalsListSaveRequestDTO } from "../../../common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { ValidateApprovedGrpRequestDTO } from "../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

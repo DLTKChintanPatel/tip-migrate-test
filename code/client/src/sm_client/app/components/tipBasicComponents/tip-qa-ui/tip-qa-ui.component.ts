@@ -8,7 +8,7 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',

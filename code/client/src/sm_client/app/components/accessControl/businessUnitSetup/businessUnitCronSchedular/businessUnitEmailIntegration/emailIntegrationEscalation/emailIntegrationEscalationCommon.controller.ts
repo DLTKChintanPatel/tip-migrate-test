@@ -1,14 +1,14 @@
 import lodash from "lodash";
-import { TEscalationOptions } from "src/sm_client/app/common/dataservice/domain/tEscalationOptions.model";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TEscalationOptions } from "../../../../../../common/dataservice/domain/tEscalationOptions.model";
+import { AgentInfoDTO } from "../../../../../../common/dataservice/dto/agentInfoDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
 import  $log from 'hlog';
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 
 
 

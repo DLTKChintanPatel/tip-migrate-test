@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SupplierTypeListService } from './supplierTypeList.service';
 import {SupplierTypeDomain, SupplierTypeDomainEventTypes} from '../supplierType.domain';
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/SrVendorType.model';
+import { SrVendorType } from '../../../../common/dataservice/domain/SrVendorType.model';
 
 @Component({
 	selector: 'supplier-type-list',

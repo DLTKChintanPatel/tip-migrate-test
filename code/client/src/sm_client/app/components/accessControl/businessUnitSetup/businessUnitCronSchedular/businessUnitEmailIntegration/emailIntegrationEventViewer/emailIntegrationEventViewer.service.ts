@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { EmailMsgRequestDTO } from "src/sm_client/app/common/dataservice/dto/emailMsgRequestDTO.model";
-import { ResendErroredEmailRequest } from "src/sm_client/app/common/dataservice/dto/resendErroredEmailRequest.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AgentsInfoRequestDTO } from "../../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { EmailMsgRequestDTO } from "../../../../../../common/dataservice/dto/emailMsgRequestDTO.model";
+import { ResendErroredEmailRequest } from "../../../../../../common/dataservice/dto/resendErroredEmailRequest.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
 
 
 

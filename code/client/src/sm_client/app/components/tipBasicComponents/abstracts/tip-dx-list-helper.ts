@@ -3,14 +3,14 @@ import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
 import dxSelectBox from "devextreme/ui/select_box";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
 import lodash from 'lodash'
 import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { Subscription } from 'rxjs';
 
 export type CommonStateStoringConfig = {

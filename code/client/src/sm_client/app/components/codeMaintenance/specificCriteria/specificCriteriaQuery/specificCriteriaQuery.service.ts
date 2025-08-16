@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { IpSpecificCriteriaRequestDTO } from '../../../../common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

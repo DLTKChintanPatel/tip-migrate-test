@@ -1,7 +1,7 @@
 // LINT_TAG 212F9058A65BF66C770C9283EAB44BA4051B399D7D3D3FEF4B905CB8A5BC98D3
 
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";

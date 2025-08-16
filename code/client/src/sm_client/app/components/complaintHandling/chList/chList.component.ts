@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChListService } from "./chList.service";
 import $log from 'hlog';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
+import { ChListDTO } from "../../../common/dataservice/dto/chListDTO.model";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { ShopFloorExecutionDomain } from "../../shopFloorExecution/shopFloorExecution.domain";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
@@ -18,15 +18,15 @@ import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import lodash from 'lodash';
-import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
+import { ChIdentification } from "../../../common/dataservice/domain/chIdentification.model";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ShopFloorWorkOrderItem } from "../../shopFloorExecution/shopFloorExecution.types";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import CustomStore from "devextreme/data/custom_store";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { LoadResultObject } from "devextreme/common/data/custom-store";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     selector: "ch-list",

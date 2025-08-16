@@ -3,27 +3,27 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelComplaintCodeService } from './ChTypeRelComplaintCode.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { ChTypeToComplaintListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintListRequestDTO.model';
-import { ChTypeToComplaintDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintDTO.model';
-import { ComplaintCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintCodeFindForm/complaintCodeFindForm.component';
-import { ChTypeToComplaintSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintSaveUpdateRequestDTO.model';
-import { ChTypeToComplaintDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintDeleteRequestDTO.model';
-import { GComplaintCode } from 'src/sm_client/app/common/dataservice/domain/gComplaintCode.model';
+import { ChTypeToComplaintListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintListRequestDTO.model';
+import { ChTypeToComplaintDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintDTO.model';
+import { ComplaintCodeFindFormComponent } from '../../../../../../common/findFormAngular/complaintCodeFindForm/complaintCodeFindForm.component';
+import { ChTypeToComplaintSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintSaveUpdateRequestDTO.model';
+import { ChTypeToComplaintDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintDeleteRequestDTO.model';
+import { GComplaintCode } from '../../../../../../../common/dataservice/domain/gComplaintCode.model';
 
 @Component({
     selector: 'ch-type-rel-complaint-code',

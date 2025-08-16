@@ -1,11 +1,11 @@
 import { TipGridColumn } from './../../../tipBasicComponents/grid/grid.types';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
-import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { DmDocumentRequestDTO } from '../../../../common/dataservice/dto/dmDocumentRequestDTO.model';
+import { DmDocumentManagementRequestDTO } from '../../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { DmNotificationsRequestDTO } from '../../../../common/dataservice/dto/dmNotificationsRequestDTO.model';
 
 @Injectable({
     providedIn: "root"

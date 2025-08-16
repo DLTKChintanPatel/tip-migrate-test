@@ -3,12 +3,12 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ChActionHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chActionHistoryResponseDTO.model';
-import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ChActionHistoryResponseDTO } from '../../../common/dataservice/dto/chActionHistoryResponseDTO.model';
+import { ChBaseDTO } from '../../../common/dataservice/dto/chBaseDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

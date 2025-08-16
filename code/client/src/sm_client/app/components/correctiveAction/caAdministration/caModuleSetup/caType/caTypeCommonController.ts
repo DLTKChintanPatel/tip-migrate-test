@@ -3,15 +3,15 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../../baseComponent.controller';
 import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../../../common/stateInfoService/stateInfoService.service';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class CaTypeCommonController extends BaseComponentController {
     caTypeService: CaTypeService;

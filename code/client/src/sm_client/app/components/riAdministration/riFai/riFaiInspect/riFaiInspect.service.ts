@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { RiFaiSaveUpdateDTO } from '../../../../common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
-import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from '../../../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { RiRecordRequestDTO } from '../../../../common/dataservice/dto/riRecordRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

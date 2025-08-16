@@ -7,9 +7,9 @@ import { DefectLocationToDefectRelationListModule } from './defectLocationToDefe
 import { DefectLocationToDefectRelationDefectCodeModule } from './defectLocationToDefectRelationDefectCode/defectLocationToDefectRelationDefectCode.module';
 import { DefectLocationToDefectRelation }  from './defectLocationToDefectRelation.component';
 import { defectLocationToDefectRelationState } from './defectLocationToDefectRelation.state';
-import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,

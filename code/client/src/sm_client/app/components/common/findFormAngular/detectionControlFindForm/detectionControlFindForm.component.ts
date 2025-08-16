@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
+import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDetectionControl.model';
 
 @Component({
   selector: 'tip-detection-control-find-form',

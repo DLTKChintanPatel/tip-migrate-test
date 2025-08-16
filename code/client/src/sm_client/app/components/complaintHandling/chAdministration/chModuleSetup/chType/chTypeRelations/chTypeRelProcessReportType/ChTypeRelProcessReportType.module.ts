@@ -6,8 +6,8 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportType.component';
 import { chTypeRelProcessReportTypeState } from './ChTypeRelProcessReportType.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TipAttributeDirectivesModule } from "../../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [

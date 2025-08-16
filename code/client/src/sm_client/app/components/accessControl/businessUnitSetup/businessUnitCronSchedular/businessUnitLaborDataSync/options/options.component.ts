@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { AgentInfoDTO } from "../../../../../../common/dataservice/dto/agentInfoDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";

@@ -1,13 +1,13 @@
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { CommonCalibrationDomain } from './commonCalibration.domain';
 import { CommonCalibrationService } from './commonCalibration.svc';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GtCommCritRequestDTO } from '../../../common/dataservice/dto/gtCommCritRequestDTO.model';
+import { prepareCheckboxParams } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GtCommCritResponseDTO } from '../../../common/dataservice/dto/gtCommCritResponseDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
 
 export class CommonCalibrationCommonController extends BaseCommonCriteriaController {
 

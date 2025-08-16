@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { InternalCustSerialNumRelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model';
-import { ModifyKeyDataSnAssignmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { InternalCustSerialNumRelUpdateRequestDTO } from '../../../../common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from '../../../../common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../../common/dataservice/dto/pwAdminRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

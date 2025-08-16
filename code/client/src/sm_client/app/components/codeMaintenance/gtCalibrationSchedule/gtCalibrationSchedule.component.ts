@@ -1,30 +1,30 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtCalibrationScheduleService} from './gtCalibrationSchedule.service';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
 import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from '../../common/findFormAngular/assetStatusFindForm/assetStatusFindForm.component';
 import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 import moment from 'moment';
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { GtCalibrationScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibrationScheduleDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { GtCalibrationScheduleDTO } from '../../../common/dataservice/dto/gtCalibrationScheduleDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-calibration-schedule',

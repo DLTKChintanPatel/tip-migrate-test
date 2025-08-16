@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { ApqVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidRequestDTO.model';
-import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
+import { ApqVoidRequestDTO } from '../../../../common/dataservice/dto/apqVoidRequestDTO.model';
+import { ApqTypeRequestDTO } from '../../../../common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

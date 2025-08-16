@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 
 import { viewAllocationsListState } from './viewAllocationsList.state';
@@ -14,7 +14,7 @@ import { FormsModule } from "@angular/forms";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [

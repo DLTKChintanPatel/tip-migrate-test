@@ -1,8 +1,8 @@
 // LINT_TAG 914BF7B959D5DC06AFD6B1D6EFCE57E1754B669D1709B98C27DB3C209F83967C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';

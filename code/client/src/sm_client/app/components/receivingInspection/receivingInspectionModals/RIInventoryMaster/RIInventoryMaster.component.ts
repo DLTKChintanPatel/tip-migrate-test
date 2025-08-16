@@ -2,12 +2,12 @@
 'use strict';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
-import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
+import { AssociatedInventoryRequestDTO } from '../../../../common/dataservice/dto/associatedInventoryRequestDTO.model';
+import { AssociatedInventoryRecordDTO } from '../../../../common/dataservice/dto/associatedInventoryRecordDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { map } from 'rxjs/operators';

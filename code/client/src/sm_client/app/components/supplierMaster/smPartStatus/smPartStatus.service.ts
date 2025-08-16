@@ -1,28 +1,28 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { ValidatePartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model';
-import { ValidatePartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberResponseDTO.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { GBusinessUnitResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gBusinessUnitResponseDTO.model';
-import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
-import { GVendorResultDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model';
-import { PartStatusListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusListResponseDTO.model';
-import { PartStatusMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusMassUpdateRequestDTO.model';
-import { PartStatusMassUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusMassUpdateResponseDTO.model';
-import { PartStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusRequestDTO.model';
-import { PartStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveRequestDTO.model';
-import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
+import { ValidatePartNumberRequestDTO } from '../../../common/dataservice/dto/validatePartNumberRequestDTO.model';
+import { ValidatePartNumberResponseDTO } from '../../../common/dataservice/dto/validatePartNumberResponseDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { GBusinessUnitResponseDTO } from '../../../common/dataservice/dto/gBusinessUnitResponseDTO.model';
+import { GVendorRequestDTO } from '../../../common/dataservice/dto/gVendorRequestDTO.model';
+import { GVendorResultDTO } from '../../../common/dataservice/dto/gVendorResultDTO.model';
+import { PartStatusListResponseDTO } from '../../../common/dataservice/dto/partStatusListResponseDTO.model';
+import { PartStatusMassUpdateRequestDTO } from '../../../common/dataservice/dto/partStatusMassUpdateRequestDTO.model';
+import { PartStatusMassUpdateResponseDTO } from '../../../common/dataservice/dto/partStatusMassUpdateResponseDTO.model';
+import { PartStatusRequestDTO } from '../../../common/dataservice/dto/partStatusRequestDTO.model';
+import { PartStatusSaveRequestDTO } from '../../../common/dataservice/dto/partStatusSaveRequestDTO.model';
+import { SupplierStatusCodesListResponseDTO } from '../../../common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
 import { SmPartStatusComponent } from './smPartStatus.component';
-import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
-import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
-import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
-import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
+import { DmDocumentListResultDTO } from '../../../common/dataservice/dto/dmDocumentListResultDTO.model';
+import { DmVendorRelValidationRequestDTO } from '../../../common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from '../../../common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { PartStatusResponseDTO } from '../../../common/dataservice/dto/partStatusResponseDTO.model';
 import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
+import { GDmVendorRelRequestDTO } from '../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ResultDTO } from '../../../common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',

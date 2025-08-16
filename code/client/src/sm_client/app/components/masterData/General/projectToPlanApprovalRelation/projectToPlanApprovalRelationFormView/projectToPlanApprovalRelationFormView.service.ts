@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
-import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
-import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { DeleteGdProjectToLoginRequestDTO } from '../../../../../common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
+import { GdProjectToLoginListRequestDTO } from '../../../../../common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 
 

@@ -1,14 +1,14 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { ProcedureToCommonRelationService } from './procedureToCommonRelation.service';
-import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GtCommToCritRequestDTO } from '../../../common/dataservice/dto/GtCommToCritRequestDTO.model';
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
-import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { GtCommCodeReponseDTO } from '../../../common/dataservice/dto/gtCommCodeReponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {

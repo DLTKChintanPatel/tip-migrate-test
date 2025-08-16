@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
@@ -13,7 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 
 
 

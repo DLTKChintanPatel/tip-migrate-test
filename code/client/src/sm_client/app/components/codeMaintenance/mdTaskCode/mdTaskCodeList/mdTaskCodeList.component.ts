@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
@@ -14,7 +14,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { BasicDropdownElement } from '../../../../types/tipBasicTypes';
 
 @Component({
 	selector: 'md-task-code-list',

@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FmePwadmin } from "src/sm_client/app/common/dataservice/domain/fmePwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { FmePwadmin } from "../../../../common/dataservice/domain/fmePwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { FailureModeEffectsModuleService } from "./failureModeEffectsModule.service";
 
 export type fmePwadminBooleanKeys = "modSpecificMotd" |

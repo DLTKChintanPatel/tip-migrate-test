@@ -2,8 +2,8 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GtProgramToLoginRequestDTO } from '../../../common/dataservice/dto/gtProgramToLoginRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

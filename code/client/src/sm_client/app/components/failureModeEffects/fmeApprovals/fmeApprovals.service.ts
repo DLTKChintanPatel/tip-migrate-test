@@ -4,11 +4,11 @@ import { FmeApprovalsCreateOrUpdateRequestDTO } from './../../../common/dataserv
 import { FmeApprovalCommentsAttachRequestDTO } from './../../../common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
+import { ApqApprovalsListSaveRequestDTO } from "../../../common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { ValidateApprovedGrpRequestDTO } from "../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 
 @Injectable({
     providedIn: "root"

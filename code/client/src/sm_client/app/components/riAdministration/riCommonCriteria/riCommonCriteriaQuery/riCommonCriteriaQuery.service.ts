@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { RiCommonCritQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { RiCommonCritQueryRequestDTO } from "../../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model";
 
 
 @Injectable({

@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { SnSetupDTO } from "../../../common/dataservice/dto/snSetupDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { GOperation } from "../../../common/dataservice/domain/gOperation.model";
 
 export type TestInspectEvents = "";
 @Injectable({

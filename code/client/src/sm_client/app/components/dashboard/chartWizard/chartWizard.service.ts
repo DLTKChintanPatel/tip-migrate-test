@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { DashboardQueryDTO } from "../../../common/dataservice/dto/dashboardQueryDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
-import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
-import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
+import { DashboardResponseDTO } from "../../../common/dataservice/dto/dashboardResponseDTO.model";
+import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
 
 
 @Injectable({

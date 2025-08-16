@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { RoomSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/roomSetupListRequestDTO.model";
-import { SurveyFollowUpListRequestDTO } from "src/sm_client/app/common/dataservice/dto/surveyFollowUpListRequestDTO.model";
-import { TmParametersRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model";
-import { TrainingMethodListRequestDTO } from "src/sm_client/app/common/dataservice/dto/trainingMethodListRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { FindFormSkillLevelRequestDTO } from "../../../../common/dataservice/dto/findFormSkillLevelRequestDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { RoomSetupListRequestDTO } from "../../../../common/dataservice/dto/roomSetupListRequestDTO.model";
+import { SurveyFollowUpListRequestDTO } from "../../../../common/dataservice/dto/surveyFollowUpListRequestDTO.model";
+import { TmParametersRequestDTO } from "../../../../common/dataservice/dto/tmParametersRequestDTO.model";
+import { TrainingMethodListRequestDTO } from "../../../../common/dataservice/dto/trainingMethodListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

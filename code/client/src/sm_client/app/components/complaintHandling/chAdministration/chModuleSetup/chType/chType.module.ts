@@ -14,7 +14,7 @@ import { ChEscalationModule } from "./chEscalation/chEscalation.module";
 import { ChDefaultsModule } from "./chDefaults/chDefaults.module";
 import { ChTypeRelationsModule } from "./chTypeRelations/chTypeRelations.module";
 import { ChTypeUiConfigModule } from "./chTypeUiConfig/chTypeUiConfig.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ChTypePopupModule } from "./chTypePopup/chTypePopup.module";
 
 @NgModule({

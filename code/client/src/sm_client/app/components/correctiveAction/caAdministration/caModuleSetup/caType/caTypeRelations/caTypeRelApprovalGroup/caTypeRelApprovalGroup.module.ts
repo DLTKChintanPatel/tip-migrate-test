@@ -7,7 +7,7 @@ import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "../../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { LocationFindFormModule } from "../../../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 
 
 @NgModule({

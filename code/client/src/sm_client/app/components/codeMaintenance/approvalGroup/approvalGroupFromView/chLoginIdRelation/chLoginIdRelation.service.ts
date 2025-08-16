@@ -2,13 +2,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ApprGroupsRelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprGroupsRelUpdateRequestDTO.model';
-import { ApprGroupsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { removeApprGroupRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/removeApprGroupRelRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { ApprGroupsRelUpdateRequestDTO } from '../../../../../common/dataservice/dto/apprGroupsRelUpdateRequestDTO.model';
+import { ApprGroupsRequestDTO } from '../../../../../common/dataservice/dto/apprGroupsRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { removeApprGroupRelRequestDTO } from '../../../../../common/dataservice/dto/removeApprGroupRelRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

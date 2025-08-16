@@ -1,10 +1,10 @@
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ExtendedGMotdExt, MotdDomain } from "./motd.domain";
 import lodash from "lodash";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;

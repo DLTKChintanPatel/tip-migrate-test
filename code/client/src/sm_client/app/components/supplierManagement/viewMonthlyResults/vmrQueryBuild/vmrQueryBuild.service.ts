@@ -1,8 +1,8 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SrCategoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { SrCategoryListRequestDTO } from '../../../../common/dataservice/dto/srCategoryListRequestDTO.model';
+import { CodeRequestDTO } from '../../../../common/dataservice/dto/codeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

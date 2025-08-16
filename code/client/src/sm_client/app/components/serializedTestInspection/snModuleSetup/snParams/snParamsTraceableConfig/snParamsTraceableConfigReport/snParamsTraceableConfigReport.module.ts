@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.component";
 import { snParamsTraceableConfigReportState } from "./snParamsTraceableConfigReport.state";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     declarations: [SnParamsTraceableConfigReport],

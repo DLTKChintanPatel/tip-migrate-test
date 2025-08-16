@@ -1,7 +1,7 @@
 import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 
 @Injectable({

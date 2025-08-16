@@ -2,12 +2,12 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { CmTypeDomain } from './cmType.domain';
 import { CmTypeService } from './cmType.svc';
-import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CmType } from '../../../../../common/dataservice/domain/cmType.model';
+import { NcBaseDTO } from '../../../../../common/dataservice/dto/ncBaseDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 export class CmTypeCommonController extends BaseComponentController {

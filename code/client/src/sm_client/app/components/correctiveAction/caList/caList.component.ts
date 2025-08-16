@@ -19,21 +19,21 @@ import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { MassRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model';
+import { MassRecordLockRequestDTO } from '../../../common/dataservice/dto/massRecordLockRequestDTO.model';
 import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
-import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
+import { CaPwadmin } from '../../../common/dataservice/domain/caPwadmin.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { storeState } from '../../../utils/tipUtils';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {

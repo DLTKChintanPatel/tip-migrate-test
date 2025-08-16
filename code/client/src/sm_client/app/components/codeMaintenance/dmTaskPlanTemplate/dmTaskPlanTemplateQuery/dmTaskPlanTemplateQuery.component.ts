@@ -1,17 +1,17 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DmTaskPlanTemplateQueryService } from './dmTaskPlanTemplateQuery.service';
 import {DmTaskPlanTemplateDomain} from '../dmTaskPlanTemplate.domain';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { GTaskPlanTemplateUpperRequestDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 
 @Component({
 	selector: 'dm-task-plan-template-query',

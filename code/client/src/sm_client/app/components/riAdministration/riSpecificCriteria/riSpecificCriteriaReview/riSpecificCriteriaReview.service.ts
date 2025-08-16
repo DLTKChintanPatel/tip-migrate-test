@@ -1,12 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { SaveDeleteRiSpecCritRequestDTO } from '../../../../common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

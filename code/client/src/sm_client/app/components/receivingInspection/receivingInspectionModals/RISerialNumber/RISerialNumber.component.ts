@@ -2,18 +2,18 @@
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { RISerialNumberService } from './RISerialNumber.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { getSerialsFromFile } from "../../../../utils/fileReadUtils";
+import { isNullOrEmptyString } from '../../../../utils/objectUtils';
+import { TraceableElementDTO } from '../../../../common/dataservice/dto/traceableElementDTO.model';
 @Component({
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html'

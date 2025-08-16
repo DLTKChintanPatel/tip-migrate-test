@@ -3,19 +3,19 @@
 import { Injectable } from '@angular/core';
 import { $injector } from '@uirouter/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
-import { GetGUiAssetSpecDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model';
-import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
-import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
-import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model';
-import { SnSpecInstructionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { TimeLapseOperationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CustomElementGetSaveDataRequestDTO } from '../../../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
+import { GetGUiAssetSpecDataRequestDTO } from '../../../../../common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from '../../../../../common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { MinStepSnRequestDTO } from '../../../../../common/dataservice/dto/minStepSnRequestDTO.model';
+import { SFEToolUsageDTO } from '../../../../../common/dataservice/dto/sFEToolUsageDTO.model';
+import { SFEToolUsageRequestDTO } from '../../../../../common/dataservice/dto/sFEToolUsageRequestDTO.model';
+import { SnSpecInstructionsRequestDTO } from '../../../../../common/dataservice/dto/snSpecInstructionsRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { TimeLapseOperationDataRequestDTO } from '../../../../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

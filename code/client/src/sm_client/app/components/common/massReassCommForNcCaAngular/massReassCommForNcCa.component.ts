@@ -7,24 +7,24 @@ import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output,
 import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
-import { MassReassignCommNcCaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massReassignCommNcCaRequestDTO.model';
-import { ValidationReportDTO } from 'src/sm_client/app/common/dataservice/dto/validationReportDTO.model';
+import { GApprGroups } from '../../../common/dataservice/domain/gApprGroup.model';
+import { MassReassignCommNcCaRequestDTO } from '../../../common/dataservice/dto/massReassignCommNcCaRequestDTO.model';
+import { ValidationReportDTO } from '../../../common/dataservice/dto/validationReportDTO.model';
 import { CellClickEvent, EditingStartEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
-import { MassReassCommNcCaRequestObj } from 'src/sm_client/app/common/dataservice/dto/massReassCommNcCaRequestObj.model';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
+import { MassReassCommNcCaRequestObj } from '../../../common/dataservice/dto/massReassCommNcCaRequestObj.model';
+import { getVariMessage } from '../../../utils/tipUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { NonconformanceDTO } from '../../../common/dataservice/dto/nonconformanceDTO.model';
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',

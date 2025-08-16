@@ -1,7 +1,7 @@
 // LINT_TAG 66E769F4436E29C88DA7D83234A0204FFC73CEF1D4C323C6ECC6F86191CD292
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationListService } from './factoryToDispositionRelationList.svc';
@@ -9,7 +9,7 @@ import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainE
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 
 @Component({

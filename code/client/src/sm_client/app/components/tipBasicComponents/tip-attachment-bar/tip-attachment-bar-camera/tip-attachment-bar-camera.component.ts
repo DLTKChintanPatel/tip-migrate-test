@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import $log from 'hlog'
-import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from '../../../../utils/htmlComponentUtils';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';

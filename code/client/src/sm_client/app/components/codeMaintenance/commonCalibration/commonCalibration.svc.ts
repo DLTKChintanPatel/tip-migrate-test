@@ -1,14 +1,14 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
-import { ClassCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListRequestDTO.model';
-import { ClassCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/classCodeListResponseDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { IpCriteriaDetailDropDownInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
+import { GtCommCritRequestDTO } from '../../../common/dataservice/dto/gtCommCritRequestDTO.model';
+import { GtCommCritResponseDTO } from '../../../common/dataservice/dto/gtCommCritResponseDTO.model';
+import { ClassCodeListRequestDTO } from '../../../common/dataservice/dto/classCodeListRequestDTO.model';
+import { ClassCodeListResponseDTO } from '../../../common/dataservice/dto/classCodeListResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { IpCriteriaDetailDropDownInfoResponseDTO } from '../../../common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

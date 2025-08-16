@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { TrainingMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/trainingMethodUpdateRequestDTO.model';
+import { TrainingMethodUpdateRequestDTO } from '../../../../common/dataservice/dto/trainingMethodUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

@@ -1,7 +1,7 @@
 // LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import $log from 'hlog';
-import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty} from '../../../../utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 

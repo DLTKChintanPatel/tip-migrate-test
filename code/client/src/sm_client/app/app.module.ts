@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';

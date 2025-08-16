@@ -3,31 +3,31 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 import { ViewTransactionDTO } from './../../../../common/dataservice/dto/viewTransactionDTO.model';
 import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ViewTransactionsDomain } from './../viewTransactions.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { ViewTransactionsCommonController } from './../viewTransactionsCommon.controller';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import { ViewTransactionsListService } from "./viewTransactionsList.service";
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAttachmentSettings } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
-import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
-import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverride } from '../../../../common/dataservice/domain/materialExpirSupOverride.model';
+import { MaterialExpirSupOverrideRequestDTO } from '../../../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
     selector: 'view-transactions-list',

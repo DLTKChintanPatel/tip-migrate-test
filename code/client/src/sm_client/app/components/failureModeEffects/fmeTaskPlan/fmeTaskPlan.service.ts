@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FmeTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model";
-import { FmeTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { FmeTaskPlanListRequestDTO } from "../../../common/dataservice/dto/fmeTaskPlanListRequestDTO.model";
+import { FmeTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { FmeSaveMemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model";
-import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
+import { FmeSaveMemoRequestDTO } from "../../../common/dataservice/dto/fmeSaveMemoRequestDTO.model";
+import { viewMoreViewLessFeature } from "../../../utils/tipUtils";
 
 type ValueLabelObj = {
     value?: number | string,

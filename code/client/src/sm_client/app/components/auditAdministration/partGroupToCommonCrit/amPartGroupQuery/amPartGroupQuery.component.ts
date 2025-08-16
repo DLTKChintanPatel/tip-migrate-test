@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/g
 import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.domain';
 import { PartGroupToCommonCritQueryService } from './amPartGroupQuery.service';
 import lodash from 'lodash';
-import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
+import { GetPartGroupForAMRequestDTO } from '../../../../common/dataservice/dto/getPartGroupForAMRequestDTO.model';
 
 
 @Component({

@@ -3,14 +3,14 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { NcEscalationListService } from './ncEscalationList.service';
 import {NcEscalationDomain, NcEscalationDomainEventTypes} from '../ncEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { Nonconform } from '../../../../../../common/dataservice/domain/nonconform.model';
 
 @Component({
 	selector: 'nc-escalation-list',

@@ -3,27 +3,27 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { DmAssociatedSuppliersService } from './dmAssociatedSuppliers.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { DmSupplierDTO } from 'src/sm_client/app/common/dataservice/dto/DmSupplierDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { DmSupplierDTO } from '../../../../../common/dataservice/dto/DmSupplierDTO.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { FindSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GDmVendorRelRequestDTO } from '../../../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GDmVendorRel } from '../../../../../common/dataservice/domain/gDmVendorRel.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { FindSupplierRequestDTO } from '../../../../../common/dataservice/dto/findSupplierRequestDTO.model';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../../common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-suppliers',

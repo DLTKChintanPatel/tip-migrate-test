@@ -1,8 +1,8 @@
 import $log from 'hlog';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
+import { RelationTabInterface } from '../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { RelationTabDomainInterface } from '../../../interfaces/relationTabInterfaces/relationTabDomain.interface';
 
 export class GenericRelationTabUtils {
     constructor() {

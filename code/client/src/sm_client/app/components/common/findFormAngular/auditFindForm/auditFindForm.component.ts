@@ -20,7 +20,7 @@ import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { AuditFindFormRequestDTO } from '../../../../common/dataservice/dto/auditFindFormRequestDTO.model';
-import { AuditFindFormDTO } from 'src/sm_client/app/common/dataservice/dto/auditFindFormDTO.model';
+import { AuditFindFormDTO } from '../../../../common/dataservice/dto/auditFindFormDTO.model';
 
 @Component({
   selector: 'tip-audit-find-form',

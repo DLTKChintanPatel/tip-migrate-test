@@ -1,8 +1,8 @@
 import lodash from "lodash";
 import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from '../components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../components/tipBasicComponents/grid/grid.component';
 import { TaskPlanUtilParamsType } from "./utilTypes";
 import { GridHelper } from "../components/tipBasicComponents/grid/gridHelper.util";
 import { isObjectNullOrEmpty } from "./objectUtils";

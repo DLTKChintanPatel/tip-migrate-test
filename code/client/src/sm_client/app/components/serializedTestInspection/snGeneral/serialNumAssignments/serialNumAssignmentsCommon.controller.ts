@@ -1,14 +1,14 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { InternalCustSerialNumRelUpdateRequestDTO } from "../../../../common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import { dateToFrmtDate, frmtDateToDate } from "../../../../utils/dateUtils";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
+import { SerialNumberAssignmentsQueryResultObj } from "../../../../common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 
 
 

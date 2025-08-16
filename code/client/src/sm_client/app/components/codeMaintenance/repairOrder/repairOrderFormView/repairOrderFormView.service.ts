@@ -2,8 +2,8 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
-import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
+import { RepairOrderUpdateRequestDTO } from '../../../../common/dataservice/dto/repairOrderUpdateRequestDTO.model';
+import { RepairOrderCloseCheckRequestDTO } from '../../../../common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

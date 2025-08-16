@@ -1,6 +1,6 @@
 import { QueryBuilderConfig } from './../tipBasicComponents/query-builder/query-builder.types';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../appEvent/event.queue.service";
 import { DataSegmentExportDTO } from '../../common/dataservice/dto/dataSegmentExportDTO.model';
 
 export type DataSegmentExportDomainEventType = "RECORD_CHANGED" | "PREP_QUERYBUILDER";

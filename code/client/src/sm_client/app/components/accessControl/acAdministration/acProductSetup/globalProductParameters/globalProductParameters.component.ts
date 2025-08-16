@@ -1,6 +1,6 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "./globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
 import {GlobalProductParametersService} from "./globalProductParameters.service";
@@ -9,7 +9,7 @@ import {
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'global-product-parameters',

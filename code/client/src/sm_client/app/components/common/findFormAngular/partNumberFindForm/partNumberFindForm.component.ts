@@ -7,12 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { UserData } from 'src/sm_client/app/common/user/user';
+import { FindPartNumberRequestDTO } from '../../../../common/dataservice/dto/findPartNumberRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { UserData } from '../../../../common/user/user';
 
 @Component({
   selector: 'tip-part-number-find-form',

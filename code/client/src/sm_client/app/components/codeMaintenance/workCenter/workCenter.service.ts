@@ -2,8 +2,8 @@
 
 import { Injectable } from "@angular/core";
 import { map } from 'rxjs/operators';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { WorkCenterUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterUpdateRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { WorkCenterUpdateRequestDTO } from "../../../common/dataservice/dto/workCenterUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -1,21 +1,21 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { ExportLicenseDomain } from './exportLicense.domain';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils';
+import { AcExportLicense } from '../../../common/dataservice/domain/acExportLicense.model';
+import { AcExportLicenseDetailDTO } from '../../../common/dataservice/dto/acExportLicenseDetailDTO.model';
 import lodash from 'lodash';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
+import { ExportLicenseUpdateRequestDTO } from '../../../common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { ExportLicenseGetResponseDTO } from '../../../common/dataservice/dto/exportLicenseGetResponseDTO.model';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;

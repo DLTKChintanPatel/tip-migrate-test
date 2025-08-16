@@ -6,20 +6,20 @@ import { CheckInTransactionCommonController } from '../checkInTransactionCommon.
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionFromSupplierService } from './fromSupplier.service';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import moment, { DurationInputArg2 } from 'moment';
-import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { CurrentDateResponseDTO } from '../../../../../../common/dataservice/dto/currentDateResponseDTO.model';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { isNullOrUndefined } from '../../../../../../utils/objectUtils';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',

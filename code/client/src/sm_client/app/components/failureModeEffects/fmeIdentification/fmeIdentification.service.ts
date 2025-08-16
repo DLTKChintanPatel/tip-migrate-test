@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { Observable } from "rxjs";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
-import { ItemMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model";
-import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { PartNumberRequestDTO } from "../../../common/dataservice/dto/partNumberRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { SupplierNameResponseDTO } from "../../../common/dataservice/dto/supplierNameResponseDTO.model";
+import { ItemMasterResponseDTO } from "../../../common/dataservice/dto/itemMasterResponseDTO.model";
+import { PartNumberResponseDTO } from "../../../common/dataservice/dto/partNumberResponseDTO.model";
 
 @Injectable({
     providedIn: 'root'

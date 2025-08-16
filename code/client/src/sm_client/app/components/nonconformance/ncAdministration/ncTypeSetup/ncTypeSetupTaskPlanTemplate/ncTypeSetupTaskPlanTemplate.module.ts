@@ -6,9 +6,9 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.component';
 import { ncTypeSetupTaskPlanTemplateState } from './ncTypeSetupTaskPlanTemplate.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
   imports: [

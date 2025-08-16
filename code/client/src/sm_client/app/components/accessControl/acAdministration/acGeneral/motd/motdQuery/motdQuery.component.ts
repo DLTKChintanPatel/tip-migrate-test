@@ -1,13 +1,13 @@
 import { ExtendedGMotd } from './../motd.domain';
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { MotdDomain } from "../motd.domain";
 import { MotdCommonController } from "../motdCommon.controller";
 import { MotdQueryService } from "./motdQuery.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate } from "../../../../../../utils/dateUtils";
+import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils';
+import { isNullOrUndefined } from '../../../../../../utils/objectUtils';
 
 @Component({
     selector: 'motd-query',

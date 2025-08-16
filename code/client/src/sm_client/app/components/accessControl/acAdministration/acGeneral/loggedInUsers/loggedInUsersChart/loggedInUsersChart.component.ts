@@ -1,15 +1,15 @@
 // LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { LoggedInUsersRequestDTO } from '../../../../../../common/dataservice/dto/loggedInUsersRequestDTO.model';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { LoggedInUsersDomain } from '../loggedInUsers.domain';
 import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller';
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUserHistObjDTO.model';
+import { BasicDropdownElement } from '../../../../../../types/tipBasicTypes';
+import { LoggedInUserHistObjDTO } from '../../../../../../common/dataservice/dto/loggedInUserHistObjDTO.model';
 
 @Component({
     selector: 'logged-in-users-chart',

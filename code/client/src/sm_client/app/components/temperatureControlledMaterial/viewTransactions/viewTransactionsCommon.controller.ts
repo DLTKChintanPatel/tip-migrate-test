@@ -1,10 +1,10 @@
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { ViewTransactionsDomain } from "./viewTransactions.domain";
 import { ViewTransactionsService } from "./viewTransactions.service";
-import { ViewTransactionDTO } from "src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model";
+import { ViewTransactionDTO } from '../../../common/dataservice/dto/viewTransactionDTO.model';
 
 export class ViewTransactionsCommonController extends BaseComponentController {
     constructor(public name: string, public uiRouter: UIRouter,

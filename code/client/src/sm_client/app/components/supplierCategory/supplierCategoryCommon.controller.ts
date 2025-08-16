@@ -1,5 +1,5 @@
 import BaseComponentController from '../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { SupplierCategoryDomain } from './supplierCategory.domain';
 import { SupplierCategoryService } from './supplierCategory.service';
 

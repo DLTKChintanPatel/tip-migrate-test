@@ -2,10 +2,10 @@
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -16,9 +16,9 @@ import { ExtendedRskRecord, RiskManagementDomain } from '../riskManagement.domia
 import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
 import { RskActionHistoryService } from './rskActionHistory.svc';
-import { RskAging } from 'src/sm_client/app/common/dataservice/domain/rskAging.model';
-import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListRequestDTO.model';
-import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
+import { RskAging } from '../../../common/dataservice/domain/rskAging.model';
+import { RskActionHistoryListRequestDTO } from '../../../common/dataservice/dto/rskActionHistoryListRequestDTO.model';
+import { FindFormDepartmentListRequestDTO } from '../../../common/dataservice/dto/findFormDepartmentListRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
 import lodash from 'lodash';
 

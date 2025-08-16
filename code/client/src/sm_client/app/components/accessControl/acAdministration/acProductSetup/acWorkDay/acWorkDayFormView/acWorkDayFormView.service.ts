@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
+import { WorkDayRequestDTO } from '../../../../../../common/dataservice/dto/workDayRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

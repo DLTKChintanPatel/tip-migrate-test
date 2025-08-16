@@ -1,9 +1,9 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetInspToLotQtyListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInspToLotQtyListRequestDTO.model';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GetInspToLotQtyListRequestDTO } from '../../../../common/dataservice/dto/getInspToLotQtyListRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { InspToLotQtySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model';
+import { InspToLotQtySaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

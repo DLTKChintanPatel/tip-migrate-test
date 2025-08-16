@@ -1,11 +1,11 @@
 import $log from 'hlog';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Injectable } from '@angular/core';
-import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipHelpModalComponent } from './tipHelpModal.component';
 import { first } from 'rxjs/operators';
-import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { environment } from 'src/environments/environment';
 
 const NUMBER_OF_LINES = 3;

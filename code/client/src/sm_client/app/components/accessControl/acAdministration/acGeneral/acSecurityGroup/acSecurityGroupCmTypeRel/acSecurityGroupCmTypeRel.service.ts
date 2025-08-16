@@ -5,9 +5,9 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
-import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getActiveTypeListRequestDTO.model";
-import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
-import { SecGrpToCmTypeRelSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model";
+import { GetActiveTypeListRequestDTO } from "../../../../../../common/dataservice/dto/getActiveTypeListRequestDTO.model";
+import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { SecGrpToCmTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

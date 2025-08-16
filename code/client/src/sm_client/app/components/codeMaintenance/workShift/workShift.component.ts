@@ -3,7 +3,7 @@
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkShiftService} from "./workShift.service";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import lodash from 'lodash';

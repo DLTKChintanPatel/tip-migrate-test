@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from "rxjs/operators";
-import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritRequestListDTO.model';
+import { GtCommToCritRequestListDTO } from '../../../../common/dataservice/dto/gtCommToCritRequestListDTO.model';
 
 @Injectable({
     providedIn: 'root',

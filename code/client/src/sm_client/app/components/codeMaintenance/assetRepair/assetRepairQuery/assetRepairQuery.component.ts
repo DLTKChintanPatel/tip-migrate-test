@@ -1,7 +1,7 @@
 // LINT_TAG FDDE3FC7D88ACD5F32A7BD1474732F9D9C457565E547B8EF6C372D2FA38FF700
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetRepairQueryService } from './assetRepairQuery.service';
@@ -14,7 +14,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';

@@ -1,27 +1,27 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { ProgramToPlanApprovalRelationDomain } from '../programToPlanApprovalRelation.domain';
 import { ProgramToPlanApprovalRelationFormViewService } from './programToPlanApprovalRelationFormView.service';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginDTO.model';
-import { DeleteGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
-import { SaveUpdateGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
-import { GdProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/gdProgramToLogin.model';
-import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { GdProgramToLoginDTO } from '../../../../../common/dataservice/dto/gdProgramToLoginDTO.model';
+import { DeleteGdProgramToLoginRequestDTO } from '../../../../../common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { GdProgramToLogin } from '../../../../../common/dataservice/domain/gdProgramToLogin.model';
+import { GProgramCode } from '../../../../../common/dataservice/domain/gProgramCode.model';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import { GdProgramToLoginListRequestDTO } from '../../../../../common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
     selector: 'program-to-plan-approval-relation-form-view',

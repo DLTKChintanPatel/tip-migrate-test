@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import lodash from "lodash";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusinessUnit.model";
-import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
-import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
-import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { GBusinessUnit } from "../../../common/dataservice/domain/gBusinessUnit.model";
+import { BusinessUnitDTO } from "../../../common/dataservice/dto/businessUnitDTO.model";
+import { GSetupDTO } from "../../../common/dataservice/dto/gSetupDTO.model";
+import { TimeZoneInfo } from "../../../common/dataservice/dto/timeZoneInfo.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 type businessUnitSetupEvent = "RECORD_SAVED" | "CANCEL_DATA" | "RECORD_CHANGED";

@@ -2,8 +2,8 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { defectLocationToDefectRelationDefectCodeState } from './defectLocationToDefectRelationDefectCode.state';
 import { DefectLocationToDefectRelationDefectCode } from './defectLocationToDefectRelationDefectCode.component';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
+import { GridModule } from '../../../../../tipBasicComponents/grid/grid.module';
+import { DefectCodeFindFormModule } from '../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
 import { DxTextBoxModule } from "devextreme-angular";
 import { CommonModule } from "@angular/common";
 

@@ -3,9 +3,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { LoggedInUsersHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersHistResponseDTO.model';
-import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { LoggedInUsersHistResponseDTO } from '../../../../../../common/dataservice/dto/loggedInUsersHistResponseDTO.model';
+import { LoggedInUsersRequestDTO } from '../../../../../../common/dataservice/dto/loggedInUsersRequestDTO.model';
 
 
 @Injectable({

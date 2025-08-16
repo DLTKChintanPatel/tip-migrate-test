@@ -1,31 +1,31 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
 import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import lodash from "lodash";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
-import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import { TcBOMUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpdateRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { SnBomUpper } from '../../../common/dataservice/domain/snBomUpper.model';
+import { SnBomLower } from '../../../common/dataservice/domain/snBomLower.model';
+import { TcBOMUpdateRequestDTO } from '../../../common/dataservice/dto/tcBOMUpdateRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { GItemMaster } from '../../../common/dataservice/domain/gItemMaster.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterDTO } from '../../../common/dataservice/dto/itemMasterDTO.model';
 import { TraceableBOMCommonController } from "./traceableBOM.controller";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'traceableBOM',

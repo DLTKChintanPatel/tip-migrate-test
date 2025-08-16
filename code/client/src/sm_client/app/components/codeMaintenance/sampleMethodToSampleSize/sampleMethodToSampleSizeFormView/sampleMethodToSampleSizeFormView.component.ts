@@ -5,20 +5,20 @@ import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampl
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GetSampleMethodToSampleSizeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model';
+import { GSamplePlans } from '../../../../common/dataservice/domain/GSamplePlans.model';
+import { GetSampleMethodToSampleSizeListRequestDTO } from '../../../../common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model';
 import lodash from 'lodash';
-import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
-import { GAqlSampleDTO } from 'src/sm_client/app/common/dataservice/dto/gAqlSampleDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
+import { GAqlSampleDTO } from '../../../../common/dataservice/dto/gAqlSampleDTO.model';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 @Component({
     selector: 'sample-method-to-sample-size-form-view',

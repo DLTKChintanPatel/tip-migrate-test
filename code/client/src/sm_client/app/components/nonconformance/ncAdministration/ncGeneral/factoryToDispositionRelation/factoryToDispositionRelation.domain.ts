@@ -3,12 +3,12 @@
 import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/FactoryDisposionCommentRelDTO.model';
+import { NcGeneralFactoryDataDTO } from '../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { FactoryDisposionCommentRelDTO } from '../../../../../common/dataservice/dto/FactoryDisposionCommentRelDTO.model';
 
 export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | 'RECORD_CHANGED';
 

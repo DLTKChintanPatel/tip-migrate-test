@@ -1,16 +1,16 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
-import { UpdatePersonnelToSkillRecordsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsResponseDTO.model';
-import { RoomSetupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/roomSetupListRequestDTO.model';
-import { RoomSetupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/roomSetupListResponseDTO.model';
-import { SurveyFollowUpListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/surveyFollowUpListRequestDTO.model';
-import { SurveyFollowUpListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/surveyFollowUpListResponseDTO.model';
-import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/trainingMethodListRequestDTO.model';
-import { TrainingMethodListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/trainingMethodListResponseDTO.model';
+import { UpdatePersonnelToSkillRecordsRequestDTO } from '../../../../../common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
+import { UpdatePersonnelToSkillRecordsResponseDTO } from '../../../../../common/dataservice/dto/updatePersonnelToSkillRecordsResponseDTO.model';
+import { RoomSetupListRequestDTO } from '../../../../../common/dataservice/dto/roomSetupListRequestDTO.model';
+import { RoomSetupListResponseDTO } from '../../../../../common/dataservice/dto/roomSetupListResponseDTO.model';
+import { SurveyFollowUpListRequestDTO } from '../../../../../common/dataservice/dto/surveyFollowUpListRequestDTO.model';
+import { SurveyFollowUpListResponseDTO } from '../../../../../common/dataservice/dto/surveyFollowUpListResponseDTO.model';
+import { TrainingMethodListRequestDTO } from '../../../../../common/dataservice/dto/trainingMethodListRequestDTO.model';
+import { TrainingMethodListResponseDTO } from '../../../../../common/dataservice/dto/trainingMethodListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

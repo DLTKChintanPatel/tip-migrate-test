@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { EventQueueService } from "../../appEvent/event.queue.service";
+import { TabInfo } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 
 export type SfeDashboardDomainEventTypes = "";
 

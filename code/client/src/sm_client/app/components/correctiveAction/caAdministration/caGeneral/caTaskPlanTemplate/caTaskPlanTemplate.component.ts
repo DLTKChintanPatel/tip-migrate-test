@@ -1,12 +1,12 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CaTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { CaTaskPlanTemplateNameDeleteRequestDTO } from "../../../../../common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { CaTaskPlanTemplateDomain } from "./caTaskPlanTemplate.domain";
 import { CaTaskPlanTemplateService } from "./caTaskPlanTemplate.service";
 

@@ -1,6 +1,6 @@
 import DataSource from "devextreme/data/data_source";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import lodash from 'lodash';
 
 type InitializeSelectionOptions<T> = {

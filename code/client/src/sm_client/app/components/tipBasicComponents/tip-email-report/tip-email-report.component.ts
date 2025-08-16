@@ -1,17 +1,17 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
-import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
-import { CaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportRequestDTO.model';
-import { GtProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessReportRequestDTO.model';
-import { IpReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReportRequestDTO.model';
-import { NcReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncReportRequestDTO.model';
-import { ReceivingInspectionRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AmReportRequestDTO } from '../../../common/dataservice/dto/amReportRequestDTO.model';
+import { BaseReportDTO } from '../../../common/dataservice/dto/baseReportDTO.model';
+import { CaReportRequestDTO } from '../../../common/dataservice/dto/caReportRequestDTO.model';
+import { GtProcessReportRequestDTO } from '../../../common/dataservice/dto/gtProcessReportRequestDTO.model';
+import { IpReportRequestDTO } from '../../../common/dataservice/dto/ipReportRequestDTO.model';
+import { NcReportRequestDTO } from '../../../common/dataservice/dto/ncReportRequestDTO.model';
+import { ReceivingInspectionRecordRequestDTO } from '../../../common/dataservice/dto/receivingInspectionRecordRequestDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
-import { denullString } from 'src/sm_client/app/utils/stringUtils';
+import { GtMasterReportRequestDTO } from '../../../common/dataservice/dto/gtMasterReportRequestDTO.model';
+import { denullString } from '../../../utils/stringUtils';
 
 type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }

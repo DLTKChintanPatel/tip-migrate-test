@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
-import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model';
-import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
-import { CommCodeClauseCodeRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationUpdateRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { GClauseCode } from '../../../../common/dataservice/domain/gClauseCode.model';
+import { ClauseCodeListRequestDTO } from '../../../../common/dataservice/dto/clauseCodeListRequestDTO.model';
+import { CommCodeClauseCodeRelationListRequestDTO } from '../../../../common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
+import { CommCodeClauseCodeRelationUpdateRequestDTO } from '../../../../common/dataservice/dto/commCodeClauseCodeRelationUpdateRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

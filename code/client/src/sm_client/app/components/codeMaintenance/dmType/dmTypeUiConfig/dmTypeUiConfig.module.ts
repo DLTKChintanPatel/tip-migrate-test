@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { dmTypeUiConfigState } from './dmTypeUiConfig.state';
 import { DmTypeUiConfig } from './dmTypeUiConfig.component';
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../common/languageOptionsAngular/languageOptions.module';
 import { DmTypeUiConfigDmParentDocumentModule } from './dmTypeUiConfigDmParentDocument/dmTypeUiConfigDmParentDocument.module';
 
 @NgModule({

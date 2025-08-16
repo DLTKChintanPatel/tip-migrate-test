@@ -1,16 +1,16 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { GtCalCriteriahstRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model";
-import { DefaultListsForCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
-import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { IpCommonCriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model";
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model";
+import { GtCalCriteriahstRequestDTO } from "../../../../common/dataservice/dto/gtCalCriteriahstRequestDTO.model";
+import { DefaultListsForCriteriaRequestDTO } from "../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
+import { GetAQLListRequestDTO } from "../../../../common/dataservice/dto/getAQLListRequestDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { IpCommonCriteriaBaseRequestDTO } from "../../../../common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model";
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from "../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model";
 import { Observable } from "rxjs";
-import { GtCalCriteriaSpecificCalibrationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from "../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
+import { MemoResponseDTO } from "../../../../common/dataservice/dto/memoResponseDTO.model";
 
 @Injectable({
     providedIn : 'root'

@@ -2,29 +2,29 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
 import {DocumentViewerDomain} from '../documentViewer.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import BaseComponentController from '../../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
+import { DMDocumentQueryRequestDTO } from '../../../common/dataservice/dto/dmDocumentQueryRequestDTO.model';
 import lodash from 'lodash';
 import moment from 'moment';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../utils/dateUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
-import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
+import { DmPwadmin } from '../../../common/dataservice/domain/dmPwadmin.model';
+import { BusinessUnitDTO } from '../../../common/dataservice/dto/businessUnitDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { DmTypeListRequestDTO } from '../../../common/dataservice/dto/dmTypeListRequestDTO.model';
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
@@ -38,8 +38,8 @@ import { DmTypeFindFormComponent } from '../../common/findFormAngular/dmTypeFind
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { KeywordFindFormComponent, KeywordFindFormEvent } from '../../common/findFormAngular/keywordFindForm/keywordFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { DmType } from '../../../common/dataservice/domain/dmType.model';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 
 @Component({

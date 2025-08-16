@@ -6,7 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 import { caTypeRelProcessCodeState } from "./caTypeRelProcessCode.state";
 import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
-import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { ProcessFindFormModule } from "../../../../../../common/findFormAngular/processFindForm/processFindForm.module";
 
 @NgModule({
   imports: [

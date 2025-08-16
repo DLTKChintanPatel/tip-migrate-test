@@ -2,21 +2,21 @@
 'use strict';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
-import { CmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model";
-import { CmTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { copyProperties, isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { CmType } from "../../../../../common/dataservice/domain/cmType.model";
+import { CmTypeRequestDTO } from "../../../../../common/dataservice/dto/cmTypeRequestDTO.model";
+import { CmTypeSaveOrUpdateRequestDTO } from "../../../../../common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
+import { QueryRequestDTO } from "../../../../../common/dataservice/dto/queryRequestDTO.model";
+import { LocalizationService } from "../../../../../common/localizationService/localizationService";
+import { LocalizationServiceType } from "../../../../../common/localizationService/localizationService.type";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { TipAttachmentBarComponent } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailed } from "../../../../../utils/dateUtils";
+import { copyProperties, isNullOrEmpty, isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 import { CmTypeDomain } from "./cmType.domain";
 import { CmTypeService } from "./cmType.svc";
 import { CmTypeCommonController } from "./cmTypeCommon.controller";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../../../utils/tipUtils";
 
 @Component({
     selector: 'cm-type',

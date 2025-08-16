@@ -5,7 +5,7 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { Component} from "@angular/core";
 import lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 

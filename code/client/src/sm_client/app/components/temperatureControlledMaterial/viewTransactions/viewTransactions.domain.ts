@@ -1,6 +1,6 @@
 import { ViewTransactionDTO } from './../../../common/dataservice/dto/viewTransactionDTO.model';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 
 export type ViewTransactionsDomainEventType = "RECORD_CHANGED" | "PRINT_LABEL" | "VIEW_OVERRIDE";

@@ -1,9 +1,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncListEscalationRequestDTO.model';
-import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { NcListEscalationRequestDTO } from '../../../../../../common/dataservice/dto/ncListEscalationRequestDTO.model';
+import { NcTypeRequestDTO } from '../../../../../../common/dataservice/dto/ncTypeRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

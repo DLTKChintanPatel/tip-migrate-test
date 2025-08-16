@@ -6,8 +6,8 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupCauseCodeRelation } from './ncTypeSetupCauseCodeRelation.component';
 import { ncTypeSetupCauseCodeRelationState } from './ncTypeSetupCauseCodeRelation.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { CauseCodeFindFormModule } from '../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module';
 
 @NgModule({
   imports: [

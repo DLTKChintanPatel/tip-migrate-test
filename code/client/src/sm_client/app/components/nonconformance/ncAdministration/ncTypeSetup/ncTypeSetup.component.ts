@@ -4,19 +4,19 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupService } from './ncTypeSetup.service';
 import { NcTypeSetupDomain } from './ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
-import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
+import { NcTypeExtDTO } from '../../../../common/dataservice/dto/ncTypeExtDTO.model';
+import { NcTypeHistDTO } from '../../../../common/dataservice/dto/ncTypeHistDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { LocalizationService } from '../../../../common/localizationService/localizationService';
+import { LocalizationServiceType } from '../../../../common/localizationService/localizationService.type';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
+import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 

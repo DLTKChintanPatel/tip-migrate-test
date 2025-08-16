@@ -1,18 +1,18 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { DmTypeCommonController } from "../dmTypeCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
 import { frequencyTypeList } from "../../../common/enums-angular";
-import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
+import { BasicDropdownElement } from "../../../../types/tipBasicTypes";
 import $log from 'hlog';
-import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { dateToFrmtDateYyyyMmDd } from "../../../../utils/dateUtils";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
+import { BusinessUnitOnlyRequestDTO } from "../../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
+import { getAllowTypeList } from "../../../../utils/tipUtils";
 import { DmTypeService } from "../dmType.service";
 
 @Component({

@@ -1,4 +1,4 @@
-import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
+import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { QSavedQuerySecGrpRel } from '../domain/qSavedQuerySecGrpRel.model';
 import { QSavedQueryAcIdRelDTO } from '../dto/qSavedQueryAcIdRelDTO.model';
 export interface QSavedQueryDTO {

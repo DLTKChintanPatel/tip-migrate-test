@@ -3,11 +3,11 @@ import BaseComponentController from "../../baseComponent.controller";
 import { AuditTypeHistoryRequestDTO } from './../../../common/dataservice/dto/auditTypeHistoryRequestDTO.model';
 import { AuditTypesRequestDTO } from './../../../common/dataservice/dto/auditTypesRequestDTO.model';
 import { AmType } from './../../../common/dataservice/domain/amType.model';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { AmTypeDomain } from './amType.domain';
 import { AmTypeService } from "./amType.service";
-import { AmTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeListResponseDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { AmTypeListResponseDTO } from '../../../common/dataservice/dto/amTypeListResponseDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
 import { LocalizationService } from '../../../common/localizationService/localizationService';
 

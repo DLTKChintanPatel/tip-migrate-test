@@ -1,5 +1,5 @@
 import dxPivotGrid from "devextreme/ui/pivot_grid";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
 
 export class TipPivotGridHelper extends TipDxListHelper {

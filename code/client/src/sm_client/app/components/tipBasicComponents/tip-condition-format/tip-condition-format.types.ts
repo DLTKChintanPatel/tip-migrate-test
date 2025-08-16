@@ -1,6 +1,6 @@
-import { ConditionalFormat } from "src/sm_client/app/common/dataservice/domain/conditionalFormat.model";
-import { ConditionalFieldDTO } from "src/sm_client/app/common/dataservice/dto/conditionalFieldDTO.model";
-import { ConditionalFormatEmailRecipientDTO } from "src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model";
+import { ConditionalFormat } from "../../../common/dataservice/domain/conditionalFormat.model";
+import { ConditionalFieldDTO } from "../../../common/dataservice/dto/conditionalFieldDTO.model";
+import { ConditionalFormatEmailRecipientDTO } from "../../../common/dataservice/dto/conditionalFormatEmailRecipientDTO.model";
 import { QueryDetailsType } from "../query-builder/query-builder.types";
 
 export interface ConditionFormatDetailsType extends Omit<QueryDetailsType, "conditions"> {

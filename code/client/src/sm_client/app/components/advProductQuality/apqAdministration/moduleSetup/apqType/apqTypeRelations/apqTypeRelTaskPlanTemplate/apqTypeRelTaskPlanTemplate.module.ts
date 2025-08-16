@@ -6,8 +6,8 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { ApqTypeRelTaskPlanTemplate } from './apqTypeRelTaskPlanTemplate.component';
 import { apqTypeRelTaskPlanTemplateState } from './apqTypeRelTaskPlanTemplate.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TaskPlanTemplateFindFormModule } from "../../../../../../common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module";
 
 @NgModule({
   imports: [

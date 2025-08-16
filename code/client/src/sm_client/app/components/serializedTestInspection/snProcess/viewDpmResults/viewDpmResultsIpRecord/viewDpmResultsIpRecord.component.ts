@@ -1,19 +1,19 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import BaseComponentController from "../../../../baseComponent.controller";
 import lodash from "lodash";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { IpRecordsByDpmSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordsByDpmSnRequestDTO.model";
-import { IpRecord } from "src/sm_client/app/common/dataservice/domain/ipRecord.model";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { IpRecordsByDpmSnRequestDTO } from "../../../../../common/dataservice/dto/ipRecordsByDpmSnRequestDTO.model";
+import { IpRecord } from "../../../../../common/dataservice/domain/ipRecord.model";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'view-dpm-results-ip-record',

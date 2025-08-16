@@ -2,9 +2,9 @@
 'use strict'
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
+import { TmPersonnelType } from '../../../../../common/dataservice/domain/tmPersonnelType.model';
 import { isNull } from 'lodash';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 export type TmPersonnelTypeDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'

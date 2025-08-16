@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { CmReportsCommonController } from "./cmReportsCommon.controller";
 import { CmReportsDomain } from "./cmReports.domain";
 import { CmReportsService } from "./cmReports.service";

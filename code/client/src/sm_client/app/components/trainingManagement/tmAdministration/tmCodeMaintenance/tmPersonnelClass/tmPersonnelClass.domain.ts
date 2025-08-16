@@ -1,7 +1,7 @@
 // LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
-import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
+import { TmPersonnelClass } from '../../../../../common/dataservice/domain/tmPersonnelClass.model';
 import {EventQueueService} from '../../../../../appEvent/event.queue.service';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 

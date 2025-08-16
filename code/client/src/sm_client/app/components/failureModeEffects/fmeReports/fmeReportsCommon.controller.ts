@@ -1,15 +1,15 @@
 'use strict';
 import {ElementRef, Injectable, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import BaseComponentController from "../../baseComponent.controller";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { FmeReportsDomain } from "./fmeReports.domain";
 import { FmeReportsService } from "./fmeReports.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
 
 export class FmeReportsCommonController extends BaseComponentController {
     domain: FmeReportsDomain;

@@ -1,7 +1,7 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {GlobalProductParametersHistoryService} from './globalProductParametersHistory.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
 import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";

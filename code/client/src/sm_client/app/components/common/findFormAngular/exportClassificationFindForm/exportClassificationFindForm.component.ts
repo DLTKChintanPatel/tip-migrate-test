@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { ExportClassificationFindFormService } from './exportClassificationFindForm.service';
-import { AcExportClassification } from 'src/sm_client/app/common/dataservice/domain/acExportClassification.model';
+import { AcExportClassification } from '../../../../common/dataservice/domain/acExportClassification.model';
 
 @Component({
   selector: 'tip-export-classification-find-form',

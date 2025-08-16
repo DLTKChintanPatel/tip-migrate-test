@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcProcessReportTypeListService } from './ncProcessReportTypeList.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';

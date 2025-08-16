@@ -5,12 +5,12 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { OutTransactionService } from './outTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../../../../utils/objectUtils';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { WorkOrderRequestDTO } from '../../../../../../common/dataservice/dto/workOrderRequestDTO.model';

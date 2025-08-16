@@ -1,11 +1,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetRequestDTO.model';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
-import { SnBomLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snBomLowerRequestDTO.model';
-import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { ExportLicenseGetRequestDTO } from '../../../../common/dataservice/dto/exportLicenseGetRequestDTO.model';
+import { ExportLicenseUpdateRequestDTO } from '../../../../common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
+import { SnBomLowerRequestDTO } from '../../../../common/dataservice/dto/snBomLowerRequestDTO.model';
+import { TcBOMUpperRequestDTO } from '../../../../common/dataservice/dto/tcBOMUpperRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 

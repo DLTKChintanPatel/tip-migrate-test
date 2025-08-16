@@ -1,9 +1,9 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CmSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionDeleteRequestDTO.model";
-import { CmSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionInfoDTO.model";
-import { CmSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionListRequestDTO.model";
-import { CmSubscriptionSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmSubscriptionSaveUpdateRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CmSubscriptionDeleteRequestDTO } from "../../../common/dataservice/dto/cmSubscriptionDeleteRequestDTO.model";
+import { CmSubscriptionInfoDTO } from "../../../common/dataservice/dto/cmSubscriptionInfoDTO.model";
+import { CmSubscriptionListRequestDTO } from "../../../common/dataservice/dto/cmSubscriptionListRequestDTO.model";
+import { CmSubscriptionSaveUpdateRequestDTO } from "../../../common/dataservice/dto/cmSubscriptionSaveUpdateRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { TipProcessSubscriptionDataSource } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { SubscriptionParentInfo } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";

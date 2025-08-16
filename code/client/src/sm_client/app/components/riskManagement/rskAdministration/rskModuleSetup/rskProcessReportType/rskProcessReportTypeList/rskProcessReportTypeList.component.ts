@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { RskProcessReportTypeListService } from './rskProcessReportTypeList.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';

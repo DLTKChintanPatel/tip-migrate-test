@@ -1,6 +1,6 @@
-import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { RiFaiTransactRequestDTO } from "../../../common/dataservice/dto/riFaiTransactRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -8,7 +8,7 @@ import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
 import $log from 'hlog';
 import lodash from "lodash";
-import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateYyyyMmDd } from "../../../utils/dateUtils";
 
 
 export class RiFaiCommonController extends BaseComponentController {

@@ -8,7 +8,7 @@ import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyM
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
-import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
+import { GtInventoryTrans } from '../../../../common/dataservice/domain/gtInventoryTrans.model';
 
 export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 

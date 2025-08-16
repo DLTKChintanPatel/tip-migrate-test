@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -9,10 +9,10 @@ import lodash from 'lodash';
 import { ProjectToProgramRelationService } from './projectToProgramRelation.service';
 import { ProjectToProgramRelationDomain } from './projectToProgramRelation.domain';
 import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { ProjectListRequestDTO } from '../../../../../common/dataservice/dto/projectListRequestDTO.model';
+import { NcGeneralProjectDataDTO } from '../../../../../common/dataservice/dto/ncGeneralProjectDataDTO.model';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
  
 export class ProjectToProgramRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

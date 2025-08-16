@@ -2,14 +2,14 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
-import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
-import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
+import { LoggedInUsersList } from "../../../../../common/dataservice/domain/loggedInUsersList.model";
+import { TempEmptyModel } from "../../../../../common/dataservice/domain/tempEmptyModel.model";
+import { DomainEventTypes, TabInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { CodeMaintenanceDomainInterface } from "../../../../../interfaces/codeMaintenanceDomain.interface";
 
 
 export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";

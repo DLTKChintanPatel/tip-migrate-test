@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "./ipCommonCriteriaController";

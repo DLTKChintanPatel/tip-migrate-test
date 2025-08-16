@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { ApqVoidDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDTO.model';
+import { ApqVoidDTO } from '../../../common/dataservice/dto/apqVoidDTO.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 export type ApqVoidDomainEventTypes = 'CREATE_DATA' |

@@ -4,17 +4,17 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model";
-import { GtCalResultResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultResponseDTO.model";
-import { GtCalibStdToolSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model";
-import { GtPrevMaintSchedulingResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtPrevMaintSchedulingResponseDTO.model";
-import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
-import { GtProcCalibResultsResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibResultsResponseDTO.model";
-import { GtUpdateCaliResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
-import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservice/dto/standardToolUsedResponseList.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GtCalResultRequestDTO } from "../../../../common/dataservice/dto/gtCalResultRequestDTO.model";
+import { GtCalResultResponseDTO } from "../../../../common/dataservice/dto/gtCalResultResponseDTO.model";
+import { GtCalibStdToolSaveUpdateRequestDTO } from "../../../../common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model";
+import { GtPrevMaintSchedulingResponseDTO } from "../../../../common/dataservice/dto/gtPrevMaintSchedulingResponseDTO.model";
+import { GtProcCalibPmResultsRequestDTO } from "../../../../common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
+import { GtProcCalibResultsResponseDTO } from "../../../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model";
+import { GtUpdateCaliResultsRequestDTO } from "../../../../common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "../../../../common/dataservice/dto/memoResponseDTO.model";
+import { StandardToolUsedResponseList } from "../../../../common/dataservice/dto/standardToolUsedResponseList.model";
 
 @Injectable({
     providedIn: 'root',

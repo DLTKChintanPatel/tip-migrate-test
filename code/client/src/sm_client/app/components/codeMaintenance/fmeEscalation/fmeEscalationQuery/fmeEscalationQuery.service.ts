@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { FmeListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListEscalationRequestDTO.model';
+import { FmeListEscalationRequestDTO } from '../../../../common/dataservice/dto/fmeListEscalationRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

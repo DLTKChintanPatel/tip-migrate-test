@@ -2,8 +2,8 @@ import { FmeSubscriptionDeleteRequestDTO } from './../../../common/dataservice/d
 import { FmeSubscriptionSaveUpdateRequestDTO } from './../../../common/dataservice/dto/fmeSubscriptionSaveUpdateRequestDTO.model';
 import { FmeSubscriptionListRequestDTO } from './../../../common/dataservice/dto/fmeSubscriptionListRequestDTO.model';
 import { FmeSubscriptionInfoDTO } from './../../../common/dataservice/dto/fmeSubscriptionInfoDTO.model';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { TipProcessSubscriptionDataSource } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { SubscriptionParentInfo } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";

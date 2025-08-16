@@ -6,7 +6,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import DataSource from 'devextreme/data/data_source';
 import { RiParameters } from './riParameters.component';
-import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
+import { RiSetupHistDTO } from '../../../common/dataservice/dto/riSetupHistDTO.model';
 import { ActivationService } from './activation/activation.service';
 import { CodeusageService } from './codeUsage/codeusage.service';
 import { CommentsService } from './comments/comments.service';
@@ -20,14 +20,14 @@ import { GeneralService } from './sampling/general/general.service';
 import { SkipLotService } from './skipLot/skipLot.service';
 import { ValidationService } from './validation/validation.service';
 import { RiParametersService } from './riParameters.service';
-import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { RiSetup } from '../../../common/dataservice/domain/riSetup.model';
+import { GSampleLevels } from '../../../common/dataservice/domain/GSampleLevels.model';
+import { GSamplePlans } from '../../../common/dataservice/domain/GSamplePlans.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
-import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
-import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
+import { LocalizationService } from '../../../common/localizationService/localizationService';
+import { RiPwadmin } from '../../../common/dataservice/domain/riPwadmin.model';
+import { GAutoLevel } from '../../../common/dataservice/domain/gAutoLevel.model';
+import { GOperationStatus } from '../../../common/dataservice/domain/gOperationStatus.model';
 
 export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMETERS_CHANGES'
 | 'RI_SETUP_LOADED' | 'RI_REVISION_HISTORY_RECORD_CHANGED' | "UI_CONFIG_LANGUAGE_CHANGED"

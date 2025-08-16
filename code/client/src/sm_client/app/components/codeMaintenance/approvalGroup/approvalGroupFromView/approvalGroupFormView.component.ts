@@ -1,13 +1,13 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
 import $log from 'hlog';
-import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GApprGroups } from "../../../../common/dataservice/domain/gApprGroup.model";
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 
 
 

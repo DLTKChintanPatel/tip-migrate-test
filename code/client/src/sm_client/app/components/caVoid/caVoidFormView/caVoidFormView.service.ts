@@ -2,7 +2,7 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { CaVoidDTO } from 'src/sm_client/app/common/dataservice/dto/caVoidDTO.model';
+import { CaVoidDTO } from '../../../common/dataservice/dto/caVoidDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

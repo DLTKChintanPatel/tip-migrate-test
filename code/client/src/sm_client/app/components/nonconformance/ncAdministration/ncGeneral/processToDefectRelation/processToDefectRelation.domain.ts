@@ -2,13 +2,13 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
-import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
-import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../../../appEvent/event.queue.service';
+import { NcGeneralProcessDataDTO } from '../../../../../common/dataservice/dto/ncGeneralProcessDataDTO.model';
+import { ProcessToDefectRelDTO } from '../../../../../common/dataservice/dto/processToDefectRelDTO.model';
+import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 
 export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCESS_CODE_CHANGED";
 

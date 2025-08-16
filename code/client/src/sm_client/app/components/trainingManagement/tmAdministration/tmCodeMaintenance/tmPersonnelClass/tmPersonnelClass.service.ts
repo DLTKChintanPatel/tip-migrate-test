@@ -3,7 +3,7 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelClassUpdateRequestDTO.model';
+import { PersonnelClassUpdateRequestDTO } from '../../../../../common/dataservice/dto/personnelClassUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

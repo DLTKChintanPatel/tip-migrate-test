@@ -1,6 +1,6 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from './processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "./processMonthlyResultsCommon.controller";
 import { ProcessMonthlyResultsService } from './processMonthlyResults.service';

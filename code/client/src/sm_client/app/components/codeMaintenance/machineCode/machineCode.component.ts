@@ -3,7 +3,7 @@
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { UIRouter } from '@uirouter/angular'; 
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';

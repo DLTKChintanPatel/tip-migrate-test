@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import $log from "hlog";
@@ -21,7 +21,7 @@ import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partF
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
     selector: 'customer-master-part-number-relation',

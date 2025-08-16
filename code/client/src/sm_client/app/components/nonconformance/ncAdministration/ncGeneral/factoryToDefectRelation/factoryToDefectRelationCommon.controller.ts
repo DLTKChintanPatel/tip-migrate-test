@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
@@ -8,9 +8,9 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
 import { FactoryToDefectRelationService } from './factoryToDefectRelation.service';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
+import { FactoryListRequestDTO } from '../../../../../common/dataservice/dto/factoryListRequestDTO.model';
  
 export class FactoryToDefectRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

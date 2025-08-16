@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
-import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { SnBomLower } from '../../../common/dataservice/domain/snBomLower.model';
+import { SnBomUpper } from '../../../common/dataservice/domain/snBomUpper.model';
+import { SnPwadmin } from '../../../common/dataservice/domain/snPwadmin.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 type traceableBOMEventType = "TRACEABLE_BOM_RECORD_CHANGED"
