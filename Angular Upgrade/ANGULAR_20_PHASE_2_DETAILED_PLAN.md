@@ -14,18 +14,20 @@
 
 ---
 
-## Agent Task 1: CRITICAL - Fix Production Build System
+## Agent Task 1: Production Build System Validation
 
 ### Objective
-**PRIORITY 1**: Resolve webpack memory exhaustion issue preventing production builds.
-
-### Problem from Phase 1
-- ❌ Direct webpack builds fail with memory exhaustion (even with 32GB heap)
-- ✅ `ng serve` works but `ng build --configuration production` needed for deployment
-- Root cause: Large codebase + Angular 20 build optimization conflicts
+Validate that production builds work with the current Angular 20 setup.
 
 ### Commands to Execute
 ```bash
+# Verify Node.js version (should be v22.18.0 globally installed)
+echo "# Build System Validation" > BUILD_SYSTEM_VALIDATION.md
+echo "Started: $(date)" >> BUILD_SYSTEM_VALIDATION.md
+
+current_node=$(node --version)
+echo "Node.js version: $current_node" >> BUILD_SYSTEM_VALIDATION.md
+
 # Test current production build status
 echo "# Build System Fix Analysis" > BUILD_SYSTEM_FIX.md
 echo "Testing current production build..." >> BUILD_SYSTEM_FIX.md
@@ -61,7 +63,7 @@ echo "2. Must resolve before template migration" >> BUILD_SYSTEM_FIX.md
 echo "3. Consider webpack configuration optimization" >> BUILD_SYSTEM_FIX.md
 ```
 
-**CRITICAL**: This task must PASS before proceeding to template migration.
+**Note**: Node.js v22.18.0 is now globally installed, agents should detect this automatically.
 
 ---
 
