@@ -13,7 +13,7 @@ const config = {
     context: __dirname + "/src/sm_client",
     entry: {
         polyfills: './polyfills.ts',
-        main: './bootstrap.ts'
+        main: './main.ts'
     },
     output: {
         path: path.resolve(__dirname, 'src/sm_client'),

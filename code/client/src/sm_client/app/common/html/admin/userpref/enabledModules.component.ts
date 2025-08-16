@@ -3,7 +3,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GSetupModule } from '../../../dataservice/dto/gSetupModule.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import AppComponent from 'src/sm_client/app/app.component';
+import { AppComponent } from 'src/sm_client/app/app.component';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 @Component({

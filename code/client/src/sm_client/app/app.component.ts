@@ -43,7 +43,7 @@ import { UserData } from './common/user/user';
     selector: 'app',
     templateUrl: './app.html',
 })
-export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
+export class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

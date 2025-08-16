@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import AppComponent from 'src/sm_client/app/app.component';
+import { AppComponent } from 'src/sm_client/app/app.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { MasterBUDTO } from '../../dataservice/dto/masterBUDTO.model';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';

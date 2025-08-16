@@ -15,7 +15,7 @@ import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfe
 import { DxHtmlEditorModule, DxLoadPanelModule } from 'devextreme-angular';
 import { TipTreeListModule } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttachmentBarModule } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import AppComponent from './app.component';
+import { AppComponent } from './app.component';
 import { setTheme } from 'ngx-bootstrap/utils';
 import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
