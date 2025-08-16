@@ -71,7 +71,11 @@ export class TipQaUiComponent implements AfterViewInit {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        if (this.isString(this.element.dropdownselection)) {
+            const result = this.element.dataSource[this.element.dropdownselection.toString()];
+            return Array.isArray(result) ? result as TipQaDropDownSelectOptions[] : [];
+        }
+        return (this.element.dropdownselection as TipQaDropDownSelectOptions[]) || [];
     }
 
     getElementTypesWithTextArea(): string[] {
