@@ -47,16 +47,27 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true,
-    "useDefineForClassFields": false
+    "useDefineForClassFields": false,
+    "isolatedModules": false,
+    "importHelpers": true,
+    "downlevelIteration": true
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
-    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
-    "fullTemplateTypeCheck": false,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInputTypes": false,
+    "strictOutputEventTypes": false,
+    "strictAttributeTypes": false,
+    "strictDomEventTypes": false,
+    "enableOptimizeGeneratedCode": true,
+    "enableLocalizePolyfill": false,
+    "optimizeForSize": true,
+    "experimentalMinifyTemplateHtml": false,
+    "experimentalGuards": false
   },
   "include": [
     "./src/**/*.ts",
