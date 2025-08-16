@@ -12,7 +12,8 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
 
 @Component({
     selector: 'tc-manage-indenture-dm',
-    templateUrl: './tcManageIndentureDm.html'
+    templateUrl: './tcManageIndentureDm.html',
+    standalone: false
 })
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

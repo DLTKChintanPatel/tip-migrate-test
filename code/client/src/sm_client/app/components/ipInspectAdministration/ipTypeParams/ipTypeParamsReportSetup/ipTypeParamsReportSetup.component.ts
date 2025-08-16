@@ -12,8 +12,9 @@ import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDT
 
 @Component({
 	selector: 'ip-type-params-report-stup',
-	templateUrl: './ipTypeParamsReportSetup.html'
-  })
+	templateUrl: './ipTypeParamsReportSetup.html',
+    standalone: false
+})
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;
     reportHeaderCommentsText: string;

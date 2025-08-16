@@ -11,8 +11,9 @@ import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
 	selector: 'gt-escalation',
-    templateUrl: './gtEscalation.html'
-  })
+    templateUrl: './gtEscalation.html',
+    standalone: false
+})
 export class GtEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

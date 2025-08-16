@@ -15,8 +15,9 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../..
 
 @Component({
 	selector: 'apq-type-comments',
-	templateUrl: './apqTypeComments.html'
-  })
+	templateUrl: './apqTypeComments.html',
+    standalone: false
+})
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeCommentsService: ApqTypeCommentsService;
     apqTypeService: ApqTypeService;

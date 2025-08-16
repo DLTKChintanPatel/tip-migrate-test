@@ -14,8 +14,9 @@ import { ProcessToDefectRelationCommonController } from './processToDefectRelati
 
 @Component({
 	selector: 'process-to-defect-relation',
-    templateUrl: './processToDefectRelation.html'
-  })
+    templateUrl: './processToDefectRelation.html',
+    standalone: false
+})
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{
     processToDefectRelationService: ProcessToDefectRelationService;
     angularDataService: AngularDataService;

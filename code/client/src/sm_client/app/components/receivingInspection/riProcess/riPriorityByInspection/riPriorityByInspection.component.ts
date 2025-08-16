@@ -14,8 +14,9 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 
 @Component({
 	selector: 'ri-priority-by-inspection',
-    templateUrl: './riPriorityByInspection.html'
-  })
+    templateUrl: './riPriorityByInspection.html',
+    standalone: false
+})
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByInspectionService: RiPriorityByInspectionService;
     angularDataService: AngularDataService;

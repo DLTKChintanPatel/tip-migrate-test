@@ -16,7 +16,8 @@ import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngul
 
 @Component({
     selector: 'activation',
-    templateUrl: './activation.html'
+    templateUrl: './activation.html',
+    standalone: false
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeActivationService: CaTypeActivationService;

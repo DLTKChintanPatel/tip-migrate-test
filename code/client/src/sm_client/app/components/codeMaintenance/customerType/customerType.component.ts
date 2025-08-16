@@ -15,7 +15,8 @@ import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/cu
 
 @Component({
     selector: 'customer-type',
-    templateUrl: './customerType.html'
+    templateUrl: './customerType.html',
+    standalone: false
 })
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {

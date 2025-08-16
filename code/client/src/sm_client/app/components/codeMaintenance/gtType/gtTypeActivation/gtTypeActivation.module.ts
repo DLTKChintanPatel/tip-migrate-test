@@ -6,7 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { GtTypeActivation }  from './gtTypeActivation.component';
 import { gtTypeActivationState } from './gtTypeActivation.state';
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -14,8 +14,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    NotificationTemplateFindFormModule,
+        NotificationTemplateFindFormModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [

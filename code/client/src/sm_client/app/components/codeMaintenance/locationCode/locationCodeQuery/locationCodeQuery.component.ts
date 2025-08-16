@@ -19,8 +19,9 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'location-code-query',
-	templateUrl: './locationCodeQuery.html'
-  })
+	templateUrl: './locationCodeQuery.html',
+    standalone: false
+})
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeQueryService: LocationCodeQueryService;
     angularDataService: AngularDataService;

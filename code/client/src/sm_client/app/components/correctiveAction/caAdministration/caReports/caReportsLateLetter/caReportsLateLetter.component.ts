@@ -25,8 +25,9 @@ import { AssigneeRecordDataDTO } from '../../../../../common/dataservice/dto/ass
 
 @Component({
 	selector: 'ca-reports-late-letter',
-    templateUrl: './caReportsLateLetter.html'
-  })
+    templateUrl: './caReportsLateLetter.html',
+    standalone: false
+})
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

@@ -16,7 +16,8 @@ import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
 
 @Component({
     selector: 'events-list',
-    templateUrl: './eventsList.html'
+    templateUrl: './eventsList.html',
+    standalone: false
 })
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventsListService: EventsListService;

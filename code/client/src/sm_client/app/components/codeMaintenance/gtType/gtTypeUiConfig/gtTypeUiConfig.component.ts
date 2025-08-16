@@ -7,7 +7,8 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'gt-type-ui-config',
-    templateUrl: './gtTypeUiConfig.html'
+    templateUrl: './gtTypeUiConfig.html',
+    standalone: false
 })
 
 export class GtTypeUiConfigComponent extends GtTypeCommonController implements OnInit, OnDestroy {

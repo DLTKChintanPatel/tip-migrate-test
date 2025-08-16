@@ -21,7 +21,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent,removeFontOnPasteF
 
 @Component({
     selector: 'fme-void-form-view',
-    templateUrl: './fmeVoidFormView.html'
+    templateUrl: './fmeVoidFormView.html',
+    standalone: false
 })
 export class FmeVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidFormViewService: FmeVoidFormViewService;

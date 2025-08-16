@@ -15,8 +15,9 @@ import { GDepartmentsRequestDTO } from '../../../../common/dataservice/dto/gDepa
 
 @Component({
 	selector: 'dm-department-to-approval-relation-query',
-	templateUrl: './dmDepartmentToApprovalRelationQuery.html'
-  })
+	templateUrl: './dmDepartmentToApprovalRelationQuery.html',
+    standalone: false
+})
 export class DmDepartmentToApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService;
     angularDataService: AngularDataService;

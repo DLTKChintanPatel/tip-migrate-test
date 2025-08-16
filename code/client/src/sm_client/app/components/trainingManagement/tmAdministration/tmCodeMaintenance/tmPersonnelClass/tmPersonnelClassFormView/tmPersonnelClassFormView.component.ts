@@ -13,7 +13,8 @@ import { TmPersonnelClass } from '../../../../../../common/dataservice/domain/tm
 
 @Component({
 	selector: 'tm-personnel-class-form-view',
-	templateUrl: './tmPersonnelClassFormView.html'
+	templateUrl: './tmPersonnelClassFormView.html',
+    standalone: false
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;

@@ -13,8 +13,9 @@ import $log from 'hlog';
 import { FindingCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 @Component({
 	selector: 'finding-code-form-view',
-	templateUrl: './findingCodeFormView.html'
-  })
+	templateUrl: './findingCodeFormView.html',
+    standalone: false
+})
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;
     angularDataService: AngularDataService;

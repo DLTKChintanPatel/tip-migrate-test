@@ -20,7 +20,8 @@ import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
     selector: 'customer-master-contact',
-    templateUrl: './customerMasterContact.html'
+    templateUrl: './customerMasterContact.html',
+    standalone: false
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;

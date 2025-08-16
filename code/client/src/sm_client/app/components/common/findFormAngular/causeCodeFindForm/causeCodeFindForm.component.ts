@@ -12,7 +12,8 @@ import { GCauseCodes } from '../../../../common/dataservice/domain/gCauseCodes.m
 
 @Component({
   selector: 'tip-cause-code-find-form',
-  templateUrl: './causeCodeFindForm.html'
+  templateUrl: './causeCodeFindForm.html',
+    standalone: false
 })
 
 export class CauseCodeFindFormComponent implements OnInit {

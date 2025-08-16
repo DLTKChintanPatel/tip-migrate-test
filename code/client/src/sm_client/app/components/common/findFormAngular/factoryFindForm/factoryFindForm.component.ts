@@ -12,7 +12,8 @@ import { FindFormFactoryCodeRequestDTO } from '../../../../common/dataservice/dt
 
 @Component({
   selector: 'tip-factory-find-form',
-  templateUrl: './factoryFindForm.html'
+  templateUrl: './factoryFindForm.html',
+    standalone: false
 })
 
 export class FactoryFindFormComponent implements OnInit {

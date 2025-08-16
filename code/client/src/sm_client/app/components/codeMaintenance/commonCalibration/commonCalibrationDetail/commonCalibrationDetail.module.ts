@@ -12,15 +12,14 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
-import { BrowserModule } from "@angular/platform-browser";
+
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    GridModule,
+        GridModule,
     TipAttributeDirectivesModule,
     DxHtmlEditorModule,
     DxTextBoxModule,
@@ -30,8 +29,8 @@ import { BrowserModule } from "@angular/platform-browser";
     AssetFamilyFindFormModule,
     UIRouterModule.forChild({
       states: [commonCalibrationDetailState]
-    }),
-  ],
+    })
+    ],
   declarations: [CommonCalibrationDetailComponent],
 })
 export class CommonCalibrationDetailModule {}

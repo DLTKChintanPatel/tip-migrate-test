@@ -13,7 +13,8 @@ import { isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: 'work-instruction-step-relation',
-    templateUrl: './workInstructionStepRelation.html'
+    templateUrl: './workInstructionStepRelation.html',
+    standalone: false
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 

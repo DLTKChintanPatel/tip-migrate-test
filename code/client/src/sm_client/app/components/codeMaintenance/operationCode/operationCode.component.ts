@@ -24,8 +24,9 @@ import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import { NotificationService } from '../../../common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
-    templateUrl: './operationCode.html'
-  })
+    templateUrl: './operationCode.html',
+    standalone: false
+})
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;

@@ -19,8 +19,9 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'rsk-escalation-query',
-	templateUrl: './rskEscalationQuery.html'
-  })
+	templateUrl: './rskEscalationQuery.html',
+    standalone: false
+})
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationQueryService: RskEscalationQueryService;
     angularDataService: AngularDataService;

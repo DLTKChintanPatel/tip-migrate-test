@@ -22,7 +22,8 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 
 @Component({
     selector: 'work-order-traveller',
-    templateUrl: './workordertraveller.html'
+    templateUrl: './workordertraveller.html',
+    standalone: false
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -13,8 +13,9 @@ import { SaveClockOffRequestDTO } from '../../../common/dataservice/dto/saveCloc
 
 @Component({
     selector: 'tip-sfe-multi-op-clock',
-    templateUrl: './tipSfeMultiOpClock.html'
-  })
+    templateUrl: './tipSfeMultiOpClock.html',
+    standalone: false
+})
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;
     @Input() gridData: SfeClockSubDTO[];

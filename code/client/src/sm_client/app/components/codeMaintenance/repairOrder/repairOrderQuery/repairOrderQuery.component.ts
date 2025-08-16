@@ -17,8 +17,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'repair-order-query',
-	templateUrl: './repairOrderQuery.html'
-  })
+	templateUrl: './repairOrderQuery.html',
+    standalone: false
+})
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

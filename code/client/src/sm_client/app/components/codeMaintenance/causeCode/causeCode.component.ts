@@ -16,8 +16,9 @@ import { InterfaceProfileRequestDTO } from '../../../common/dataservice/dto/inte
 
 @Component({
 	selector: 'cause-code',
-    templateUrl: './causeCode.html'
-  })
+    templateUrl: './causeCode.html',
+    standalone: false
+})
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;
     angularDataService : AngularDataService;

@@ -22,7 +22,8 @@ import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLo
 
 @Component({
     selector: 'login-id-supplier-access',
-    templateUrl: './loginIdSupplierAccess.html'
+    templateUrl: './loginIdSupplierAccess.html',
+    standalone: false
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 

@@ -12,7 +12,8 @@ import { AcSecurityGroupDTO } from '../../../../common/dataservice/dto/acSecurit
 
 @Component({
   selector: 'tip-security-group-find-form',
-  templateUrl: './securityGroupFindForm.html'
+  templateUrl: './securityGroupFindForm.html',
+    standalone: false
 })
 
 export class SecurityGroupFindFormComponent implements OnInit {

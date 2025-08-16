@@ -14,7 +14,8 @@ import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLo
 
 @Component({
     selector: 'export-license-list',
-    templateUrl: './exportLicenseList.html'
+    templateUrl: './exportLicenseList.html',
+    standalone: false
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

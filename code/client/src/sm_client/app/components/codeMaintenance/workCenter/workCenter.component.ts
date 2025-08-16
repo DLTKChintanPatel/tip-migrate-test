@@ -11,8 +11,9 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
 
 @Component({
     selector: 'work-center',
-    templateUrl: './workCenter.html'
-  })
+    templateUrl: './workCenter.html',
+    standalone: false
+})
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;
     dataSerice: AngularDataService;

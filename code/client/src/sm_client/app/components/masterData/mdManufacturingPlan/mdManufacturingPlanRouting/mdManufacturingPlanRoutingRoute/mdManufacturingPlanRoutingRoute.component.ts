@@ -18,8 +18,9 @@ import { NotificationService } from '../../../../../common/notification/notifica
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-route',
-    templateUrl: './mdManufacturingPlanRoutingRoute.html'
-  })
+    templateUrl: './mdManufacturingPlanRoutingRoute.html',
+    standalone: false
+})
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
     domain: MdManufacturingPlanDomain;

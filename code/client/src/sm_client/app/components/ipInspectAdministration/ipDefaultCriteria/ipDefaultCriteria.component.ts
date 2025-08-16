@@ -23,7 +23,8 @@ import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 
 @Component({
     selector: 'ip-default-criteria',
-    templateUrl: './ipDefaultCriteria.html'
+    templateUrl: './ipDefaultCriteria.html',
+    standalone: false
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 

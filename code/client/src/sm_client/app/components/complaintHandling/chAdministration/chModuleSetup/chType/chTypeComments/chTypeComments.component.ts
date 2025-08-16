@@ -18,7 +18,8 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
 
 @Component({
     selector: 'ch-type-comments',
-    templateUrl: './chTypeComments.html'
+    templateUrl: './chTypeComments.html',
+    standalone: false
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     commentsForType: string;

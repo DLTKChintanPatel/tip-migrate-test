@@ -15,8 +15,9 @@ import { GtPreventMaintenance } from "../../../../common/dataservice/domain/gtPr
 
 @Component({
     selector: 'tip-maintenance-details',
-    templateUrl: './maintenanceDetails.html'
-  })
+    templateUrl: './maintenanceDetails.html',
+    standalone: false
+})
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();
 

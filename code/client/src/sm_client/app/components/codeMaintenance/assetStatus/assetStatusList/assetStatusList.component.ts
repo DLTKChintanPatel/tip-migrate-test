@@ -17,8 +17,9 @@ import { AssetStatusResponseDTO } from '../../../../common/dataservice/dto/Asset
 
 @Component({
 	selector: 'asset-status-list',
-	templateUrl: './assetStatusList.html'
-  })
+	templateUrl: './assetStatusList.html',
+    standalone: false
+})
 export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetStatusListService: AssetStatusListService;
     domain: AssetStatusDomain;

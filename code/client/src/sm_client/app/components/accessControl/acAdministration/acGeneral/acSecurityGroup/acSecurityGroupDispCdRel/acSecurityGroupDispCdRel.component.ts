@@ -24,6 +24,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 @Component({
     selector: 'ac-security-group-disp-cd-rel',
     templateUrl: './acSecurityGroupDispCdRel.html',
+    standalone: false
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

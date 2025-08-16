@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'asset-limitation-query',
-	templateUrl: './assetLimitationQuery.html'
-  })
+	templateUrl: './assetLimitationQuery.html',
+    standalone: false
+})
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;
     angularDataService: AngularDataService;

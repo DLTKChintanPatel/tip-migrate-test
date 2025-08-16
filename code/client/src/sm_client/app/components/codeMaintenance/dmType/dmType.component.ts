@@ -25,8 +25,9 @@ import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "../../../utils/observableUtils";
 @Component({
 	selector: 'dm-type',
-    templateUrl: './dmType.html'
-  })
+    templateUrl: './dmType.html',
+    standalone: false
+})
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

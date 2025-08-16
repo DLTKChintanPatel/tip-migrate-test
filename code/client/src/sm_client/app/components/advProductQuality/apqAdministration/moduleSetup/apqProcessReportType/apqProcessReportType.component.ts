@@ -16,8 +16,9 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 
 @Component({
 	selector: 'apq-process-report-type',
-    templateUrl: './apqProcessReportType.html'
-  })
+    templateUrl: './apqProcessReportType.html',
+    standalone: false
+})
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
     apqProcessReportTypeService: ApqProcessReportTypeService;
     angularDataService: AngularDataService;

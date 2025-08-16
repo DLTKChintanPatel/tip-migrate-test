@@ -19,7 +19,8 @@ import { TipInfoDrilldownComponent } from '../../../../../common/tipInfoDrilldow
 
 @Component({
     selector: 'rsk-escalation-form-view',
-    templateUrl: './rskEscalationFormView.html'
+    templateUrl: './rskEscalationFormView.html',
+    standalone: false
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationFormViewService: RskEscalationFormViewService;

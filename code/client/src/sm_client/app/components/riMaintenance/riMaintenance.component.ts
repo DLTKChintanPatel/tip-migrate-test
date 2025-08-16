@@ -25,8 +25,9 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 @Component({
 	selector: 'ri-maintenance',
-	templateUrl: './riMaintenance.html'
-  })
+	templateUrl: './riMaintenance.html',
+    standalone: false
+})
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
     riMaintenanceService: ReceivingMaintenanceService;

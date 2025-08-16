@@ -19,6 +19,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 @Component({
     selector: 'ac-security-group-list',
     templateUrl: './acSecurityGroupList.html',
+    standalone: false
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

@@ -12,7 +12,8 @@ import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/d
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
-  })
+    standalone: false
+})
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
     angularDataService: AngularDataService;

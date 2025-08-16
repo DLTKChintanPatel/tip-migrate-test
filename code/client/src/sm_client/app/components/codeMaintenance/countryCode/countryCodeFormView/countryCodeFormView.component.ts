@@ -18,7 +18,8 @@ import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode
 
 @Component({
     selector: 'country-code-form-view',
-    templateUrl: './countryCodeFormView.html'
+    templateUrl: './countryCodeFormView.html',
+    standalone: false
 })
 export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;

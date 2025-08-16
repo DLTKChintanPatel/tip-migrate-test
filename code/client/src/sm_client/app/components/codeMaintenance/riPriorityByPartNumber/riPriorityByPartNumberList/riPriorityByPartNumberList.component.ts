@@ -17,8 +17,9 @@ import { RiPriorityWithNamesDTO } from '../../../../common/dataservice/dto/riPri
 
 @Component({
 	selector: 'ri-priority-by-part-number-list',
-	templateUrl: './riPriorityByPartNumberList.html'
-  })
+	templateUrl: './riPriorityByPartNumberList.html',
+    standalone: false
+})
 export class RiPriorityByPartNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPartNumberListService: RiPriorityByPartNumberListService;
     domain: RiPriorityByPartNumberDomain;

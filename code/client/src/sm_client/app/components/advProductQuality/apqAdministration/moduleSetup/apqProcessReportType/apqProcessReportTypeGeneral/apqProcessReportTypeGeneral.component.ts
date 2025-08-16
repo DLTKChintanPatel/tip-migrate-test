@@ -11,7 +11,8 @@ import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommo
 
 @Component({
     selector: 'apq-process-report-type-general',
-    templateUrl: './apqProcessReportTypeGeneral.html'
+    templateUrl: './apqProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy {
     apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService;

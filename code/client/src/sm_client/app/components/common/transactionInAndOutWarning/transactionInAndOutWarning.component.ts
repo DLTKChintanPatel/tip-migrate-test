@@ -9,7 +9,8 @@ import { getVariMessage } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'tip-transaction-in-and-out-warning',
-    templateUrl: './transactionInAndOutWarning.html'
+    templateUrl: './transactionInAndOutWarning.html',
+    standalone: false
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;

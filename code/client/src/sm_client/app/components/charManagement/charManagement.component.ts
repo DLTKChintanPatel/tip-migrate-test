@@ -23,8 +23,9 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 
 @Component({
 	selector: 'char-management',
-    templateUrl: './charManagement.html'
-  })
+    templateUrl: './charManagement.html',
+    standalone: false
+})
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
     charManagementService: CharManagementService;

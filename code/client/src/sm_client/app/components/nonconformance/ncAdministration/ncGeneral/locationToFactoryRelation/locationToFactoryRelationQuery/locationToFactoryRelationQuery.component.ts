@@ -13,7 +13,8 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMainten
 
 @Component({
     selector: 'location-to-factory-relation-query',
-    templateUrl: './locationToFactoryRelationQuery.html'
+    templateUrl: './locationToFactoryRelationQuery.html',
+    standalone: false
 })
 export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy {
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();

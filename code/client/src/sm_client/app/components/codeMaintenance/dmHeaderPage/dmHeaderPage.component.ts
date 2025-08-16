@@ -14,7 +14,8 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 
 @Component({
     selector: 'dm-header-page',
-    templateUrl: './dmHeaderPage.html'
+    templateUrl: './dmHeaderPage.html',
+    standalone: false
 })
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {

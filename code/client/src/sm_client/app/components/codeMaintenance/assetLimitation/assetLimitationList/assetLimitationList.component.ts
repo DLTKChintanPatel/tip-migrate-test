@@ -17,8 +17,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'asset-limitation-list',
-	templateUrl: './assetLimitationList.html'
-  })
+	templateUrl: './assetLimitationList.html',
+    standalone: false
+})
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetLimitationListService: AssetLimitationListService;
     domain: AssetLimitationDomain;

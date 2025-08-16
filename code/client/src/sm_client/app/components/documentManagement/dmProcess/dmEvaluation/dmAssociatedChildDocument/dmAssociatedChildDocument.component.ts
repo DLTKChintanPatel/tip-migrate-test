@@ -30,7 +30,8 @@ import { NotificationService } from '../../../../../common/notification/notifica
 
 @Component({
     selector: 'dm-associated-child-document',
-    templateUrl: './dmAssociatedChildDocument.html'
+    templateUrl: './dmAssociatedChildDocument.html',
+    standalone: false
 })
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {

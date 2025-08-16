@@ -13,7 +13,8 @@ import { ApprGroupsRequestDTO } from "../../../../common/dataservice/dto/apprGro
 
 @Component({
     selector: 'approval-group-query',
-	templateUrl: './approvalGroupQuery.html'
+	templateUrl: './approvalGroupQuery.html',
+    standalone: false
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
    

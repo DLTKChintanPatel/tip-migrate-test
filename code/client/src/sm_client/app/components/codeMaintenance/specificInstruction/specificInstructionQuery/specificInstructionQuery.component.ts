@@ -25,7 +25,8 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'specific-instruction-query',
-    templateUrl: './specificInstructionQuery.html'
+    templateUrl: './specificInstructionQuery.html',
+    standalone: false
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionQueryService: SpecificInstructionQueryService;

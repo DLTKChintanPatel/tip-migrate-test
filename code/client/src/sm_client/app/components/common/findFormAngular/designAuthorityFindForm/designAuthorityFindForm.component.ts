@@ -11,7 +11,8 @@ import { DesignAuthorityListRequestDTO } from "../../../../common/dataservice/dt
 
 @Component({
   selector: 'tip-design-authority-find-form',
-  templateUrl: './designAuthorityFindForm.html'
+  templateUrl: './designAuthorityFindForm.html',
+    standalone: false
 })
 
 export class DesignAuthorityFindFormComponent implements OnInit {

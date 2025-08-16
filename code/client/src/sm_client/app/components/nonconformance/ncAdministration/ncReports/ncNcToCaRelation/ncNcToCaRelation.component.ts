@@ -18,8 +18,9 @@ import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChil
 
 @Component({
 	selector: 'nc-nc-to-ca-relation',
-    templateUrl: './ncNcToCaRelation.html'
-  })
+    templateUrl: './ncNcToCaRelation.html',
+    standalone: false
+})
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;
     angularDataService: AngularDataService;

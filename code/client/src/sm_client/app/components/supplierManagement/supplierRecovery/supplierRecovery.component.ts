@@ -29,7 +29,8 @@ import { SupplierRecoveryRequestDTO } from '../../../common/dataservice/dto/supp
 
 @Component({
 	selector: 'supplier-recovery',
-    templateUrl: './supplierRecovery.html'
+    templateUrl: './supplierRecovery.html',
+    standalone: false
 })
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;

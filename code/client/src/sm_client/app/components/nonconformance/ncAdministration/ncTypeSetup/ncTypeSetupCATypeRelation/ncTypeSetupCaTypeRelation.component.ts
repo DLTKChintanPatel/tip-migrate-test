@@ -18,7 +18,8 @@ import { CaType } from '../../../../../common/dataservice/domain/caType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
 @Component({
     selector: 'nc-type-setup-ca-type',
-    templateUrl: './ncTypeSetupCaTypeRelation.html'
+    templateUrl: './ncTypeSetupCaTypeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {

@@ -12,7 +12,8 @@ import { GCategory } from '../../../../common/dataservice/domain/GCategory.model
 
 @Component({
   selector: 'tip-category-code-find-form',
-  templateUrl: './categoryCodeFindForm.html'
+  templateUrl: './categoryCodeFindForm.html',
+    standalone: false
 })
 
 export class CategoryCodeFindFormComponent implements OnInit {

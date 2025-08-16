@@ -17,8 +17,9 @@ import { GBinLocationCodes } from '../../../../common/dataservice/domain/GBinLoc
 
 @Component({
 	selector: 'location-code-list',
-	templateUrl: './locationCodeList.html'
-  })
+	templateUrl: './locationCodeList.html',
+    standalone: false
+})
 export class LocationCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     locationCodeListService: LocationCodeListService;
     domain: LocationCodeDomain;

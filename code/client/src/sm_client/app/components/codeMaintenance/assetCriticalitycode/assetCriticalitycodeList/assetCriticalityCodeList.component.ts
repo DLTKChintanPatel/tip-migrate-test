@@ -14,8 +14,9 @@ import { GtToolCriticalityResponseDTO } from '../../../../common/dataservice/dto
 
 @Component({
 	selector: 'asset-criticality-code-list',
-	templateUrl: './assetCriticalityCodeList.html'
-  })
+	templateUrl: './assetCriticalityCodeList.html',
+    standalone: false
+})
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCriticalityCodeListService: AssetCriticalityCodeListService;
     domain: AssetCriticalityCodeDomain;

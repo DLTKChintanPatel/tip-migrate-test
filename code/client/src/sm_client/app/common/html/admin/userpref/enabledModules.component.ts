@@ -8,7 +8,8 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'enabled-modules',
-    templateUrl: './enabledModules.html'
+    templateUrl: './enabledModules.html',
+    standalone: false
 })
 export class EnabledModulesComponent implements OnInit {
     @Input() scope: AppComponent;

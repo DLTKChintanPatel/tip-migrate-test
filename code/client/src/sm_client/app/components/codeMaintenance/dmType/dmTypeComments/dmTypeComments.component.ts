@@ -12,8 +12,9 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-comments',
-    templateUrl: './dmTypeComments.html'
-  })
+    templateUrl: './dmTypeComments.html',
+    standalone: false
+})
 export class DmTypeComments extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;

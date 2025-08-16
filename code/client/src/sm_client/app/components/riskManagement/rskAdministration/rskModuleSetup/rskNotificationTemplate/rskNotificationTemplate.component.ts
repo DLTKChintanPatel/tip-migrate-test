@@ -5,7 +5,8 @@ import BaseComponentController from "../../../../baseComponent.controller";
 
 @Component({
     selector: 'rsk-notification-template',
-    templateUrl: './rskNotificationTemplate.html'
+    templateUrl: './rskNotificationTemplate.html',
+    standalone: false
 })
 export class RskNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

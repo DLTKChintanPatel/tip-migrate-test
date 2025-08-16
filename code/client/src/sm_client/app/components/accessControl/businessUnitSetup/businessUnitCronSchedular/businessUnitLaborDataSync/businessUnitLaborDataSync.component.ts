@@ -10,6 +10,7 @@ import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDa
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitLaborDataSync.html',
+    standalone: false
 })
 export class BusinessUnitLaborDataSyncComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 

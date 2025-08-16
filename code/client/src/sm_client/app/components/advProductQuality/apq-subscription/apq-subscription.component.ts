@@ -9,7 +9,8 @@ import { ExtendedApqRecord } from "../advProductQuality.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 @Component({
     templateUrl: './apq-subscription.component.html',
-    selector: "tip-apq-subscription"
+    selector: "tip-apq-subscription",
+    standalone: false
 })
 export class ApqSubscriptionComponent {
     enums = new Enums();

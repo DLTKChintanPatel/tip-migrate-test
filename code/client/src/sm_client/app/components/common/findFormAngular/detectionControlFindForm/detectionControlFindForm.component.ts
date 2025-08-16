@@ -11,7 +11,8 @@ import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDe
 
 @Component({
   selector: 'tip-detection-control-find-form',
-  templateUrl: './detectionControlFindForm.html'
+  templateUrl: './detectionControlFindForm.html',
+    standalone: false
 })
 
 export class DetectionControlFindFormComponent implements OnInit {

@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { DxCheckBoxModule } from "devextreme-angular";
 import { ShopFloorExecutionModuleComponent } from "./shopFloorExecutionModule.component";
 
@@ -9,7 +9,6 @@ import { ShopFloorExecutionModuleComponent } from "./shopFloorExecutionModule.co
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
         DxCheckBoxModule
     ],
@@ -21,5 +20,5 @@ import { ShopFloorExecutionModuleComponent } from "./shopFloorExecutionModule.co
     ]
 })
 
-class ShopFloorExecutionModuleModule { }
-export {ShopFloorExecutionModuleModule }
+class ShopFloorExecutionModule { }
+export {ShopFloorExecutionModule }

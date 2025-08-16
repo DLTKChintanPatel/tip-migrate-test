@@ -16,7 +16,8 @@ import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailure
 
 @Component({
     selector: 'failure-mode-form-view',
-    templateUrl: './failureModeFormView.html'
+    templateUrl: './failureModeFormView.html',
+    standalone: false
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;

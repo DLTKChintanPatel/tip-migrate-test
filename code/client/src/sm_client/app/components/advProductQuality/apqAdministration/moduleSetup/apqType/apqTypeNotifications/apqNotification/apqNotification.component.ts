@@ -12,8 +12,9 @@ import { NotificationTemplateFindFormComponent } from '../../../../../../common/
 
 @Component({
 	selector: 'apq-notification',
-	templateUrl: './apqNotification.html'
-  })
+	templateUrl: './apqNotification.html',
+    standalone: false
+})
 export class ApqNotification extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqNotificationService: ApqNotificationService;
     apqTypeService: ApqTypeService;

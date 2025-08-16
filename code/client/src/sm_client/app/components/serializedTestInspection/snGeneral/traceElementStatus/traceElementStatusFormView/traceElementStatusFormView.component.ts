@@ -29,7 +29,8 @@ import { GetTraceStatusInternCustSnRelHistRequestDTO } from '../../../../../comm
 
 @Component({
     selector: 'trace-element-status-form-view',
-    templateUrl: './traceElementStatusFormView.html'
+    templateUrl: './traceElementStatusFormView.html',
+    standalone: false
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;

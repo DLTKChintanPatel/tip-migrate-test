@@ -14,8 +14,9 @@ import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
 
 @Component({
 	selector: 'sn-params',
-    templateUrl: './snParams.html'
-  })
+    templateUrl: './snParams.html',
+    standalone: false
+})
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

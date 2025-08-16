@@ -17,8 +17,9 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../../common/dataservice
 
 @Component({
 	selector: 'planning-type-form-view',
-	templateUrl: './planningTypeFormView.html'
-  })
+	templateUrl: './planningTypeFormView.html',
+    standalone: false
+})
 export class PlanningTypeFormView extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeFormViewService: PlanningTypeFormViewService;
     domain: PlanningTypeDomain;

@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipSfeClockComponent } from "./tipSfeClock.component";
 import { TipTwoPaneFormModule } from '../tipTwoPaneForm/tipTwoPaneForm.module';
 import { NonconformanceFindFormModule } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
@@ -12,7 +12,6 @@ import { TipSfeIncompleteOperationModule } from "../tipSfeIncompleteOperation/ti
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
 		TipTrimSpaceModule,
         TipTwoPaneFormModule,

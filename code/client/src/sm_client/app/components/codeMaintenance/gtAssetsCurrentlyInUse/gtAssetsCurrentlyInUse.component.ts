@@ -26,8 +26,9 @@ import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
-    templateUrl: './gtAssetsCurrentlyInUse.html'
-  })
+    templateUrl: './gtAssetsCurrentlyInUse.html',
+    standalone: false
+})
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

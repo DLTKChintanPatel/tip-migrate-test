@@ -16,7 +16,8 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
     selector: 'tm-training-method-form-view',
-    templateUrl: './tmTrainingMethodFormView.html'
+    templateUrl: './tmTrainingMethodFormView.html',
+    standalone: false
 })
 export class TmTrainingMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodFormViewService: TmTrainingMethodFormViewService;

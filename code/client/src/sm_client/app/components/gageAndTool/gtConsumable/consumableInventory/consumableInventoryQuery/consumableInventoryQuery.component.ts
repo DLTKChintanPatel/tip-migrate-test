@@ -17,8 +17,9 @@ import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto
 
 @Component({
 	selector: 'consumable-inventory-query',
-	templateUrl: './consumableInventoryQuery.html'
-  })
+	templateUrl: './consumableInventoryQuery.html',
+    standalone: false
+})
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
     angularDataService: AngularDataService;

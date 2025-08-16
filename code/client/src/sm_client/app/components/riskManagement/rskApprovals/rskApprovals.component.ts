@@ -38,7 +38,8 @@ interface RskApprovalsData extends RskData {
 
 @Component({
     selector: 'rsk-approvals',
-    templateUrl: './rskApprovals.html'
+    templateUrl: './rskApprovals.html',
+    standalone: false
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskData: RskApprovalsData;

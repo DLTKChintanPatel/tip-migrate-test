@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -26,7 +26,6 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         CommonModule,
         FormsModule,
 		    TipTrimSpaceModule,
-        BrowserModule,
         GridModule,
         WorkOrderFindFormModule,
         TipAttachmentBarModule,
@@ -46,7 +45,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
           states: [
             testInspectCreateState
           ]
-        }),
+        })
     ],
     declarations: [
         TestInspectCreateComponent

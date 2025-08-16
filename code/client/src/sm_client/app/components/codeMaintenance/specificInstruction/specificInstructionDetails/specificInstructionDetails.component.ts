@@ -37,7 +37,8 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'specific-instruction-details',
-    templateUrl: './specificInstructionDetails.html'
+    templateUrl: './specificInstructionDetails.html',
+    standalone: false
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;

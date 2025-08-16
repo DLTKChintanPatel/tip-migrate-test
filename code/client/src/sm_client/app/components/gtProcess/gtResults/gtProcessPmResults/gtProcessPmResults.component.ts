@@ -51,6 +51,7 @@ import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 @Component({
     selector: 'gt-process-pm-results',
     templateUrl: './gtProcessPmResults.html',
+    standalone: false
 })
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { AssetTypeStockRoomSelectComponent } from "./assetTypeStockRoomSelect.component";
@@ -9,7 +10,6 @@ import { AssetTypeStockRoomSelectComponent } from "./assetTypeStockRoomSelect.co
     imports: [
         FormsModule,
         FindFormModule,
-        BrowserModule,
         FindFormGridModule
     ],
     declarations: [

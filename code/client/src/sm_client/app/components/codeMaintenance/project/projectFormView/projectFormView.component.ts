@@ -17,8 +17,9 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
 	selector: 'project-form-view',
-	templateUrl: './projectFormView.html'
-  })
+	templateUrl: './projectFormView.html',
+    standalone: false
+})
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {
     projectFormViewService: ProjectFormViewService;

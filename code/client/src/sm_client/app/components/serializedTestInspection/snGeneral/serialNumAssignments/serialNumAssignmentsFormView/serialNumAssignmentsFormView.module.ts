@@ -14,7 +14,7 @@ import { TipUidFormModule } from "../../../../common/uidForm/tipUidForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
@@ -34,9 +34,7 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
     TipUidFormModule,
     DxHtmlEditorModule,
     TipAttachmentBarModule,
-    GridModule,
-    BrowserModule
-  ],
+    GridModule],
   declarations: [ SerialNumAssignmentsFormView ],
   
 })

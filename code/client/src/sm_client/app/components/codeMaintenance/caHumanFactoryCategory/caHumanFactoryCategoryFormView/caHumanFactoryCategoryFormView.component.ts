@@ -16,7 +16,8 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
     selector: 'ca-human-factory-category-form-view',
-    templateUrl: './caHumanFactoryCategoryFormView.html'
+    templateUrl: './caHumanFactoryCategoryFormView.html',
+    standalone: false
 })
 export class CaHumanFactoryCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService;

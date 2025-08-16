@@ -11,7 +11,8 @@ import { GtCommCodeReponseDTO } from '../../../../common/dataservice/dto/gtCommC
 
 @Component({
   selector: 'tip-procedure-code-find-form',
-  templateUrl: './procedureCodeFindForm.html'
+  templateUrl: './procedureCodeFindForm.html',
+    standalone: false
 })
 
 export class ProcedureCodeFindFormComponent implements OnInit {

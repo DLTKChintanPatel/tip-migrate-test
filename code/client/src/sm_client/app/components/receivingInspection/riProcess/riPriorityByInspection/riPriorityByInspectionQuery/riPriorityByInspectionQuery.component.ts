@@ -21,8 +21,9 @@ import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/re
 
 @Component({
 	selector: 'ri-priority-by-inspection-query',
-	templateUrl: './riPriorityByInspectionQuery.html'
-  })
+	templateUrl: './riPriorityByInspectionQuery.html',
+    standalone: false
+})
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;

@@ -24,7 +24,8 @@ import { LoginIdRequestDTO } from "../../../../common/dataservice/dto/loginIdReq
 
 @Component({
     selector: 'current-business-unit',
-    templateUrl: './currentBusinessUnit.html'
+    templateUrl: './currentBusinessUnit.html',
+    standalone: false
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

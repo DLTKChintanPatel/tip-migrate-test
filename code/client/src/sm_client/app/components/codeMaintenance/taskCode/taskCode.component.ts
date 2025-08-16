@@ -14,8 +14,9 @@ import { TaskCodeUpdateRequestDTO } from '../../../common/dataservice/dto/taskCo
 
 @Component({
 	selector: 'task-code',
-    templateUrl: './taskCode.html'
-  })
+    templateUrl: './taskCode.html',
+    standalone: false
+})
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;

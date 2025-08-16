@@ -15,8 +15,9 @@ import { TraceElemTransactionsQueryResponseObj } from '../../../../../common/dat
 
 @Component({
     selector: 'serial-num-assignments-transactions',
-    templateUrl: './serialNumAssignmentsTransactions.html'
-    })
+    templateUrl: './serialNumAssignmentsTransactions.html',
+    standalone: false
+})
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     transGenericName: GRID_CONTAINERS_GENERIC_NAMES;

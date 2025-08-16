@@ -10,7 +10,8 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 
 @Component({
   selector: 'tip-personnel-class-find-form',
-  templateUrl: './personnelClassFindForm.html'
+  templateUrl: './personnelClassFindForm.html',
+    standalone: false
 })
 
 export class PersonnelClassFindFormComponent implements OnInit {

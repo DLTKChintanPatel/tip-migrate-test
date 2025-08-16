@@ -20,8 +20,9 @@ import lodash from "lodash";
 
 @Component({
 	selector: 'fme-process-report-type-list',
-	templateUrl: './fmeProcessReportTypeList.html'
-  })
+	templateUrl: './fmeProcessReportTypeList.html',
+    standalone: false
+})
 export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeListService: FmeProcessReportTypeListService;
     domain: FmeProcessReportTypeDomain;

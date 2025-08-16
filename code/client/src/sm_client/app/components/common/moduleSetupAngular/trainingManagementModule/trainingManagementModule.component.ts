@@ -12,7 +12,8 @@ import { firstValueFrom } from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'training-management-module',
-    templateUrl: './trainingManagementModule.html'
+    templateUrl: './trainingManagementModule.html',
+    standalone: false
 })
 export class TrainingManagementModuleComponent {
     @Input() lang: any;

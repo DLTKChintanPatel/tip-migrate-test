@@ -1,13 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { DxCheckBoxModule } from "devextreme-angular";
 import { AdvProductQualityModuleComponent } from "./advProductQualityModule.components";
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
         DxCheckBoxModule
     ],
@@ -19,5 +18,5 @@ import { AdvProductQualityModuleComponent } from "./advProductQualityModule.comp
     ]
 })
 
-class AdvProductQualityModuleModule { }
-export {AdvProductQualityModuleModule }
+class AdvProductQualityModule { }
+export {AdvProductQualityModule }

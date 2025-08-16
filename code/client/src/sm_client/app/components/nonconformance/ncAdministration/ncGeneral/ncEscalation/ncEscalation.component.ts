@@ -11,8 +11,9 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'nc-escalation',
-    templateUrl: './ncEscalation.html'
-  })
+    templateUrl: './ncEscalation.html',
+    standalone: false
+})
 export class NcEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

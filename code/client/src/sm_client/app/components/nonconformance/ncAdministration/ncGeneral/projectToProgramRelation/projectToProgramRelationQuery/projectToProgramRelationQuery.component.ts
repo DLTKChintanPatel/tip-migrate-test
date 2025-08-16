@@ -20,8 +20,9 @@ import { ProjectListRequestDTO } from '../../../../../../common/dataservice/dto/
 
 @Component({
 	selector: 'project-to-program-relation-query',
-	templateUrl: './projectToProgramRelationQuery.html'
-  })
+	templateUrl: './projectToProgramRelationQuery.html',
+    standalone: false
+})
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;
     angularDataService: AngularDataService;

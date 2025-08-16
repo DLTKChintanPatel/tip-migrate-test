@@ -15,8 +15,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'prevention-control',
-    templateUrl: './preventionControl.html'
-  })
+    templateUrl: './preventionControl.html',
+    standalone: false
+})
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
     preventionControlService: PreventionControlService;
     angularDataService: AngularDataService;

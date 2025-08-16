@@ -9,8 +9,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-validation',
-	templateUrl: './ipTypeParamsValidation.html'
-  })
+	templateUrl: './ipTypeParamsValidation.html',
+    standalone: false
+})
 export class IpTypeParamsValidation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
 

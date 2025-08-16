@@ -16,7 +16,8 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 
 @Component({
 	selector:    'program-to-notification-relation-query',
-	templateUrl: './programToNotificationRelationQuery.html'
+	templateUrl: './programToNotificationRelationQuery.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();

@@ -15,8 +15,9 @@ import { GTaskPlanTemplateUpperRequestDTO } from '../../../../common/dataservice
 
 @Component({
 	selector: 'dm-task-plan-template-query',
-	templateUrl: './dmTaskPlanTemplateQuery.html'
-  })
+	templateUrl: './dmTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

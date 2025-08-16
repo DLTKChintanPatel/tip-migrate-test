@@ -11,8 +11,9 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 
 @Component({
 	selector: 'asset-criticality-code',
-    templateUrl: './assetCriticalityCode.html'
-  })
+    templateUrl: './assetCriticalityCode.html',
+    standalone: false
+})
 export class AssetCriticalityCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

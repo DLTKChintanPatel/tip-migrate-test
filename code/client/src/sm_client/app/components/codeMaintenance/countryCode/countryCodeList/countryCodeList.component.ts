@@ -17,8 +17,9 @@ import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode
 
 @Component({
 	selector: 'country-code-list',
-	templateUrl: './countryCodeList.html'
-  })
+	templateUrl: './countryCodeList.html',
+    standalone: false
+})
 export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     countryCodeListService: CountryCodeListService;
     domain: CountryCodeDomain;

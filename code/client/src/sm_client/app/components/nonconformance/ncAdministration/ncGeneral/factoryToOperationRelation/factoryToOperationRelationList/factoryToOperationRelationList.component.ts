@@ -17,8 +17,9 @@ import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dt
 
 @Component({
 	selector: 'factory-to-operation-relation-list',
-	templateUrl: './factoryToOperationRelationList.html'
-  })
+	templateUrl: './factoryToOperationRelationList.html',
+    standalone: false
+})
 export class FactoryToOperationRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationListService: FactoryToOperationRelationListService;
     domain: FactoryToOperationRelationDomain;

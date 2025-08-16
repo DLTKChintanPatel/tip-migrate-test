@@ -25,6 +25,7 @@ import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-li
 @Component({
     selector: 'out-to-customer',
     templateUrl: './outToCustomer.html',
+    standalone: false
 })
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

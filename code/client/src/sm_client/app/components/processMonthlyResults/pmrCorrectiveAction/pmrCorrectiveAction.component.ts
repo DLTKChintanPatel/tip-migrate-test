@@ -12,7 +12,8 @@ import {SupplierCaTransaction} from "../../../common/dataservice/domain/supplier
 
 @Component({
     selector: 'pmr-corrective-action',
-    templateUrl: './pmrCorrectiveAction.html'
+    templateUrl: './pmrCorrectiveAction.html',
+    standalone: false
 })
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

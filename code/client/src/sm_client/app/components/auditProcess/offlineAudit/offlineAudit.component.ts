@@ -16,7 +16,8 @@ import { showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
     selector: 'offline-audit',
-    templateUrl: './offlineAudit.html'
+    templateUrl: './offlineAudit.html',
+    standalone: false
 })
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     isRecordViewOnly: boolean;

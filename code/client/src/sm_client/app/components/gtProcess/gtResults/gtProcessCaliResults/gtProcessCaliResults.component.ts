@@ -61,6 +61,7 @@ import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
+    standalone: false
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {

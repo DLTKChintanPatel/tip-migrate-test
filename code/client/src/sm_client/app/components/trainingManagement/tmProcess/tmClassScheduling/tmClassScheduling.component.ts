@@ -25,7 +25,8 @@ import { TmPersonnelMasterQueryListRequestDTO } from '../../../../common/dataser
 
 @Component({
     selector: 'tm-class-scheduling',
-    templateUrl: './tmClassScheduling.html'
+    templateUrl: './tmClassScheduling.html',
+    standalone: false
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
     tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -15,8 +15,9 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
 
 @Component({
 	selector: 'survey-approval-query',
-	templateUrl: './surveyApprovalQuery.html'
-  })
+	templateUrl: './surveyApprovalQuery.html',
+    standalone: false
+})
 export class SurveyApprovalQuery extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalQueryService: SurveyApprovalQueryService;
     angularDataService: AngularDataService;

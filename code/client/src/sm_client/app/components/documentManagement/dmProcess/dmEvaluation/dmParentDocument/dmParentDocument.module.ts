@@ -4,7 +4,7 @@ import { dmParentDocumentState } from "./dmParentDocument.state";
 import { DmParentDocumentComponent } from "./dmParentDocument.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipAdminUiDrawerModule } from "../../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
@@ -34,8 +34,7 @@ import { FileFormModule } from "../../../../common/findFormAngular/fileForm/file
   imports: [
     FormsModule,
     CommonModule,
-    BrowserModule,
-    TipAdminUiDrawerModule,
+        TipAdminUiDrawerModule,
     TipQaUiModule,
     GridModule,
     TipTreeListModule,
@@ -64,8 +63,8 @@ import { FileFormModule } from "../../../../common/findFormAngular/fileForm/file
         states: [
             dmParentDocumentState
         ]
-      }),
-  ],
+      })
+    ],
   declarations: [ DmParentDocumentComponent ]
 })
 class DmParentDocumentModule { }

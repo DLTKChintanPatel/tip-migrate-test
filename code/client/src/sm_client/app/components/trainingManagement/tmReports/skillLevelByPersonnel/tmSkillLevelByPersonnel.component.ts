@@ -19,8 +19,9 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 @Component({
 	selector: 'tm-skill-level-by-personnel',
-	templateUrl: './tmSkillLevelByPersonnel.html'
-  })
+	templateUrl: './tmSkillLevelByPersonnel.html',
+    standalone: false
+})
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
     angularDataService: AngularDataService;

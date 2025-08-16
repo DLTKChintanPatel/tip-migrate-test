@@ -19,7 +19,8 @@ import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils'
 
 @Component({
   selector: 'tip-notification-template-find-form',
-  templateUrl: './notificationTemplateFindForm.html'
+  templateUrl: './notificationTemplateFindForm.html',
+    standalone: false
 })
 
 export class NotificationTemplateFindFormComponent implements OnInit {

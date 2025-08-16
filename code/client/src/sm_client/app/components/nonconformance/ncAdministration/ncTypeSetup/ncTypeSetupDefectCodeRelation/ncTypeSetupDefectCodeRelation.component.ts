@@ -19,7 +19,8 @@ import { DefectCodeFindFormComponent } from '../../../../common/findFormAngular/
 
 @Component({
     selector: 'nc-type-setup-defect-code-relation',
-    templateUrl: './ncTypeSetupDefectCodeRelation.html'
+    templateUrl: './ncTypeSetupDefectCodeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDefCdRel, NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService> {

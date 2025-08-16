@@ -28,6 +28,7 @@ import { isNullOrUndefined } from '../../../../utils/objectUtils';
 @Component({
     selector: 'gage-rr',
     templateUrl: './gageRR.html',
+    standalone: false
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{

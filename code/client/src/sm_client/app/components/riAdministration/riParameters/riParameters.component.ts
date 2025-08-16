@@ -18,8 +18,9 @@ import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'ri-parameters',
-    templateUrl: './riParameters.html'
-  })
+    templateUrl: './riParameters.html',
+    standalone: false
+})
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
     riParametersService: RiParametersService;
     angularDataService: AngularDataService;

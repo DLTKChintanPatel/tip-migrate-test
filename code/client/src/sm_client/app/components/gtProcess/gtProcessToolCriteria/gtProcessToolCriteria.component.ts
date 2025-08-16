@@ -47,8 +47,9 @@ import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'gt-process-query',
-	templateUrl: './gtProcessToolCriteria.html'
-  })
+	templateUrl: './gtProcessToolCriteria.html',
+    standalone: false
+})
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
     angularDataService: AngularDataService;

@@ -15,6 +15,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
 @Component({
     selector: 'manufacturer-query',
     templateUrl: './manufacturerQuery.html',
+    standalone: false
 })
 
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {

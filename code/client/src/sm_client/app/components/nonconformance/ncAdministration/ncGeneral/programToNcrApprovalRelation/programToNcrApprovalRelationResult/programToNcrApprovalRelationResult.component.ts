@@ -30,7 +30,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../c
 
 @Component({
     selector: 'program-to-ncr-approval-relation-form-view',
-    templateUrl: './programToNcrApprovalRelationResult.html'
+    templateUrl: './programToNcrApprovalRelationResult.html',
+    standalone: false
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;

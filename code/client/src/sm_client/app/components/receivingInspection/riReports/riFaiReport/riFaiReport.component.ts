@@ -27,8 +27,9 @@ import { GManufacturer } from '../../../../common/dataservice/domain/gManufactur
 
 @Component({
 	selector: 'ri-fai-report',
-    templateUrl: './riFaiReport.html'
-  })
+    templateUrl: './riFaiReport.html',
+    standalone: false
+})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;
     angularDataService: AngularDataService;

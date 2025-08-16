@@ -38,6 +38,7 @@ import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    standalone: false
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
 

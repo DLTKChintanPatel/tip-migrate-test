@@ -15,8 +15,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'environment-query',
-	templateUrl: './environmentQuery.html'
-  })
+	templateUrl: './environmentQuery.html',
+    standalone: false
+})
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;
     angularDataService: AngularDataService;

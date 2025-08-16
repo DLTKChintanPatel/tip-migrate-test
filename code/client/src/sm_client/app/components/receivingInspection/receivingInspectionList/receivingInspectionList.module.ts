@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+
 import { UIRouterModule } from "@uirouter/angular";
 import { ReceivingInspectionListState } from "./receivingInspectionList.state";
 import { ReceivingInspectionList } from "./receivingInspectionList.component";
@@ -14,9 +15,7 @@ import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
 		TipTrimSpaceModule,
     UIRouterModule.forChild({
       states: [
@@ -28,8 +27,8 @@ import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-
     QueryBuilderModule,
     DxCheckBoxModule, 
     TipPivotGridModule,
-    TipAttributeDirectivesModule,
-  ],
+    TipAttributeDirectivesModule
+    ],
   
   declarations: [ReceivingInspectionList]
   

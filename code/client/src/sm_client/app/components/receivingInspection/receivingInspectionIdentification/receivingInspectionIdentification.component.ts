@@ -47,7 +47,8 @@ import { RiRecord } from '../../../common/dataservice/domain/riRecord.model';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
-    selector: 'receiving-inspection-identification'
+    selector: 'receiving-inspection-identification',
+    standalone: false
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     isFieldsReadOnly: boolean;

@@ -16,7 +16,8 @@ import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreat
 
 @Component({
     selector: 'qualitative-indicator-form-view',
-    templateUrl: './qualitativeIndicatorFormView.html'
+    templateUrl: './qualitativeIndicatorFormView.html',
+    standalone: false
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;

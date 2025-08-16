@@ -7,8 +7,9 @@ import BaseComponentController from "../baseComponent.controller";
 
 @Component({
 	selector: 'error',
-    templateUrl: './error.html'
-  })
+    templateUrl: './error.html',
+    standalone: false
+})
 export class ErrorComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     error: string;

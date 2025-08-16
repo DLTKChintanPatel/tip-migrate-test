@@ -25,8 +25,9 @@ import { DataSegmentService } from '../../dataSegment/dataSegment.service';
 
 @Component({
 	selector: 'operation-code-query',
-    templateUrl: './operationCodeQuery.html'
-  })
+    templateUrl: './operationCodeQuery.html',
+    standalone: false
+})
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;

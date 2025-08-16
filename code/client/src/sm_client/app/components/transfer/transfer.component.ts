@@ -25,7 +25,8 @@ import { INFO_DRILLDOWN_TYPE } from '../common/enums-angular';
 
 @Component({
     selector: 'transfer',
-    templateUrl: './transfer.html'
+    templateUrl: './transfer.html',
+    standalone: false
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
 	ncApprovalsDataCount: NcAppr[];

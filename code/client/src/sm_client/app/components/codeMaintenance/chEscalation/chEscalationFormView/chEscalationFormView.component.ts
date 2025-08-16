@@ -17,7 +17,8 @@ import { dateToFrmtDate } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'ch-escalation-form-view',
-    templateUrl: './chEscalationFormView.html'
+    templateUrl: './chEscalationFormView.html',
+    standalone: false
 })
 export class ChEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationFormViewService: ChEscalationFormViewService;

@@ -26,7 +26,8 @@ import { TipGridDataSource } from '../../../../../../tipBasicComponents/grid/gri
 
 @Component({
     selector: 'ch-type-rel-ca-type',
-    templateUrl: './ChTypeRelCaType.html'
+    templateUrl: './ChTypeRelCaType.html',
+    standalone: false
 })
 export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeCaTypeDTO, ChTypeDomain, ChTypeRelCaTypeService> {

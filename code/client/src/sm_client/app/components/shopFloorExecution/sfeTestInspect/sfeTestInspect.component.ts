@@ -6,7 +6,8 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 
 @Component({
     selector: 'sfe-Test-Inspect',
-    templateUrl: './sfeTestInspect.html'
+    templateUrl: './sfeTestInspect.html',
+    standalone: false
 })
 export class SfeTestInspectComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy {
         constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 

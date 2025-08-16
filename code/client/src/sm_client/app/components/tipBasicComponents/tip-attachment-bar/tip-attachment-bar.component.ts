@@ -165,7 +165,8 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
 // This component is a wrapper to support changes in the reference of attachment settings
 @Component({
   selector: 'tip-attachment-bar',
-  templateUrl: './tip-attachment-bar.component.html'
+  templateUrl: './tip-attachment-bar.component.html',
+    standalone: false
 })
 export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;

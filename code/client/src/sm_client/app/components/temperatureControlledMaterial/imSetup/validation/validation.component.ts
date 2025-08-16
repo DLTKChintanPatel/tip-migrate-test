@@ -18,7 +18,8 @@ import {isNullOrEmptyZeroAsNotNull} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'imsetup-validation',
-    templateUrl: './validation.html'
+    templateUrl: './validation.html',
+    standalone: false
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;

@@ -11,7 +11,8 @@ import { DmCategory } from '../../../../common/dataservice/domain/dmCategory.mod
 
 @Component({
   selector: 'tip-dm-category-find-form',
-  templateUrl: './dmCategoryFindForm.html'
+  templateUrl: './dmCategoryFindForm.html',
+    standalone: false
 })
 
 export class DmCategoryFindFormComponent implements OnInit {

@@ -14,8 +14,9 @@ import { GStandardDisp } from '../../../../common/dataservice/domain/gStandardDi
 
 @Component({
 	selector: 'standard-disposition-list',
-	templateUrl: './standardDispositionList.html'
-  })
+	templateUrl: './standardDispositionList.html',
+    standalone: false
+})
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardDispositionListService: StandardDispositionListService;
     domain: StandardDispositionDomain;

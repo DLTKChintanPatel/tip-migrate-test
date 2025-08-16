@@ -14,8 +14,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent
 
 @Component({
 	selector: 'sn-params-traceable-config-details',
-    templateUrl: './snParamsTraceableConfigDetails.html'
-  })
+    templateUrl: './snParamsTraceableConfigDetails.html',
+    standalone: false
+})
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
 	nmpOptions: BasicDropdownElement[];
     trnOptions: BasicDropdownElement[];

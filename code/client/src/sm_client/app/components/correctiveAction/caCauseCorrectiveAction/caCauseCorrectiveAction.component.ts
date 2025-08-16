@@ -46,6 +46,7 @@ import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attach
 @Component({
 	selector: 'ca-cause-corrective-action',
 	templateUrl: './caCauseCorrectiveAction.html',
+    standalone: false
 })
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

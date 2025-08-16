@@ -47,7 +47,8 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
 
 @Component({
     templateUrl: './cmIdentification.html',
-    selector: 'cm-identification'
+    selector: 'cm-identification',
+    standalone: false
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
 

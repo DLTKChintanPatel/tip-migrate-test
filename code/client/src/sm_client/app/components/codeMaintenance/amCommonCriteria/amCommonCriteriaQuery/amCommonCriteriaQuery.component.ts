@@ -18,8 +18,9 @@ import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
 	selector: 'am-common-criteria-query',
-	templateUrl: './amCommonCriteriaQuery.html'
-  })
+	templateUrl: './amCommonCriteriaQuery.html',
+    standalone: false
+})
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
     angularDataService: AngularDataService;

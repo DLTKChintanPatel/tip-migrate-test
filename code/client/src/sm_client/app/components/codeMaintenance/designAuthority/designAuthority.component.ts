@@ -14,7 +14,8 @@ import { DesignAuthorityUpdateRequestDTO } from '../../../common/dataservice/dto
 
 @Component({
     selector: 'design-authority',
-    templateUrl: './designAuthority.html'
+    templateUrl: './designAuthority.html',
+    standalone: false
 })
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityService: DesignAuthorityService;

@@ -23,7 +23,8 @@ import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'ri-clause-form-view',
-    templateUrl: './riClauseFormView.html'
+    templateUrl: './riClauseFormView.html',
+    standalone: false
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;

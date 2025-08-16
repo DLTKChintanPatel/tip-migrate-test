@@ -13,7 +13,8 @@ import { MemoRequestDTO } from './../../../../../../common/dataservice/dto/memoR
 
 @Component({
     selector: 'fme-type-comments',
-    templateUrl: './fmeTypeComments.html' 
+    templateUrl: './fmeTypeComments.html',
+    standalone: false
 })
 export class FmeTypeCommentsComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     loading: boolean;

@@ -16,7 +16,8 @@ import { IpSkipLot } from '../../../../common/dataservice/domain/ipSkipLot.model
 
 @Component({
     selector: 'ip-skip-lot-list',
-    templateUrl: './ipSkipLotList.html'
+    templateUrl: './ipSkipLotList.html',
+    standalone: false
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpSkipLotDomain;

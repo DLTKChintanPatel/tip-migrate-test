@@ -18,8 +18,9 @@ import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChil
 
 @Component({
 	selector: 'nc-work-order-specific-router',
-    templateUrl: './ncWorkOrderSpecificRouter.html'
-  })
+    templateUrl: './ncWorkOrderSpecificRouter.html',
+    standalone: false
+})
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
     angularDataService: AngularDataService;

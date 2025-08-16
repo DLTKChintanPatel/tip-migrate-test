@@ -16,8 +16,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'fme-void-query',
-	templateUrl: './fmeVoidQuery.html'
-  })
+	templateUrl: './fmeVoidQuery.html',
+    standalone: false
+})
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;
     angularDataService: AngularDataService;

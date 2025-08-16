@@ -24,8 +24,9 @@ import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../c
 
 @Component({
 	selector: 'specific-criteria-query',
-	templateUrl: './riSpecificCriteriaQuery.html'
-  })
+	templateUrl: './riSpecificCriteriaQuery.html',
+    standalone: false
+})
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

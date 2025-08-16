@@ -11,7 +11,8 @@ import { RskPotAreaOfImpact } from '../../../../common/dataservice/domain/rskPot
 
 @Component({
   selector: 'tip-potential-areas-of-impact-find-form',
-  templateUrl: './potentialAreasOfImpactFindForm.html'
+  templateUrl: './potentialAreasOfImpactFindForm.html',
+    standalone: false
 })
 export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -12,8 +12,9 @@ import { AcSecurityGroupDTO } from '../../../common/dataservice/dto/acSecurityGr
 
 @Component({
 	selector: 'menu-item-access',
-    templateUrl: './menuItemAccess.html'
-  })
+    templateUrl: './menuItemAccess.html',
+    standalone: false
+})
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     uiRouter: UIRouter;
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 

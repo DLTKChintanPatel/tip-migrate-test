@@ -16,8 +16,9 @@ import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dt
 
 @Component({
 	selector: 'factory-to-defect-relation-list',
-	templateUrl: './factoryToDefectRelationList.html'
-  })
+	templateUrl: './factoryToDefectRelationList.html',
+    standalone: false
+})
 export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     factoryToDefectRelationListService: FactoryToDefectRelationListService;
     domain: FactoryToDefectRelationDomain;

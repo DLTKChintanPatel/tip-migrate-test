@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
     selector: 'event-location-form-view',
-    templateUrl: './eventLocationFormView.html'
+    templateUrl: './eventLocationFormView.html',
+    standalone: false
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationFormViewService: EventLocationFormViewService;

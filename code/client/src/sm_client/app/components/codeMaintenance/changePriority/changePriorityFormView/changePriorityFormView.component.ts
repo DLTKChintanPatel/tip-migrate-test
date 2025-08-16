@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
     selector: 'change-priority-form-view',
-    templateUrl: './changePriorityFormView.html'
+    templateUrl: './changePriorityFormView.html',
+    standalone: false
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityFormViewService: ChangePriorityFormViewService;

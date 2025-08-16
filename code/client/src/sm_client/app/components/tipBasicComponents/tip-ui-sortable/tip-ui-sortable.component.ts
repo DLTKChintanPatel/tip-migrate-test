@@ -60,7 +60,8 @@ export type TipUiSortableOptions = {
 @Component({
   selector: 'tip-ui-sortable',
   templateUrl: './tip-ui-sortable.component.html',
-  styleUrls: ['./tip-ui-sortable.component.scss']
+  styleUrls: ['./tip-ui-sortable.component.scss'],
+    standalone: false
 })
 export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges {
   /**
@@ -97,9 +98,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
         this.refresh();
       }, 100)
     }
-    if(changes['options'] && this.sortable) {
-      this.initializeSortable();
-    }
+    // Options changes handled by Angular CDK automatically
   }
 
   ngAfterViewInit(): void {
@@ -159,7 +158,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       moved: isTransfer ? event.previousContainer.data[event.previousIndex] : undefined,
       cancel: () => { this._cancelled = true; },
       isCanceled: () => { return this._cancelled; },
-      _isCanceled: this._cancelled,
+      _isCanceled: false,
       received: isTransfer,
       previousIndex: event.previousIndex,
       currentIndex: event.currentIndex,

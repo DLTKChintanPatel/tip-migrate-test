@@ -17,8 +17,9 @@ import { GStandardText } from '../../../../common/dataservice/domain/gStandardTe
 
 @Component({
 	selector: 'standard-text-list',
-	templateUrl: './standardTextList.html'
-  })
+	templateUrl: './standardTextList.html',
+    standalone: false
+})
 export class StandardTextList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardTextListService: StandardTextListService;
     domain: StandardTextDomain;

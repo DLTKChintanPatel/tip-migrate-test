@@ -14,8 +14,9 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-reprint-receipts',
-    templateUrl: './gtReprintReceipts.html'
-  })
+    templateUrl: './gtReprintReceipts.html',
+    standalone: false
+})
 export class GtReprintReceipts extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         loginId?: boolean;

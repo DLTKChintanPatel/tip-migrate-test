@@ -9,7 +9,8 @@ import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.
 
 @Component({
     selector: 'ip-global-params-auto-sampling',
-    templateUrl: './ipGlobalParamsAutoSampling.html'
+    templateUrl: './ipGlobalParamsAutoSampling.html',
+    standalone: false
 })
 export class IpGlobalParamsAutoSampling extends IpGlobalParamsController implements OnInit, OnDestroy {
 

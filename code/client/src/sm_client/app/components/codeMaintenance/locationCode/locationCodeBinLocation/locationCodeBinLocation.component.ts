@@ -23,7 +23,8 @@ import { LocCodeBinRelListRequestDTO } from '../../../../common/dataservice/dto/
 
 @Component({
     selector: 'location-code-bin-location',
-    templateUrl: './locationCodeBinLocation.html'
+    templateUrl: './locationCodeBinLocation.html',
+    standalone: false
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;

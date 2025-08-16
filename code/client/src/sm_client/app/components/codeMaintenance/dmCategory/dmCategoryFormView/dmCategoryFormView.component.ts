@@ -27,7 +27,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
     selector: 'dm-category-form-view',
-    templateUrl: './dmCategoryFormView.html'
+    templateUrl: './dmCategoryFormView.html',
+    standalone: false
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryFormViewService: DmCategoryFormViewService;

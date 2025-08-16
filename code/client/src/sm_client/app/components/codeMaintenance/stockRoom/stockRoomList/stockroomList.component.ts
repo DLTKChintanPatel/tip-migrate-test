@@ -18,8 +18,9 @@ import { GtStockRoomResponseDTO } from '../../../../common/dataservice/dto/gtSto
 
 @Component({
 	selector: 'stockroom-list',
-	templateUrl: './stockroomList.html'
-  })
+	templateUrl: './stockroomList.html',
+    standalone: false
+})
 export class StockroomList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     stockroomListService: StockroomListService;
     domain: StockroomDomain;

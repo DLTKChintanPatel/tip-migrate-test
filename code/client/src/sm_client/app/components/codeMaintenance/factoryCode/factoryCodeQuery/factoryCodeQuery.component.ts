@@ -15,7 +15,8 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 @Component({
     selector: 'factory-code-query',
-    templateUrl: './factoryCodeQuery.html'
+    templateUrl: './factoryCodeQuery.html',
+    standalone: false
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {

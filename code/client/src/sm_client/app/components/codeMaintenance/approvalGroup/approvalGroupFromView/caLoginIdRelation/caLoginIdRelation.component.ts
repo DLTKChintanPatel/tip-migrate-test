@@ -30,7 +30,8 @@ import { InfoDrilldownRequestDTO } from '../../../../../common/dataservice/dto/i
 
 @Component({
     selector: 'ca-login-id-relation',
-    templateUrl: './caLoginIdRelation.html'
+    templateUrl: './caLoginIdRelation.html',
+    standalone: false
 })
 export class CaLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, CaLoginIdRelationService> {

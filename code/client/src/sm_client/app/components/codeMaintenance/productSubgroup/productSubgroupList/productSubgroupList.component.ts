@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'product-subgroup-list',
     templateUrl: './productSubgroupList.html',
+    standalone: false
 })
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {

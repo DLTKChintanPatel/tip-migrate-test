@@ -18,8 +18,9 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
 	selector: 'tm-skill-classification-list',
-	templateUrl: './tmSkillClassificationList.html'
-  })
+	templateUrl: './tmSkillClassificationList.html',
+    standalone: false
+})
 export class TmSkillClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillClassificationListService: TmSkillClassificationListService;
     domain: TmSkillClassificationDomain;

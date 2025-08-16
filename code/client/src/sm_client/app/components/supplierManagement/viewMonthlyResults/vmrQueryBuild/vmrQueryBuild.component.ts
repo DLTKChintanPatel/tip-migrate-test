@@ -19,6 +19,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 @Component({
     selector: 'vmr-query-build',
     templateUrl: './vmrQueryBuild.html',
+    standalone: false
 })
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;

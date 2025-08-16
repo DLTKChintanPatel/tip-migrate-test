@@ -13,8 +13,9 @@ import { DOMAIN_EVENT_TYPES } from '../common/enums-angular';
 
 @Component({
 	selector: 'commodity-to-common-relation',
-    templateUrl: './commodityToCommonRelation.html'
-  })
+    templateUrl: './commodityToCommonRelation.html',
+    standalone: false
+})
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{
     commodityToCommonRelationService: CommodityToCommonRelationService;
     angularDataService: AngularDataService;

@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-an
 
 @Component({
 	selector: 'ca-type-rel-category-code',
-	templateUrl: './catypeRelCategoryCode.html'
+	templateUrl: './catypeRelCategoryCode.html',
+    standalone: false
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {

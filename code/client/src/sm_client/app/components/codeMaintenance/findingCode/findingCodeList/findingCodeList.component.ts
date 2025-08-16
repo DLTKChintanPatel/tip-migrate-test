@@ -24,8 +24,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'finding-code-list',
-	templateUrl: './findingCodeList.html'
-  })
+	templateUrl: './findingCodeList.html',
+    standalone: false
+})
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeListService: FindingCodeListService;
     findingCodeListGridContainer: string;

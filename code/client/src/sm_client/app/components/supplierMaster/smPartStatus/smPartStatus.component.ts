@@ -37,7 +37,8 @@ import { GDmVendorRelRequestDTO } from '../../../common/dataservice/dto/gDmVendo
 
 @Component({
     selector: 'sm-part-status',
-    templateUrl: './smPartStatus.html'
+    templateUrl: './smPartStatus.html',
+    standalone: false
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

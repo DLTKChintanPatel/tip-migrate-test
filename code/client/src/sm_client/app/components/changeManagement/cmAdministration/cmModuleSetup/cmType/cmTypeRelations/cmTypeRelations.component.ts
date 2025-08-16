@@ -10,7 +10,8 @@ import { CmTypeRelationsService } from "./cmTypeRelations.svc";
 
 @Component({
     selector: 'cm-type-relations',
-    templateUrl: './cmTypeRelations.html'
+    templateUrl: './cmTypeRelations.html',
+    standalone: false
 })
 export class CmTypeRelationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     constructor(public cmTypeRelationsService: CmTypeRelationsService, CmTypeDomain: CmTypeDomain, CmTypeService: CmTypeService, tipSharedService: TipSharedService) {

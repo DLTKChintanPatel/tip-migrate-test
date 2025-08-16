@@ -12,7 +12,8 @@ import {UIRouter} from '@uirouter/angular';
 
 @Component({
 	selector: 'bin-location-query',
-	templateUrl: './binLocationQuery.html'
+	templateUrl: './binLocationQuery.html',
+    standalone: false
 })
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {

@@ -11,7 +11,8 @@ import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/
 
 @Component({
   selector: 'tip-customer-find-form',
-  templateUrl: './customerFindForm.html'
+  templateUrl: './customerFindForm.html',
+    standalone: false
 })
 
 export class CustomerFindFormComponent implements OnInit {

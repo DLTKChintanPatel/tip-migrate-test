@@ -43,8 +43,9 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'operation-custom-data-capture',
-    templateUrl: './operationCustomDataCapture.html'
-  })
+    templateUrl: './operationCustomDataCapture.html',
+    standalone: false
+})
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;
     dateModified: any;

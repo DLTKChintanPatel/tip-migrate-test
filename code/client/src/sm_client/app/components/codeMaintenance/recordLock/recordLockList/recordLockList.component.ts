@@ -19,6 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 @Component({
     selector: 'record-lock-list',
     templateUrl: './recordLockList.html',
+    standalone: false
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {

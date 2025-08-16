@@ -9,7 +9,8 @@ import {
 
 @Component({
     selector: 'GPP-activation',
-    templateUrl: './globalProductParametersActivation.html'
+    templateUrl: './globalProductParametersActivation.html',
+    standalone: false
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;

@@ -5,7 +5,8 @@ import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCom
 
 @Component({
     selector: 'pmr-qualitative',
-    templateUrl: './qualitative.html'
+    templateUrl: './qualitative.html',
+    standalone: false
 })
 export class Qualitative extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy {
     domain: ProcessMonthlyResultsDomain;

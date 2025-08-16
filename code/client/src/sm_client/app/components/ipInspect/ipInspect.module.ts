@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from '../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
@@ -56,7 +56,6 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         UIRouterModule.forChild({
             states: [
                 ipInspectState

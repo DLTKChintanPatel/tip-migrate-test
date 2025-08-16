@@ -17,6 +17,7 @@ import { GWarehouse } from "../../../../common/dataservice/domain/gWarehouse.mod
 @Component({
     selector: 'warehouse-list',
     templateUrl: './warehouseList.html',
+    standalone: false
 })
 
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {

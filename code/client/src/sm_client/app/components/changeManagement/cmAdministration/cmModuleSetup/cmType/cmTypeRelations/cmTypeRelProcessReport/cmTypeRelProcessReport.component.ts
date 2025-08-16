@@ -23,7 +23,8 @@ import { CmProcessReportListResponseDTO } from '../../../../../../../common/data
 
 @Component({
     selector: 'cm-type-rel-process-report',
-    templateUrl: './cmTypeRelProcessReport.html'
+    templateUrl: './cmTypeRelProcessReport.html',
+    standalone: false
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeRptTypeRel, CmTypeDomain, CmTypeRelProcessReportService> {

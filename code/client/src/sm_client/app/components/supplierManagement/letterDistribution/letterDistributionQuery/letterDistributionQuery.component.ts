@@ -15,7 +15,8 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 
 @Component({
     selector: 'letter-distribution-query',
-    templateUrl: './letterDistributionQuery.html'
+    templateUrl: './letterDistributionQuery.html',
+    standalone: false
 })
 export class LetterDistributionQueryComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

@@ -40,6 +40,7 @@ import { TIP_POPUP_IDS } from '../../common/enums-angular';
 @Component({
 	selector: 'ca-follow-up',
 	templateUrl: './caFollowUp.html',
+    standalone: false
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

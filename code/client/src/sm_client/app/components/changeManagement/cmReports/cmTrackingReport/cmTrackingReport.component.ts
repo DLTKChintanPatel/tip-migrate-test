@@ -64,6 +64,7 @@ import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMas
 @Component({
     selector: 'cm-tracking-report',
     templateUrl: './cmTrackingReport.html',
+    standalone: false
 })
 
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{

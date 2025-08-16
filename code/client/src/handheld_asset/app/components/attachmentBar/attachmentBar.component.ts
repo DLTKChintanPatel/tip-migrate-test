@@ -49,7 +49,8 @@ export interface AttachmentFile {
 @Component({
   selector: 'attachment-bar',
   templateUrl: './attachmentBar.html',
-  styleUrls: ['./attachmentBar.css']
+  styleUrls: ['./attachmentBar.css'],
+    standalone: false
 })
 export class AttachmentBarComponent implements OnInit, OnDestroy {
   @Input() settings: AttachmentSettings;

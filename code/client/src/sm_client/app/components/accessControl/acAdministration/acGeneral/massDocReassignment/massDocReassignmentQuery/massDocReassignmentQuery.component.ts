@@ -19,8 +19,9 @@ import { FindFormLoginIdDTO } from '../../../../../../common/dataservice/dto/fin
 
 @Component({
 	selector: 'mass-doc-reassignment-query',
-	templateUrl: './massDocReassignmentQuery.html'
-  })
+	templateUrl: './massDocReassignmentQuery.html',
+    standalone: false
+})
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentQueryService: MassDocReassignmentQueryService;
     angularDataService: AngularDataService;

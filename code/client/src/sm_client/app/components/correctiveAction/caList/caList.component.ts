@@ -41,7 +41,8 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
 }
 @Component({
     templateUrl: './caList.html',
-    selector: 'ca-list'
+    selector: 'ca-list',
+    standalone: false
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

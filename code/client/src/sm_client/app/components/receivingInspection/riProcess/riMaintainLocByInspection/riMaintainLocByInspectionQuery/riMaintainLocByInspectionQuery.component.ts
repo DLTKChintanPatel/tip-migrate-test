@@ -24,8 +24,9 @@ import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',
-	templateUrl: './riMaintainLocByInspectionQuery.html'
-  })
+	templateUrl: './riMaintainLocByInspectionQuery.html',
+    standalone: false
+})
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
     angularDataService: AngularDataService;

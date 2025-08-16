@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/specInstWithDataSegments.component";
 import { SpecInstWithDataSegmentsModule } from "../specInstWithDataSegments/specInstWithDataSegments.module";
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
@@ -8,9 +9,7 @@ import { SpecInstWithNoDataSegmentModule } from "../specInstWithNoDataSegment/sp
 import { SpecInstComponent } from "./specInstComponent.component";
 
 @NgModule({
-    imports:[
-        BrowserModule, 
-        FormsModule,
+    imports:[FormsModule,
         SpecInstWithNoDataSegmentModule,
         SpecInstWithDataSegmentsModule
     ],

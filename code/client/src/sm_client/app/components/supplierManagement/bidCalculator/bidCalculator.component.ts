@@ -21,7 +21,8 @@ import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: 'bid-calculator',
-    templateUrl: './bidCalculator.html'
+    templateUrl: './bidCalculator.html',
+    standalone: false
 })
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     bidCalculatorService: BidCalculatorService;

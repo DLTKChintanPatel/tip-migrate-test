@@ -30,8 +30,9 @@ import { NotificationService } from '../../../common/notification/notification.s
 
 @Component({
 	selector: 'md-manufacturing-plan',
-    templateUrl: './mdManufacturingPlan.html'
-  })
+    templateUrl: './mdManufacturingPlan.html',
+    standalone: false
+})
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;

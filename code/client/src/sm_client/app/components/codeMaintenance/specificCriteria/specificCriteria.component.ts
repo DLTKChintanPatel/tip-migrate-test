@@ -32,8 +32,9 @@ import { IpCriteriaBaseRequestDTO } from '../../../common/dataservice/dto/ipCrit
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
-    templateUrl: './specificCriteria.html'
-  })
+    templateUrl: './specificCriteria.html',
+    standalone: false
+})
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];

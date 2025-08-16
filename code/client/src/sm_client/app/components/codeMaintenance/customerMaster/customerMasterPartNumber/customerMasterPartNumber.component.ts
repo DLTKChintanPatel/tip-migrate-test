@@ -25,7 +25,8 @@ import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
     selector: 'customer-master-part-number-relation',
-    templateUrl: './customerMasterPartNumber.html'
+    templateUrl: './customerMasterPartNumber.html',
+    standalone: false
 })
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;

@@ -24,7 +24,8 @@ import { SaveUpdateGdProjectToLoginRequestDTO } from '../../../../../common/data
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',
-    templateUrl: './projectToPlanApprovalRelationFormView.html'
+    templateUrl: './projectToPlanApprovalRelationFormView.html',
+    standalone: false
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;

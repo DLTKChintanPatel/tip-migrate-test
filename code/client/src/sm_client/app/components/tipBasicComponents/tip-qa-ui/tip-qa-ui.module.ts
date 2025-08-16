@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+
 import { TipQaUiComponent } from "./tip-qa-ui.component";
 import { TipQaUiLabelModule } from "./tip-qa-ui-label/tip-qa-ui-label.module";
 import { ValidationSetupModule } from "./validation-setup/validation-setup.module";
@@ -19,7 +19,6 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        BrowserModule,
         TipQaUiLabelModule,
         TipAttributeDirectivesModule,
         ValidationSetupModule,

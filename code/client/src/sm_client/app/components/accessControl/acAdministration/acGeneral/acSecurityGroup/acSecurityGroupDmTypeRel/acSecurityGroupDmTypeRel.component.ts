@@ -21,6 +21,7 @@ import { AcSecurityGroupDmTypeRelService } from './acSecurityGroupDmTypeRel.serv
 @Component({
     selector: 'ac-security-group-dm-type-rel',
     templateUrl: './acSecurityGroupDmTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

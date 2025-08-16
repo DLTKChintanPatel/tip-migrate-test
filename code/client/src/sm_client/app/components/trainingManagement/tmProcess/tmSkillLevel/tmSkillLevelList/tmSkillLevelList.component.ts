@@ -19,8 +19,9 @@ import { AngularDataService } from '../../../../../common/dataservice/angularDat
 
 @Component({
 	selector: 'tm-skill-level-list',
-	templateUrl: './tmSkillLevelList.html'
-  })
+	templateUrl: './tmSkillLevelList.html',
+    standalone: false
+})
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;
     domain: TmSkillLevelDomain;

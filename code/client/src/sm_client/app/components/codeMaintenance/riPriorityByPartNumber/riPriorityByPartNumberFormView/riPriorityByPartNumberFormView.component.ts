@@ -18,7 +18,8 @@ import { RiPriorityWithNamesDTO } from '../../../../common/dataservice/dto/riPri
 
 @Component({
     selector: 'ri-priority-by-part-number-form-view',
-    templateUrl: './riPriorityByPartNumberFormView.html'
+    templateUrl: './riPriorityByPartNumberFormView.html',
+    standalone: false
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;

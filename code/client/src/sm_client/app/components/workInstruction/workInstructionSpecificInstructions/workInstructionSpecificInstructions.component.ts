@@ -21,8 +21,9 @@ import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
 	selector: 'work-instruction-specific-instructions',
-    templateUrl: './workInstructionSpecificInstructions.html'
-  })
+    templateUrl: './workInstructionSpecificInstructions.html',
+    standalone: false
+})
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
     displaySpecInstDetail: boolean;

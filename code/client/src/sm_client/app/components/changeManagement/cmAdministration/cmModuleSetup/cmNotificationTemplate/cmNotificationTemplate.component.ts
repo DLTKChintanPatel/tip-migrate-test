@@ -7,7 +7,8 @@ import BaseComponentController from "../../../../baseComponent.controller";
 
 @Component({
     selector: 'cm-notification-template',
-	templateUrl: './cmNotificationTemplate.html'
+	templateUrl: './cmNotificationTemplate.html',
+    standalone: false
 })
 export class CmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

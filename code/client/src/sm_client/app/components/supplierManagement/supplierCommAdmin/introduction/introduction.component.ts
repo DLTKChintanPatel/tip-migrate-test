@@ -7,7 +7,8 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 
 @Component({
     selector: 'supplier-comm-admin-introduction',
-    templateUrl: './introduction.html'
+    templateUrl: './introduction.html',
+    standalone: false
 })
 export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;

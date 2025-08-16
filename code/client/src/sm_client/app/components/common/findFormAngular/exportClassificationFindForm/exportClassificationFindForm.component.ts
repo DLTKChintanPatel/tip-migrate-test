@@ -12,7 +12,8 @@ import { AcExportClassification } from '../../../../common/dataservice/domain/ac
 
 @Component({
   selector: 'tip-export-classification-find-form',
-  templateUrl: './exportClassificationFindForm.html'
+  templateUrl: './exportClassificationFindForm.html',
+    standalone: false
 })
 
 export class ExportClassificationFindFormComponent implements OnInit {

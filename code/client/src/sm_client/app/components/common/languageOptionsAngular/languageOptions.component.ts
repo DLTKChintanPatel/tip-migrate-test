@@ -6,8 +6,9 @@ import { LocalizationService } from '../../../common/localizationService/localiz
 
 @Component({
     selector: 'tip-language-options',
-    templateUrl: './languageOptions.html'
-  })
+    templateUrl: './languageOptions.html',
+    standalone: false
+})
 export class LanguageOptionsComponent {
     @Input() elementId: string;
     @Input() localizationService: LocalizationService;

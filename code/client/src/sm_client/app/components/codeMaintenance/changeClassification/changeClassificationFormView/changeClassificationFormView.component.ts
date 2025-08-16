@@ -16,7 +16,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'change-classification-form-view',
-    templateUrl: './changeClassificationFormView.html'
+    templateUrl: './changeClassificationFormView.html',
+    standalone: false
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationFormViewService: ChangeClassificationFormViewService;

@@ -6,7 +6,7 @@ import { TipPopupUiElements } from "./tip-popup-ui-elements.component";
 import { DxHtmlEditorModule, DxTextAreaModule } from "devextreme-angular";
 import { TipQaUiLabelModule } from "../tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipDateFieldModule } from "../tip-date-field/tip-date-field.module";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipQaUiDropDownModule } from "../tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.module";
 import { ValidationSetupModule } from "../tip-qa-ui/validation-setup/validation-setup.module";
@@ -16,14 +16,13 @@ import { ValidationSetupModule } from "../tip-qa-ui/validation-setup/validation-
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        BrowserModule,
         DxHtmlEditorModule,
         DxTextAreaModule,
         TipQaUiLabelModule,
         TipDateFieldModule,
         TipAttributeDirectivesModule,
         TipQaUiDropDownModule,
-        ValidationSetupModule,
+        ValidationSetupModule
     ],
     declarations: [ TipPopupUiElements ],
     exports: [

@@ -11,7 +11,8 @@ import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCom
 import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.service';
 @Component({
     selector: "planning-approval-type-query",
-    templateUrl: './planningApprovalTypeQuery.html'
+    templateUrl: './planningApprovalTypeQuery.html',
+    standalone: false
 })
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,

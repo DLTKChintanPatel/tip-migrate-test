@@ -15,8 +15,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'detection-control',
-    templateUrl: './detectionControl.html'
-  })
+    templateUrl: './detectionControl.html',
+    standalone: false
+})
 export class DetectionControl extends BaseComponentController implements OnInit, OnDestroy{
     detectionControlService: DetectionControlService;
     angularDataService: AngularDataService;

@@ -20,7 +20,8 @@ const USER = new WeakMap();
 
 @Component({
     selector: 'tip-skill-validation',
-    templateUrl: './tipSkillValidation.html'
+    templateUrl: './tipSkillValidation.html',
+    standalone: false
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 

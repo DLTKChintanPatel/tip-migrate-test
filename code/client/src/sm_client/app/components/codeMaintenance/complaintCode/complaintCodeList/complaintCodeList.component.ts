@@ -17,7 +17,8 @@ import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource
 
 @Component({
     selector: 'complaint-code-list',
-    templateUrl: './complaintCodeList.html'
+    templateUrl: './complaintCodeList.html',
+    standalone: false
 })
 
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

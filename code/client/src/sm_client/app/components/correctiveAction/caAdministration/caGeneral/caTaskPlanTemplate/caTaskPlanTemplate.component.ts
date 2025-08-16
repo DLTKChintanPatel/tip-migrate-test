@@ -12,8 +12,9 @@ import { CaTaskPlanTemplateService } from "./caTaskPlanTemplate.service";
 
 @Component({
 	selector: 'ca-task-plan-template',
-    templateUrl: './caTaskPlanTemplate.html'
-  })
+    templateUrl: './caTaskPlanTemplate.html',
+    standalone: false
+})
 export class CaTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

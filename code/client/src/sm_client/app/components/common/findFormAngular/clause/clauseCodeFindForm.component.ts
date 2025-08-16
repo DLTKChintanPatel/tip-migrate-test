@@ -13,7 +13,8 @@ import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'tip-clause-id-find-form',
-  templateUrl: './clauseCodeFindForm.html'
+  templateUrl: './clauseCodeFindForm.html',
+    standalone: false
 })
 
 export class ClauseIdFindFormComponent implements OnInit {

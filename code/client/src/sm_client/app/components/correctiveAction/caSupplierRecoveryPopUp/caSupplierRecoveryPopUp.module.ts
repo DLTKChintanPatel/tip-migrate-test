@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -13,14 +13,13 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
 @NgModule({
     imports: [
         FormsModule,
-        BrowserModule,
         CommonModule,
         GridModule,
         TipAuditTrailModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         CaSupplierRecoveryPopUpComponent

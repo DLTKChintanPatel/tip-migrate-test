@@ -30,7 +30,8 @@ import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/module
 
 @Component({
     selector: 'inventory-master-list',
-    templateUrl: './inventoryMasterList.html'
+    templateUrl: './inventoryMasterList.html',
+    standalone: false
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;

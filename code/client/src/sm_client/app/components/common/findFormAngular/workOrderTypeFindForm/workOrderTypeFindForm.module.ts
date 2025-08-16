@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { WorkOrderTypeFindFormComponent } from "./workOrderTypeFindForm.component";
@@ -14,11 +15,10 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         FormsModule,
 		TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         DxCheckBoxModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         WorkOrderTypeFindFormComponent

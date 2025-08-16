@@ -20,7 +20,8 @@ import { ChListingReportRequestDTO } from "../../../../../common/dataservice/dto
 
 @Component({
 	selector: 'ch-listing',
-	templateUrl: './chListing.html'
+	templateUrl: './chListing.html',
+    standalone: false
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 

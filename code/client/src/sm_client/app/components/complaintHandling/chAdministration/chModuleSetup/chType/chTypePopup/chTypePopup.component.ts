@@ -14,8 +14,9 @@ import { POP_UP_5_WHY_TITLES } from '../../../../../common/enums-angular';
 
 @Component({
 	selector: 'ch-type-popup',
-	templateUrl: './chTypePopup.html'
-  })
+	templateUrl: './chTypePopup.html',
+    standalone: false
+})
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
     domain: ChTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;

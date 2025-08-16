@@ -5,22 +5,21 @@ import { correctiveActionCodeFormViewState } from './correctiveActionCodeFormVie
 import { CorrectiveActionCodeFormView } from './correctiveActionCodeFormView.component';
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { BrowserModule } from '@angular/platform-browser';
+
 import { CommonModule } from "@angular/common";
 
 @NgModule({
   imports: [
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    CommonModule,
+        CommonModule,
     TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         correctiveActionCodeFormViewState
       ]
-    }),
-  ],
+    })
+    ],
   declarations: [CorrectiveActionCodeFormView]
 })
 class CorrectiveActionCodeFormViewModule { }

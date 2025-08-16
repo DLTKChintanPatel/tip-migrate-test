@@ -12,8 +12,9 @@ import { CaTypeIntegrationService } from './integration.service';
 
 @Component({
 	selector: 'integration',
-	templateUrl: './integration.html'
-  })
+	templateUrl: './integration.html',
+    standalone: false
+})
 export class CaTypeIntegration extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeIntegrationService: CaTypeIntegrationService;
     caTypeService: CaTypeService;

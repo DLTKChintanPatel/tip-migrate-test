@@ -18,7 +18,8 @@ import {ImSetup} from "../../../../common/dataservice/domain/imSetup.model";
 
 @Component({
     selector: 'imsetup-revision-history',
-    templateUrl: './revisionHistory.html'
+    templateUrl: './revisionHistory.html',
+    standalone: false
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;

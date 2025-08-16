@@ -9,8 +9,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.co
 
 @Component({
 	selector: 'sn-params-code-usage',
-    templateUrl: './snParamsCodeUsage.html'
-  })
+    templateUrl: './snParamsCodeUsage.html',
+    standalone: false
+})
 export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

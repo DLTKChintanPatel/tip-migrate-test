@@ -15,8 +15,9 @@ import { GenericHistory } from '../../../../tipTypeParameterComponents/genericHi
 
 @Component({
 	selector: 'nc-type-setup-history',
-	templateUrl: './ncTypeSetupHistory.html'
-  })
+	templateUrl: './ncTypeSetupHistory.html',
+    standalone: false
+})
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;

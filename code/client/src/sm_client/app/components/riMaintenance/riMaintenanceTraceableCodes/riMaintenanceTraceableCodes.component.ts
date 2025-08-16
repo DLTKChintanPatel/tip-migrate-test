@@ -21,8 +21,9 @@ import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMainte
 import { listNullOrEmpty } from '../../../utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
-	templateUrl: './riMaintenanceTraceableCodes.html'
-  })
+	templateUrl: './riMaintenanceTraceableCodes.html',
+    standalone: false
+})
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
     riMaintenanceTraceableCodesListGridContainer: string;

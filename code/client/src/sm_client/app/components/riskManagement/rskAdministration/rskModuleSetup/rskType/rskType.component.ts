@@ -16,7 +16,8 @@ import { getAdditionalDmWhereUsedData } from "../../../../../utils/tipUtils";
 
 @Component({
     selector: 'rsk-type',
-	templateUrl: './rskType.html'
+	templateUrl: './rskType.html',
+    standalone: false
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;

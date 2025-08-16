@@ -16,7 +16,8 @@ import { ChLetterReportRequestDTO } from "../../../../../common/dataservice/dto/
 
 @Component({
 	selector: 'ch-letter',
-	templateUrl: './chLetter.html'
+	templateUrl: './chLetter.html',
+    standalone: false
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 

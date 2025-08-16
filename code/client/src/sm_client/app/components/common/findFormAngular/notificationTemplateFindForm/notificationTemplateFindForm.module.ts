@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { NotificationTemplateFindFormComponent } from "./notificationTemplateFindForm.component";
@@ -14,7 +14,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         FormsModule,
 		TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         CommonModule,

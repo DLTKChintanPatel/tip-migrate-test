@@ -27,8 +27,9 @@ import { TraceElementStatusQueryRequestDTO } from '../../../../../common/dataser
 
 @Component({
 	selector: 'trace-element-status-query',
-	templateUrl: './traceElementStatusQuery.html'
-  })
+	templateUrl: './traceElementStatusQuery.html',
+    standalone: false
+})
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
     angularDataService: AngularDataService;

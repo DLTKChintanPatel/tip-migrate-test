@@ -7,7 +7,8 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-validation',
-    templateUrl: './fmeTypeValidation.html' 
+    templateUrl: './fmeTypeValidation.html',
+    standalone: false
 })
 export class FmeTypeValidationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     validationTypes: { id: string; name: string; }[];

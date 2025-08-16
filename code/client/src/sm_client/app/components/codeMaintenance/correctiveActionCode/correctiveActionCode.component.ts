@@ -11,8 +11,9 @@ import { CorrectiveActionCodeCommonController } from './correctiveActionCodeComm
 
 @Component({
     selector: 'corrective-action-code',
-    templateUrl: './correctiveActionCode.html'
-  })
+    templateUrl: './correctiveActionCode.html',
+    standalone: false
+})
 export class CorrectiveActionCode extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeService: CorrectiveActionCodeService;
     dataSerice: AngularDataService;

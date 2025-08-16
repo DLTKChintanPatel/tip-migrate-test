@@ -15,8 +15,9 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
 
 @Component({
 	selector: 'qualitative-indicator-query',
-	templateUrl: './qualitativeIndicatorQuery.html'
-  })
+	templateUrl: './qualitativeIndicatorQuery.html',
+    standalone: false
+})
 export class QualitativeIndicatorQuery extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
     angularDataService: AngularDataService;

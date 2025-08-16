@@ -14,6 +14,7 @@ import { MachineCodeCommonController } from './machineCodeCommon.controller';
 @Component({
     selector: 'machine-code',
     templateUrl: './machineCode.html',
+    standalone: false
 })
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {

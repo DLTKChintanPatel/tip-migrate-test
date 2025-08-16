@@ -22,8 +22,9 @@ import { ViewDPMResultsQueryRequestDTO } from '../../../../../common/dataservice
 
 @Component({
 	selector: 'view-dpm-results-query',
-	templateUrl: './viewDpmResultsQuery.html'
-  })
+	templateUrl: './viewDpmResultsQuery.html',
+    standalone: false
+})
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;

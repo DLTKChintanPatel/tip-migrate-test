@@ -13,7 +13,8 @@ import { GDefectLocation } from '../../../../common/dataservice/domain/gDefectLo
 
 @Component({
   selector: 'tip-defect-location-find-form',
-  templateUrl: './defectLocationFindForm.html'
+  templateUrl: './defectLocationFindForm.html',
+    standalone: false
 })
 
 export class DefectLocationFindFormComponent implements OnInit {

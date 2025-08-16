@@ -15,8 +15,9 @@ import { CodeUpdateRequestDTO } from '../../../common/dataservice/dto/codeUpdate
 
 @Component({
 	selector: 'capability-code',
-    templateUrl: './capabilityCode.html'
-  })
+    templateUrl: './capabilityCode.html',
+    standalone: false
+})
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
     capabilityCodeService: CapabilityCodeService;
     angularDataService: AngularDataService;

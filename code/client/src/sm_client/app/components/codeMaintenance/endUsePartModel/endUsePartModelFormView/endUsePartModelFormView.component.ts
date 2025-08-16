@@ -19,7 +19,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
 	selector: 'end-use-part-model-form-view',
-	templateUrl: './endUsePartModelFormView.html'
+	templateUrl: './endUsePartModelFormView.html',
+    standalone: false
 })
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelFormViewService: EndUsePartModelFormViewService;

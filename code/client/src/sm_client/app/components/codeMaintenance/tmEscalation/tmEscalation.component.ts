@@ -13,8 +13,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'tm-escalation',
-    templateUrl: './tmEscalation.html'
-  })
+    templateUrl: './tmEscalation.html',
+    standalone: false
+})
 export class TmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     tmEscalationService: TmEscalationService;
     angularDataService: AngularDataService;

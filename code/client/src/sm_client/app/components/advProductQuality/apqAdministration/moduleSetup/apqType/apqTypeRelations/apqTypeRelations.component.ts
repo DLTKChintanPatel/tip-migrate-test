@@ -10,7 +10,8 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
     selector: 'apq-type-relations',
-    templateUrl: './apqTypeRelations.html'
+    templateUrl: './apqTypeRelations.html',
+    standalone: false
 })
 export class ApqTypeRelations extends ApqTypeCommonController implements OnInit, OnDestroy {
 

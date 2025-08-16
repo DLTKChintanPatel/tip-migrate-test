@@ -5,7 +5,8 @@ import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 
 @Component({
 	selector: 'GPP-Password-Requirements',
-	templateUrl: './globalProductParametersPasswordRequirements.html'
+	templateUrl: './globalProductParametersPasswordRequirements.html',
+    standalone: false
 })
 export class GlobalProductParametersPasswordRequirementsComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
 	domain: GlobalProductParametersDomain;

@@ -21,8 +21,9 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 
 @Component({
 	selector: 'ac-work-day-list',
-	templateUrl: './acWorkDayList.html'
-  })
+	templateUrl: './acWorkDayList.html',
+    standalone: false
+})
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     acWorkDayListService: AcWorkDayListService;
     domain: AcWorkDayDomain;

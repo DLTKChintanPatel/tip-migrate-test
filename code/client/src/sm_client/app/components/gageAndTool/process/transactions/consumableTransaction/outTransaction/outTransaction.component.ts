@@ -27,7 +27,8 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 
 @Component({
 	selector: 'out-transaction',
-	templateUrl: './outTransaction.html'
+	templateUrl: './outTransaction.html',
+    standalone: false
 })
 
 export class OutTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

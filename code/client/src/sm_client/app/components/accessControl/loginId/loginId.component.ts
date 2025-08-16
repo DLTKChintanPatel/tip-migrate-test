@@ -10,7 +10,8 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
 
 @Component({
     selector: 'login-id',
-    templateUrl: './loginId.html'
+    templateUrl: './loginId.html',
+    standalone: false
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 

@@ -18,7 +18,7 @@ import {ProductGroupFindFormModule} from "../../../common/findFormAngular/produc
 import {ReassigneeFindFormModule} from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import {TipDownloadFileModule} from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import {FormsModule} from "@angular/forms";
-import {BrowserModule} from "@angular/platform-browser";
+
 import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 
@@ -27,7 +27,6 @@ import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         TipDateFieldModule,
         UIRouterModule.forChild({
             states: [

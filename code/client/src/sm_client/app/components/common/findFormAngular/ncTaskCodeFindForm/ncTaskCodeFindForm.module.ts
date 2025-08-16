@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
@@ -14,11 +15,10 @@ import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAtt
         FormsModule,
 		TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        FindFormTextAttachmentModule,
+        FindFormTextAttachmentModule
     ],
     declarations: [
         NcTaskCodeFindFormComponent

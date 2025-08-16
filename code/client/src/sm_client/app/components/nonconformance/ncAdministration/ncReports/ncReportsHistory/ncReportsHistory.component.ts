@@ -37,8 +37,9 @@ import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'nc-reports-history',
-    templateUrl: './ncReportsHistory.html'
-  })
+    templateUrl: './ncReportsHistory.html',
+    standalone: false
+})
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsHistoryService: NcReportsHistoryService;
     angularDataService: AngularDataService;

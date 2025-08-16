@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxChartModule, DxRadioGroupModule, DxTemplateModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -12,7 +13,6 @@ import { loggedInUsersChartState } from "./loggedInUsersChart.state";
 @NgModule({
     imports: [
         FormsModule,
-        BrowserModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxRadioGroupModule,

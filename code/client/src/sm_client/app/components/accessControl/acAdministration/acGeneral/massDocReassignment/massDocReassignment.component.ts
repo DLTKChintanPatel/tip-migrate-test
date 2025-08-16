@@ -18,8 +18,9 @@ import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 
 @Component({
 	selector: 'mass-doc-reassignment',
-    templateUrl: './massDocReassignment.html'
-  })
+    templateUrl: './massDocReassignment.html',
+    standalone: false
+})
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
     massDocReassignmentService: MassDocReassignmentService;
     angularDataService: AngularDataService;

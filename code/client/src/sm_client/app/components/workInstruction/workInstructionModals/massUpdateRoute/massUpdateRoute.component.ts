@@ -17,8 +17,9 @@ import { SFEInstructionDataRequestDTO } from '../../../../common/dataservice/dto
 
 @Component({
     selector: 'mass-update-route',
-    templateUrl: './massUpdateRoute.html'
-  })
+    templateUrl: './massUpdateRoute.html',
+    standalone: false
+})
 export class MassUpdateRouteController implements AfterViewInit {
 
     angularDataService: any;

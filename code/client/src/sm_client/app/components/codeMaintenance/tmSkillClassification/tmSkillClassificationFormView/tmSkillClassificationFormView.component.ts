@@ -18,7 +18,8 @@ import { TipSharedService } from '../../../../sharedTools/tipSharedService.servi
 
 @Component({
     selector: 'tm-skill-classification-form-view',
-    templateUrl: './tmSkillClassificationFormView.html'
+    templateUrl: './tmSkillClassificationFormView.html',
+    standalone: false
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;

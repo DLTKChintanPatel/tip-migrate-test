@@ -33,7 +33,8 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
 
 @Component({
     selector: 'gt-master-preventive-maintenance',
-    templateUrl: './gtMasterPreventiveMaintenance.html'
+    templateUrl: './gtMasterPreventiveMaintenance.html',
+    standalone: false
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     tabViewOnly: boolean;

@@ -12,7 +12,8 @@ import {CommentsService} from "./comments.service";
 
 @Component({
     selector: 'imsetup-comments',
-    templateUrl: './comments.html'
+    templateUrl: './comments.html',
+    standalone: false
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;

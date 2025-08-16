@@ -12,8 +12,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'am-audit-type-to-common-relation',
-    templateUrl: './amAuditTypeToCommonRelation.html'
-  })
+    templateUrl: './amAuditTypeToCommonRelation.html',
+    standalone: false
+})
 export class AmAuditTypeToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService;
     angularDataService: AngularDataService;

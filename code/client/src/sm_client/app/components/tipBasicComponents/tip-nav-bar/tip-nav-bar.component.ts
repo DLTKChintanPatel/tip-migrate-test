@@ -6,7 +6,8 @@ import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
 	selector: 'tip-nav-bar',
-	templateUrl: './tip-nav-bar.html'
+	templateUrl: './tip-nav-bar.html',
+    standalone: false
 })
 
 export class TipNavigationBarComponent implements OnInit, AfterViewInit {

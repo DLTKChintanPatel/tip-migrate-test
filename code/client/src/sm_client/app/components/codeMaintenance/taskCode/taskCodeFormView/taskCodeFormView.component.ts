@@ -20,7 +20,8 @@ import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
 	selector: 'task-code-form-view',
-	templateUrl: './taskCodeFormView.html'
+	templateUrl: './taskCodeFormView.html',
+    standalone: false
 })
 
 export class TaskCodeFormView extends TaskCodeCommonController implements OnInit, OnDestroy {

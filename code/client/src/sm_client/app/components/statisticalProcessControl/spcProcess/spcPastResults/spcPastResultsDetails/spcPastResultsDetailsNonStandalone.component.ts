@@ -11,6 +11,7 @@ import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 // @Component({
 //     selector: 'spc-past-results-details-non-standalone',
 //     templateUrl: './spcPastResultsDetails.html',
+//     standalone: false
 // })
 // export class SpcPastResultsDetailsNonStandaloneComponent extends SpcPastResultsDetailsComponent implements OnInit, OnDestroy {
     

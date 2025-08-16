@@ -27,6 +27,7 @@ import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-
 @Component({
     selector: 'audit-schedule-report',
     templateUrl: './auditScheduleReport.html',
+    standalone: false
 })
 
 export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{

@@ -10,7 +10,8 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
 
 @Component({
     templateUrl: './rsk-subscription.component.html',
-    selector: "tip-rsk-subscription"
+    selector: "tip-rsk-subscription",
+    standalone: false
 })
 export class RskSubscriptionComponent {
     enums = new Enums();

@@ -11,7 +11,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { SpecInstComponentModule } from "../../tipCommonComponents/specInstComponent/specInstComponent.module";
 
 @NgModule({
@@ -20,8 +20,7 @@ import { SpecInstComponentModule } from "../../tipCommonComponents/specInstCompo
       GridModule,
       FormsModule,
 		TipTrimSpaceModule,
-      BrowserModule,
-      TipAttachmentBarModule,
+        TipAttachmentBarModule,
       TipQaUiModule,
       TipAttributeDirectivesModule,
       DxHtmlEditorModule,
@@ -31,8 +30,8 @@ import { SpecInstComponentModule } from "../../tipCommonComponents/specInstCompo
         states: [
           sfeInstructionsState
         ]
-      }),
-  ],
+      })
+    ],
   declarations: [
       SfeInstructionsComponent
   ],

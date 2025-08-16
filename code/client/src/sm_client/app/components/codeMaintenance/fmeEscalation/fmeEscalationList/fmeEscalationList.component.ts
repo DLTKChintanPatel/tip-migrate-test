@@ -17,8 +17,9 @@ import { FmeRecord } from '../../../../common/dataservice/domain/FmeRecord.model
 
 @Component({
 	selector: 'fme-escalation-list',
-	templateUrl: './fmeEscalationList.html'
-  })
+	templateUrl: './fmeEscalationList.html',
+    standalone: false
+})
 export class FmeEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeEscalationListService: FmeEscalationListService;
     domain: FmeEscalationDomain;

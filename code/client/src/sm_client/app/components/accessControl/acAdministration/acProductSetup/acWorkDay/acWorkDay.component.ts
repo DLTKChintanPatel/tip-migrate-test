@@ -20,8 +20,9 @@ import { WorkDayRequestDTO } from '../../../../../common/dataservice/dto/workDay
 
 @Component({
 	selector: 'ac-work-day',
-    templateUrl: './acWorkDay.html'
-  })
+    templateUrl: './acWorkDay.html',
+    standalone: false
+})
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
     angularDataService: AngularDataService;

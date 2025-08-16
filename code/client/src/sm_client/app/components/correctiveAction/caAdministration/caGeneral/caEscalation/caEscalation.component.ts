@@ -11,8 +11,9 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'ca-escalation',
-    templateUrl: './caEscalation.html'
-  })
+    templateUrl: './caEscalation.html',
+    standalone: false
+})
 export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: CaEscalationDomain;

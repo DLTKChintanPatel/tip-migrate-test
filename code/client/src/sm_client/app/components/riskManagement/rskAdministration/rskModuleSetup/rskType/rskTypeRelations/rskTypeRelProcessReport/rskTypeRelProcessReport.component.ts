@@ -21,7 +21,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'rsk-type-rel-process-report',
-    templateUrl: './rskTypeRelProcessReport.html'
+    templateUrl: './rskTypeRelProcessReport.html',
+    standalone: false
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeRptTypeRel, RskTypeDomain, RskTypeRelProcessReportService> {

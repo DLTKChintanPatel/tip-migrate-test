@@ -24,7 +24,8 @@ import { ApprGrSuppRelRecordDTO } from "../../../../common/dataservice/dto/apprG
 
 @Component({
     selector: 'approval-group-supplier-access',
-	templateUrl: './approvalGroupSupplierAccess.html'
+	templateUrl: './approvalGroupSupplierAccess.html',
+    standalone: false
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

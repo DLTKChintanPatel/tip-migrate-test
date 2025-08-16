@@ -6,7 +6,7 @@ import { CorrectiveActionCodeQuery } from './correctiveActionCodeQuery.component
 import { DxCheckBoxModule } from "devextreme-angular";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { BrowserModule } from '@angular/platform-browser';
+
 import { CommonModule } from "@angular/common";
 
 @NgModule({
@@ -15,14 +15,13 @@ import { CommonModule } from "@angular/common";
     FormsModule,
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
-    BrowserModule,
-    CommonModule,
+        CommonModule,
     UIRouterModule.forChild({
       states: [
         correctiveActionCodeQueryState
       ]
-    }),
-  ],
+    })
+    ],
   declarations: [CorrectiveActionCodeQuery]
 })
 class CorrectiveActionCodeQueryModule { }

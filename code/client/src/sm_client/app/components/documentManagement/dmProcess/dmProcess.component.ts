@@ -52,7 +52,8 @@ import { ClipboardLinkParamsType } from "../../../utils/utilTypes";
 import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
     selector: 'dmProcess',
-    templateUrl: './dmProcess.html'
+    templateUrl: './dmProcess.html',
+    standalone: false
 })
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

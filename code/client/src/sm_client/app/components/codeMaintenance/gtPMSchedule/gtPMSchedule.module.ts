@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetCategoryFindFormModule } from "../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.module";
@@ -24,8 +24,7 @@ import { gtPMScheduleState } from './gtPMSchedule.state';
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
+        TipDateFieldModule,
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
     LocationFindFormModule,

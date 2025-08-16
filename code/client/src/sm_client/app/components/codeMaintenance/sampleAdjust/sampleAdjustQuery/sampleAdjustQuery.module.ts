@@ -8,7 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import {BrowserModule} from "@angular/platform-browser";
+
 
 @NgModule({
   imports: [
@@ -18,13 +18,12 @@ import {BrowserModule} from "@angular/platform-browser";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
-      BrowserModule,
-    UIRouterModule.forChild({
+        UIRouterModule.forChild({
       states: [
         sampleAdjustQueryState
       ]
-    }),
-  ],
+    })
+    ],
   declarations: [SampleAdjustQuery]
 })
 class SampleAdjustQueryModule { }

@@ -18,8 +18,9 @@ import { CmVoidDTO } from '../../../../common/dataservice/dto/cmVoidDTO.model';
 
 @Component({
 	selector: 'cm-void-list',
-	templateUrl: './cmVoidList.html'
-  })
+	templateUrl: './cmVoidList.html',
+    standalone: false
+})
 export class CmVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmVoidListService: CmVoidListService;
     domain: CmVoidDomain;

@@ -17,8 +17,9 @@ import { RskVoidDTO } from '../../../../common/dataservice/dto/rskVoidDTO.model'
 
 @Component({
 	selector: 'rsk-void-list',
-	templateUrl: './rskVoidList.html'
-  })
+	templateUrl: './rskVoidList.html',
+    standalone: false
+})
 export class RskVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskVoidListService: RskVoidListService;
     domain: RskVoidDomain;

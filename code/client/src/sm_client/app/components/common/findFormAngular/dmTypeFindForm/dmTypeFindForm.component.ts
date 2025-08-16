@@ -11,7 +11,8 @@ import { DmType } from '../../../../common/dataservice/domain/dmType.model';
 
 @Component({
   selector: 'tip-dm-type-find-form',
-  templateUrl: './dmTypeFindForm.html'
+  templateUrl: './dmTypeFindForm.html',
+    standalone: false
 })
 export class DmTypeFindFormComponent implements OnInit {
 	@Input() lang: any;

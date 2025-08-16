@@ -15,8 +15,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'export-license-query',
-	templateUrl: './exportLicenseQuery.html'
-  })
+	templateUrl: './exportLicenseQuery.html',
+    standalone: false
+})
 export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

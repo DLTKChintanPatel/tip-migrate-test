@@ -44,7 +44,8 @@ import TaskPlanUtil from '../../../utils/taskPlan.util';
 
 @Component({
     selector: 'fme-task-plan',
-    templateUrl: './fmeTaskPlan.html'
+    templateUrl: './fmeTaskPlan.html',
+    standalone: false
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTaskPlanGridContainer: string;

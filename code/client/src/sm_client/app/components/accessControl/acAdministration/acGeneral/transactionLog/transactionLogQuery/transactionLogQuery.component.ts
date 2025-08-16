@@ -15,8 +15,9 @@ import { fillUpFromToDatesIfNull } from '../../../../../../utils/tipElementUtils
 
 @Component({
 	selector: 'transaction-log-query',
-	templateUrl: './transactionLogQuery.html'
-  })
+	templateUrl: './transactionLogQuery.html',
+    standalone: false
+})
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
     transactionLogQueryService: TransactionLogQueryService;
     angularDataService: AngularDataService;

@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from "./capitalize/capitalize.directive";
 import { ToLowerCaseDirective } from "./toLowerCase/toLowerCase.directive";
 import { TipTrueFalseValueDirective } from "./tipTrueFalseValue/tipTrueFalseValue.directive";
@@ -12,7 +12,7 @@ import { TrimCommaSeparatedDirective } from "./trimCommaSeparatedString/trimComm
 
 @NgModule({
     imports: [
-        BrowserModule
+        CommonModule
     ],
     declarations: [
         CapitalizeDirective, 

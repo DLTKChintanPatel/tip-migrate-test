@@ -18,6 +18,7 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 @Component({
     selector: 'fracas-list',
     templateUrl: './fracasList.html',
+    standalone: false
 })
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {

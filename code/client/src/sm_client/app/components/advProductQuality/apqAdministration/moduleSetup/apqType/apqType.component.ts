@@ -20,8 +20,9 @@ import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
 	selector: 'apq-type',
-    templateUrl: './apqType.html'
-  })
+    templateUrl: './apqType.html',
+    standalone: false
+})
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;
     apqTypeDomain: ApqTypeDomain;

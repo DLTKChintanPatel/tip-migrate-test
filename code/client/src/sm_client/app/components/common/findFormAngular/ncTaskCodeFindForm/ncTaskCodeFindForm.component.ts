@@ -15,7 +15,8 @@ import { TaskPlanTemplateLowerDTO } from '../../../../common/dataservice/dto/tas
 
 @Component({
   selector: 'tip-nc-task-code-find-form',
-  templateUrl: './ncTaskCodeFindForm.html'
+  templateUrl: './ncTaskCodeFindForm.html',
+    standalone: false
 })
 export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

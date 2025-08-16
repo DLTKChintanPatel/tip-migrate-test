@@ -17,7 +17,8 @@ import { GCauseCodes } from '../../../../common/dataservice/domain/gCauseCodes.m
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './causeCodeFormView.html'
+    templateUrl: './causeCodeFormView.html',
+    standalone: false
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeFormViewService: CauseCodeFormViewService;

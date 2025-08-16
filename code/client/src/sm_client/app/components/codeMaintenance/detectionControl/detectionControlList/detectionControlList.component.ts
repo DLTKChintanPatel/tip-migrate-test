@@ -17,8 +17,9 @@ import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDe
 
 @Component({
 	selector: 'detection-control-list',
-	templateUrl: './detectionControlList.html'
-  })
+	templateUrl: './detectionControlList.html',
+    standalone: false
+})
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     detectionControlListService: DetectionControlListService;
     domain: DetectionControlDomain;

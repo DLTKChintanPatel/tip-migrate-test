@@ -22,8 +22,9 @@ import { NotificationService } from '../../../../common/notification/notificatio
 
 @Component({
 	selector: 'operation-code-defect-relation',
-    templateUrl: './operationCodeDefectRelation.html'
-  })
+    templateUrl: './operationCodeDefectRelation.html',
+    standalone: false
+})
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeDefectRelationService: OperationCodeDefectRelationService;
     domain: OperationCodeDomain;

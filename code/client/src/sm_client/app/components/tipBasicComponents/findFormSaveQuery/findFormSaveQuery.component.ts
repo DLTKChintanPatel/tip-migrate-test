@@ -7,7 +7,8 @@ import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
   selector: 'tip-find-form-save-query',
-  templateUrl: './findFormSaveQuery.html'
+  templateUrl: './findFormSaveQuery.html',
+    standalone: false
 })
 
 export class FindFormSaveQueryComponent extends BaseComponentController implements OnInit {

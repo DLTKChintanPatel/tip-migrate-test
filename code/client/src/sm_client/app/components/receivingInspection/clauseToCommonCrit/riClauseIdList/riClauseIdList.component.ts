@@ -15,8 +15,9 @@ import { GClauseCode } from '../../../../common/dataservice/domain/gClauseCode.m
 
 @Component({
 	selector: 'ri-clause-id-list',
-	templateUrl: './riClauseIdList.html'
-  })
+	templateUrl: './riClauseIdList.html',
+    standalone: false
+})
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseIdListService: RiClauseIdListService;
     domain: ClauseToCommonCritDomain;

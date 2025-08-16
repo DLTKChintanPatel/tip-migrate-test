@@ -20,8 +20,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'tm-personnel-class-list',
-	templateUrl: './tmPersonnelClassList.html'
-  })
+	templateUrl: './tmPersonnelClassList.html',
+    standalone: false
+})
   export class TmPersonnelClassList extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassListService: TmPersonnelClassListService;
     tmPersonnelClassListGridContainer: string;

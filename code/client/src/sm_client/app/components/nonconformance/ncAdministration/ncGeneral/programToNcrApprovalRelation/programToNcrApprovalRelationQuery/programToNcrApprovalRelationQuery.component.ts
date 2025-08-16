@@ -20,8 +20,9 @@ import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheck
 
 @Component({
 	selector: 'program-to-ncr-approval-relation-query',
-	templateUrl: './programToNcrApprovalRelationQuery.html'
-  })
+	templateUrl: './programToNcrApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProgramToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService;
     angularDataService: AngularDataService;

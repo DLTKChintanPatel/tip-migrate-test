@@ -28,7 +28,8 @@ import lodash from "lodash";
 
 @Component({
     selector: 'source-create',
-	templateUrl: './sourceCreate.html'
+	templateUrl: './sourceCreate.html',
+    standalone: false
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;

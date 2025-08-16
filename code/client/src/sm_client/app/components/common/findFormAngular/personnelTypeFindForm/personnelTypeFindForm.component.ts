@@ -11,7 +11,8 @@ import { TmPersonnelType } from '../../../../common/dataservice/domain/tmPersonn
 
 @Component({
   selector: 'tip-personnel-type-find-form',
-  templateUrl: './personnelTypeFindForm.html'
+  templateUrl: './personnelTypeFindForm.html',
+    standalone: false
 }) 
 export class PersonnelTypeFindFormComponent implements OnInit {
 	@Input() lang: any;

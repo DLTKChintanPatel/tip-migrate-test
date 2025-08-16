@@ -23,7 +23,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
     selector: 'fme-type-rel-approval-group',
-    templateUrl: './fmeTypeRelApprovalGroup.html'
+    templateUrl: './fmeTypeRelApprovalGroup.html',
+    standalone: false
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {

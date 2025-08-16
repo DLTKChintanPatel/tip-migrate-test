@@ -14,7 +14,8 @@ import { GSerialAssign } from '../../../../common/dataservice/domain/gSerialAssi
 
 @Component({
   selector: 'tip-serial-assign-find-form',
-  templateUrl: './serialAssignFindForm.html'
+  templateUrl: './serialAssignFindForm.html',
+    standalone: false
 })
 
 export class SerialAssignFindFormComponent implements OnInit {

@@ -15,8 +15,9 @@ import { StandardTextUpdateRequestDTO } from '../../../common/dataservice/dto/st
 
 @Component({
 	selector: 'standard-text',
-    templateUrl: './standardText.html'
-  })
+    templateUrl: './standardText.html',
+    standalone: false
+})
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
     standardTextService: StandardTextService;
     angularDataService: AngularDataService;

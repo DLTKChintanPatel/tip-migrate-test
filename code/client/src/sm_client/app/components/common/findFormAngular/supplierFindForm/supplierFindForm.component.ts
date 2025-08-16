@@ -13,7 +13,8 @@ import { FindSupplierRecordDataDTO } from '../../../../common/dataservice/dto/fi
 
 @Component({
   selector: 'tip-supplier-find-form',
-  templateUrl: './supplierFindForm.html'
+  templateUrl: './supplierFindForm.html',
+    standalone: false
 })
 
 export class SupplierFindFormComponent implements OnInit {

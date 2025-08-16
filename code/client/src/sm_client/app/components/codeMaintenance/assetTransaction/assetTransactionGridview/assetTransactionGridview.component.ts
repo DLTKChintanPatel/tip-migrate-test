@@ -25,7 +25,8 @@ import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
-    templateUrl: './assetTransactionGridview.html'
+    templateUrl: './assetTransactionGridview.html',
+    standalone: false
 })
 export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: StateParams;

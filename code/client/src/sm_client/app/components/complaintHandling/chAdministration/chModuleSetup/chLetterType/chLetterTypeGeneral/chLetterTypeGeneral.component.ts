@@ -11,6 +11,7 @@ import { ChLetterTypeGeneralService } from "./chLetterTypeGeneral.service";
 @Component({
     selector: 'ch-letter-type-general',
     templateUrl: './chLetterTypeGeneral.html',
+    standalone: false
 })
 
 export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements OnInit, OnDestroy{

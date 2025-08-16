@@ -17,8 +17,9 @@ import { GAppClass } from '../../../../common/dataservice/domain/GAppClass.model
 
 @Component({
 	selector: 'survey-approval-list',
-	templateUrl: './surveyApprovalList.html'
-  })
+	templateUrl: './surveyApprovalList.html',
+    standalone: false
+})
 export class SurveyApprovalList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     surveyApprovalListService: SurveyApprovalListService;
     domain: SurveyApprovalDomain;

@@ -29,7 +29,8 @@ import { CustomerFindFormComponent } from '../../../common/findFormAngular/custo
 import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 @Component({
 	selector: 'asset-transaction-query',
-    templateUrl: './assetTransactionQuery.html'
+    templateUrl: './assetTransactionQuery.html',
+    standalone: false
 })
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: StateParams;

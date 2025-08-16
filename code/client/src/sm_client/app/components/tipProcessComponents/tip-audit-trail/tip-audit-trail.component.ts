@@ -34,7 +34,8 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 @Component({
   selector: 'tip-audit-trail',
   templateUrl: './tip-audit-trail.component.html',
-  styleUrls: ['./tip-audit-trail.component.scss']
+  styleUrls: ['./tip-audit-trail.component.scss'],
+    standalone: false
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];

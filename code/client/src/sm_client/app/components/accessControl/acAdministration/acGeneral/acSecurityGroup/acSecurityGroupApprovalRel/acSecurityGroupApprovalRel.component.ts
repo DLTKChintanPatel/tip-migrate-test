@@ -25,6 +25,7 @@ import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedC
 @Component({
     selector: 'ac-security-group-approval-rel',
     templateUrl: './acSecurityGroupApprovalRel.html',
+    standalone: false
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

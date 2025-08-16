@@ -17,8 +17,9 @@ import { SaveLocationCodeRequestDTO } from '../../../common/dataservice/dto/save
 
 @Component({
 	selector: 'location-code',
-    templateUrl: './locationCode.html'
-  })
+    templateUrl: './locationCode.html',
+    standalone: false
+})
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;
     angularDataService: AngularDataService;

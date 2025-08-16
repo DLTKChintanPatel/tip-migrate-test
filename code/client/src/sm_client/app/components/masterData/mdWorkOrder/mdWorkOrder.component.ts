@@ -17,7 +17,8 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
 
 @Component({
     selector: 'md-work-order',
-    templateUrl: './mdWorkOrder.html'
+    templateUrl: './mdWorkOrder.html',
+    standalone: false
 })
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

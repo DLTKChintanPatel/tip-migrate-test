@@ -9,7 +9,8 @@ import { CmTypeNotificationsService } from "./cmTypeNotifications.svc";
 
 @Component({
     selector: 'cm-type-notifications',
-	templateUrl: './cmTypeNotifications.html'
+	templateUrl: './cmTypeNotifications.html',
+    standalone: false
 })
 export class CmTypeNotificationsComponent extends CmTypeCommonController implements OnInit, OnDestroy {
 

@@ -17,8 +17,9 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 
 @Component({
 	selector: 'program-to-project-relation-list',
-	templateUrl: './programToProjectRelationList.html'
-  })
+	templateUrl: './programToProjectRelationList.html',
+    standalone: false
+})
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToProjectRelationListService: ProgramToProjectRelationListService;
     domain: ProgramToProjectRelationDomain;

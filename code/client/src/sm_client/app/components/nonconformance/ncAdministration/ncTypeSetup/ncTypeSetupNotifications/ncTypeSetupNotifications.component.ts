@@ -9,8 +9,9 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
 @Component({
 	selector: 'nc-type-setup-notifications',
-	templateUrl: './ncTypeSetupNotifications.html'
-  })
+	templateUrl: './ncTypeSetupNotifications.html',
+    standalone: false
+})
 export class NcTypeSetupNotifications extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupNotificationsService: NcTypeSetupNotificationsService, 
         ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {

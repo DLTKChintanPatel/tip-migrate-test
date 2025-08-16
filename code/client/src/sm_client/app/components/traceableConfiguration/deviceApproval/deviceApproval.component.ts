@@ -13,7 +13,8 @@ import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 @Component({
 	selector: 'device-approval',
-    templateUrl: './deviceApproval.html'
+    templateUrl: './deviceApproval.html',
+    standalone: false
 })
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
     selectedUpperLevel: any;

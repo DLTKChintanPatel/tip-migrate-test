@@ -16,8 +16,9 @@ import { GtListEscalationRequestDTO } from '../../../../common/dataservice/dto/g
 
 @Component({
 	selector: 'gt-escalation-query',
-	templateUrl: './gtEscalationQuery.html'
-  })
+	templateUrl: './gtEscalationQuery.html',
+    standalone: false
+})
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

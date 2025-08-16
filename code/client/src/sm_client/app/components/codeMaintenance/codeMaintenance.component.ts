@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
     selector: 'code-maintenance',
-    templateUrl: './codeMaintenance.html'
+    templateUrl: './codeMaintenance.html',
+    standalone: false
 })
 
 export class CodeMaintenanceComponent {

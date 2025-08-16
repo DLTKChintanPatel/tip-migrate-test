@@ -12,8 +12,9 @@ import { NotificationTemplateFindFormComponent } from '../../../../../../common/
 
 @Component({
 	selector: 'apq-escalation',
-	templateUrl: './apqEscalation.html'
-  })
+	templateUrl: './apqEscalation.html',
+    standalone: false
+})
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;
     apqTypeService: ApqTypeService;

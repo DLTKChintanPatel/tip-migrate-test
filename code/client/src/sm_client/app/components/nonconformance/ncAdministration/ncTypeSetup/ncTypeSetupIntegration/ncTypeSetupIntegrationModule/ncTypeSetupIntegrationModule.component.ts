@@ -12,8 +12,9 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 
 @Component({
 	selector: 'nc-type-setup-integration-module',
-	templateUrl: './ncTypeSetupIntegrationModule.html'
-  })
+	templateUrl: './ncTypeSetupIntegrationModule.html',
+    standalone: false
+})
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     statusOptions: string[];

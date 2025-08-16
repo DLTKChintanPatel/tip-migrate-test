@@ -14,8 +14,9 @@ import { CmRecord } from '../../../../../../common/dataservice/domain/cmRecord.m
 
 @Component({
 	selector: 'cm-escalation-list',
-	templateUrl: './cmEscalationList.html'
-  })
+	templateUrl: './cmEscalationList.html',
+    standalone: false
+})
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmEscalationListService: CmEscalationListService;
     domain: CmEscalationDomain;

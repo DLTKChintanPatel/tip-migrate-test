@@ -14,7 +14,8 @@ import { SnBomUpper } from '../../../../common/dataservice/domain/snBomUpper.mod
 
 @Component({
     selector: 'traceableBOM-upper-list',
-    templateUrl: './traceableBOMUpperList.html'  
+    templateUrl: './traceableBOMUpperList.html',
+    standalone: false
 })
 export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 

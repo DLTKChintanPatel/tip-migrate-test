@@ -10,8 +10,9 @@ import { BasicDropdownElement } from '../../../../../types/tipBasicTypes';
 
 @Component({
 	selector: 'sn-params-validation',
-    templateUrl: './snParamsValidation.html'
-  })
+    templateUrl: './snParamsValidation.html',
+    standalone: false
+})
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;

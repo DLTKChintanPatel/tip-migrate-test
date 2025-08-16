@@ -17,7 +17,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 
 @Component({
     selector: 'location-code-form-view',
-    templateUrl: './locationCodeFormView.html'
+    templateUrl: './locationCodeFormView.html',
+    standalone: false
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeFormViewService: LocationCodeFormViewService;

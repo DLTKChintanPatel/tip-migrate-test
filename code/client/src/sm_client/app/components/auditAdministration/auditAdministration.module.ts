@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
+
 import { AmPassFailCodeModule } from "./amPassFailCode/amPassFailCode.module";
 import { AuditObjectiveCommentsModule } from "./auditObjectiveComments/auditObjectiveComments.module";
 import { AuditScheduleReportModule } from "./auditScheduleReport/auditScheduleReport.module";
@@ -14,9 +15,7 @@ import { AuditAdministrationComponent } from "./auditAdministration.component";
 
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    AmPassFailCodeModule,
+  imports: [AmPassFailCodeModule,
     AuditCompletionReportModule,
     AuditObjectiveCommentsModule,
     AuditScheduleReportModule,
@@ -28,8 +27,8 @@ import { AuditAdministrationComponent } from "./auditAdministration.component";
       states: [
           AuditAdministrationState
       ]
-  }),
-  ],
+  })
+    ],
   
   declarations: [AuditAdministrationComponent],
 })

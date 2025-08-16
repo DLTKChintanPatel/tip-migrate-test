@@ -24,6 +24,7 @@ import { NotificationService } from '../../../common/notification/notification.s
 @Component({
     selector: 'md-routing',
     templateUrl: './mdRouting.html',
+    standalone: false
 })
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

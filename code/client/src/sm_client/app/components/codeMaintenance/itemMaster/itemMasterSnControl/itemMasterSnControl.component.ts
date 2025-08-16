@@ -16,7 +16,8 @@ import {
 
 @Component({
     selector: 'item-master-sn-control',
-    templateUrl: './itemMasterSnControl.html'
+    templateUrl: './itemMasterSnControl.html',
+    standalone: false
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
