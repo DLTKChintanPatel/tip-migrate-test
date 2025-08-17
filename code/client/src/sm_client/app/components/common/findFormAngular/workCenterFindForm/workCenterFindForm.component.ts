@@ -7,12 +7,13 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
-import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
+import { GWorkCenter } from '../../../../common/dataservice/domain/gWorkCenter.model';
+import { FindFormWorkCenterRequestDTO } from '../../../../common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 
 @Component({
   selector: 'tip-work-center-find-form',
-  templateUrl: './workCenterFindForm.html'
+  templateUrl: './workCenterFindForm.html',
+    standalone: false
 })
 
 export class WorkCenterFindFormComponent implements OnInit {

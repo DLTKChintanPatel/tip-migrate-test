@@ -2,24 +2,25 @@
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { SfeTestInspectListService } from './sfeTestInspectList.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
+import { TestInspectListRequestDTO } from '../../../../common/dataservice/dto/testInspectListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectDTO.model';
-import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { TestInspectDTO } from '../../../../common/dataservice/dto/testInspectDTO.model';
+import { InfoDrillDownType } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
-    templateUrl: './sfeTestInspectList.html'
+    templateUrl: './sfeTestInspectList.html',
+    standalone: false
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;

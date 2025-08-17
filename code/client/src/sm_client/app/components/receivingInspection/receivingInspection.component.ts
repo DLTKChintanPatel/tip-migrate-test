@@ -54,7 +54,8 @@ import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotReque
 
 @Component({
     selector: 'receiving-inspection',
-    templateUrl: './receivinginspection.html'
+    templateUrl: './receivinginspection.html',
+    standalone: false
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded:any;

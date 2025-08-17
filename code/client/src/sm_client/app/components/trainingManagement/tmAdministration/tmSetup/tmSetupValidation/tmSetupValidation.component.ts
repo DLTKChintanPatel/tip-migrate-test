@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupValidationService } from './tmSetupValidation.service';
@@ -10,6 +10,7 @@ import lodash from 'lodash';
 @Component({
     selector: 'tm-setup-validation',
     templateUrl: './tmSetupValidation.html',
+    standalone: false
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupValidationService: TmSetupValidationService;

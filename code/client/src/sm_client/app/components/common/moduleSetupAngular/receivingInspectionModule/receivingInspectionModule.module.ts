@@ -1,16 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { DxCheckBoxModule } from "devextreme-angular";
 import { ReceivingInspectionModuleComponent } from "./receivingInspectionModule.component";
 
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
-        DxCheckBoxModule,
+        DxCheckBoxModule
     ],
     declarations: [
         ReceivingInspectionModuleComponent
@@ -20,5 +19,5 @@ import { ReceivingInspectionModuleComponent } from "./receivingInspectionModule.
     ]
 })
 
-class ReceivingInspectionModuleModule { }
-export {ReceivingInspectionModuleModule }
+class ReceivingInspectionModule { }
+export {ReceivingInspectionModule }

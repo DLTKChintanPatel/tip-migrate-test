@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {DmDepartmentToApprovalRelationDomain} from './dmDepartmentToApprovalRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
@@ -10,8 +10,9 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'dm-department-to-approval-relation',
-    templateUrl: './dmDepartmentToApprovalRelation.html'
-  })
+    templateUrl: './dmDepartmentToApprovalRelation.html',
+    standalone: false
+})
 export class DmDepartmentToApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;

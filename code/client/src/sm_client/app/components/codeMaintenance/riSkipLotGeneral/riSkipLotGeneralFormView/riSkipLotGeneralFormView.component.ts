@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiSkipLotGeneralFormViewService } from './riSkipLotGeneralFormView.service';
@@ -9,15 +9,16 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSkipLotTmpl.model';
+import { RiSkipLotTmpl } from '../../../../common/dataservice/domain/riSkipLotTmpl.model';
 import { PartGroupFindFormComponent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
+import { RiSkipLotTmplUpdateRequestDTO } from '../../../../common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 
 @Component({
     selector: 'ri-skip-lot-general-form-view',
-    templateUrl: './riSkipLotGeneralFormView.html'
+    templateUrl: './riSkipLotGeneralFormView.html',
+    standalone: false
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;

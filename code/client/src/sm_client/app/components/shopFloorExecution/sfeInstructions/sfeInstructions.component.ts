@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
@@ -8,42 +8,43 @@ import lodash from 'lodash';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
-import { MaterialExpirSupOverride } from "src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model";
-import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
-import { SFEInstructionDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataResponseDTO.model";
-import { TimeLapseOperationDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
-import { SnCustDataCalcHistDTO } from "src/sm_client/app/common/dataservice/dto/snCustDataCalcHistDTO.model";
-import { GetGUiAssetSpecDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model";
-import { GUiAssetSpecData } from "src/sm_client/app/common/dataservice/domain/gUiAssetSpecData.model";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { DataSegmentSupOverride } from "../../../common/dataservice/domain/dataSegmentSupOverride.model";
+import { MaterialExpirSupOverride } from "../../../common/dataservice/domain/materialExpirSupOverride.model";
+import { SFEInstructionDataRequestDTO } from "../../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
+import { SFEInstructionDataResponseDTO } from "../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { TimeLapseOperationDataRequestDTO } from "../../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
+import { SnCustDataCalcHistDTO } from "../../../common/dataservice/dto/snCustDataCalcHistDTO.model";
+import { GetGUiAssetSpecDataRequestDTO } from "../../../common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model";
+import { GUiAssetSpecData } from "../../../common/dataservice/domain/gUiAssetSpecData.model";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecution.types";
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TimeLapseOperationDataRowDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRowDTO.model";
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../../utils/dateUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { TimeLapseOperationDataRowDTO } from "../../../common/dataservice/dto/timeLapseOperationDataRowDTO.model";
 import { findDataGridByContainerName, GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { SnAssetCustomDataSaveDTO } from "src/sm_client/app/common/dataservice/dto/snAssetCustomDataSaveDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
-import { SnCustomData } from "src/sm_client/app/common/dataservice/domain/snCustomData.model";
-import { SfeBatchRecords } from "src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model";
-import { OperationStepBatchDTO } from "src/sm_client/app/common/dataservice/dto/operationStepBatchDTO.model";
+import { SnAssetCustomDataSaveDTO } from "../../../common/dataservice/dto/snAssetCustomDataSaveDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { CustomElementGetSaveDataRequestDTO } from "../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import { SnCustomData } from "../../../common/dataservice/domain/snCustomData.model";
+import { SfeBatchRecords } from "../../../common/dataservice/domain/sfeBatchRecords.model";
+import { OperationStepBatchDTO } from "../../../common/dataservice/dto/operationStepBatchDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { SaveCustomDataCalcRunTimeForSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveCustomDataCalcRunTimeForSnRequestDTO.model";
-import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model";
-import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recordLockUtils";
-import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
-import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
+import { SaveCustomDataCalcRunTimeForSnRequestDTO } from "../../../common/dataservice/dto/saveCustomDataCalcRunTimeForSnRequestDTO.model";
+import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model";
+import { createRecordLockSubscriptionTopic } from "../../../utils/recordLockUtils";
+import { CustomElementSaveRequestDto } from "../../../common/dataservice/dto/customElementSaveRequestDto.model";
+import { SfeBatchRecordsDTO } from "../../../common/dataservice/dto/sfeBatchRecordsDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 @Component({
     selector: "sfe-instructions",
-    templateUrl: "./sfeInstructions.html"
+    templateUrl: "./sfeInstructions.html",
+    standalone: false
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

@@ -8,10 +8,10 @@ import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRe
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
-import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { FindFormProjectListRequestDTO } from '../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { LocationCodeListRequestDTO } from '../../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { populateCustomerName } from "../../../utils/customerUtils";
 @Injectable()
 export class IpInspectIdentService {
     locus: string;

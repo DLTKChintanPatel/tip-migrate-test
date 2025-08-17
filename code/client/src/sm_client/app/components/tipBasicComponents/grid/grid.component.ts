@@ -3,17 +3,17 @@ import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData, TipPaginationQueryFunction } from './grid.types';
 import { GridHelper } from './gridHelper.util';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal } from '../../../utils/htmlComponentUtils';
 import dxDateBox from 'devextreme/ui/date_box';
 import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import dxDataGrid, { ColumnEditCellTemplateData, ContentReadyEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { off, on } from 'devextreme/events';
 import { LoadOptions } from 'devextreme/data';
 import $log from 'hlog'
-import { isSubset, listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isSubset, listNullOrEmpty } from '../../../utils/listUtils';
 import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -28,7 +28,8 @@ export type TipGridDxTemplates = {
 
 @Component({
 	selector: 'tip-grid',
-	templateUrl: './grid.html'
+	templateUrl: './grid.html',
+    standalone: false
 })
 export class GridComponent implements OnInit, OnChanges {
 	@Input() results: DxDataGridComponent["dataSource"];

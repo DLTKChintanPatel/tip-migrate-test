@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -15,13 +15,14 @@ import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.co
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelDefectLocationService } from './caTypeRelDefectLocation.service';
-import { CaTypeDefectLocRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeDefectLocRelDTO.model';
-import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CaTypeDefectLocRelDTO } from '../../../../../../../common/dataservice/dto/caTypeDefectLocRelDTO.model';
+import { DefectLocationFindFormComponent } from '../../../../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-defect-location',
-    templateUrl: './catypeRelDefectLocation.html'
+    templateUrl: './catypeRelDefectLocation.html',
+    standalone: false
 })
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeDefectLocRelDTO, CaTypeDomain, CaTypeRelDefectLocationService> {

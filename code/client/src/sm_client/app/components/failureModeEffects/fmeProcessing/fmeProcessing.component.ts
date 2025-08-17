@@ -5,34 +5,35 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.domain";
 import { FmeProcessingService } from "./fmeProcessing.service";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { FmeTaskPlanListRequestDTO } from '../../../common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
+import { NcBaseDTO } from '../../../common/dataservice/dto/ncBaseDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
+import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../../../common/dataservice/dto/saveLayoutRequestDTO.model';
 import { DataSegmentFindFormComponent } from './../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FmeCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
+import { FmeRecord } from '../../../common/dataservice/domain/fmeRecord.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { AssigneeRecordDataDTO } from '../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'fme-processing',
-    templateUrl: './fmeProcessing.html'
+    templateUrl: './fmeProcessing.html',
+    standalone: false
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: ExtendedFmeRecord;

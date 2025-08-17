@@ -2,20 +2,21 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "./tmCourseTemplate.service";
 import { TmCourseTemplateCommonController } from './tmCourseTemplateCommon.controller';
-import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
+import { TmCourseTemplates } from '../../../common/dataservice/domain/tmCourseTemplates.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TmCourseTemplateSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TmCourseTemplateSaveUpdateRequestDTO } from '../../../common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'tm-course-template',
-    templateUrl: './tmCourseTemplate.html'
+    templateUrl: './tmCourseTemplate.html',
+    standalone: false
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {

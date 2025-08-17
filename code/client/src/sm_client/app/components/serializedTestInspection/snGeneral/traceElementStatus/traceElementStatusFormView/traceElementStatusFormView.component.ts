@@ -1,35 +1,36 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TraceElementStatusFormViewService } from './traceElementStatusFormView.service';
 import { TraceElementStatusDomain } from '../traceElementStatus.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { SnTransCurrAudit } from 'src/sm_client/app/common/dataservice/domain/snTransCurrAudit.model';
-import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { SnTransCurrAudit } from '../../../../../common/dataservice/domain/snTransCurrAudit.model';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from '../../../../../common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
 
 @Component({
     selector: 'trace-element-status-form-view',
-    templateUrl: './traceElementStatusFormView.html'
+    templateUrl: './traceElementStatusFormView.html',
+    standalone: false
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;

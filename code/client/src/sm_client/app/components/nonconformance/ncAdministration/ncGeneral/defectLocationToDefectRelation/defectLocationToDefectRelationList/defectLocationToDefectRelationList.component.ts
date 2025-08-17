@@ -2,25 +2,26 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { DefectLocationToDefectRelationListService } from './defectLocationToDefectRelationList.service';
 import {DefectLocationToDefectRelationDomain, DefectLocationToDefectRelationDomainEventTypes} from '../defectLocationToDefectRelation.domain';
 import {UIRouter} from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { NcGeneralDefectLocationDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 
 @Component({
 	selector: 'defect-location-to-defect-relation-list',
-	templateUrl: './defectLocationToDefectRelationList.html'
-  })
+	templateUrl: './defectLocationToDefectRelationList.html',
+    standalone: false
+})
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
     domain: DefectLocationToDefectRelationDomain;

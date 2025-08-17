@@ -1,7 +1,7 @@
 // LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -14,6 +14,7 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/datase
 @Component({
     selector: 'department-query',
     templateUrl: './departmentQuery.html',
+    standalone: false
 })
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{

@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeHistoryService } from './gtTypeHistory.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GtTypeHist } from 'src/sm_client/app/common/dataservice/domain/gtTypeHist.model';
+import { GtTypeHist } from '../../../../common/dataservice/domain/gtTypeHist.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GtTypeService } from '../gtType.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -18,8 +18,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'gt-type-history',
-    templateUrl: './gtTypeHistory.html'
-  })
+    templateUrl: './gtTypeHistory.html',
+    standalone: false
+})
 export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	gtTypeHistoryListGridContainer: string;
 	gtTypeHistoryListGenericName: string;

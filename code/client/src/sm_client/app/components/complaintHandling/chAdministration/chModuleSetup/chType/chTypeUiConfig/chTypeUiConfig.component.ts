@@ -1,12 +1,13 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { ChTypeDomain } from "../chType.domain";
 import { ChTypeService } from "../chType.service";
 import { ChTypeCommonController } from "../chTypeCommon.controller";
 
 @Component({
     selector: 'ch-type-ui-config',
-    templateUrl: './chTypeUiConfig.html'
+    templateUrl: './chTypeUiConfig.html',
+    standalone: false
 })
 export class ChTypeUiConfigComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

@@ -3,20 +3,21 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
 import { FmeTypeDomain } from '../fmeType.domain';
-import { GridComponent, getGridInstance, gridCellDoubleClick, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { GridComponent, getGridInstance, gridCellDoubleClick, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { dateToFrmtDateDetailed } from '../../../../../../utils/dateUtils';
 import { FmeTypeExtendedType } from './../fmeTypeCommon.controller';
 import { FmeTypeListService } from './fmeTypeList.service';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'fme-type-list',
-	templateUrl: './fmeTypeList.html'
+	templateUrl: './fmeTypeList.html',
+    standalone: false
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

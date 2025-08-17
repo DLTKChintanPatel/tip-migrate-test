@@ -12,13 +12,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
 	selector: 'event-location-list',
-	templateUrl: './eventLocationList.html'
-  })
+	templateUrl: './eventLocationList.html',
+    standalone: false
+})
 export class EventLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventLocationListService: EventLocationListService;
     domain: EventLocationDomain;

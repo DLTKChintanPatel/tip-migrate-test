@@ -2,7 +2,7 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { NcProcessReportTypeIntroductionService } from './ncProcessReportTypeIntroduction.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
@@ -19,8 +19,9 @@ import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'nc-process-report-type-introduction',
-	templateUrl: './ncProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './ncProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

@@ -1,7 +1,7 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {GlobalProductParametersHistoryService} from './globalProductParametersHistory.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
 import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
@@ -16,7 +16,8 @@ import lodash from "lodash";
 
 @Component({
     selector: 'GPP-revision-history',
-    templateUrl: './globalProductParametersHistory.html'
+    templateUrl: './globalProductParametersHistory.html',
+    standalone: false
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     globalProductParametersHistoryService: GlobalProductParametersHistoryService;

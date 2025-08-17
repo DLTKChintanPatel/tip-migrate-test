@@ -1,6 +1,6 @@
 'use strict';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../rskType.domain';
 import { RskTypeService } from '../rskType.svc';
 import { RskTypeCommonController } from '../rskTypeCommon.controller';
@@ -8,7 +8,8 @@ import { RskTypeActivationService } from './rskTypeActivation.svc';
 
 @Component({
     selector: 'rsk-type-activation',
-	templateUrl: './rskTypeActivation.html'
+	templateUrl: './rskTypeActivation.html',
+    standalone: false
 })
 export class RskTypeActivationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];

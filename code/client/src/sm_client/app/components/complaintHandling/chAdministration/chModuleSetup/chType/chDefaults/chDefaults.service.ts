@@ -4,13 +4,13 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CustomerTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/customerTypeListRequestDTO.model";
-import { CustomerTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/customerTypeListResponseDTO.model";
-import { EventLocationListRequestDTO } from "src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model";
-import { EventLocationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventLocationListResponseDTO.model";
-import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
-import { SourceCodeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListResponseDTO.model";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { CustomerTypeListRequestDTO } from "../../../../../../common/dataservice/dto/customerTypeListRequestDTO.model";
+import { CustomerTypeListResponseDTO } from "../../../../../../common/dataservice/dto/customerTypeListResponseDTO.model";
+import { EventLocationListRequestDTO } from "../../../../../../common/dataservice/dto/eventLocationListRequestDTO.model";
+import { EventLocationListResponseDTO } from "../../../../../../common/dataservice/dto/eventLocationListResponseDTO.model";
+import { SourceCodeListRequestDTO } from "../../../../../../common/dataservice/dto/sourceCodeListRequestDTO.model";
+import { SourceCodeListResponseDTO } from "../../../../../../common/dataservice/dto/sourceCodeListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { PartGroupDomain } from "../partGroup.domain";
 import { PartGroupClauseCodeRelationService } from "./partGroupClauseCodeRelation.service";
@@ -10,21 +10,22 @@ import { PartGroupCommonController } from "../partGroupCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { PurchasingDetailClauseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListRequestDTO.model";
+import { PurchasingDetailClauseListRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailClauseListRequestDTO.model";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { PartGroupClauseCodeRelationListRequestDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationListRequestDTO.model";
-import { ClauseCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
-import { PartGroupClauseCodeRelationUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationUpdateRequestDTO.model";
+import { PartGroupClauseCodeRelationListRequestDTO } from "../../../../common/dataservice/dto/partGroupClauseCodeRelationListRequestDTO.model";
+import { ClauseCodeListRequestDTO } from "../../../../common/dataservice/dto/clauseCodeListRequestDTO.model";
+import { PartGroupClauseCodeRelationUpdateRequestDTO } from "../../../../common/dataservice/dto/partGroupClauseCodeRelationUpdateRequestDTO.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationDTO.model";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
+import { PartGroupClauseCodeRelationDTO } from "../../../../common/dataservice/dto/partGroupClauseCodeRelationDTO.model";
 
 @Component({
     selector: 'part-group-clause-code-relation',
     templateUrl: './partGroupClauseCodeRelation.html',
+    standalone: false
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{

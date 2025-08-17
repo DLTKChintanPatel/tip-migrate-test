@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -17,8 +17,9 @@ import { GtStockRoomRequestDTO } from '../../../common/dataservice/dto/gtStockRo
 
 @Component({
 	selector: 'stockroom',
-    templateUrl: './stockroom.html'
-  })
+    templateUrl: './stockroom.html',
+    standalone: false
+})
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
     stockroomService: StockroomService;
     angularDataService: AngularDataService;

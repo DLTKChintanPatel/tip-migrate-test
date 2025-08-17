@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { QualitativeIndicatorListService } from './qualitativeIndicatorList.service';
 import {QualitativeIndicatorDomain, QualitativeIndicatorDomainEventTypes} from '../qualitativeIndicator.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SrQICCodes } from 'src/sm_client/app/common/dataservice/domain/SrQICCodes.model';
+import { SrQICCodes } from '../../../../common/dataservice/domain/SrQICCodes.model';
 
 @Component({
 	selector: 'qualitative-indicator-list',
-	templateUrl: './qualitativeIndicatorList.html'
-  })
+	templateUrl: './qualitativeIndicatorList.html',
+    standalone: false
+})
 export class QualitativeIndicatorList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     qualitativeIndicatorListService: QualitativeIndicatorListService;
     domain: QualitativeIndicatorDomain;

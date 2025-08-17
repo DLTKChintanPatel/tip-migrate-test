@@ -21,7 +21,7 @@
                         [options]="sortableOptionsCriticalView"
                         *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
                         <div *ngFor="let element of criticalView"
-                             class="tip-ui-sortable-item"
+                             class="tip-ui-sortable-item" cdkDrag>
                              [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
                         >
                             <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible"></tip-qa-ui>

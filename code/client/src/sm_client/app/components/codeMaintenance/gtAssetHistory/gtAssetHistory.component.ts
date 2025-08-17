@@ -1,17 +1,17 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtAssetHistoryService} from './gtAssetHistory.service';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
@@ -19,17 +19,18 @@ import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtAssetHistoryDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetHistoryDTO.model';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { GtMasterRequestDTO } from '../../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtAssetHistoryDTO } from '../../../common/dataservice/dto/gtAssetHistoryDTO.model';
 import lodash from 'lodash';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-asset-history',
-    templateUrl: './gtAssetHistory.html'
-  })
+    templateUrl: './gtAssetHistory.html',
+    standalone: false
+})
 export class GtAssetHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {
         supplier?: boolean;

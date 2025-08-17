@@ -1,12 +1,12 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "./businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "./businessUnitAutoSampling.service";
 import $log from 'hlog';
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { ChangeAgentStatusRequestDTO } from "../../../../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
 
 
 const SERVICE_TYPE = 'CRONS';
@@ -19,6 +19,7 @@ const AGENT_STATUS_OPTIONS = {
 @Component({
     selector: 'business-unit-auto-sampling',
     templateUrl: './businessUnitAutoSampling.html',
+    standalone: false
 })
 export class BusinessUnitAutoSamplingComponent extends BaseComponentController implements OnInit, OnDestroy {
 

@@ -2,17 +2,17 @@ import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular
 import lodash from "lodash";
 import moment from "moment";
 import $log from "hlog";
-import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
-import { SupplierFromReceiverRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model";
-import { SupplierSiteCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model";
-import { TestInspectionCSVGenerateRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectionCSVGenerateRequestDTO.model";
-import { TestInspectSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model";
-import { TestInspectValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GetGSerialAssignRecordsRequestDTO } from "../../../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
+import { SupplierFromReceiverRequestDTO } from "../../../../common/dataservice/dto/supplierFromReceiverRequestDTO.model";
+import { SupplierSiteCodesRequestDTO } from "../../../../common/dataservice/dto/supplierSiteCodesRequestDTO.model";
+import { TestInspectionCSVGenerateRequestDTO } from "../../../../common/dataservice/dto/testInspectionCSVGenerateRequestDTO.model";
+import { TestInspectSaveRequestDTO } from "../../../../common/dataservice/dto/testInspectSaveRequestDTO.model";
+import { TestInspectValidationRequestDTO } from "../../../../common/dataservice/dto/testInspectValidationRequestDTO.model";
+import { NotificationService } from "../../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
@@ -24,49 +24,50 @@ import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-downlo
 import { TestInspectDomain } from "../testInspect.domain";
 import { TestInspectCommonController } from "../testInspectCommon.controller";
 import { TestInspectCreateService } from "./testInspectCreate.svc";
-import { OpenNcSnListRequestDTO } from "src/sm_client/app/common/dataservice/dto/openNcSnListRequestDTO.model";
-import { WorkOrderSnOperationsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model";
-import { WorkOrderSnOperationsDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsDTO.model";
-import { SFEToolUsageRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model";
+import { OpenNcSnListRequestDTO } from "../../../../common/dataservice/dto/openNcSnListRequestDTO.model";
+import { WorkOrderSnOperationsListRequestDTO } from "../../../../common/dataservice/dto/workOrderSnOperationsListRequestDTO.model";
+import { WorkOrderSnOperationsDTO } from "../../../../common/dataservice/dto/workOrderSnOperationsDTO.model";
+import { SFEToolUsageRequestDTO } from "../../../../common/dataservice/dto/sFEToolUsageRequestDTO.model";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { SFEToolUsageDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model";
-import { ComponentPartFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model";
-import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model";
+import { SFEToolUsageDTO } from "../../../../common/dataservice/dto/sFEToolUsageDTO.model";
+import { ComponentPartFromBOMRequestDTO } from "../../../../common/dataservice/dto/componentPartFromBOMRequestDTO.model";
+import { ComponentRefDesFromBOMRequestDTO } from "../../../../common/dataservice/dto/componentRefDesFromBOMRequestDTO.model";
 import { CellPreparedEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
-import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { ValidatePNReqestDTO } from "../../../../common/dataservice/dto/validatePNReqestDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
-import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "../../../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { TestInspectSerialRequestDTO } from "../../../../common/dataservice/dto/testInspectSerialRequestDTO.model";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
-import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
+import { OperationCodeRequestDTO } from "../../../../common/dataservice/dto/operationCodeRequestDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model";
-import { SfeFindWorkOrderListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
+import { FindPartNumberRequestDTO } from "../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
+import { SfeFindWorkOrderListRequestDTO } from "../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { NcWorkflowHoldStatusRequestDTO } from "../../../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { InfoDrilldownRequestDTO } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
-import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
-import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
+import { SnRefDesignatorDTO } from "../../../../common/dataservice/dto/snRefDesignatorDTO.model";
+import { ComponentPartFromBOMDTO } from "../../../../common/dataservice/dto/componentPartFromBOMDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { GDefectCodes } from "../../../../common/dataservice/domain/gDefectCodes.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { SnToolUsageListDTO } from "src/sm_client/app/common/dataservice/dto/snToolUsageListDTO.model";
-import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationResponseDTO.model";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../utils/dxUtils/dxHtmlUtils";
+import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
+import { SnToolUsageListDTO } from "../../../../common/dataservice/dto/snToolUsageListDTO.model";
+import { TestInspectValidationResponseDTO } from "../../../../common/dataservice/dto/testInspectValidationResponseDTO.model";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { AttachmentCopyRequestDTO } from "../../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { GOperation } from "../../../../common/dataservice/domain/gOperation.model";
 
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html',
-    styleUrls: ['./testInspectCreate.css']
+    styleUrls: ['./testInspectCreate.css'],
+    standalone: false
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 

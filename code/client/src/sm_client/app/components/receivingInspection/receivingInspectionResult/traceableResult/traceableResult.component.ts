@@ -7,46 +7,46 @@ import { TraceableResultService } from "./traceableResult.service";
 import { ReceivingInspectionService } from "../../receivingInspection.service";
 import { ReceivingInspectionDomain, ReceivingInspectionDomainEventTypes } from "../../receivingInspection.domain";
 import { RiParametersDomain } from "../../../riAdministration/riParameters/riParameters.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { AppEvent } from "src/sm_client/app/appEvent/event.class";
+import { AppEvent } from "../../../../appEvent/event.class";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { RITransactSplitRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactSplitRequestDTO.model";
-import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { RITransactSplitRequestDTO } from "../../../../common/dataservice/dto/rITransactSplitRequestDTO.model";
+import { RiTransactDTO } from '../../../../common/dataservice/dto/riTransactDTO.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
+import { getSnFromNumber } from '../../../../utils/stringUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
+import { RiFirstArticleTransact } from '../../../../common/dataservice/domain/riFirstArticleTransact.model';
 import lodash from 'lodash';
 import { RITraceability } from '../../receivingInspectionModals/RITraceability/RITraceability.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { RiTransact } from '../../../../common/dataservice/domain/riTransact.model';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
-import { UpperLowerPartRevRequestDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model';
-import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
-import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
-import { TcCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { SnPwadmin } from '../../../../common/dataservice/domain/snPwadmin.model';
+import { UpperLowerPartRevRequestDTO } from '../../../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
+import { SnBomUpper } from '../../../../common/dataservice/domain/snBomUpper.model';
+import { SnSetupDTO } from '../../../../common/dataservice/dto/snSetupDTO.model';
+import { UserSettingsRequestDTO } from '../../../../common/dataservice/dto/userSettingsRequestDTO.model';
+import { TcCreateRequestDTO } from '../../../../common/dataservice/dto/tcCreateRequestDTO.model';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import Query from "devextreme/data/query"
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { TipUidFormComponent } from '../../../common/uidForm/tipUidForm.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { getCircularReplacer } from '../../../../utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -54,7 +54,8 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 
 @Component({
     selector: 'traceable-result',
-    templateUrl: './traceableResult.html'
+    templateUrl: './traceableResult.html',
+    standalone: false
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     uidEnabled: boolean;

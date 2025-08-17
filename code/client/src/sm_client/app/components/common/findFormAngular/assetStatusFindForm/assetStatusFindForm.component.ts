@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetStatusResponseDTO.model';
+import { AssetStatusResponseDTO } from '../../../../common/dataservice/dto/assetStatusResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-status-find-form',
-  templateUrl: './assetStatusFindForm.html'
+  templateUrl: './assetStatusFindForm.html',
+    standalone: false
 })
 
 export class AssetStatusFindFormComponent implements OnInit {

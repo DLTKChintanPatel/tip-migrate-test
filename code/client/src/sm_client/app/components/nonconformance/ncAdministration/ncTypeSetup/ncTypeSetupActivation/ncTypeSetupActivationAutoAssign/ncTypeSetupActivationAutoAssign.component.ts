@@ -4,19 +4,20 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
 	selector: 'nc-type-setup-activation-general',
-	templateUrl: './ncTypeSetupActivationAutoAssign.html'
-  })
+	templateUrl: './ncTypeSetupActivationAutoAssign.html',
+    standalone: false
+})
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     findFormField: string;

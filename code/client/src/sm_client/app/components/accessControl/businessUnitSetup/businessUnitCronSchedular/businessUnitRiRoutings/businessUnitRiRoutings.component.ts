@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "./businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "./businessUnitRiRoutings.service";
@@ -10,6 +10,7 @@ import { BusinessUnitRiRoutingsCommonController } from "./businessUnitRiRoutings
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitRiRoutings.html',
+    standalone: false
 })
 export class BusinessUnitRiRoutingsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 

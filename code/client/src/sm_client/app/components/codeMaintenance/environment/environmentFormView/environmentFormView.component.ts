@@ -8,16 +8,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { EnvironmentUpdateRequestDTO } from '../../../../common/dataservice/dto/environmentUpdateRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'environment-form-view',
-    templateUrl: './environmentFormView.html'
+    templateUrl: './environmentFormView.html',
+    standalone: false
 })
 export class EnvironmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     environmentFormViewService: EnvironmentFormViewService;

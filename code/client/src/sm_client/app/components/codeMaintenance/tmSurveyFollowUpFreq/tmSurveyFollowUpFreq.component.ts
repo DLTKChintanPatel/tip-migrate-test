@@ -11,12 +11,13 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-survey-follow-up-freq',
-    templateUrl: './tmSurveyFollowUpFreq.html'
-  })
+    templateUrl: './tmSurveyFollowUpFreq.html',
+    standalone: false
+})
 export class TmSurveyFollowUpFreq extends BaseComponentController implements OnInit, OnDestroy{
     tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService;
     angularDataService: AngularDataService;

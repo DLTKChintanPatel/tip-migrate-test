@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { InventoryStatusListService } from './inventoryStatusList.service';
 import {InventoryStatusDomain, InventoryStatusDomainEventTypes} from '../inventoryStatus.domain';
@@ -13,15 +13,16 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'inventory-status-list',
-	templateUrl: './inventoryStatusList.html'
-  })
+	templateUrl: './inventoryStatusList.html',
+    standalone: false
+})
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;
     domain: InventoryStatusDomain;

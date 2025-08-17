@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -10,8 +10,9 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-integration',
-    templateUrl: './dmTypeIntegration.html'
-  })
+    templateUrl: './dmTypeIntegration.html',
+    standalone: false
+})
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
     nmpOptions: string[];
     screenIsViewOnly: boolean;

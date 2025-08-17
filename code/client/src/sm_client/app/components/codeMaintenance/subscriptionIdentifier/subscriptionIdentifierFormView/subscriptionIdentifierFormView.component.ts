@@ -3,10 +3,10 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubscriptionIdent.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
@@ -15,8 +15,9 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'subscription-identifier-form-view',
-    templateUrl: './subscriptionIdentifierFormView.html'
-  })
+    templateUrl: './subscriptionIdentifierFormView.html',
+    standalone: false
+})
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
     dataSerice: AngularDataService;

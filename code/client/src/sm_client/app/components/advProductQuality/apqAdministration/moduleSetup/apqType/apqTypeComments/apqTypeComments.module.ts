@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { apqTypeCommentsState } from './apqTypeComments.state';
 import { ApqTypeComments } from './apqTypeComments.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 

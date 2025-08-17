@@ -3,7 +3,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { RecordToolUsageService } from './recordToolUsage.service';
@@ -16,16 +16,17 @@ import { GOperation } from '../../../../../common/dataservice/domain/gOperation.
 import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 import { listNullOrEmpty } from '../../../../../utils/listUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
 import { SaveUpdateRecordToolUsagesRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
 	selector: 'record-tool-usage',
-	templateUrl: './recordToolUsage.html'
+	templateUrl: './recordToolUsage.html',
+    standalone: false
 })
 
 export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{

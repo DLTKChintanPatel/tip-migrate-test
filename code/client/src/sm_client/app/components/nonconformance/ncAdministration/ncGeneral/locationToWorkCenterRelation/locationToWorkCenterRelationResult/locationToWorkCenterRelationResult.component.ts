@@ -1,31 +1,32 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain'; 
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component'; 
 import { LocationToWorkCenterRelationResultService } from './locationToWorkCenterRelationResult.service'; 
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { LocationWorkCenterRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model'; 
-import { LocationWorkCenterRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "../../../../../tipBasicComponents/grid/gridHelper.util";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { LocationCodeListRequestDTO } from "../../../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationWorkCenterRelDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelDTO.model'; 
+import { LocationWorkCenterRelSaveUpdateRequestDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelSaveUpdateRequestDTO.model';
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import dxDataGrid, { CellClickEvent, ColumnEditCellTemplateData, ContentReadyEvent, EditingStartEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
-import { LocationWorkCenterRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDeleteRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/domain/gLocationWorkCenterRel.model';
+import { LocationWorkCenterRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelDeleteRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
+import { isNullOrEmptyString } from '../../../../../../utils/objectUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { GLocationWorkCenterRel } from '../../../../../../common/dataservice/domain/gLocationWorkCenterRel.model';
 
 @Component({
     selector: 'location-to-work-center-relation-result',
-    templateUrl: './locationToWorkCenterRelationResult.html'
+    templateUrl: './locationToWorkCenterRelationResult.html',
+    standalone: false
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;

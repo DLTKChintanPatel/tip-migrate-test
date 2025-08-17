@@ -1,23 +1,24 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {RiLotCertificationLetterService} from './riLotCertificationLetter.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { RiRecordRequestDTO } from '../../../../common/dataservice/dto/riRecordRequestDTO.model';
 
 
 @Component({
 	selector: 'ri-lot-certification-letter',
-    templateUrl: './riLotCertificationLetter.html'
-  })
+    templateUrl: './riLotCertificationLetter.html',
+    standalone: false
+})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
     angularDataService: AngularDataService;

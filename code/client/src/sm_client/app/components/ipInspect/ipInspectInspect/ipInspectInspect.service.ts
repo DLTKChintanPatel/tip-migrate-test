@@ -20,8 +20,8 @@ import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/d
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
 import lodash from "lodash";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { formatNumberValue } from "../../../utils/numberUtils";
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Injectable()
 export  class IpInspectInspectService {

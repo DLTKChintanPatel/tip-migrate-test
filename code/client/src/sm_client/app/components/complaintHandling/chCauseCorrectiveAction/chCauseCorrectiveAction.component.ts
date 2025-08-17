@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
-import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ChCca } from "../../../common/dataservice/domain/chCca.model";
+import { GApprGroupsToLoginRel } from "../../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -15,30 +15,30 @@ import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChCauseCorrectiveActionService } from "./chCauseCorrectiveAction.service";
 import lodash from 'lodash';
-import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
-import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { ChPwadmin } from "../../../common/dataservice/domain/chPwadmin.model";
+import { ChType } from "../../../common/dataservice/domain/ChType.model";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
-import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
-import { ChCcaListDTO } from "src/sm_client/app/common/dataservice/dto/chCcaListDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { GCauseCodes } from "../../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../../common/dataservice/domain/gCaCode.model";
+import { ChCcaListDTO } from "../../../common/dataservice/dto/chCcaListDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import $log from 'hlog';
 import { StateParams} from "@uirouter/core";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { ChProcessToNextStatusRequestDTO } from "../../../common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { ChRecordGetRequestDTO } from "../../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 
@@ -49,7 +49,8 @@ export interface ChCcaExtendedDTO extends ChCca {
 
 @Component({
     selector: 'ch-cause-corrective-action',
-    templateUrl: './chCauseCorrectiveAction.html'
+    templateUrl: './chCauseCorrectiveAction.html',
+    standalone: false
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     

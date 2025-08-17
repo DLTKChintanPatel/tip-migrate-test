@@ -22,11 +22,12 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
 import { FindFormNCRequestDTO } from '../../../../common/dataservice/dto/findFormNcRequestDTO.model';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { Nonconform } from '../../../../common/dataservice/domain/nonconform.model';
 
 @Component({
   selector: 'tip-nonconformance-find-form',
-  templateUrl: './nonconformanceFindform.html'
+  templateUrl: './nonconformanceFindform.html',
+    standalone: false
 })
 
 export class NonconformanceFindFormComponent implements OnInit {

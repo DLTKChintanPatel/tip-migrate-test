@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { GtLocationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
-import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
-import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model";
+import { GtLocationRequestDTO } from "../../../../common/dataservice/dto/gtLocationRequestDTO.model";
+import { GtAssetToStockRoomDTO } from "../../../../common/dataservice/dto/gtAssetToStockRoomDTO.model";
+import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from "../../../../common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

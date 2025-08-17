@@ -9,12 +9,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'federal-supply-code-query',
-	templateUrl: './federalSupplyCodeQuery.html'
-  })
+	templateUrl: './federalSupplyCodeQuery.html',
+    standalone: false
+})
 export class FederalSupplyCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

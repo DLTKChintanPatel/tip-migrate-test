@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
@@ -10,6 +10,7 @@ import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomation
 @Component({
     selector: 'business-unit-automation-interface',
     templateUrl: './businessUnitAutomationInterface.html',
+    standalone: false
 })
 export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

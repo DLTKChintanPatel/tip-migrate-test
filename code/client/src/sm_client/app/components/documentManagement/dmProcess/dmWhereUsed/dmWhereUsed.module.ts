@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { dmWhereUsedState } from "./dmWhereUsed.state";
 import { DmWhereUsedComponent } from "./dmWhereUsed.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
   imports: [

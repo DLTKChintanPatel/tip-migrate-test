@@ -1,31 +1,32 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationResultService } from "./locationToFactoryRelationResult.service";
-import { FactoryFindFormComponent, FactoryFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
-import { LocationFactoryRelSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelSaveUpdateRequestDTO.model";
+import { FactoryFindFormComponent, FactoryFindFormEvent } from "../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "../../../../../tipBasicComponents/grid/gridHelper.util";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { LocationCodeListRequestDTO } from "../../../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "../../../../../../common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationFactoryRelSaveUpdateRequestDTO } from "../../../../../../common/dataservice/dto/locationFactoryRelSaveUpdateRequestDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import dxDataGrid, { CellClickEvent, ColumnEditCellTemplateData, ContentReadyEvent, EditingStartEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
-import { LocationFactoryRelDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDeleteRequestDTO.model";
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain/gLocationFactoryRel.model';
+import { LocationFactoryRelDeleteRequestDTO } from "../../../../../../common/dataservice/dto/locationFactoryRelDeleteRequestDTO.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
+import { isNullOrEmptyString } from '../../../../../../utils/objectUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { GLocationFactoryRel } from '../../../../../../common/dataservice/domain/gLocationFactoryRel.model';
 
 @Component({
     selector: 'location-to-factory-relation-result',
-    templateUrl: './locationToFactoryRelationResult.html'
+    templateUrl: './locationToFactoryRelationResult.html',
+    standalone: false
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;

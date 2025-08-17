@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByInspectionQueryService } from './riPriorityByInspectionQuery.service';
@@ -11,8 +11,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { RiPriorityByInspListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspListRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { RiPriorityByInspListRequestDTO } from '../../../../../common/dataservice/dto/riPriorityByInspListRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../../../common/dataservice/dto/supplierNameRequestDTO.model';
 
 import { SupplierFindFormComponent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { PartNumberFindFormComponent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -21,8 +21,9 @@ import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/re
 
 @Component({
 	selector: 'ri-priority-by-inspection-query',
-	templateUrl: './riPriorityByInspectionQuery.html'
-  })
+	templateUrl: './riPriorityByInspectionQuery.html',
+    standalone: false
+})
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;

@@ -1,19 +1,20 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ProjectToNcrApprovalRelationService} from './projectToNcrApprovalRelation.service';
 import {ProjectToNcrApprovalRelationDomain} from './projectToNcrApprovalRelation.domain';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'project-to-ncr-approval-relation',
-    templateUrl: './projectToNcrApprovalRelation.html'
-  })
+    templateUrl: './projectToNcrApprovalRelation.html',
+    standalone: false
+})
 export class ProjectToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService;
     angularDataService: AngularDataService;

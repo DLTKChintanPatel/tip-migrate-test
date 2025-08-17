@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import lodash from "lodash";
-import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TRIRoutingsOptions } from "../../../../../../common/dataservice/domain/tRIRoutingsOptions.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
@@ -15,7 +15,8 @@ import { OptionsService } from "./options.service";
 
 @Component({
     selector: 'options',
-    templateUrl: "./options.html"
+    templateUrl: "./options.html",
+    standalone: false
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 

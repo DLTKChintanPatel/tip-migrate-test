@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FailureModeFormViewService } from './failureModeFormView.service';
@@ -16,7 +16,8 @@ import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailure
 
 @Component({
     selector: 'failure-mode-form-view',
-    templateUrl: './failureModeFormView.html'
+    templateUrl: './failureModeFormView.html',
+    standalone: false
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;

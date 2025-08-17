@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -22,15 +22,14 @@ import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/op
 import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
 import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
 //import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
-import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
-    templateUrl: './operationCodeSkillLevelRelation.html'
-  })
+    templateUrl: './operationCodeSkillLevelRelation.html',
+    standalone: false
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService; 

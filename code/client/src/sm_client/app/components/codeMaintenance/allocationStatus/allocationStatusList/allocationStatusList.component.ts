@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
 import {AllocationStatusDomain, AllocationStatusDomainEventTypes} from '../allocationStatus.domain';
@@ -15,14 +15,15 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { TCMAllocationStatus } from '../../../../common/dataservice/domain/tcmAllocationStatus.model';
 
 
 @Component({
 	selector: 'allocation-status-list',
-	templateUrl: './allocationStatusList.html'
-  })
+	templateUrl: './allocationStatusList.html',
+    standalone: false
+})
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     allocationStatusListService: AllocationStatusListService;
     domain: AllocationStatusDomain;

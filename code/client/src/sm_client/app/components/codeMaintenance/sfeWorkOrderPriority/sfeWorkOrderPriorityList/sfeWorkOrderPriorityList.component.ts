@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SfeWorkOrderPriorityListService } from './sfeWorkOrderPriorityList.service';
 import {SfeWorkOrderPriorityDomain, SfeWorkOrderPriorityDomainEventTypes} from '../sfeWorkOrderPriority.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domain/SfeWorkOrderPriority.model';
+import { SfeWorkOrderPriority } from '../../../../common/dataservice/domain/SfeWorkOrderPriority.model';
 
 @Component({
 	selector: 'sfe-work-order-priority-list',
-	templateUrl: './sfeWorkOrderPriorityList.html'
-  })
+	templateUrl: './sfeWorkOrderPriorityList.html',
+    standalone: false
+})
 export class SfeWorkOrderPriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;
     domain: SfeWorkOrderPriorityDomain;

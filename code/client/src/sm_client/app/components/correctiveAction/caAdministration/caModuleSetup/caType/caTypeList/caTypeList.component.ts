@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component'
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -17,14 +17,15 @@ import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';
 import { CaTypeDomain } from '../caType.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { isObjectNullOrEmpty } from '../../../../../../utils/objectUtils';
 
 @Component({
 	selector: 'ca-type-list',
-	templateUrl: './caTypeList.html'
-  })
+	templateUrl: './caTypeList.html',
+    standalone: false
+})
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caTypeListService: CaTypeListService;
     caTypeService: CaTypeService;

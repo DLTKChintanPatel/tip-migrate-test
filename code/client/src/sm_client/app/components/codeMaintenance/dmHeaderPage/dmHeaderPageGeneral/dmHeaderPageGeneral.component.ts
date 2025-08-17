@@ -10,12 +10,13 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
     selector: 'dm-header-page-general',
-    templateUrl: './dmHeaderPageGeneral.html'
+    templateUrl: './dmHeaderPageGeneral.html',
+    standalone: false
 })
 
 export class DmHeaderPageGeneral extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

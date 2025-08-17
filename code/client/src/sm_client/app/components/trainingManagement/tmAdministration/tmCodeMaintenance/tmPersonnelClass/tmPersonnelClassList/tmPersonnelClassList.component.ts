@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -20,8 +20,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'tm-personnel-class-list',
-	templateUrl: './tmPersonnelClassList.html'
-  })
+	templateUrl: './tmPersonnelClassList.html',
+    standalone: false
+})
   export class TmPersonnelClassList extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassListService: TmPersonnelClassListService;
     tmPersonnelClassListGridContainer: string;

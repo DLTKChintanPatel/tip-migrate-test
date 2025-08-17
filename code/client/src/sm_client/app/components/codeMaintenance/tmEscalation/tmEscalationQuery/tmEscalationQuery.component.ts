@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmEscalationQueryService } from './tmEscalationQuery.service';
@@ -13,13 +13,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 
 
 @Component({
 	selector: 'tm-escalation-query',
-	templateUrl: './tmEscalationQuery.html'
-  })
+	templateUrl: './tmEscalationQuery.html',
+    standalone: false
+})
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationQueryService: TmEscalationQueryService;
     angularDataService: AngularDataService;

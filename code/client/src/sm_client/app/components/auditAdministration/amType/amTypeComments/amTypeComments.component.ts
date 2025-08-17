@@ -2,19 +2,20 @@
 import $log from 'hlog';
 import { MemoRequestDTO } from './../../../../common/dataservice/dto/memoRequestDTO.model';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
 
 @Component({
     selector: 'am-type-comments',
-    templateUrl: './amTypeComments.html' 
+    templateUrl: './amTypeComments.html',
+    standalone: false
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;

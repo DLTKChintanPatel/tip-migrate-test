@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -12,16 +12,17 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { WorkDaysNewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDaysNewRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
+import { WorkDaysNewRequestDTO } from '../../../../../common/dataservice/dto/workDaysNewRequestDTO.model';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import $log from 'hlog';
-import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
+import { WorkDayRequestDTO } from '../../../../../common/dataservice/dto/workDayRequestDTO.model';
 
 @Component({
 	selector: 'ac-work-day',
-    templateUrl: './acWorkDay.html'
-  })
+    templateUrl: './acWorkDay.html',
+    standalone: false
+})
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
     angularDataService: AngularDataService;

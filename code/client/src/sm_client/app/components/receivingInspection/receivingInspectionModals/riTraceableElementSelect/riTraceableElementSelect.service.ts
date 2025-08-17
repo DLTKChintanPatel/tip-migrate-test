@@ -3,11 +3,11 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
-import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { ValidateSerialNumbersRequestDTO } from "../../../../common/dataservice/dto/validateSerialNumbersRequestDTO.model";
+import { SerialNumberRangeRequestDTO } from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
 @Injectable({
     providedIn: 'root',
 })

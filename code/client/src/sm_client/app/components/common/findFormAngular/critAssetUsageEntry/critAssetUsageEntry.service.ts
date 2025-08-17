@@ -1,18 +1,18 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DeleteAssetsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteAssetsListRequestDTO.model';
-import { DeleteMultipleAssetsRecordedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteMultipleAssetsRecordedRequestDTO.model';
-import { GtAssetUsageListSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetUsageListSaveDeleteRequestDTO.model';
-import { GtResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtResultToolUsageHistRequestDTO.model';
-import { IpAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipAssetUsageListSaveRequestDTO.model';
-import { IpResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipResultToolUsageHistRequestDTO.model';
-import { RiAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riAssetUsageListSaveRequestDTO.model';
-import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
-import { RiResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultToolUsageHistRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DeleteAssetsListRequestDTO } from '../../../../common/dataservice/dto/deleteAssetsListRequestDTO.model';
+import { DeleteMultipleAssetsRecordedRequestDTO } from '../../../../common/dataservice/dto/deleteMultipleAssetsRecordedRequestDTO.model';
+import { GtAssetUsageListSaveDeleteRequestDTO } from '../../../../common/dataservice/dto/gtAssetUsageListSaveDeleteRequestDTO.model';
+import { GtResultToolUsageHistRequestDTO } from '../../../../common/dataservice/dto/gtResultToolUsageHistRequestDTO.model';
+import { IpAssetUsageListSaveRequestDTO } from '../../../../common/dataservice/dto/ipAssetUsageListSaveRequestDTO.model';
+import { IpResultToolUsageHistRequestDTO } from '../../../../common/dataservice/dto/ipResultToolUsageHistRequestDTO.model';
+import { RiAssetUsageListSaveRequestDTO } from '../../../../common/dataservice/dto/riAssetUsageListSaveRequestDTO.model';
+import { RiCriteriaMultiReqToolListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { RiResultToolUsageHistRequestDTO } from '../../../../common/dataservice/dto/riResultToolUsageHistRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
-import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
+import { CurrentDateResponseDTO } from '../../../../common/dataservice/dto/currentDateResponseDTO.model';
 
 @Injectable({
   providedIn: 'root'

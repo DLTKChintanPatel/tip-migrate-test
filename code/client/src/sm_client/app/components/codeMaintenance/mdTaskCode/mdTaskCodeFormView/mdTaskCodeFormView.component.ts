@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { MdTaskCodeFormViewService } from './mdTaskCodeFormView.service';
@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../../common/enums-angular';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
@@ -21,11 +21,12 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'md-task-code-form-view',
-    templateUrl: './mdTaskCodeFormView.html'
+    templateUrl: './mdTaskCodeFormView.html',
+    standalone: false
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeFormViewService: MdTaskCodeFormViewService;

@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -11,7 +11,8 @@ import { CaTypeVoidRevisionReassignmentService } from './voidRevisionReassignmen
 
 @Component({
 	selector: 'void-revision-reassignment',
-	templateUrl: './voidrevisionreassignment.html'
+	templateUrl: './voidrevisionreassignment.html',
+    standalone: false
 })
 export class CaTypeVoidRevisionReassignment extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService;

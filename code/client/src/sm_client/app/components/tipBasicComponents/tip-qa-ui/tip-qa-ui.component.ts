@@ -8,11 +8,12 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html'
+  templateUrl: './tip-qa-ui.html',
+    standalone: false
 })
 
 export class TipQaUiComponent implements AfterViewInit {
@@ -71,7 +72,7 @@ export class TipQaUiComponent implements AfterViewInit {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] as TipQaDropDownSelectOptions[] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     getElementTypesWithTextArea(): string[] {

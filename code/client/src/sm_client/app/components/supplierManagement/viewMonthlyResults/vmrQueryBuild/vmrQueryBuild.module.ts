@@ -1,13 +1,13 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { vmrQueryBuildState } from "./vmrQueryBuild.state";
 import { VmrQueryBuild } from "./vmrQueryBuild.component";
-import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { SurveyApprovalFindFormModule } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.module";
+import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { SurveyApprovalFindFormModule } from "../../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.module";
 
 
 @NgModule({

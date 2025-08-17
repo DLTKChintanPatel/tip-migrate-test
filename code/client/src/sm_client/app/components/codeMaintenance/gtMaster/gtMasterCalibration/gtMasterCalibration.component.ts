@@ -3,23 +3,23 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoadLayoutRequestDTO } from '../../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
@@ -29,7 +29,8 @@ import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/da
 
 @Component({
     selector: 'gt-master-calibration',
-    templateUrl: './gtMasterCalibration.html'
+    templateUrl: './gtMasterCalibration.html',
+    standalone: false
 })
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

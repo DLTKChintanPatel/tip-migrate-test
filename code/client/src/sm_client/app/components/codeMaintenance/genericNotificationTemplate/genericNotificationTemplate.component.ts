@@ -2,14 +2,14 @@ import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@ang
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model";
-import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
-import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from "src/sm_client/app/utils/objectUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GNotificationTemplate } from "../../../common/dataservice/domain/gNotificationTemplate.model";
+import { GetNotificationTemplateRequestDTO } from "../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model";
+import { SaveNotificationTemplateDTO } from "../../../common/dataservice/dto/saveNotificationTemplateDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
+import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from '../../../utils/objectUtils';
+import { firstValueFrom } from "../../../utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { GenericNotificationTemplateService } from "./genericNotificationTemplate.service";
 import { Properties } from "devextreme/ui/html_editor";
@@ -26,7 +26,8 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
 
 @Component({
 	selector: 'generic-notification-template',
-	templateUrl: './genericNotificationTemplate.html'
+	templateUrl: './genericNotificationTemplate.html',
+    standalone: false
 })
 export class GenericNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy  {
 

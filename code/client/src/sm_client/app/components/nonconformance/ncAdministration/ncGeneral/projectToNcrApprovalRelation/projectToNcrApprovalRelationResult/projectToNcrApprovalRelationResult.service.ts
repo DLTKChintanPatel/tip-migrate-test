@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-import { ProjectNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectNcrApprovalRelDeleteRequestDTO.model';
-import { ProjectNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectNcrApprovalRelSaveRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { ProjectListRequestDTO } from '../../../../../../common/dataservice/dto/projectListRequestDTO.model';
+import { ProjectNcrApprovalRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/projectNcrApprovalRelDeleteRequestDTO.model';
+import { ProjectNcrApprovalRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/projectNcrApprovalRelSaveRequestDTO.model';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 
 @Injectable({
@@ -58,7 +58,7 @@ export class ProjectToNcrApprovalRelationResultService {
             {
 				"id":	'projectToNcrApprovalRelationResultGrid2',
                 "alignment":    'center',
-                "dataField":    'firstname' ? 'firstname' : null,
+                "dataField":    'firstname',
                 "caption":      lang["FIRST_NAME"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -66,7 +66,7 @@ export class ProjectToNcrApprovalRelationResultService {
 			{
 				"id":	'projectToNcrApprovalRelationResultGrid3',
                 "alignment":    'center',
-                "dataField":    'lastname' ? 'lastname' : null,
+                "dataField":    'lastname',
                 "caption":      lang["LAST_NAME"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -74,7 +74,7 @@ export class ProjectToNcrApprovalRelationResultService {
             {
 				"id":	'projectToNcrApprovalRelationResultGrid4',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -82,7 +82,7 @@ export class ProjectToNcrApprovalRelationResultService {
             {
 				"id":	'projectToNcrApprovalRelationResultGrid5',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'

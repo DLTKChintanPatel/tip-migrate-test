@@ -1,7 +1,7 @@
 // LINT_TAG F4590C9961DCC0F4786B6C426DBCDB52167FD6B77002F8CE73D15969836DA66A
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

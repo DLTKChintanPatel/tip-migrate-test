@@ -8,23 +8,24 @@ import { IpMasterRelationQueryService } from './ipMasterRelationQuery.service';
 import {IpMasterRelationDomain} from '../ipMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AssigneeRecordDataDTO } from '../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { IpMasterRelationQueryDTO } from 'src/sm_client/app/common/dataservice/dto/ipMasterRelationQueryDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { IpMasterRelationQueryDTO } from '../../../../common/dataservice/dto/ipMasterRelationQueryDTO.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.controller';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 
 @Component({
 	selector: 'ip-master-relation-query',
-	templateUrl: './ipMasterRelationQuery.html'
-  })
+	templateUrl: './ipMasterRelationQuery.html',
+    standalone: false
+})
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
     ipMasterRelationQueryService: IpMasterRelationQueryService;
     angularDataService: AngularDataService;

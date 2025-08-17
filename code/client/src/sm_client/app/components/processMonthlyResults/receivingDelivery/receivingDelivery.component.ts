@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {ReceivingDeliveryService} from "./receivingDelivery.service";
@@ -13,7 +13,8 @@ import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model"
 
 @Component({
     selector: 'pmr-receiving-delivery',
-    templateUrl: './receivingDelivery.html'
+    templateUrl: './receivingDelivery.html',
+    standalone: false
 })
 export class ReceivingDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

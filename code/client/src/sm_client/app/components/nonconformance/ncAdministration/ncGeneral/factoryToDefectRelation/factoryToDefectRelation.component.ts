@@ -1,6 +1,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FactoryToDefectRelationService} from './factoryToDefectRelation.service';
@@ -11,8 +11,9 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 
 @Component({
 	selector: 'factory-to-defect-relation',
-    templateUrl: './factoryToDefectRelation.html'
-  })
+    templateUrl: './factoryToDefectRelation.html',
+    standalone: false
+})
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

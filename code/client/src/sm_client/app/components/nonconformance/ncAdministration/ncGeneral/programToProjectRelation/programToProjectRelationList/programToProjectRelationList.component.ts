@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ProgramToProjectRelationListService } from './programToProjectRelationList.service';
 import {ProgramToProjectRelationDomain, ProgramToProjectRelationDomainEventTypes} from '../programToProjectRelation.domain';
@@ -10,15 +10,16 @@ import {UIRouter} from '@uirouter/angular';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { TempEmptyModel } from '../../../../../../common/dataservice/domain/tempEmptyModel.model';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 
 @Component({
 	selector: 'program-to-project-relation-list',
-	templateUrl: './programToProjectRelationList.html'
-  })
+	templateUrl: './programToProjectRelationList.html',
+    standalone: false
+})
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToProjectRelationListService: ProgramToProjectRelationListService;
     domain: ProgramToProjectRelationDomain;

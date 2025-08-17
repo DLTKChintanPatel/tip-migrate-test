@@ -1,24 +1,25 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeListService } from "./chLetterTypeList.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
-import { getGridInstance, GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { BaseRequestDTO } from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
+import { ChStandardLetter } from "../../../../../../common/dataservice/domain/chStandardLetter.model";
+import { getGridInstance, GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from "../../../../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import lodash from "lodash";
 
 @Component({
     selector: 'ch-letter-type-list',
     templateUrl: './chLetterTypeList.html',
+    standalone: false
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{

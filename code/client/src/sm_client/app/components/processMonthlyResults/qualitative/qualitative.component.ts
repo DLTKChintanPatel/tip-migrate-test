@@ -1,11 +1,12 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 
 @Component({
     selector: 'pmr-qualitative',
-    templateUrl: './qualitative.html'
+    templateUrl: './qualitative.html',
+    standalone: false
 })
 export class Qualitative extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy {
     domain: ProcessMonthlyResultsDomain;

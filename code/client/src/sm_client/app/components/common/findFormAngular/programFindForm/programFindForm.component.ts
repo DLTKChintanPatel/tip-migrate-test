@@ -9,11 +9,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { FindFormProgramListRequestDTO } from "../../../../common/dataservice/dto/findFormProgramListRequestDTO.model";
-import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { GProgramCode } from '../../../../common/dataservice/domain/gProgramCode.model';
 
 @Component({
   selector: 'tip-program-find-form',
-  templateUrl: './programFindForm.html'
+  templateUrl: './programFindForm.html',
+    standalone: false
 })
 
 export class ProgramFindFormComponent implements OnInit {

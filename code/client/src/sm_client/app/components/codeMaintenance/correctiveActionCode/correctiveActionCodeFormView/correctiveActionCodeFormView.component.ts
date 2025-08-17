@@ -3,10 +3,10 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GCaCode } from '../../../../common/dataservice/domain/gCaCode.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
@@ -15,7 +15,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'corrective-action-code-form-view',
-    templateUrl: './correctiveActionCodeFormView.html'
+    templateUrl: './correctiveActionCodeFormView.html',
+    standalone: false
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;

@@ -1,22 +1,23 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsListService } from './traceableElementTransactionsList.service';
 import {TraceableElementTransactionsDomain, TraceableElementTransactionsDomainEventTypes} from '../traceableElementTransactions.domain';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
-import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
-import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { TraceElemTransactionsQueryResponseObj } from '../../../../../common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { ShopFloorExecutionDomain } from '../../../../shopFloorExecution/shopFloorExecution.domain';
+import { SnTransactionsRequestDTO } from '../../../../../common/dataservice/dto/snTransactionsRequestDTO.model';
 
 @Component({
 	selector: 'traceable-element-transactions-list',
-	templateUrl: './traceableElementTransactionsList.html'
-  })
+	templateUrl: './traceableElementTransactionsList.html',
+    standalone: false
+})
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;

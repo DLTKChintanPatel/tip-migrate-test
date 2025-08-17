@@ -1,31 +1,32 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeCategoryRelationService } from './dmTypeCategoryRelation.service';
 import { DmTypeDomain } from '../dmType.domain';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { DmTypeToCategoryRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCategoryRelRequestDTO.model';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
-import { DmTypeToCatRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
+import { DmTypeRequestDTO } from '../../../../common/dataservice/dto/dmTypeRequestDTO.model';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { DmTypeToCategoryRelRequestDTO } from '../../../../common/dataservice/dto/dmTypeToCategoryRelRequestDTO.model';
+import { isNullOrEmpty, isNullOrEmptyString } from '../../../../utils/objectUtils';
+import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
+import { DmTypeToCatRelRequestDTO } from '../../../../common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
 import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-category-relation',
-    templateUrl: './dmTypeCategoryRelation.html'
+    templateUrl: './dmTypeCategoryRelation.html',
+    standalone: false
 })
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {

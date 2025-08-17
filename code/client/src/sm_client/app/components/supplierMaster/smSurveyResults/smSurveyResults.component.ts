@@ -1,15 +1,15 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { FindFormSurveyApprovalListRequestDTO } from "../../../common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -18,23 +18,24 @@ import { SupplierMasterCommonController } from "../supplierMasterCommon.controll
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmSurveyResultsService } from "./smSurveyResults.svc";
 import $log from 'hlog';
-import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
-import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
+import { VendorSurveyCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
+import { VendorSurveyRequestDTO } from "../../../common/dataservice/dto/vendorSurveyRequestDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SurveyApprovalFindFormComponent } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 @Component({
     templateUrl: './smSurveyResults.html',
-    selector: 'sm-survey-results'
+    selector: 'sm-survey-results',
+    standalone: false
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     lookUp: any;

@@ -4,11 +4,11 @@ import { MemoRequestDTO } from './../../../common/dataservice/dto/memoRequestDTO
 import { AuditIdentificationRequestDTO } from './../../../common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { SavedCriteriaListRequestDTO } from './../../../common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { Observable } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
 import { map } from "rxjs/operators";
-import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
+import { RecordLockingResponseDTO } from '../../../common/dataservice/dto/recordLockingResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

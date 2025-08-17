@@ -3,35 +3,35 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionOutDomain } from "./tcmTransactionOut.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TcmTransactionOutService } from "./tcmTransactionOut.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TCMInventoryStatus } from 'src/sm_client/app/common/dataservice/domain/tcmInventoryStatus.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TcmInventoryBaseReqDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model';
-import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TCMInventoryStatus } from '../../../common/dataservice/domain/tcmInventoryStatus.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { TcmInventoryBaseReqDTO } from '../../../common/dataservice/dto/tcmInventoryBaseReqDTO.model';
+import { GLocationCodes } from '../../../common/dataservice/domain/gLocationCodes.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormListEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { MaterialExpirationWarningMessagesComponent } from '../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
-import { IMInventoryTransactionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/iMInventoryTransactionRecordDTO.model';
-import { TcmFilteredWorkOrderBomDTO } from 'src/sm_client/app/common/dataservice/dto/tcmFilteredWorkOrderBomDTO.model';
-import { AvailableMaterialRecordDTO } from 'src/sm_client/app/common/dataservice/dto/availableMaterialRecordDTO.model';
-import { TcmFilteredWorkOrderBomRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmFilteredWorkOrderBomRequestDTO.model';
-import { TCMInventoryFindFormQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
-import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
-import { TCMAllocationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmAllocationStatusListRequestDTO.model';
-import { TcmInventoryStatusByStatusTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model';
-import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
-import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
+import { ImSetup } from '../../../common/dataservice/domain/imSetup.model';
+import { IMInventoryTransactionRecordDTO } from '../../../common/dataservice/dto/iMInventoryTransactionRecordDTO.model';
+import { TcmFilteredWorkOrderBomDTO } from '../../../common/dataservice/dto/tcmFilteredWorkOrderBomDTO.model';
+import { AvailableMaterialRecordDTO } from '../../../common/dataservice/dto/availableMaterialRecordDTO.model';
+import { TcmFilteredWorkOrderBomRequestDTO } from '../../../common/dataservice/dto/tcmFilteredWorkOrderBomRequestDTO.model';
+import { TCMInventoryFindFormQueryRequestDTO } from '../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
+import { FindFormLocationCodeRequestDTO } from '../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model';
+import { TCMAllocationStatusListRequestDTO } from '../../../common/dataservice/dto/tcmAllocationStatusListRequestDTO.model';
+import { TcmInventoryStatusByStatusTypeRequestDTO } from '../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model';
+import { GetInventoryRecordForTransactionOutResponseDTO } from '../../../common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
+import { GetInventoryRecordForTransactionOutRequestDTO } from '../../../common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
-import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
+import { GetInventoryRecordListForTransactionRequestDTO } from '../../../common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { TransactionInAndOutWarningComponent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -43,7 +43,8 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
 }
 @Component({
     selector: 'tcm-transaction-out',
-    templateUrl: './tcmTransactionOut.html'
+    templateUrl: './tcmTransactionOut.html',
+    standalone: false
 })
 export class TcmTransactionOutComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

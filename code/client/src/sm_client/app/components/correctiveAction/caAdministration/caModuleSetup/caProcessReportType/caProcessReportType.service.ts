@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import {map} from "rxjs/operators";
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
-import { CaProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model';
+import { CaProcessReportUpdateSaveRequestDTO } from '../../../../../common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model';
 import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Injectable({

@@ -6,27 +6,28 @@ import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterStockRoomLocationService } from "./gtMasterStockRoomLocation.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent, getAllSortOptions } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
-import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from '../../../../utils/objectUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
-import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
+import { GtAssetToStockRoomDTO } from '../../../../common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from '../../../../common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-stock-room-location',
-    templateUrl: './gtMasterStockRoomLocation.html'
+    templateUrl: './gtMasterStockRoomLocation.html',
+    standalone: false
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     assetToStockRoomLocationGridContainer: string;

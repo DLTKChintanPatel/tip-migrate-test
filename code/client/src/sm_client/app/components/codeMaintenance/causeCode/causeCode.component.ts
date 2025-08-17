@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -11,13 +11,14 @@ import {CauseCodeDomain} from './causeCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { CauseCodeCommonController } from './causeCodeCommon.controller';
-import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
-import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
+import { CauseCodeUpdateRequestDTO } from '../../../common/dataservice/dto/causeCodeUpdateRequestDTO.model';
+import { InterfaceProfileRequestDTO } from '../../../common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Component({
 	selector: 'cause-code',
-    templateUrl: './causeCode.html'
-  })
+    templateUrl: './causeCode.html',
+    standalone: false
+})
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;
     angularDataService : AngularDataService;

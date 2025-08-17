@@ -1,29 +1,30 @@
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../../utils/dateUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCriteriaMod, IpDefaultCriteriaDomain } from "./ipDefaultCriteria.domain";
 import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
 import $log from 'hlog';
-import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
-import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
-import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
+import { GClassCode } from "../../../common/dataservice/domain/gClassCode.model";
+import { GInspSkillLevel } from "../../../common/dataservice/domain/gInspSkillLevel.model";
+import { GDefectLocation } from "../../../common/dataservice/domain/gDefectLocation.model";
+import { GSamplePlans } from "../../../common/dataservice/domain/GSamplePlans.model";
+import { GSampleLevels } from "../../../common/dataservice/domain/GSampleLevels.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 
 
 @Component({
     selector: 'ip-default-criteria',
-    templateUrl: './ipDefaultCriteria.html'
+    templateUrl: './ipDefaultCriteria.html',
+    standalone: false
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 

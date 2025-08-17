@@ -7,22 +7,23 @@ import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.servic
 import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AuditTypeFindFormComponent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../utils/dateUtils';
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../common/findFormAngular/processFindForm/processFindForm.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'am-specific-criteria-query',
-	templateUrl: './amSpecificCriteriaQuery.html'
-  })
+	templateUrl: './amSpecificCriteriaQuery.html',
+    standalone: false
+})
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

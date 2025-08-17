@@ -7,14 +7,14 @@ import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetInventoryDomain} from '../assetInventory.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AssetInventoryResponseDTO } from '../../../../common/dataservice/dto/assetInventoryResponseDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { dateToFrmtDate, frmtDateDetailedToDate } from '../../../../utils/dateUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
@@ -23,7 +23,8 @@ import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/asse
 
 @Component({
 	selector: 'asset-inventory-list',
-	templateUrl: './assetInventoryList.html'
+	templateUrl: './assetInventoryList.html',
+    standalone: false
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

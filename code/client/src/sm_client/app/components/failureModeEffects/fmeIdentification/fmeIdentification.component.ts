@@ -5,10 +5,10 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { FmeIdentificationService } from "./fmeIdentification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
@@ -23,33 +23,32 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/fin
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { ProductSubGroupFindFormComponent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from '../../../utils/objectUtils';
+import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../../../common/dataservice/dto/saveLayoutRequestDTO.model';
+import { frmtDateToDate } from '../../../utils/dateUtils';
+import { FmeCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
 import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ProductGroupFindFormEvent } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ProductSubGroupFindFormEvent } from '../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
 import { LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { FindFormProjectListRequestDTO } from '../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { FmeTypeDomain } from '../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { PartNumberRequestDTO } from '../../../common/dataservice/dto/partNumberRequestDTO.model';
+import { FmeRecord } from '../../../common/dataservice/domain/fmeRecord.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
-import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
-import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { populateCustomerName } from '../../../utils/customerUtils';
+import { PartNumberResponseDTO } from "../../../common/dataservice/dto/partNumberResponseDTO.model";
 
 @Component({
     selector: 'fme-identification',
-    templateUrl: './fmeIdentification.html'
+    templateUrl: './fmeIdentification.html',
+    standalone: false
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {

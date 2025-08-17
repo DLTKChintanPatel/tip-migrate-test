@@ -2,20 +2,20 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
-import { SfeBatchRecords } from 'src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model';
-import { SnAssetCustomData } from 'src/sm_client/app/common/dataservice/domain/snAssetCustomData.model';
-import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { TimeLapseBatchSelectListRecordDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model';
-import { TimeLapseOperationDataForAllBatchesResponseDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model';
-import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
-import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.types';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../../appEvent/event.queue.service';
+import { NcPwadmin } from '../../../../common/dataservice/domain/ncPwadmin.model';
+import { SfeBatchRecords } from '../../../../common/dataservice/domain/sfeBatchRecords.model';
+import { SnAssetCustomData } from '../../../../common/dataservice/domain/snAssetCustomData.model';
+import { SnSetupDTO } from '../../../../common/dataservice/dto/snSetupDTO.model';
+import { TimeLapseBatchSelectListRecordDTO } from '../../../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model';
+import { TimeLapseOperationDataForAllBatchesResponseDTO } from '../../../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model';
+import { TraceElemTransactionsQueryResponseObj } from '../../../../common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../../../shopFloorExecution/shopFloorExecution.types';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
 import { ExportLicensePartNumberRel } from '../../../codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
 

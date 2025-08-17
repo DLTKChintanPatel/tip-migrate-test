@@ -7,19 +7,20 @@ import { DmHeaderPageListService } from './dmHeaderPageList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DmProcessReport } from '../../../../common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from '../../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
 import lodash from 'lodash';
 
 @Component({
 	selector: 'dm-header-page-list',
-	templateUrl: './dmHeaderPageList.html'
+	templateUrl: './dmHeaderPageList.html',
+    standalone: false
 })
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TLaborDataSyncOptions } from "src/sm_client/app/common/dataservice/domain/tLaborDataSyncOptions.model";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TLaborDataSyncOptions } from "../../../../../../common/dataservice/domain/tLaborDataSyncOptions.model";
+import { AgentInfoDTO } from "../../../../../../common/dataservice/dto/agentInfoDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { isNullOrEmpty, objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
@@ -18,6 +18,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: false
 })
 export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController implements  OnInit, OnDestroy {
 

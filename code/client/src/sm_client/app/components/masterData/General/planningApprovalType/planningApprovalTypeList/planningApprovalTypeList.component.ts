@@ -1,20 +1,21 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
-import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { GPlanningApprovalType } from "../../../../../common/dataservice/domain/gPlanningApprovalType.model";
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "../../../../tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
 import { PlanningApprovalTypeDomain } from "../planningApprovalType.domain";
 import { PlanningApprovalTypeCommonController } from "../planningApprovalTypeCommon.controller";
 import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.service";
 
 @Component({
 	selector: "planning-approval-list",
-	templateUrl: "./planningApprovalTypeList.html"
+	templateUrl: "./planningApprovalTypeList.html",
+    standalone: false
 })
 export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
     @ViewChild(GridComponent) dataGrid: GridComponent;

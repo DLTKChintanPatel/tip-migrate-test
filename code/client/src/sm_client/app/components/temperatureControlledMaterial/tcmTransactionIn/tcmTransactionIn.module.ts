@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { tcmTransactionInState } from "./tcmTransactionIn.state";
 import { CommonModule } from "@angular/common";
@@ -11,7 +11,7 @@ import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderF
 import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [

@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
+import { GtType } from '../../../../common/dataservice/domain/gtType.model';
 
 @Component({
   selector: 'tip-tool-type-find-form',
-  templateUrl: './toolTypeFindForm.html'
+  templateUrl: './toolTypeFindForm.html',
+    standalone: false
 })
 
 export class ToolTypeFindFormComponent implements OnInit {

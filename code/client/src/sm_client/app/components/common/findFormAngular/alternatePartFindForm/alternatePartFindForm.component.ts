@@ -17,7 +17,8 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 
 @Component({
   selector: 'tip-alternate-part-find-form',
-  templateUrl: './alternatePartFindForm.html'
+  templateUrl: './alternatePartFindForm.html',
+    standalone: false
 })
 
 export class AlternatePartFindFormComponent implements OnInit {

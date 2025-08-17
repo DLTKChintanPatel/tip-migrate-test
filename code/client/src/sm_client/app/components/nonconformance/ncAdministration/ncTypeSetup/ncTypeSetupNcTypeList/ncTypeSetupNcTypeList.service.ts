@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 
 @Injectable({
   providedIn: 'root',

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChVoidComplaintFormViewService } from './chVoidComplaintFormView.service';
@@ -9,17 +9,18 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { VoidChIdentificationStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
+import { showModal } from '../../../../../../utils/htmlComponentUtils';
+import { dateToFrmtDateYyyyMmDd } from '../../../../../../utils/dateUtils';
+import { VoidChIdentificationStatusRequestDTO } from '../../../../../../common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
 import lodash from 'lodash';
 
 @Component({
     selector: 'ch-void-complaint-form-view',
-    templateUrl: './chVoidComplaintFormView.html'
+    templateUrl: './chVoidComplaintFormView.html',
+    standalone: false
 })
 export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;

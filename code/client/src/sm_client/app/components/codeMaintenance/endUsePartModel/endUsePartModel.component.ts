@@ -2,7 +2,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { EndUsePartModelService } from './endUsePartModel.service'
 import { EndUsePartModelCommonController } from './endUsePartModelCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +14,9 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
 	selector: 'end-use-part-model',
-    templateUrl: './endUsePartModel.html'
-  })
+    templateUrl: './endUsePartModel.html',
+    standalone: false
+})
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelService: EndUsePartModelService;
     angularDataService: AngularDataService;

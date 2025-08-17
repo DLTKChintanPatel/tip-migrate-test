@@ -20393,8 +20393,109 @@ input.dx-hidden {
   opacity: .01;
 }
 
-/* Bug #2372777: DevExtreme dialog input fix */
+/* Bug #2372777: DevExtreme dialog input fix and image alt text support */
 .dx-formdialog .dx-texteditor-input,
 .dx-htmleditor-add-image-popup input {
+  pointer-events: auto !important;
+}
+
+/* Bug #2372777: Ensure alt text is preserved and displayed for images */
+.dx-htmleditor-content img[alt]:not([alt=""]) {
+  position: relative;
+}
+
+/* Bug #2372777: Support for image resizing handles */
+.dx-htmleditor-content img {
+  resize: both;
+  overflow: hidden;
+}
+
+/* Bug #2372777: Ensure image maintains aspect ratio when resized */
+.dx-htmleditor-content img[style*="width"][style*="height"] {
+  object-fit: contain;
+}
+
+/* Bug #2372777: TinyMCE dialog input fixes */
+.tox-dialog input[type="text"],
+.tox-dialog input[type="url"],
+.tox-dialog textarea {
+  pointer-events: auto !important;
+  background: white !important;
+  color: black !important;
+}
+
+/* Bug #2372777: Ensure TinyMCE image alt text is visible */
+.tox-dialog .tox-textfield {
+  opacity: 1 !important;
+}
+
+/* Bug #2372777: TinyMCE image with alt text styling */
+img[alt]:not([alt=""]) {
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+/* Bug #2372777: Ensure image dimensions persist after DevExtreme dialog OK */
+.dx-htmleditor-content img[width] {
+  width: attr(width px) !important;
+}
+
+.dx-htmleditor-content img[height] {
+  height: attr(height px) !important;
+}
+
+.dx-htmleditor-content img[style*="width"] {
+  max-width: none !important;
+}
+
+.dx-htmleditor-content img[style*="height"] {
+  max-height: none !important;
+}
+
+/* Bug #2372777: DevExtreme dialog input fix and image alt text support */
+.dx-formdialog .dx-texteditor-input,
+.dx-htmleditor-add-image-popup input {
+  pointer-events: auto !important;
+}
+
+/* Bug #2372777: Ensure alt text is preserved and displayed for images */
+.dx-htmleditor-content img[alt]:not([alt=""]) {
+  position: relative;
+}
+
+/* Bug #2372777: Support for image resizing handles */
+.dx-htmleditor-content img {
+  resize: both;
+  overflow: hidden;
+}
+
+/* Bug #2372777: Ensure image maintains aspect ratio when resized */
+.dx-htmleditor-content img[style*="width"][style*="height"] {
+  object-fit: contain;
+}
+
+/* Bug #2372777: TinyMCE dialog input fixes */
+.tox-dialog input[type="text"],
+.tox-dialog input[type="url"],
+.tox-dialog textarea {
+  pointer-events: auto !important;
+  background: white !important;
+  color: black !important;
+}
+
+/* Bug #2372777: Ensure TinyMCE image alt text is visible */
+.tox-dialog .tox-textfield {
+  opacity: 1 !important;
+}
+
+/* Bug #2372777: TinyMCE image with alt text styling */
+img[alt]:not([alt=""]) {
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+/* Bug #2372777: Ensure links remain clickable in all HTML editor states */
+.dx-htmleditor-content a {
+  cursor: pointer !important;
   pointer-events: auto !important;
 }

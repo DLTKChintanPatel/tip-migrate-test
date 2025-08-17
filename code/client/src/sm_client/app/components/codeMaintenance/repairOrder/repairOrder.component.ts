@@ -6,16 +6,17 @@ import {RepairOrderDomain} from './repairOrder.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RepairOrderService } from './repairOrder.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { RepairOrderCommonController } from './repairOrderCommon.controller';
-import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
-import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
+import { RepairOrderUpdateRequestDTO } from '../../../common/dataservice/dto/repairOrderUpdateRequestDTO.model';
+import { GRepairOrders } from '../../../common/dataservice/domain/gRepairOrders.model';
 
 @Component({
 	selector: 'repair-order',
-    templateUrl: './repairOrder.html'
-  })
+    templateUrl: './repairOrder.html',
+    standalone: false
+})
 export class RepairOrder extends RepairOrderCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

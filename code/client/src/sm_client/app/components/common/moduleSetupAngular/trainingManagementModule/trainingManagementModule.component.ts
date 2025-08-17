@@ -2,17 +2,18 @@
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { TrainingManagementModuleService } from "./trainingManagementModule.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { SaveTrainingManagementModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveTrainingManagementModuleDTO.model";
-import { TmPwadmin } from "src/sm_client/app/common/dataservice/domain/tmPwadmin.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { ModuleSetupRequestDTO } from "../../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { SaveTrainingManagementModuleDTO } from "../../../../common/dataservice/dto/saveTrainingManagementModuleDTO.model";
+import { TmPwadmin } from "../../../../common/dataservice/domain/tmPwadmin.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'training-management-module',
-    templateUrl: './trainingManagementModule.html'
+    templateUrl: './trainingManagementModule.html',
+    standalone: false
 })
 export class TrainingManagementModuleComponent {
     @Input() lang: any;

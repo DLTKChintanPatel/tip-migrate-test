@@ -1,16 +1,16 @@
 'use strict';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import lodash from 'lodash';
-import { Ncline } from 'src/sm_client/app/common/dataservice/domain/ncline.model';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { NcCreateAndUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model';
-import { NcCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCreateRequestDTO.model';
-import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { Ncline } from '../../../../common/dataservice/domain/ncline.model';
+import { Nonconform } from '../../../../common/dataservice/domain/nonconform.model';
+import { NcCreateAndUpdateRequestDTO } from '../../../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model';
+import { NcCreateRequestDTO } from '../../../../common/dataservice/dto/ncCreateRequestDTO.model';
+import { NcTypeExtDTO } from '../../../../common/dataservice/dto/ncTypeExtDTO.model';
+import { NonconformanceGetRequestDTO } from '../../../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
+import { TraceableElementDTO } from '../../../../common/dataservice/dto/traceableElementDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -18,13 +18,14 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { SfeTestInspectNcCreateService } from './sfeTestInspectNcCreate.service';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import { StateParams } from '@uirouter/core';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-nc-create',
-    templateUrl: './sfeTestInspectNcCreate.html'
+    templateUrl: './sfeTestInspectNcCreate.html',
+    standalone: false
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	siRecordData: any;

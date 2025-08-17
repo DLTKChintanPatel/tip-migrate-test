@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsActionPendingService} from './caReportsActionPending.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
@@ -9,32 +9,33 @@ import { AngularDataService } from "../../../../../common/dataservice/angularDat
 import {CaReportsCommonController} from "../caReportsCommon.controller";
 import {CaReportsService} from "../caReports.service";
 import {CaReportsDomain} from "../caReports.domain";
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import moment from 'moment';
 import { dateToFrmtDate } from "../../../../../utils/dateUtils";
-import { CaReportsActionPendingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportsActionPendingRequestDTO.model';
+import { CaReportsActionPendingRequestDTO } from '../../../../../common/dataservice/dto/caReportsActionPendingRequestDTO.model';
 import lodash from 'lodash';
 import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CommodityFindFormComponent } from '../../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipDownloadFileComponent } from '../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { AssigneeRecordDataDTO } from '../../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
 
 
 @Component({
 	selector: 'ca-reports-action-pending',
-    templateUrl: './caReportsActionPending.html'
-  })
+    templateUrl: './caReportsActionPending.html',
+    standalone: false
+})
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

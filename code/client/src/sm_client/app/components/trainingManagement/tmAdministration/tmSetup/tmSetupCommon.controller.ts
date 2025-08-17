@@ -1,7 +1,7 @@
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../../baseComponent.controller";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "./tmSetup.domain";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
 import lodash from "lodash";
 
 export class TmSetupCommonController extends BaseComponentController {

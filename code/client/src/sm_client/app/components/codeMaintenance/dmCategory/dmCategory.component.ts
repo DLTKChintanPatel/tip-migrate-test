@@ -1,9 +1,9 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { DmCategoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { DmCategoryDeleteOrReactivateRequestDTO } from "../../../common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
@@ -12,8 +12,9 @@ import { DmCategoryService } from "./dmCategory.service";
 
 @Component({
 	selector: 'dm-category',
-    templateUrl: './dmCategory.html'
-  })
+    templateUrl: './dmCategory.html',
+    standalone: false
+})
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

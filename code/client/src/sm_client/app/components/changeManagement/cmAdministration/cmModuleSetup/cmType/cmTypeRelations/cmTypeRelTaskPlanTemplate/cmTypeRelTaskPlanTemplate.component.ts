@@ -3,30 +3,31 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { CmTypeRelTaskPlanTemplateService } from './cmTypeRelTaskPlanTemplate.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { CmTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/CmTypeTaskPlanTempRelDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CmTypeTaskPlanTempRelDTO } from '../../../../../../../common/dataservice/dto/CmTypeTaskPlanTempRelDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { CmTypeCommonController } from '../../cmTypeCommon.controller';
 import { CmTypeDomain } from '../../cmType.domain';
 import { CmTypeService } from '../../cmType.svc';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { CmTypeTaskPlanTempRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { CmTypeTaskPlanTempRelUpdateSaveRequestDTO } from '../../../../../../../common/dataservice/dto/cmTypeTaskPlanTempRelUpdateSaveRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../../../baseComponent.controller';
+import { TaskPlanTemplateFindFormComponent } from '../../../../../../common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
+import { GTaskPlanTemplateUpper } from '../../../../../../../common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
+import { CmTypeRequestDTO } from '../../../../../../../common/dataservice/dto/cmTypeRequestDTO.model';
 
 @Component({
     selector: 'cm-type-rel-task-plan-template',
-    templateUrl: './cmTypeRelTaskPlanTemplate.html'
+    templateUrl: './cmTypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeTaskPlanTempRelDTO, CmTypeDomain, CmTypeRelTaskPlanTemplateService> {

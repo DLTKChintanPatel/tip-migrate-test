@@ -8,25 +8,26 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceListService } from './riMaintenanceList.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { ReceivingInspectionRecordDTO } from '../../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
-    selector: 'ri-maintenance-list'
+    selector: 'ri-maintenance-list',
+    standalone: false
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

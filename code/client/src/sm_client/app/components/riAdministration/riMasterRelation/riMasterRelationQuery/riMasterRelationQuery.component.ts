@@ -6,13 +6,13 @@ import { RiMasterRelationQueryService } from './riMasterRelationQuery.service';
 import {RiMasterRelationDomain} from '../riMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import lodash from 'lodash';
-import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
-import { RiMasterQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { booleanToTf } from '../../../../utils/tipUtils';
+import { RiMasterQueryRequestDTO } from '../../../../common/dataservice/dto/riMasterQueryRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from '../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -23,8 +23,9 @@ import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
 	selector: 'ri-master-relation-query',
-	templateUrl: './riMasterRelationQuery.html'
-  })
+	templateUrl: './riMasterRelationQuery.html',
+    standalone: false
+})
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -11,19 +11,20 @@ import { LoginIdProgramCodeAccessService } from "./loginIdProgramCodeAccess.serv
 import  $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../common/findFormAngular/programFindForm/programFindForm.component";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
-import { ProgramCodeAccessHistoryDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessHistoryDTO.model";
-import { ProgramCodeAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessBusinessUnitDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { ProgramCodeAccessLoginIdDTO } from "../../../../common/dataservice/dto/programCodeAccessLoginIdDTO.model";
+import { ProgramCodeAccessHistoryDTO } from "../../../../common/dataservice/dto/programCodeAccessHistoryDTO.model";
+import { ProgramCodeAccessBusinessUnitDTO } from "../../../../common/dataservice/dto/programCodeAccessBusinessUnitDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
+import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 @Component({
     selector: 'login-id-program-code-access',
-    templateUrl: './loginIdProgramCodeAccess.html'
+    templateUrl: './loginIdProgramCodeAccess.html',
+    standalone: false
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

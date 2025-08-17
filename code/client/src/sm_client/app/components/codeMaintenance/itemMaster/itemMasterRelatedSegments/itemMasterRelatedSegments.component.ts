@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import $log from "hlog";
@@ -25,11 +25,12 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
+import { AppEvent } from '../../../../appEvent/event.class';
 
 @Component({
     selector: 'item-master-related-segments',
-    templateUrl: './itemMasterRelatedSegments.html'
+    templateUrl: './itemMasterRelatedSegments.html',
+    standalone: false
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

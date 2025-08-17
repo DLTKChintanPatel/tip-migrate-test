@@ -9,14 +9,15 @@ import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { NotificationService } from '../../../common/notification/notification.service';
 import { AuditProcessDomain } from "../auditProcess.domain";
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
     selector: 'offline-audit',
-    templateUrl: './offlineAudit.html'
+    templateUrl: './offlineAudit.html',
+    standalone: false
 })
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     isRecordViewOnly: boolean;

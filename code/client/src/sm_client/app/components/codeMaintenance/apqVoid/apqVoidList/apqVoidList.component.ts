@@ -20,12 +20,13 @@ import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { ApqVoidListService } from './apqVoidList.service';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'apq-void-list',
-	templateUrl: './apqVoidList.html'
-  })
+	templateUrl: './apqVoidList.html',
+    standalone: false
+})
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;

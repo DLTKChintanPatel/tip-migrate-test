@@ -20,12 +20,13 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { SpcSubgroupDTO } from '../../../../common/dataservice/dto/spcSubgroupDTO.model';
 
 
 @Component({
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
+    standalone: false
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;

@@ -37,8 +37,8 @@ import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.m
 import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
 import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
 import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
-import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
-import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeUpdateRequestDTO } from './dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from './dto/findingCodeUpdateResponseDTO.model';
 import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
 import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
 import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';

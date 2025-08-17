@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +14,9 @@ import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'appr-reject',
-    templateUrl: './apprReject.html'
-  })
+    templateUrl: './apprReject.html',
+    standalone: false
+})
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
     domain: ApprRejectDomain;

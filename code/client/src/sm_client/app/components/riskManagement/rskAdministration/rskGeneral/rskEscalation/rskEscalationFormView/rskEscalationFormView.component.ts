@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RskEscalationFormViewService } from './rskEscalationFormView.service';
@@ -8,18 +8,19 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { SaveRskEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRskEscalationDataRequestDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SaveRskEscalationDataRequestDTO } from '../../../../../../common/dataservice/dto/saveRskEscalationDataRequestDTO.model';
+import { NcBaseDTO } from '../../../../../../common/dataservice/dto/ncBaseDTO.model';
 
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { TipInfoDrilldownComponent } from '../../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'rsk-escalation-form-view',
-    templateUrl: './rskEscalationFormView.html'
+    templateUrl: './rskEscalationFormView.html',
+    standalone: false
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationFormViewService: RskEscalationFormViewService;

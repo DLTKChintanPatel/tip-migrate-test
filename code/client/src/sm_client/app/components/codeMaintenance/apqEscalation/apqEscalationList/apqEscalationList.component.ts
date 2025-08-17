@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
@@ -13,13 +13,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
+import { ApqRecord } from '../../../../common/dataservice/domain/ApqRecord.model';
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
 	selector: 'apq-escalation-list',
-	templateUrl: './apqEscalationList.html'
-  })
+	templateUrl: './apqEscalationList.html',
+    standalone: false
+})
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;
     domain: ApqEscalationDomain;

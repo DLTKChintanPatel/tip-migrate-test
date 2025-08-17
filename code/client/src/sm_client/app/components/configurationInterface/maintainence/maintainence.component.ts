@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { MaintainenceService } from "../../accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/maintainence/maintainence.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
@@ -7,17 +7,17 @@ import { ConfigurationInterfaceService } from "../configurationInterface.service
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import  $log from 'hlog';
 import lodash from "lodash";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { GetAgentMaintenanceGridColumnsRequestDTO } from "../../../common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import CustomStore from "devextreme/data/custom_store";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
-import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { GetAgentMaintenanceGridDataRequestDTO } from "../../../common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
+import { SaveAgentGridMaintenanceDataRequestDTO } from "../../../common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { AgentInfoDTO } from "../../../common/dataservice/dto/agentInfoDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
+import { GetAgentMaintenanceGridGenericDataDTO } from "../../../common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
@@ -25,7 +25,8 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
     selector: 'maintainence',
-    templateUrl: './maintainence.html'
+    templateUrl: './maintainence.html',
+    standalone: false
 })
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     

@@ -4,47 +4,48 @@ import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO } from './checkInTransaction.domain';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from '../../../../common/enums-angular';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
-import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipPivotGridHelper } from '../../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
+import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
+import { GtType } from '../../../../../common/dataservice/domain/gtType.model';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
 import { Observable } from 'rxjs';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
-import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
+import { FindFormAssetNumberRequestDTO } from '../../../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { GtPreventMaintenanceRequestDTO } from '../../../../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
-import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
-import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
-import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SaveGtTransactionInFromSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromSupplierRequestDTO.model';
-import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
-import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
-import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
+import { GtLocationRequestDTO } from '../../../../../common/dataservice/dto/gtLocationRequestDTO.model';
+import { GtMaster } from '../../../../../common/dataservice/domain/gtMaster.model';
+import { GtAssetToStockRoomDTO } from '../../../../../common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { GtLocationResponseDTO } from '../../../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { SaveGtTransactionInFromSupplierRequestDTO } from '../../../../../common/dataservice/dto/saveGtTransactionInFromSupplierRequestDTO.model';
+import { SaveGtTransactionInTransferInRequestDTO } from '../../../../../common/dataservice/service/saveGtTransactionInTransferInRequestDTO.model';
+import { SaveGtTransactionInByEmployeeRequestDTO } from '../../../../../common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
+import { SaveGtTransactionInFromCustomerRequestDTO } from '../../../../../common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MaintenanceDetailsComponent } from '../../../common/maintenanceDetails-angular/maintenanceDetails.component';
 
 @Component({
     selector: 'check-in-trnasaction',
-    templateUrl: './checkInTransaction.html'
+    templateUrl: './checkInTransaction.html',
+    standalone: false
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

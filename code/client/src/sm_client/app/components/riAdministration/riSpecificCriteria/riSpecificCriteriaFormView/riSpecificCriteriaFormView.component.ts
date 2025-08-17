@@ -5,16 +5,16 @@ import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { GInspSkillLevel } from '../../../../common/dataservice/domain/gInspSkillLevel.model';
 import { hideModal, showModal } from './../../../../utils/htmlComponentUtils';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -23,28 +23,29 @@ import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GClassCode } from '../../../../common/dataservice/domain/gClassCode.model';
+import { GDefectLocation } from '../../../../common/dataservice/domain/gDefectLocation.model';
+import { GSamplePlans } from '../../../../common/dataservice/domain/GSamplePlans.model';
+import { GSampleLevels } from '../../../../common/dataservice/domain/GSampleLevels.model';
+import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
+import { RiCritRequiredTools } from '../../../../common/dataservice/domain/riCritRequiredTools.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { GetAQLListRequestDTO } from '../../../../common/dataservice/dto/getAQLListRequestDTO.model';
+import { RiCriteria } from '../../../../common/dataservice/domain/riCriteria.model';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { RiSpecificCriteriaHistoryRequestDTO } from '../../../../common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
-    templateUrl: './riSpecificCriteriaFormView.html'
+    templateUrl: './riSpecificCriteriaFormView.html',
+    standalone: false
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

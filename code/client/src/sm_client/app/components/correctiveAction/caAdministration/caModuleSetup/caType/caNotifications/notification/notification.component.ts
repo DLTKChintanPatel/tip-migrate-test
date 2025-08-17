@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { NotificationTemplateFindFormComponent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -12,8 +12,9 @@ import { CaNotificationService } from './notification.service';
 
 @Component({
 	selector: 'notification',
-	templateUrl: './notification.html'
-  })
+	templateUrl: './notification.html',
+    standalone: false
+})
 export class CaNotification extends CaTypeCommonController implements OnInit, OnDestroy {
     caNotificationService: CaNotificationService;
     caTypeService: CaTypeService;

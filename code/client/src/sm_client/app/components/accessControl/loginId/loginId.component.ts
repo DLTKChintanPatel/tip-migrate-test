@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
@@ -10,7 +10,8 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
 
 @Component({
     selector: 'login-id',
-    templateUrl: './loginId.html'
+    templateUrl: './loginId.html',
+    standalone: false
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 

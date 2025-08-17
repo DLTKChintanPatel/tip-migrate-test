@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FmeEscalationFormViewService } from './fmeEscalationFormView.service';
@@ -8,16 +8,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { FmeRecord } from '../../../../common/dataservice/domain/fmeRecord.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'fme-escalation-form-view',
-    templateUrl: './fmeEscalationFormView.html'
+    templateUrl: './fmeEscalationFormView.html',
+    standalone: false
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationFormViewService: FmeEscalationFormViewService;

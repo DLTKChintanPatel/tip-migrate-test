@@ -1,42 +1,43 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { CaTaskPlanTemplateDomain } from '../caTaskPlanTemplate.domain';
 import { CaTaskPlanTemplateFormViewService } from './caTaskPlanTemplateFormView.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/CaTaskPlanTemplateUpper.model';
-import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanCaCodeTemplateSaveRequestDTO.model';
-import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateLowerDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { firstValueFrom } from '../../../../../../utils/observableUtils';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { CaTaskPlanTemplateUpper } from '../../../../../../common/dataservice/domain/CaTaskPlanTemplateUpper.model';
+import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from '../../../../../../common/dataservice/dto/CaTaskPlanCaCodeTemplateSaveRequestDTO.model';
+import { CaTaskPlanTemplateLowerDTO } from '../../../../../../common/dataservice/dto/CaTaskPlanTemplateLowerDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { CaCodeFindFormComponent, CaCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
-import { SaveCaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
-import { CaTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameRequestDTO.model';
-import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CaCodeFindFormComponent, CaCodeFindFormEvent } from '../../../../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
+import { SaveCaTaskPlanTemplateUpperDTO } from '../../../../../../common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { CaTaskPlanTemplateNameRequestDTO } from '../../../../../../common/dataservice/dto/caTaskPlanTemplateNameRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from '../../../../../../common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
+import { AssigneeRecordDataDTO } from '../../../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../../../utils/dateUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../../../utils/tipUtils';
+import { DmWhereUsedRequestDTO } from '../../../../../../common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
-    templateUrl: './caTaskPlanTemplateFormView.html'
+    templateUrl: './caTaskPlanTemplateFormView.html',
+    standalone: false
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;

@@ -3,21 +3,22 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupCommentsService } from './ncTypeSetupComments.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
 	selector: 'nc-type-setup-comments',
-	templateUrl: './ncTypeSetupComments.html'
-  })
+	templateUrl: './ncTypeSetupComments.html',
+    standalone: false
+})
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

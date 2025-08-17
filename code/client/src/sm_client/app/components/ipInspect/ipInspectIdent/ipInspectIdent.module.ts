@@ -18,6 +18,7 @@ import {FactoryFindFormModule} from "../../common/findFormAngular/factoryFindFor
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
@@ -54,6 +55,7 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiLabelModule,
         LocationFindFormModule,
         TipZoomMemoFormModule,

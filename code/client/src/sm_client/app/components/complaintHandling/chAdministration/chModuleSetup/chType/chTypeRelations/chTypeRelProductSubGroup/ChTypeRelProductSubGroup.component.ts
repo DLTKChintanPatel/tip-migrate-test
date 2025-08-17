@@ -3,31 +3,32 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelProductSubgroupService } from './ChTypeRelProductSubGroup.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
 import dxDataGrid, { EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { ChTypeToProductSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupDTO.model';
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
-import { ChTypeToProductSubgroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupListRequestDTO.model';
-import { ChTypeToProductSubgroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupSaveUpdateRequestDTO.model';
-import { ChTypeToProductSubgroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupDeleteRequestDTO.model';
-import { ChProductSubgroup } from 'src/sm_client/app/common/dataservice/domain/chProductSubgroup.model';
+import { ChTypeToProductSubgroupDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupDTO.model';
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from '../../../../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { ChTypeToProductSubgroupListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupListRequestDTO.model';
+import { ChTypeToProductSubgroupSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupSaveUpdateRequestDTO.model';
+import { ChTypeToProductSubgroupDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupDeleteRequestDTO.model';
+import { ChProductSubgroup } from '../../../../../../../common/dataservice/domain/chProductSubgroup.model';
 
 @Component({
     selector: 'ch-type-rel-product-subgroup',
-    templateUrl: './ChTypeRelProductSubGroup.html'
+    templateUrl: './ChTypeRelProductSubGroup.html',
+    standalone: false
 })
 export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductSubgroupDTO, ChTypeDomain, ChTypeRelProductSubgroupService> {

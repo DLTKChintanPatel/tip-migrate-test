@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -17,11 +17,12 @@ import { GenericRelationTabUtils } from '../../../../../../common/genericRelatio
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCategoryCodeService } from './caTypeRelCategoryCode.service';
 import { CategoryCodeFindFormComponent } from '../../../../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-category-code',
-	templateUrl: './catypeRelCategoryCode.html'
+	templateUrl: './catypeRelCategoryCode.html',
+    standalone: false
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {

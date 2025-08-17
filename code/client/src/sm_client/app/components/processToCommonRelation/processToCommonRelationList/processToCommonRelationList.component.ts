@@ -2,23 +2,24 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { ProcessToCommonRelationListService } from './processToCommonRelationList.service';
 import {ProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../processToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { GProcessCode } from '../../../common/dataservice/domain/gProcessCode.model';
 
 @Component({
 	selector: 'process-to-common-relation-list',
-	templateUrl: './processToCommonRelationList.html'
-  })
+	templateUrl: './processToCommonRelationList.html',
+    standalone: false
+})
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: ProcessToCommonRelationListService;
     domain: ProcessToCommonRelationDomain;

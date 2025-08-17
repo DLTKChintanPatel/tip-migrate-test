@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { FindFormProjectListRequestDTO } from "../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { InfoDrilldownRequestDTO } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { RskCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from '../../../utils/objectUtils';
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
@@ -34,12 +34,12 @@ import { RiskManagementCommonController } from "../riskManagementCommon.controll
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
 import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
-import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
-import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { RskRecord } from "../../../common/dataservice/domain/rskRecord.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { GItemMaster } from "../../../common/dataservice/domain/gItemMaster.model";
+import { populateCustomerName } from "../../../utils/customerUtils";
+import { PartNumberRequestDTO } from "../../../common/dataservice/dto/partNumberRequestDTO.model";
+import { PartNumberResponseDTO } from "../../../common/dataservice/dto/partNumberResponseDTO.model";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -49,7 +49,8 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
 }
 @Component({
     templateUrl: './rskIdentification.html',
-    selector: 'rsk-identification'
+    selector: 'rsk-identification',
+    standalone: false
 })
 export class RskIdentificationComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];

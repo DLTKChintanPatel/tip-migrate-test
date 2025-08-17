@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ContractToLocationRelationListService } from './contractToLocationRelationList.service';
 import {ContractToLocationRelationDomain, ContractToLocationRelationDomainEventTypes} from '../contractToLocationRelation.domain';
@@ -18,8 +18,9 @@ import { ContractToLocationRelationService } from '../contractToLocationRelation
 
 @Component({
 	selector: 'contract-to-location-relation-list',
-	templateUrl: './contractToLocationRelationList.html'
-  })
+	templateUrl: './contractToLocationRelationList.html',
+    standalone: false
+})
 export class ContractToLocationRelationList extends ContractToLocationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToLocationRelationListService: ContractToLocationRelationListService;
     domain: ContractToLocationRelationDomain;

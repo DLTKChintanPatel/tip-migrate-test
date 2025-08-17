@@ -1,17 +1,18 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { CommonCalibrationService } from './commonCalibration.svc';
 import { CommonCalibrationDomain } from './commonCalibration.domain';
 import { CommonCalibrationCommonController } from './commonCalibrationCommon.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GtCommCritRequestDTO } from '../../../common/dataservice/dto/gtCommCritRequestDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 
 @Component({
     selector: 'common-calibration',
-    templateUrl: './commonCalibration.html'
+    templateUrl: './commonCalibration.html',
+    standalone: false
 })
 export class CommonCalibrationComponent extends CommonCalibrationCommonController  implements OnInit, OnDestroy {
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;

@@ -4,24 +4,25 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeRelTaskPlanTemplateService } from './apqTypeRelTaskPlanTemplate.service';
 import { ApqTypeService } from '../../apqType.service';
 import { ApqTypeDomain } from '../../apqType.domain';
 import ApqTypeCommonController from '../../apqTypeCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ApqTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeTaskPlanTempRelDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { ApqTypeTaskPlanTempRelDTO } from '../../../../../../../common/dataservice/dto/apqTypeTaskPlanTempRelDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { TaskPlanTemplateFindFormComponent } from '../../../../../../common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
-    templateUrl: './apqTypeRelTaskPlanTemplate.html'
+    templateUrl: './apqTypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeTaskPlanTempRelDTO, ApqTypeDomain, ApqTypeRelTaskPlanTemplateService> {

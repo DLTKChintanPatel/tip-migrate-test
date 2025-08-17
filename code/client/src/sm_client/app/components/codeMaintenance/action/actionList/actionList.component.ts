@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ActionListService } from './actionList.service';
 import {ActionDomain, ActionDomainEventTypes} from '../action.domain';
@@ -17,8 +17,9 @@ import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes
 
 @Component({
 	selector: 'action-list',
-	templateUrl: './actionList.html'
-  })
+	templateUrl: './actionList.html',
+    standalone: false
+})
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;
     domain: ActionDomain;

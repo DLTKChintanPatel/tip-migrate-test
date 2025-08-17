@@ -12,32 +12,33 @@ import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpInspectDomain } from '../ipInspect.domain';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectListService } from './ipInspectList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { IPInspectRecord } from 'src/sm_client/app/common/dataservice/dto/iPInspectRecord.model';
+import { IPInspectRecord } from '../../../common/dataservice/dto/iPInspectRecord.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './ipInspectList.html',
-    selector: 'ip-inspect-list'
+    selector: 'ip-inspect-list',
+    standalone: false
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -3,17 +3,18 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ApqEscalationService } from './apqEscalation.service';
 import { ApqTypeService } from '../../apqType.service';
 import { ApqTypeDomain } from '../../apqType.domain';
 import  ApqTypeCommonController from '../../apqTypeCommonController';
-import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 
 @Component({
 	selector: 'apq-escalation',
-	templateUrl: './apqEscalation.html'
-  })
+	templateUrl: './apqEscalation.html',
+    standalone: false
+})
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;
     apqTypeService: ApqTypeService;

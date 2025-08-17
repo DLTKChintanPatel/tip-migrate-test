@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model';
-import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GtToolFamilyRequestDTO } from '../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { GtTypeRequestDTO } from '../../../common/dataservice/dto/gtTypeRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

@@ -3,15 +3,16 @@
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
 import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-ui-config',
-    templateUrl: './uiConfig.html'
-  })
+    templateUrl: './uiConfig.html',
+    standalone: false
+})
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 

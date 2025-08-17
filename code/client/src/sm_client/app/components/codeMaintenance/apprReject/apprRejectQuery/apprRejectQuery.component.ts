@@ -4,8 +4,8 @@ import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  ApprRejectQueryService } from './apprRejectQuery.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -13,7 +13,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'appr-reject-query',
-	templateUrl: './apprRejectQuery.html'
+	templateUrl: './apprRejectQuery.html',
+    standalone: false
 })
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {

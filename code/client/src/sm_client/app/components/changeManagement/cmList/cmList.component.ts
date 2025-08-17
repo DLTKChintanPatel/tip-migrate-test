@@ -2,10 +2,10 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
-import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CmListResultDTO } from "../../../common/dataservice/dto/cmListResultDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -18,16 +18,17 @@ import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/t
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import { ChangeManagementDomain } from "../changeManagement.domain";
-import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { storeState } from "../../../utils/tipUtils";
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './cmList.html',
-    selector: 'cm-list'
+    selector: 'cm-list',
+    standalone: false
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

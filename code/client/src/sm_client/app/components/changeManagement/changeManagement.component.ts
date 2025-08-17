@@ -58,7 +58,8 @@ type ProcessReportOption = {
 }
 @Component({
     selector: 'change-management',
-    templateUrl: './changeManagement.html'
+    templateUrl: './changeManagement.html',
+    standalone: false
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeListGridContainer: string;

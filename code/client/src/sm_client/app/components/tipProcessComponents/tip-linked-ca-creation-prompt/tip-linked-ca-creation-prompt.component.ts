@@ -1,39 +1,39 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { Nonconform } from '../../../common/dataservice/domain/nonconform.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { CaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caRelationDTO.model';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { NcCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomDataGetRequestDTO.model';
-import { NcCustomData } from 'src/sm_client/app/common/dataservice/domain/ncCustomData.model';
-import { ChCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { CaRelationDTO } from '../../../common/dataservice/dto/caRelationDTO.model';
+import { CaType } from '../../../common/dataservice/domain/caType.model';
+import { BaseDTO } from '../../../common/dataservice/dto/baseDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
+import { NcCustomDataGetRequestDTO } from '../../../common/dataservice/dto/ncCustomDataGetRequestDTO.model';
+import { NcCustomData } from '../../../common/dataservice/domain/ncCustomData.model';
+import { ChCustomDataGetRequestDTO } from '../../../common/dataservice/dto/chCustomDataGetRequestDTO.model';
+import { AttachmentCopyRequestDTO } from '../../../common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { UIRouter } from '@uirouter/core';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
 import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
 import lodash from 'lodash';
-import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
-import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { StandardTextListRequestDTO } from '../../../common/dataservice/dto/standardTextListRequestDTO.model';
+import { GStandardText } from '../../../common/dataservice/domain/gStandardText.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
-import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
-import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { ChEvaluationDTO } from '../../../common/dataservice/dto/chEvaluationDTO.model';
+import { CmRecord } from '../../../common/dataservice/domain/cmRecord.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/rskTaskPlan.component';
 import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
-import { UserData } from 'src/sm_client/app/common/user/user';
-import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
+import { UserData } from '../../../common/user/user';
+import { CaTypesRequestDTO } from '../../../common/dataservice/dto/caTypesRequestDTO.model';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -103,7 +103,8 @@ export type LinkedCaRecordCreateDataInfo = {
 
 @Component({
   selector: 'tip-linked-ca-creation-prompt',
-  templateUrl: './tip-linked-ca-creation-prompt.component.html'
+  templateUrl: './tip-linked-ca-creation-prompt.component.html',
+    standalone: false
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 

@@ -1,37 +1,32 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild} from '@angular/core';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
 import { DmApprovalsService } from './dmApprovals.service';
-import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
+import { generateRecordLockInfoMessage } from '../../../../utils/recordLockUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import config from 'devextreme/core/config';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { DmApprRequestDTO } from '../../../../common/dataservice/dto/dmApprRequestDTO.model';
 import lodash from 'lodash';
-import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
-import { DmSortApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmSortApprovalRequestDTO.model';
-
-enum ApprovalAction {
-    APPROVE = 'approve',
-    REJECT = 'reject'
-}
+import { ValidateApprovedGrpRequestDTO } from '../../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { DmDocumentManagementRequestDTO } from '../../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { copyProperties } from '../../../../utils/objectUtils';
+import { DmSortApprovalRequestDTO } from '../../../../common/dataservice/dto/dmSortApprovalRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { DmAppr } from 'src/sm_client/app/common/dataservice/domain/dmAppr.model';
+import { DmAppr } from '../../../../common/dataservice/domain/dmAppr.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 export type changeApprType = {
     from?: string;
@@ -41,7 +36,8 @@ export type changeApprType = {
 
 @Component({
     templateUrl: './dmApprovals.html',
-    selector: 'dm-approvals'
+    selector: 'dm-approvals',
+    standalone: false
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

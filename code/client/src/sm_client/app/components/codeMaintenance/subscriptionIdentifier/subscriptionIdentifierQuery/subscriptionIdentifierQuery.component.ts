@@ -3,8 +3,8 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
@@ -12,8 +12,9 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
 
 @Component({
     selector: 'subscription-identifier-query',
-    templateUrl: './subscriptionIdentifierQuery.html'
-  })
+    templateUrl: './subscriptionIdentifierQuery.html',
+    standalone: false
+})
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;
     dataSerice: AngularDataService;

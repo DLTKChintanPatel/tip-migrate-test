@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model';
+import { FindFormDmNumberRecordDTO } from '../../../../common/dataservice/dto/findFormDmNumberRecordDTO.model';
 
 @Component({
   selector: 'tip-dm-number-find-form',
-  templateUrl: './dmNumberFindForm.html'
+  templateUrl: './dmNumberFindForm.html',
+    standalone: false
 })
 
 export class DmNumberFindFormComponent implements OnInit {

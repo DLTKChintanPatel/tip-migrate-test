@@ -12,14 +12,14 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
-import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
-import { calculateTimeDifferenceInSeconds } from 'src/sm_client/app/utils/dateUtils';
+import { SpcSubgroupDTO } from '../../../../../common/dataservice/dto/spcSubgroupDTO.model';
 
 let standaloneController:any = null;
 
 @Component({
     selector: 'spc-past-results-details',
     templateUrl: './spcPastResultsDetails.html',
+    standalone: false
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
     spcPastResultsDetailsService: SpcPastResultsDetailsService;

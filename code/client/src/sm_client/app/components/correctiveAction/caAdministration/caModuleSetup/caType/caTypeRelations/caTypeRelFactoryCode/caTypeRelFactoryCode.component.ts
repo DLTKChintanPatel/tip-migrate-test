@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -14,14 +14,15 @@ import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper
 import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { FactoryFindFormComponent } from '../../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { CaTypeRelFactoryCodeService } from './caTypeRelFactoryCode.service';
-import { CaTypeFactoryCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeFactoryCdRelDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CaTypeFactoryCdRelDTO } from '../../../../../../../common/dataservice/dto/caTypeFactoryCdRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-factory-code',
-    templateUrl: './catypeRelFactoryCode.html'
+    templateUrl: './catypeRelFactoryCode.html',
+    standalone: false
 })
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeFactoryCdRelDTO, CaTypeDomain, CaTypeRelFactoryCodeService> {

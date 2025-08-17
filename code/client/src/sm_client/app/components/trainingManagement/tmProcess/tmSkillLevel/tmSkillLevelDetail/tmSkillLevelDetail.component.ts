@@ -1,29 +1,30 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmSkillLevelDetailService } from './tmSkillLevelDetail.service';
 import { TmSkillLevelDomain } from '../tmSkillLevel.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../../../common/dataservice/dto/memoResponseDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tm-skill-level-detail',
-    templateUrl: './tmSkillLevelDetail.html'
+    templateUrl: './tmSkillLevelDetail.html',
+    standalone: false
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { RskProcessReportTypeListService } from './rskProcessReportTypeList.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -20,8 +20,9 @@ import lodash from "lodash";
 
 @Component({
 	selector: 'rsk-process-report-type-list',
-	templateUrl: './rskProcessReportTypeList.html'
-  })
+	templateUrl: './rskProcessReportTypeList.html',
+    standalone: false
+})
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeListService: RskProcessReportTypeListService;
     domain: RskProcessReportTypeDomain;

@@ -1,7 +1,7 @@
 // LINT_TAG EB92D218902E33D2D37CC0D0C258D5D68ABD6B33C6D343A2C4AE58CA5FCB695F
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'work-order-type-list',
     templateUrl: './workOrderTypeList.html',
+    standalone: false
 })
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

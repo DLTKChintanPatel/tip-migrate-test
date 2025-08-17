@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { RskEscalationListService } from './rskEscalationList.service';
 import {RskEscalationDomain, RskEscalationDomainEventTypes} from '../rskEscalation.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
+import { RskRecord } from '../../../../../../common/dataservice/domain/rskRecord.model';
 
 @Component({
 	selector: 'rsk-escalation-list',
-	templateUrl: './rskEscalationList.html'
-  })
+	templateUrl: './rskEscalationList.html',
+    standalone: false
+})
 export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskEscalationListService: RskEscalationListService;
     domain: RskEscalationDomain;

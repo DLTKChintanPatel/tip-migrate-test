@@ -1,15 +1,15 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
-import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
-import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
-import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
-import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { IpCriteriaBaseRequestDTO } from '../../../common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
+import { IpCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
+import { IpSpecificCriteriaRequestDTO } from '../../../common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { QIFUploadDTO } from '../../../common/dataservice/dto/qIFUploadDTO.model';
+import { SaveIpCriteriaRequestDTO } from '../../../common/dataservice/dto/saveIpCriteriaRequestDTO.model';
+import { SaveMultipleIpSpecCritRequestDTO } from '../../../common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from '../../../common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -15,14 +15,15 @@ import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.co
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelStandardTextService } from './caTypeRelStandardText.service';
-import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
-import { CaStdTextsFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caStdTextsFindForm/caStdTextsFindForm.component';
-import { CaTypeStdLnRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeStdLnRelDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CaProcessReport } from '../../../../../../../common/dataservice/domain/caProcessReport.model';
+import { CaStdTextsFindFormComponent } from '../../../../../../common/findFormAngular/caStdTextsFindForm/caStdTextsFindForm.component';
+import { CaTypeStdLnRelDTO } from '../../../../../../../common/dataservice/dto/caTypeStdLnRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-standard-text',
-    templateUrl: './catypeRelStandardText.html'
+    templateUrl: './catypeRelStandardText.html',
+    standalone: false
 })
 
 export class CaTypeRelStandardText extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

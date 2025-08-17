@@ -1,6 +1,6 @@
 import { Component, OnInit} from "@angular/core";
 
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { Subject } from "rxjs";
@@ -9,6 +9,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 @Component({
     selector: 'message-dialog-box',
     templateUrl: './messageDialogBox.html',
+    standalone: false
 })
 
 export class MessageDialogBox implements OnInit {

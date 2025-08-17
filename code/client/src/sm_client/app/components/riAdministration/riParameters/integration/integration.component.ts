@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IntegrationService } from './integration.service';
 import {RiParametersDomain} from '../riParameters.domain';
@@ -12,8 +12,9 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-integration',
-	templateUrl: './integration.html'
-  })
+	templateUrl: './integration.html',
+    standalone: false
+})
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
     integrationService: IntegrationService;
     angularDataService: AngularDataService;

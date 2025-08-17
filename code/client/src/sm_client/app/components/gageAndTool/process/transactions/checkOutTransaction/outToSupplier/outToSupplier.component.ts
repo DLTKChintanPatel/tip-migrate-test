@@ -4,31 +4,32 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import lodash from "lodash";
-import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
-import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
-import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { GtTransUseInfoObj } from "../../../../../../common/dataservice/domain/gtTransUseInfoObj.model";
+import { RiPoLineItemDTO } from "../../../../../../common/dataservice/domain/riPoLineItemDTO.model";
+import { FindFormPoListRequestDTO } from "../../../../../../common/dataservice/dto/findFormPoListRequestDTO.model";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "../../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipInfoDrilldownComponent } from "../../../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipTreeListComponent } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "../../../../../../utils/dateUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../../../utils/objectUtils';
 import { CheckOutTransactionDomain } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { OutToSupplierService } from "./outToSupplier.service";
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-to-supplier',
-    templateUrl: './outToSupplier.html'
+    templateUrl: './outToSupplier.html',
+    standalone: false
 })
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

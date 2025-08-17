@@ -2,18 +2,19 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupIntegrationModuleService } from './ncTypeSetupIntegrationModule.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 
 @Component({
 	selector: 'nc-type-setup-integration-module',
-	templateUrl: './ncTypeSetupIntegrationModule.html'
-  })
+	templateUrl: './ncTypeSetupIntegrationModule.html',
+    standalone: false
+})
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     statusOptions: string[];

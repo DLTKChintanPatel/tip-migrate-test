@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'product-subgroup-list',
     templateUrl: './productSubgroupList.html',
+    standalone: false
 })
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {

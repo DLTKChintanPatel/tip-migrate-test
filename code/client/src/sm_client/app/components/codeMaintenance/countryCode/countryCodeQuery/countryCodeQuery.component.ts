@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.service';
@@ -16,8 +16,9 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 @Component({
 	selector: 'country-code-query',
-	templateUrl: './countryCodeQuery.html'
-  })
+	templateUrl: './countryCodeQuery.html',
+    standalone: false
+})
 export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     angularDataService: AngularDataService;

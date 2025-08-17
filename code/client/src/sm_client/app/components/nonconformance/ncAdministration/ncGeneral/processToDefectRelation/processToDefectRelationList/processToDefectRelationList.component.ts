@@ -2,25 +2,26 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ProcessToDefectRelationListService } from './processToDefectRelationList.service';
 import {ProcessToDefectRelationDomain, ProcessToDefectRelationDomainEventTypes} from '../processToDefectRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { NcGeneralProcessDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralProcessDataDTO.model';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'process-to-defect-relation-list',
-	templateUrl: './processToDefectRelationList.html'
-  })
+	templateUrl: './processToDefectRelationList.html',
+    standalone: false
+})
 export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     processToDefectRelationListService: ProcessToDefectRelationListService;
     domain: ProcessToDefectRelationDomain;

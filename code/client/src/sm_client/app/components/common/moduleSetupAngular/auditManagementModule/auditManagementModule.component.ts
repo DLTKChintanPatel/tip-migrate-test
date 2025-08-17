@@ -2,9 +2,9 @@
 'use strict';
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AmPwadmin } from "src/sm_client/app/common/dataservice/domain/amPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AmPwadmin } from "../../../../common/dataservice/domain/amPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { AuditManagementModuleService } from "./auditManagementModule.service";
 
 export type amPwadminKeys =
@@ -45,7 +45,8 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
 
 @Component({
     selector: 'audit-management-Module',
-    templateUrl: './auditManagementModule.html'
+    templateUrl: './auditManagementModule.html',
+    standalone: false
 })
 export class AuditManagementModuleComponent {
     @Input() lang: any;

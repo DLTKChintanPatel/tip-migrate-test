@@ -1,7 +1,7 @@
 // LINT_TAG 51F18EF5D640F4553E943F1F3664929A7275E22F4F6B620B1AB7C767964D8AAC
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {FactoryToDispositionRelationService} from './factoryToDispositionRelation.svc';
 import {FactoryToDispositionRelationDomain} from './factoryToDispositionRelation.domain';
 import { FactoryToDispositionRelationCommonController } from './factoryToDispositionRelationCommon.controller';
@@ -9,7 +9,8 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 
 @Component({
     selector: 'factory-to-disposition-relation',
-    templateUrl: './factoryToDispositionRelation.html'
+    templateUrl: './factoryToDispositionRelation.html',
+    standalone: false
 })
 export class FactoryToDispositionRelation extends FactoryToDispositionRelationCommonController  implements OnInit, OnDestroy {
     domain: FactoryToDispositionRelationDomain;

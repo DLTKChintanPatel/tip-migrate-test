@@ -3,15 +3,16 @@
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeService } from '../caType.service';
 import CaTypeCommonController from '../caTypeCommonController';
 
 @Component({
 	selector: 'ca-type-ui-config',
-    templateUrl: './caTypeUiConfig.html'
-  })
+    templateUrl: './caTypeUiConfig.html',
+    standalone: false
+})
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 

@@ -1,28 +1,29 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceNcCriteriaSelectService } from "./sourceNcCriteriaSelect.service";
 import $log from 'hlog';
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { dateToFrmtDateDetailed } from "../../../utils/dateUtils";
+import { NcTypeExtDTO } from "../../../common/dataservice/dto/ncTypeExtDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
-import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
-import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
-import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
-import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
+import { Nonconform } from "../../../common/dataservice/domain/nonconform.model";
+import { NcCreateAndUpdateRequestDTO } from "../../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { Ncline } from "../../../common/dataservice/domain/ncline.model";
+import { TraceableElementDTO } from "../../../common/dataservice/dto/traceableElementDTO.model";
+import { DefectDTO } from "../../../common/dataservice/dto/defectDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 
 
 @Component({
     selector: 'source-nc-criteria-select',
-	templateUrl: './sourceNcCriteriaSelect.html'
+	templateUrl: './sourceNcCriteriaSelect.html',
+    standalone: false
 })
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     entryStateParams: any; // data from state params

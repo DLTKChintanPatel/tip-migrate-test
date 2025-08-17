@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CustomerMasterDomain} from './customerMaster.domain';
@@ -13,7 +13,8 @@ import {CustomerMasterInactivateCustomerRequestDTO} from "../../../common/datase
 
 @Component({
     selector: 'customer-master',
-    templateUrl: './customerMaster.html'
+    templateUrl: './customerMaster.html',
+    standalone: false
 })
 export class CustomerMaster extends CustomerMasterCommonController implements OnInit, OnDestroy{
     customerMasterService: CustomerMasterService;

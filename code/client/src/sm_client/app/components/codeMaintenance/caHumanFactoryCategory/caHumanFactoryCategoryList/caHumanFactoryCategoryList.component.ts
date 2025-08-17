@@ -12,13 +12,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CaHumanFactorCategory } from '../../../../common/dataservice/domain/caHumanFactorCategory.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'ca-human-factory-category-list',
-	templateUrl: './caHumanFactoryCategoryList.html'
-  })
+	templateUrl: './caHumanFactoryCategoryList.html',
+    standalone: false
+})
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;
     domain: CaHumanFactoryCategoryDomain;

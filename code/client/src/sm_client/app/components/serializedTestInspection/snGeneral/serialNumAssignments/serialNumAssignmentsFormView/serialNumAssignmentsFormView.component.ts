@@ -1,37 +1,38 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SerialNumAssignmentsFormViewService } from "./serialNumAssignmentsFormView.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TraceElementStatusQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model";
-import { TraceElementQueryResponseObj } from "src/sm_client/app/common/dataservice/dto/traceElementQueryResponseObj.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { TraceElementStatusQueryRequestDTO } from "../../../../../common/dataservice/dto/traceElementStatusQueryRequestDTO.model";
+import { TraceElementQueryResponseObj } from "../../../../../common/dataservice/dto/traceElementQueryResponseObj.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { GetTraceStatusInternCustSnRelHistRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GSerialAssignAudit } from "src/sm_client/app/common/dataservice/domain/gSerialAssignAudit.model";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../utils/dxUtils/dxHtmlUtils";
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from "../../../../../common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model";
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { GSerialAssignAudit } from "../../../../../common/dataservice/domain/gSerialAssignAudit.model";
+import { TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { frmtDateToDate } from "../../../../../utils/dateUtils";
 import { SerialNumAssignmentsCommonController } from "../serialNumAssignmentsCommon.controller";
 import { SerialNumAssignmentsService } from "../serialNumAssignments.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../../sharedTools/LazyLoadedChildHelper";
 import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
+import { WorkOrderFindFormEvent } from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormEvent } from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { TipUidFormComponent } from "../../../../common/uidForm/tipUidForm.component";
 
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
-    templateUrl: './serialNumAssignmentsFormView.html'
-  })
+    templateUrl: './serialNumAssignmentsFormView.html',
+    standalone: false
+})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

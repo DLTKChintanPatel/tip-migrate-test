@@ -8,15 +8,16 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {EventLocationUpdateRequestDTO} from "../../../../common/dataservice/dto/eventLocationUpdateRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
     selector: 'event-location-form-view',
-    templateUrl: './eventLocationFormView.html'
+    templateUrl: './eventLocationFormView.html',
+    standalone: false
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationFormViewService: EventLocationFormViewService;

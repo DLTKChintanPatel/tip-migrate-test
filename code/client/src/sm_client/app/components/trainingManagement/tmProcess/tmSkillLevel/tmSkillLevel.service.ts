@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
-import { TmSkillLevelSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormSkillLevelRequestDTO } from '../../../../common/dataservice/dto/findFormSkillLevelRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { TmParametersRequestDTO } from '../../../../common/dataservice/dto/tmParametersRequestDTO.model';
+import { TmSkillLevelSaveUpdateDeleteRequestDTO } from '../../../../common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

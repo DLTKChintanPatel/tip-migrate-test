@@ -3,27 +3,28 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import $log from 'hlog'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ViewDpmResultsQueryService } from './viewDpmResultsQuery.service';
 import {ViewDpmResultsDomain} from '../viewDpmResults.domain';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ViewDPMResultsQueryRequestDTO } from '../../../../../common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
 
 @Component({
 	selector: 'view-dpm-results-query',
-	templateUrl: './viewDpmResultsQuery.html'
-  })
+	templateUrl: './viewDpmResultsQuery.html',
+    standalone: false
+})
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;

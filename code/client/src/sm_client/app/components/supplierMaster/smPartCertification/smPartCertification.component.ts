@@ -2,8 +2,8 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartCertificationService } from "./smPartCertification.service";
@@ -13,29 +13,30 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
-import { SupplierPartCertificationListDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationListDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
-import { PartValidateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partValidateRequestDTO.model';
-import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
-import { openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { SupplierPartCertificationDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationDTO.model';
+import { SrPnCertParamsResponseDTO } from '../../../common/dataservice/dto/srPnCertParamsResponseDTO.model';
+import { SupplierPartCertificationListDTO } from '../../../common/dataservice/dto/supplierPartCertificationListDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { SrCategoryRequestDTO } from '../../../common/dataservice/dto/srCategoryRequestDTO.model';
+import { PartValidateRequestDTO } from '../../../common/dataservice/dto/partValidateRequestDTO.model';
+import { BaseSupplierRequestDTO } from '../../../common/dataservice/dto/baseSupplierRequestDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { GBusinessUnit } from '../../../common/dataservice/domain/gBusinessUnit.model';
+import { openTabFunction, showModal } from '../../../utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { SupplierPartCertificationDTO } from '../../../common/dataservice/dto/supplierPartCertificationDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GItemMaster } from '../../../common/dataservice/domain/gItemMaster.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 @Component({
     selector: 'sm-part-certification',
-    templateUrl: './smPartCertification.html'
+    templateUrl: './smPartCertification.html',
+    standalone: false
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

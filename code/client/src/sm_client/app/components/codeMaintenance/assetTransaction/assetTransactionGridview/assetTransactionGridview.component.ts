@@ -18,18 +18,13 @@ import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CustomStore, LoadResultObject } from 'devextreme/common/data';
-import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
-import { AssetTransactionCommonController } from '../assetTransactionCommon.controller';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { firstValueFrom } from 'rxjs';
-import dxDataGrid from 'devextreme/ui/data_grid';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
-    templateUrl: './assetTransactionGridview.html'
+    templateUrl: './assetTransactionGridview.html',
+    standalone: false
 })
 export class AssetTransactionGridviewComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     fromState: StateParams;

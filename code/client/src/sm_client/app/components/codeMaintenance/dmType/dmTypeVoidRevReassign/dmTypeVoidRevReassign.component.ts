@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeVoidRevReassignService } from './dmTypeVoidRevReassign.service';
@@ -9,8 +9,9 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-void-rev-reassign',
-    templateUrl: './dmTypeVoidRevReassign.html'
-  })
+    templateUrl: './dmTypeVoidRevReassign.html',
+    standalone: false
+})
 export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     

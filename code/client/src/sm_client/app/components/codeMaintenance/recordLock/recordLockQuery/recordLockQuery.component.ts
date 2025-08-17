@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
@@ -18,6 +18,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUt
 @Component({
     selector: 'record-lock-query',
     templateUrl: './recordLockQuery.html',
+    standalone: false
 })
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {

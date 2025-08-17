@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -18,6 +18,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
 @Component({
     selector: 'manufacturer-form-view',
     templateUrl: './manufacturerFormView.html',
+    standalone: false
 })
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {

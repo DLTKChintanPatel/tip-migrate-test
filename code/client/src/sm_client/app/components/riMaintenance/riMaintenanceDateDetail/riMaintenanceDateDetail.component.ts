@@ -7,9 +7,9 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceDateDetailService } from './riMaintenanceDateDetail.service';
@@ -19,16 +19,17 @@ import { UIRouter } from '@uirouter/core';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { dateToFrmtDateDetailed} from '../../../utils/dateUtils';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiver.model';
+import { SrReceiver } from '../../../common/dataservice/domain/srReceiver.model';
 
 @Component({
     templateUrl: './riMaintenanceDateDetail.html',
-    selector: 'ri-maintenance-date-detail'
+    selector: 'ri-maintenance-date-detail',
+    standalone: false
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

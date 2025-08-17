@@ -1,6 +1,6 @@
 'use strict';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { MassEntryDataService } from './tcMassDataEntry.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
@@ -11,11 +11,12 @@ import { TraceableConfigurationCommonController } from '../traceableConfiguratio
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 @Component({
 	selector: 'tc-mass-datae-ntry',
-    templateUrl: './tcMassDataEntry.html'
+    templateUrl: './tcMassDataEntry.html',
+    standalone: false
 })
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    

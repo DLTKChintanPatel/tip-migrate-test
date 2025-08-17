@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { CmEscalationModule } from "../changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
@@ -29,9 +29,7 @@ import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
 import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    CommonModule,
+  imports: [CommonModule,
     FormsModule,
     GridModule,
     DmDocumentFindFormModule,

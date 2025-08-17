@@ -7,12 +7,13 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { IndustrialSecurityClassificationService } from './industrialSecurityClassification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'industrial-security-classification',
-    templateUrl: './industrialSecurityClassification.html'
-  })
+    templateUrl: './industrialSecurityClassification.html',
+    standalone: false
+})
 export class IndustrialSecurityClassification extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

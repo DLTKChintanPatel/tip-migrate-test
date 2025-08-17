@@ -1,43 +1,44 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcApprovalsService } from "./ncApprovals.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
-import { NcAppr } from "src/sm_client/app/common/dataservice/domain/ncAppr.model";
+import { NcApprovalsListRequestDTO } from "../../../common/dataservice/dto/ncApprovalsListRequestDTO.model";
+import { NcAppr } from "../../../common/dataservice/domain/ncAppr.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import config from "devextreme/core/config";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "../../../utils/dateUtils";
 import lodash from "lodash";
-import { NCApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/nCApprovalCommentsRequestDTO.model";
-import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { NcSortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSortApprovalRequestDTO.model";
+import { NCApprovalCommentsRequestDTO } from "../../../common/dataservice/dto/nCApprovalCommentsRequestDTO.model";
+import { NcProcessToNextStatusRequestDTO } from "../../../common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { GApprGroupsToLoginRel } from "../../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { NonconformanceGetRequestDTO } from "../../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { NcSortApprovalRequestDTO } from "../../../common/dataservice/dto/ncSortApprovalRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
+import { ValidateApprovedGrpRequestDTO } from "../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    standalone: false
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
 

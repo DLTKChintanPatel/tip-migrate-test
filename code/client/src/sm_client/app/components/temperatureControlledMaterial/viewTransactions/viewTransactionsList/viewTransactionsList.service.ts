@@ -1,12 +1,12 @@
 // LINT_TAG C6CA89CC30F6FEE94B94E85B682967A3708AD2D1CC3E8B0063042CF54AB3A0B9
 'use strict';
 import { MaterialExpirSupOverrideRequestDTO } from './../../../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { QueryRequestDTO } from '../../../../common/dataservice/dto/queryRequestDTO.model';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from './../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

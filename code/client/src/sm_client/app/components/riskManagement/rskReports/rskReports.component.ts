@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { RskReportsCommonController } from "./rskReportsCommon.controller";
 import { RskReportsDomain } from "./rskReports.domain";
 import { RskReportsService } from "./rskReports.service";
@@ -9,6 +9,7 @@ import { RskReportsService } from "./rskReports.service";
 @Component({
     selector: 'rsk-reports',
     templateUrl: './rskReports.html',
+    standalone: false
 })
 
 export class RskReports extends RskReportsCommonController implements OnInit, OnDestroy{

@@ -1,7 +1,7 @@
 // LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ApqTypeActivationService } from './apqTypeActivation.service';
 import { ApqTypeService } from '../apqType.service';
@@ -11,8 +11,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-activation',
-	templateUrl: './apqTypeActivation.html'
-  })
+	templateUrl: './apqTypeActivation.html',
+    standalone: false
+})
 export class ApqTypeActivation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeActivationService: ApqTypeActivationService;
     apqTypeService: ApqTypeService;

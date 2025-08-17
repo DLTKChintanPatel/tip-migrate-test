@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ClauseToCommonCritQueryService } from './clauseToCommonCritQuery.service';
@@ -11,13 +11,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model';
+import { ClauseCodeListRequestDTO } from '../../../../common/dataservice/dto/clauseCodeListRequestDTO.model';
 
 
 @Component({
 	selector: 'clause-to-common-crit-query',
-	templateUrl: './clauseToCommonCritQuery.html'
-  })
+	templateUrl: './clauseToCommonCritQuery.html',
+    standalone: false
+})
 export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;

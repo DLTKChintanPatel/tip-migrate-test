@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
@@ -27,6 +27,7 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
 import { RiMaintenanceIdentificationState } from "./riMaintenanceIdentification.state";
@@ -37,8 +38,7 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    UIRouterModule.forChild({
+        UIRouterModule.forChild({
       states: [
         RiMaintenanceIdentificationState
       ]
@@ -69,9 +69,10 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
     PartCriticalityFindFormModule,
     TipValidationTypeInfoModule,
     TipUiSortableModule,
+    DragDropModule,
     TipQaUiModule,
-    RiAuditTrailModule,
-  ],
+    RiAuditTrailModule
+    ],
   declarations: [ RiMaintenanceIdentification ]
 })
 class RiMaintenanceIdentModule { }

@@ -1,17 +1,17 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { CaTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameRequestDTO.model';
-import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
-import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
-import { SaveCaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
+import { MemoRequestDTO } from '../../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { CaTaskPlanTemplateNameRequestDTO } from '../../../../../../common/dataservice/dto/caTaskPlanTemplateNameRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateDeleteRequestDTO } from '../../../../../../common/dataservice/dto/caTaskPlanCaCodeTemplateDeleteRequestDTO.model';
+import { CaTaskPlanCaCodeTemplateSaveRequestDTO } from '../../../../../../common/dataservice/dto/caTaskPlanCaCodeTemplateSaveRequestDTO.model';
+import { SaveCaTaskPlanTemplateUpperDTO } from '../../../../../../common/dataservice/dto/saveCaTaskPlanTemplateUpperDTO.model';
 import { Observable } from 'rxjs';
-import { CaTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameResponseDTO.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { CaTaskPlanTemplateNameResponseDTO } from '../../../../../../common/dataservice/dto/caTaskPlanTemplateNameResponseDTO.model';
+import { BaseDTO } from '../../../../../../common/dataservice/dto/baseDTO.model';
+import { DmWhereUsedRequestDTO } from '../../../../../../common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

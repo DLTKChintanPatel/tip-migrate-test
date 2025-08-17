@@ -2,11 +2,11 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { documentViewerQueryState } from './documentViewerQuery.state';
 import { DocumentViewerQuery } from './documentViewerQuery.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { BrowserModule } from "@angular/platform-browser";
+import { GenericCodeMaintenanceQueryModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -28,8 +28,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     TipDateFieldModule,
     PartNumberFindFormModule,
@@ -51,8 +50,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
       states: [
         documentViewerQueryState
       ]
-    }),
-  ],
+    })
+    ],
   declarations: [DocumentViewerQuery]
 })
 class DocumentViewerQueryModule { }

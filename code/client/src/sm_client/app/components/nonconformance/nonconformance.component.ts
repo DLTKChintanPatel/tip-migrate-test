@@ -102,8 +102,9 @@ type SplitLetterDataType = {
 
 @Component({
 	selector: 'nonconformance',
-	templateUrl: './nonconformance.html'
-  })
+	templateUrl: './nonconformance.html',
+    standalone: false
+})
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
 	purchasingDetailGridContainer: string;

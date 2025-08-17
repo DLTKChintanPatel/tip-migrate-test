@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmAuditTypeQueryService } from './amAuditTypeQuery.service';
@@ -12,12 +12,13 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import lodash from 'lodash';
-import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
+import { ViewableAuditTypeListRequestDTO } from '../../../../common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 
 @Component({
 	selector: 'am-audit-type-query',
-	templateUrl: './amAuditTypeQuery.html'
-  })
+	templateUrl: './amAuditTypeQuery.html',
+    standalone: false
+})
 export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeQueryService: AmAuditTypeQueryService;
     angularDataService: AngularDataService;

@@ -4,19 +4,20 @@ import $log from 'hlog';
 import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { RiNcHistoryService } from './RiNcHistory.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { getSnFromNumber } from '../../../../utils/stringUtils';
+import { Nonconform } from '../../../../common/dataservice/domain/nonconform.model';
 
 @Component({
     selector: 'ri-nc-history-modal',
-    templateUrl: './RiNcHistory.html'
+    templateUrl: './RiNcHistory.html',
+    standalone: false
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     riHistoryListGridContainer: string;

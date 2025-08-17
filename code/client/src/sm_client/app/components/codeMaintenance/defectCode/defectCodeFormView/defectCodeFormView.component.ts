@@ -1,7 +1,7 @@
 // LINT_TAG E1F051AB6A63756B85329B346DDD881362690210E8E0D9F6B4941D24199990EE
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeFormViewService } from './defectCodeFormView.service';
@@ -10,12 +10,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 import $log from 'hlog';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './defectCodeFormView.html'
+    templateUrl: './defectCodeFormView.html',
+    standalone: false
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;

@@ -30,7 +30,7 @@
                             [options]="sortableOptionsCriticalView"
                             *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
                             <div *ngFor="let element of criticalView"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
@@ -48,7 +48,7 @@
                             [options]="sortableOptionsRatingSummaryView"
                             *ngIf="isFromSupplierCategoryUIConfig || (ratingSummary && ratingSummary.length > 0)">
                             <div *ngFor="let element of ratingSummary"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
@@ -66,7 +66,7 @@
                             [options]="sortableOptionsRatingGoalsView"
                             *ngIf="isFromSupplierCategoryUIConfig || (ratingGoals && ratingGoals.length > 0)">
                             <div *ngFor="let element of ratingGoals"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>

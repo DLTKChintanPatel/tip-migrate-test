@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {ReceivingQualityService} from "./receivingQuality.service";
@@ -11,7 +11,8 @@ import {SupplierRIQuality} from "../../../common/dataservice/domain/supplierRIQu
 
 @Component({
     selector: 'pmr-receiving-quality',
-    templateUrl: './receivingQuality.html'
+    templateUrl: './receivingQuality.html',
+    standalone: false
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

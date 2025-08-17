@@ -7,9 +7,9 @@ import { RiClauseDomain } from '../riClause.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import {DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {ClauseCodeUpdateRequestDTO} from "../../../../common/dataservice/dto/clauseCodeUpdateRequestDTO.model";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -19,11 +19,12 @@ import { Enums } from "../../../common/enums-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'ri-clause-form-view',
-    templateUrl: './riClauseFormView.html'
+    templateUrl: './riClauseFormView.html',
+    standalone: false
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;

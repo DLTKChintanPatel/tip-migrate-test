@@ -1,23 +1,24 @@
 import $log from 'hlog';
 import lodash from "lodash";
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ExtendedGMotd, ExtendedGMotdExt, MotdDomain } from '../motd.domain';
 import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../../../utils/dateUtils';
+import { isNullOrEmptyString } from '../../../../../../utils/objectUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { getAdditionalDmWhereUsedData } from '../../../../../../utils/tipUtils';
 
 @Component({
     selector: 'motd-detail',
     templateUrl: './motddetail.html',
+    standalone: false
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{

@@ -3,8 +3,8 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from './mdCategoryCode.domain';
 import {MDCategoryCodeService} from './mdCategoryCode.service';
@@ -12,8 +12,9 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
 
 @Component({
 	selector: 'md-category-code',
-    templateUrl: './mdCategoryCode.html'
-  })
+    templateUrl: './mdCategoryCode.html',
+    standalone: false
+})
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;
     angularDataService: AngularDataService;

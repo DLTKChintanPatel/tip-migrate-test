@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -14,7 +14,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
 	selector: 'ca-type-comments',
-	templateUrl: './catypecomments.html'
+	templateUrl: './catypecomments.html',
+    standalone: false
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCommentsService: CaTypeCommentsService;

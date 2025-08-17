@@ -11,12 +11,13 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-limitation-query',
-	templateUrl: './assetLimitationQuery.html'
-  })
+	templateUrl: './assetLimitationQuery.html',
+    standalone: false
+})
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;
     angularDataService: AngularDataService;

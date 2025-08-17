@@ -15,11 +15,12 @@ import { MassUpdateWorkOrderComponent } from "../mdRoutingOpStep/massUpdateWorkO
 import { MdRoutingRouteService } from "./mdRoutingRoute.service";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
     selector: 'md-routing-route',
     templateUrl: './mdRoutingRoute.html',
+    standalone: false
 })
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;

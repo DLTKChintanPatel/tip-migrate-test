@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from "../rskTypeCommon.controller";
@@ -8,7 +8,8 @@ import { RskTypeNotificationsService } from "./rskTypeNotifications.svc";
 
 @Component({
     selector: 'rsk-type-notifications',
-	templateUrl: './rskTypeNotifications.html'
+	templateUrl: './rskTypeNotifications.html',
+    standalone: false
 })
 export class RskTypeNotificationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 

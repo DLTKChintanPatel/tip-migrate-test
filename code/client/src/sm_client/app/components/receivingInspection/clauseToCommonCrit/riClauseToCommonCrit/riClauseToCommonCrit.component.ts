@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiClauseToCommonCritService } from './riClauseToCommonCrit.service';
@@ -12,23 +12,24 @@ import $log from 'hlog';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
+import { RiClauseToCommonCrit } from '../../../../common/dataservice/dto/riClauseToCommonCrit.model';
 import DataSource from 'devextreme/data/data_source';
 import lodash from 'lodash';
-import { GetRiClauseToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiClauseToCommonCritListRequestDTO.model';
+import { GetRiClauseToCommonCritListRequestDTO } from '../../../../common/dataservice/dto/getRiClauseToCommonCritListRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { RiClauseToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riClauseToCritSaveOrUpdateRequestDTO.model';
+import { RiClauseToCritSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/riClauseToCritSaveOrUpdateRequestDTO.model';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { WarehouseFindFormComponent } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
+import { GClauseCode } from '../../../../common/dataservice/domain/gClauseCode.model';
 
 @Component({
     selector: 'clause-to-common-crit-form-view',
-    templateUrl: './riClauseToCommonCrit.html'
+    templateUrl: './riClauseToCommonCrit.html',
+    standalone: false
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
     riClauseToCommonCritService: RiClauseToCommonCritService;

@@ -11,12 +11,13 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { EnvironmentUpdateRequestDTO } from '../../../common/dataservice/dto/environmentUpdateRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment',
-    templateUrl: './environment.html'
-  })
+    templateUrl: './environment.html',
+    standalone: false
+})
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
     environmentService: EnvironmentService;
     angularDataService: AngularDataService;

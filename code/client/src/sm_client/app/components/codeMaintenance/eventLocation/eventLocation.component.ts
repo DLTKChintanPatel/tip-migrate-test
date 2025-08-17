@@ -16,8 +16,9 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
 	selector: 'event-location',
-    templateUrl: './eventLocation.html'
-  })
+    templateUrl: './eventLocation.html',
+    standalone: false
+})
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
     eventLocationService: EventLocationService;
     angularDataService: AngularDataService;

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ApprRejectListService } from './apprRejectList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -20,7 +20,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'appr-reject-list',
-	templateUrl: './apprRejectList.html'
+	templateUrl: './apprRejectList.html',
+    standalone: false
 })
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 

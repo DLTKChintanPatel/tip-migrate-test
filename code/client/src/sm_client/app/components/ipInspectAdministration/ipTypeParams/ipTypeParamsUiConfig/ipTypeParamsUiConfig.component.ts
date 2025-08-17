@@ -2,15 +2,16 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-ui-config',
-    templateUrl: './ipTypeParamsUiConfig.html'
-  })
+    templateUrl: './ipTypeParamsUiConfig.html',
+    standalone: false
+})
 export class IpTypeParamsUiConfig extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 

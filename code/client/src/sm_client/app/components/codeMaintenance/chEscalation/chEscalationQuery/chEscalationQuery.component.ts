@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChEscalationQueryService } from './chEscalationQuery.service';
@@ -13,13 +13,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
 import { ComplaintFindFormComponent } from '../../../common/findFormAngular/complaintFindForm/complaintFindForm.component';
-import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
+import { ChType } from '../../../../common/dataservice/domain/ChType.model';
 
 
 @Component({
 	selector: 'ch-escalation-query',
-	templateUrl: './chEscalationQuery.html'
-  })
+	templateUrl: './chEscalationQuery.html',
+    standalone: false
+})
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationQueryService: ChEscalationQueryService;
     angularDataService: AngularDataService;

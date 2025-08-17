@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ConsumableInventoryQueryService } from './consumableInventoryQuery.service';
@@ -17,8 +17,9 @@ import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto
 
 @Component({
 	selector: 'consumable-inventory-query',
-	templateUrl: './consumableInventoryQuery.html'
-  })
+	templateUrl: './consumableInventoryQuery.html',
+    standalone: false
+})
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
     angularDataService: AngularDataService;

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ActivationService } from './activation.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
@@ -8,7 +8,8 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-activation',
-    templateUrl: './activation.html'
+    templateUrl: './activation.html',
+    standalone: false
 })
 export class Activation extends RiParametersCommonController implements OnInit, OnDestroy {
     activationService: ActivationService;

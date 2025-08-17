@@ -1,25 +1,26 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {NcWorkOrderSpecificRouterService} from './ncWorkOrderSpecificRouter.service';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { WorkOrderSpecificRouterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderSpecificRouterRequestDTO.model';
+import { TipDownloadFileComponent } from '../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { WorkOrderSpecificRouterRequestDTO } from '../../../../../common/dataservice/dto/workOrderSpecificRouterRequestDTO.model';
 import { NcReportsDomain } from '../ncReports.domain';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'nc-work-order-specific-router',
-    templateUrl: './ncWorkOrderSpecificRouter.html'
-  })
+    templateUrl: './ncWorkOrderSpecificRouter.html',
+    standalone: false
+})
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
     angularDataService: AngularDataService;

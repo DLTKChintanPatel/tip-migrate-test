@@ -2,18 +2,18 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeDeleteRequestDTO.model';
-import { ChTypeToProcessReportTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeListRequestDTO.model';
-import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { ChTypeToProcessReportTypeDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeDeleteRequestDTO.model';
+import { ChTypeToProcessReportTypeListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeListRequestDTO.model';
+import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
 import { Observable } from 'rxjs';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { ChTypeToProcessReportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeListResponseDTO.model';
-import { ChTypeToProcessReportTypeSaveUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateResponseDTO.model';
-import { ChProcessReportListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportListRequestDTO.model';
-import { ChProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportListResponseDTO.model';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { ChTypeToProcessReportTypeListResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeListResponseDTO.model';
+import { ChTypeToProcessReportTypeSaveUpdateResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateResponseDTO.model';
+import { ChProcessReportListRequestDTO } from '../../../../../../../common/dataservice/dto/chProcessReportListRequestDTO.model';
+import { ChProcessReportListResponseDTO } from '../../../../../../../common/dataservice/dto/chProcessReportListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

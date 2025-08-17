@@ -2,8 +2,8 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmQualitativeAnalysisService } from "./smQualitativeAnalysis.service";
@@ -12,20 +12,21 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { SrQICRanksAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksAuditRequestDTO.model';
-import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
-import { SrQICRanksRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksRequestDTO.model';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { SrQICRanksAuditRequestDTO } from '../../../common/dataservice/dto/srQICRanksAuditRequestDTO.model';
+import { SrQICRanksSaveRequestDTO } from '../../../common/dataservice/dto/srQICRanksSaveRequestDTO.model';
+import { SrQICRanksRequestDTO } from '../../../common/dataservice/dto/srQICRanksRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { SrQicRanks } from 'src/sm_client/app/common/dataservice/domain/srQicRanks.model';
-import { SrQicRanksAudit } from 'src/sm_client/app/common/dataservice/domain/srQicRanksAudit.model';
-import { SrQICRanksResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksResponseDTO.model';
+import { SrQicRanks } from '../../../common/dataservice/domain/srQicRanks.model';
+import { SrQicRanksAudit } from '../../../common/dataservice/domain/srQicRanksAudit.model';
+import { SrQICRanksResponseDTO } from '../../../common/dataservice/dto/srQICRanksResponseDTO.model';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, RowClickEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'sm-qualitative-analysis',
-    templateUrl: './smQualitativeAnalysis.html'
+    templateUrl: './smQualitativeAnalysis.html',
+    standalone: false
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

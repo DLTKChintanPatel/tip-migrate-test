@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiPriorityByPoLineNumberListService } from './riPriorityByPoLineNumberList.service';
 import {RiPriorityByPoLineNumberDomain, RiPriorityByPoLineNumberDomainEventTypes} from '../riPriorityByPoLineNumber.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/generic
 import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { RiPriorityWithNamesDTO } from '../../../../../common/dataservice/dto/riPriorityWithNamesDTO.model';
 
 @Component({
 	selector: 'ri-priority-by-po-line-number-list',
-	templateUrl: './riPriorityByPoLineNumberList.html'
-  })
+	templateUrl: './riPriorityByPoLineNumberList.html',
+    standalone: false
+})
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;
     domain: RiPriorityByPoLineNumberDomain;

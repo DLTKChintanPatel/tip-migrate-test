@@ -1,36 +1,37 @@
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { DmReleaseService } from './dmRelease.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
-import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
-import { copyProperties } from 'src/sm_client/app/utils/objectUtils';
-import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { DmNotifications } from 'src/sm_client/app/common/dataservice/domain/dmNotifications.model';
-import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
+import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../utils/dateUtils';
+import { generateRecordLockInfoMessage } from '../../../../utils/recordLockUtils';
+import { DmDocumentRequestDTO } from '../../../../common/dataservice/dto/dmDocumentRequestDTO.model';
+import { copyProperties } from '../../../../utils/objectUtils';
+import { DmDocumentManagementRequestDTO } from '../../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { DmNotifications } from '../../../../common/dataservice/domain/dmNotifications.model';
+import { DmNotificationsRequestDTO } from '../../../../common/dataservice/dto/dmNotificationsRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { DmCustomersDTO } from '../../../../common/dataservice/dto/dmCustomersDTO.model';
 import { DmSupplierDTO } from '../../../../common/dataservice/dto/dmSupplierDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
     templateUrl: './dmRelease.html',
-    selector: 'dm-release'
+    selector: 'dm-release',
+    standalone: false
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

@@ -4,7 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
@@ -16,8 +16,9 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'tm-job-type',
-    templateUrl: './tmJobType.html'
-  })
+    templateUrl: './tmJobType.html',
+    standalone: false
+})
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeService: TmJobTypeService;
     vari: any[];

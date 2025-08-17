@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardTextListService } from './standardTextList.service';
 import {StandardTextDomain, StandardTextDomainEventTypes} from '../standardText.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { GStandardText } from '../../../../common/dataservice/domain/gStandardText.model';
 
 @Component({
 	selector: 'standard-text-list',
-	templateUrl: './standardTextList.html'
-  })
+	templateUrl: './standardTextList.html',
+    standalone: false
+})
 export class StandardTextList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardTextListService: StandardTextListService;
     domain: StandardTextDomain;

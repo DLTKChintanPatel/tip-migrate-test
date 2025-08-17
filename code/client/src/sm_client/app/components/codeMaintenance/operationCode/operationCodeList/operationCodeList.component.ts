@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
@@ -24,8 +24,9 @@ import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-list',
-    templateUrl: './operationCodeList.html'
-  })
+    templateUrl: './operationCodeList.html',
+    standalone: false
+})
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
     angularDataService : AngularDataService;

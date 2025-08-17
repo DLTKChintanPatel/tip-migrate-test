@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeRelationsService } from './apqTypeRelations.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -10,7 +10,8 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
     selector: 'apq-type-relations',
-    templateUrl: './apqTypeRelations.html'
+    templateUrl: './apqTypeRelations.html',
+    standalone: false
 })
 export class ApqTypeRelations extends ApqTypeCommonController implements OnInit, OnDestroy {
 

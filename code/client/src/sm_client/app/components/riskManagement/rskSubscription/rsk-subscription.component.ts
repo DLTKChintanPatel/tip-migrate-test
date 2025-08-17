@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
-import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { RskPwadmin } from "../../../common/dataservice/domain/rskPwadmin.model";
+import { RskRecord } from "../../../common/dataservice/domain/rskRecord.model";
 import  { Enums } from "../../common/enums-angular";;
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
@@ -10,7 +10,8 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
 
 @Component({
     templateUrl: './rsk-subscription.component.html',
-    selector: "tip-rsk-subscription"
+    selector: "tip-rsk-subscription",
+    standalone: false
 })
 export class RskSubscriptionComponent {
     enums = new Enums();

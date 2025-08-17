@@ -1,7 +1,7 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
@@ -16,8 +16,9 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 
 @Component({
 	selector: 'part-group-to-common-relation',
-    templateUrl: './partGroupToCommonRelation.html'
-  })
+    templateUrl: './partGroupToCommonRelation.html',
+    standalone: false
+})
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
 

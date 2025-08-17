@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
@@ -17,7 +17,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'am-pass-fail-code-form-view',
-    templateUrl: './amPassFailCodeFormView.html'
+    templateUrl: './amPassFailCodeFormView.html',
+    standalone: false
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeFormViewService: AmPassFailCodeFormViewService;

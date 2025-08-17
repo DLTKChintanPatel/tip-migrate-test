@@ -9,11 +9,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { FindSupplierRequestDTO } from '../../../../common/dataservice/dto/findSupplierRequestDTO.model';
-import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
+import { FindSupplierRecordDataDTO } from '../../../../common/dataservice/dto/findSupplierRecordDataDTO.model';
 
 @Component({
   selector: 'tip-supplier-find-form',
-  templateUrl: './supplierFindForm.html'
+  templateUrl: './supplierFindForm.html',
+    standalone: false
 })
 
 export class SupplierFindFormComponent implements OnInit {

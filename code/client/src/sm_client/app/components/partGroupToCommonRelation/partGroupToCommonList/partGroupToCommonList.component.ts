@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import {PartGroupToCommonRelation} from '../partGroupToCommonRelation.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { PartGroupToCommonListService } from './partGroupToCommonList.service';
 import {PartGroupToCommonRelationDomain, PartGroupToCommonRelDomainEventTypes} from '../partGroupToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -25,8 +25,9 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 @Component({
 	selector: 'part-group-to-common-list',
-	templateUrl: './partGroupToCommonList.html'
-  })
+	templateUrl: './partGroupToCommonList.html',
+    standalone: false
+})
 export class PartGroupToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
    
     partGroupToCommonListService : PartGroupToCommonListService;

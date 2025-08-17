@@ -13,11 +13,12 @@ import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import lodash from 'lodash';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'inventory-status-form-view',
-    templateUrl: './inventoryStatusFormView.html'
+    templateUrl: './inventoryStatusFormView.html',
+    standalone: false
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusFormViewService: InventoryStatusFormViewService;

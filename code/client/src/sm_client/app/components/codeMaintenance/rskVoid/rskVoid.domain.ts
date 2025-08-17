@@ -8,7 +8,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.model';
+import { RskVoidDTO } from '../../../common/dataservice/dto/rskVoidDTO.model';
 
 export type RskVoidDomainEventTypes = DomainEventTypes;
 

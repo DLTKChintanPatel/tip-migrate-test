@@ -1,12 +1,12 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmListService } from './dmList.service';
 import { DmProcessService } from '../dmProcess.service';
 import { StateParams } from '@uirouter/core';
-import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
+import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
@@ -16,19 +16,19 @@ import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { TipGridConfigPreparationParams, TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LoadResultObject } from 'devextreme/common/data';
+import { isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     templateUrl: './dmList.html',
-    selector: 'dm-list'
+    selector: 'dm-list',
+    standalone: false
 })
 
 export class DmList extends  DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit  {

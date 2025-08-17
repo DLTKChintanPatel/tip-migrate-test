@@ -13,7 +13,8 @@ import {
 
 @Component({
     selector: 'ri-part-group-to-common-relation',
-    templateUrl: './riPartGroupToCommonRelation.html'
+    templateUrl: './riPartGroupToCommonRelation.html',
+    standalone: false
 })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{

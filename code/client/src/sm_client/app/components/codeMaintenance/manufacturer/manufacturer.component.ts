@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ManufacturerCommonController } from './manufacturerCommon.controller';
@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 @Component({
     selector: 'manufacturer',
     templateUrl: './manufacturer.html',
+    standalone: false
 })
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {

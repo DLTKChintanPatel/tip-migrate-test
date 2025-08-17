@@ -1,5 +1,5 @@
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import lodash from "lodash";
@@ -31,7 +31,8 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils"
 
 @Component({
     selector: 'item-master-control',
-    templateUrl: './itemMasterControl.html'
+    templateUrl: './itemMasterControl.html',
+    standalone: false
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;

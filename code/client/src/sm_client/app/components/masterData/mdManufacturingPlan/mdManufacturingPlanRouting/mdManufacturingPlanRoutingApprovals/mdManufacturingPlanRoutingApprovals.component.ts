@@ -10,14 +10,15 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { MdManufacturingPlanRoutingApprovalsService } from './mdManufacturingPlanRoutingApprovals.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../../common/notification/notification.service';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing-approvals',
-    templateUrl: './mdManufacturingPlanRoutingApprovals.html'
+    templateUrl: './mdManufacturingPlanRoutingApprovals.html',
+    standalone: false
 })
 export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;

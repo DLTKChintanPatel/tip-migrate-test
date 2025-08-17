@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -23,8 +23,9 @@ import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataS
 import lodash from 'lodash';
 @Component({
 	selector: 'planning-type-list',
-	templateUrl: './planningTypeList.html'
-  })
+	templateUrl: './planningTypeList.html',
+    standalone: false
+})
 
 export class PlanningTypeList extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeListService: PlanningTypeListService;

@@ -4,13 +4,14 @@ import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 
 @Component({
   selector: 'tip-popup-ui-elements',
-  templateUrl: './tip-popup-ui-elements.html'
+  templateUrl: './tip-popup-ui-elements.html',
+    standalone: false
 })
 
 export class TipPopupUiElements implements AfterViewInit {
@@ -44,7 +45,7 @@ export class TipPopupUiElements implements AfterViewInit {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] as TipQaDropDownSelectOptions[] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     checkifFieldIsNullOrUndefined(field: Object) {

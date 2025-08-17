@@ -2,17 +2,18 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupValidationService } from './ncTypeSetupValidation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'nc-type-validation',
-	templateUrl: './ncTypeSetupValidation.html'
-  })
+	templateUrl: './ncTypeSetupValidation.html',
+    standalone: false
+})
 export class NcTypeSetupValidation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

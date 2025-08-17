@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -8,7 +8,8 @@ import { AmTypeValidationService } from './amTypeValidation.service';
 
 @Component({
     selector: 'am-type-validation',
-    templateUrl: './amTypeValidation.html' 
+    templateUrl: './amTypeValidation.html',
+    standalone: false
 })
 export class AmTypeValidationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: any; }[];

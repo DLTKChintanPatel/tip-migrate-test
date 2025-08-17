@@ -2,15 +2,15 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
+import { TmSetup } from '../../../../common/dataservice/domain/tmSetup.model';
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { TmPwadmin } from '../../../../common/dataservice/domain/tmPwadmin.model';
+import { QueryRequestDTO } from '../../../../common/dataservice/dto/queryRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { TmClassScheduleDTO } from '../../../../common/dataservice/dto/tmClassScheduleDTO.model';
+import { GInspSkillLevel } from '../../../../common/dataservice/domain/gInspSkillLevel.model';
+import { TmPersonnelMasterQueryListResponseDTO } from '../../../../common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 

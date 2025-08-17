@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SampleMethodListService } from './sampleMethodList.service';
 import {SampleMethodDomain, SampleMethodDomainEventTypes} from '../sampleMethod.domain';
@@ -14,14 +14,15 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
-import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
+import { SampleMethodListRequestDTO } from '../../../../common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { GSamplePlansDTO } from '../../../../common/dataservice/dto/gSamplePlansDTO.model';
 
 
 @Component({
 	selector: 'sample-method-list',
-	templateUrl: './sampleMethodList.html'
-  })
+	templateUrl: './sampleMethodList.html',
+    standalone: false
+})
 export class SampleMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleMethodListService: SampleMethodListService;
     domain: SampleMethodDomain;

@@ -1,8 +1,8 @@
 
 import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { Popup5WhyService } from './5WhyPopup.service';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -16,7 +16,8 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.compone
 
 @Component({
     selector: 'tip-5why-popup',
-    templateUrl: './5WhyPopup.html'
+    templateUrl: './5WhyPopup.html',
+    standalone: false
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -13,14 +13,15 @@ import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/d
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import { SfeWorkOrderDTO } from '../../../../common/dataservice/dto/sfeWorkOrderDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-work-order-find-form',
-  templateUrl: './workOrderFindForm.html'
+  templateUrl: './workOrderFindForm.html',
+    standalone: false
 })
 
 export class WorkOrderFindFormComponent implements AfterViewInit {

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {RecordLockDomain} from '../recordLock.domain';
@@ -19,6 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 @Component({
     selector: 'record-lock-list',
     templateUrl: './recordLockList.html',
+    standalone: false
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FailureModeListService } from './failureModeList.service';
 import {FailureModeDomain, FailureModeDomainEventTypes} from '../failureMode.domain';
@@ -17,8 +17,9 @@ import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailure
 
 @Component({
 	selector: 'failure-mode-list',
-	templateUrl: './failureModeList.html'
-  })
+	templateUrl: './failureModeList.html',
+    standalone: false
+})
 export class FailureModeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     failureModeListService: FailureModeListService;
     domain: FailureModeDomain;

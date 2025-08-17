@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmCommonCriteriaQueryService } from './amCommonCriteriaQuery.service';
@@ -11,15 +11,16 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { GetAuditCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model';
+import { GetAuditCommonCriteriaListRequestDTO } from '../../../../common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model';
 import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.controller';
 import { AmCommonCriteriaService } from '../amCommonCriteria.service';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
 	selector: 'am-common-criteria-query',
-	templateUrl: './amCommonCriteriaQuery.html'
-  })
+	templateUrl: './amCommonCriteriaQuery.html',
+    standalone: false
+})
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
     angularDataService: AngularDataService;

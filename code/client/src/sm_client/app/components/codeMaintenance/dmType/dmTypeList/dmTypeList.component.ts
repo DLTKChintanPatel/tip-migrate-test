@@ -1,7 +1,7 @@
 
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeListService } from './dmTypeList.service';
@@ -16,8 +16,9 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 
 @Component({
 	selector: 'dm-type-list',
-    templateUrl: './dmTypeList.html'
-  })
+    templateUrl: './dmTypeList.html',
+    standalone: false
+})
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
 	dmTypeListGridContainer: string;

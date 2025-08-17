@@ -3,37 +3,38 @@
 import lodash from 'lodash';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { DmItemDTO } from 'src/sm_client/app/common/dataservice/dto/DmItemDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { DmItemDTO } from '../../../../../common/dataservice/dto/DmItemDTO.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
-import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { SupplierPartNumberRelDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartNumberRelDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { GDmItemMasterRequestDTO } from '../../../../../common/dataservice/dto/gDmItemMasterRequestDTO.model';
+import { GDmItemMasterRel } from '../../../../../common/dataservice/domain/gDmItemMasterRel.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { SupplierPartNumberRelDTO } from '../../../../../common/dataservice/dto/supplierPartNumberRelDTO.model';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { GDmVendorRel } from '../../../../../common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestDTO } from '../../../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { ItemMasterRequestDTO } from '../../../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { NotificationService } from '../../../../../common/notification/notification.service';
+import { listNullOrEmpty } from '../../../../../utils/listUtils';
 
 @Component({
     selector: 'dm-associated-part-numbers',
-    templateUrl: './dmAssociatedPartNumbers.html'
+    templateUrl: './dmAssociatedPartNumbers.html',
+    standalone: false
 })
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {

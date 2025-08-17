@@ -2,24 +2,25 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
 
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CommodityToCommonRelationDomainEventTypes, IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonListService } from './commodityToCommonRelationList.service';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 
 @Component({
 	selector: 'commodity-to-common-relation-list',
-	templateUrl: './commodityToCommonRelationList.html'
-  })
+	templateUrl: './commodityToCommonRelationList.html',
+    standalone: false
+})
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
     commodityToCommonListService: CommodityToCommonListService;
     domain: IpCommodityToCommonRelationDomain;

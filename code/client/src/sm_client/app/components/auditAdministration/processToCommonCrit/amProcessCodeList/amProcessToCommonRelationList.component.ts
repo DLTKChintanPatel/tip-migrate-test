@@ -2,14 +2,14 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmProcessToCommonRelationListService } from './amProcessToCommonRelationList.service';
 import {AmProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../amProcessToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/GProcessCode.model';
+import { GProcessCode } from '../../../../common/dataservice/domain/GProcessCode.model';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { CodeMaintenanceGridInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -18,8 +18,9 @@ import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
 	selector: 'process-to-common-relation-list',
-	templateUrl: './amProcessToCommonRelationList.html'
-  })
+	templateUrl: './amProcessToCommonRelationList.html',
+    standalone: false
+})
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: AmProcessToCommonRelationListService;
     domain: AmProcessToCommonRelationDomain;

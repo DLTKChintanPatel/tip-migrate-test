@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetStatusListService } from './assetStatusList.service';
 import {AssetStatusDomain, AssetStatusDomainEventTypes} from '../assetStatus.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/AssetStatusResponseDTO.model';
+import { AssetStatusResponseDTO } from '../../../../common/dataservice/dto/AssetStatusResponseDTO.model';
 
 @Component({
 	selector: 'asset-status-list',
-	templateUrl: './assetStatusList.html'
-  })
+	templateUrl: './assetStatusList.html',
+    standalone: false
+})
 export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetStatusListService: AssetStatusListService;
     domain: AssetStatusDomain;

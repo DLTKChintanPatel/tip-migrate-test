@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -14,6 +14,7 @@ import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/wor
 @Component({
     selector: 'work-order-type',
     templateUrl: './workOrderType.html',
+    standalone: false
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

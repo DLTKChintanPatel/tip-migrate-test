@@ -1,11 +1,12 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 
 @Component({
 	selector: 'GPP-Password-Requirements',
-	templateUrl: './globalProductParametersPasswordRequirements.html'
+	templateUrl: './globalProductParametersPasswordRequirements.html',
+    standalone: false
 })
 export class GlobalProductParametersPasswordRequirementsComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
 	domain: GlobalProductParametersDomain;

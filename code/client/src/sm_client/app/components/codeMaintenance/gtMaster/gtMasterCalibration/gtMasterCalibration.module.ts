@@ -10,6 +10,7 @@ import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/t
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -28,6 +29,7 @@ import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMe
         DevExtremeModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         ProcedureCodeFindFormModule,
         AssetFamilyFindFormModule,
         SupplierFindFormModule,

@@ -1,23 +1,24 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from "../../baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ChartWizardService } from "./ChartWizard.service";
 import $log from 'hlog';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
+import { DashboardResponseDTO } from "../../../common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";
-import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
+import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
 import Globalize from "jquery/globalize";
 import lodash from "lodash";
-import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { DashboardQueryDTO } from "../../../common/dataservice/dto/dashboardQueryDTO.model";
 import { Observable } from "rxjs";
 
 @Component({
     selector: 'chart-wizard',
-	templateUrl: './chartWizard.html'
+	templateUrl: './chartWizard.html',
+    standalone: false
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
     canSaveChart: boolean;

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ProgramCodeDomain} from "../programCode.domain";
@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'program-code-list',
     templateUrl: './programCodeList.html',
+    standalone: false
 })
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

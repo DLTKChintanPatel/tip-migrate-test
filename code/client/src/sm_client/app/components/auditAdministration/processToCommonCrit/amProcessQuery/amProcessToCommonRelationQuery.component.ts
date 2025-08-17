@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmProcessToCommonRelationQueryService } from './amProcessToCommonRelationQuery.service';
@@ -15,8 +15,9 @@ import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
 	selector: 'process-to-common-relation-query',
-	templateUrl: './amProcessToCommonRelationQuery.html'
-  })
+	templateUrl: './amProcessToCommonRelationQuery.html',
+    standalone: false
+})
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;

@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApqAging } from "src/sm_client/app/common/dataservice/domain/apqAging.model";
-import { ApqActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqActionHistoryListRequestDTO.model";
-import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
-import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApqAging } from "../../../common/dataservice/domain/apqAging.model";
+import { ApqActionHistoryListRequestDTO } from "../../../common/dataservice/dto/apqActionHistoryListRequestDTO.model";
+import { FindFormDepartmentListRequestDTO } from "../../../common/dataservice/dto/findFormDepartmentListRequestDTO.model";
+import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -24,7 +24,8 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
 
 @Component({
     templateUrl: './apqActionHistory.html',
-    selector: 'apq-action-history'
+    selector: 'apq-action-history',
+    standalone: false
 })
 
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

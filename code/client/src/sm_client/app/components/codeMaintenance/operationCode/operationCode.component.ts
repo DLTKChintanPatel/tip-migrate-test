@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {StateParams, UIRouter} from '@uirouter/angular';
@@ -20,16 +20,14 @@ import { GOperationStatus } from '../../../common/dataservice/domain/gOperationS
 import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdminResponseDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
-import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
-import { OperationCodeCommonController } from './operationCodeCommon.controller';
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { NotificationService } from '../../../common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
-    templateUrl: './operationCode.html'
-  })
-export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
+    templateUrl: './operationCode.html',
+    standalone: false
+})
+export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;
     vari : any[];

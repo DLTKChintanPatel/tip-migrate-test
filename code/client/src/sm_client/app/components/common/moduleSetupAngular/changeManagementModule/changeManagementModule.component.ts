@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { CmPwadmin } from "../../../../common/dataservice/domain/cmPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { ChangeManagementModuleService } from "./changeManagementModule.service";
 import { MESSAGE_DIALOG_BOX } from "../../enums-angular";
@@ -44,7 +44,8 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 
 @Component({
     selector: 'change-management-module',
-    templateUrl: './changeManagementModule.html'
+    templateUrl: './changeManagementModule.html',
+    standalone: false
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;

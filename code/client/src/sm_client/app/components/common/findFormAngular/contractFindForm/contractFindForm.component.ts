@@ -9,13 +9,14 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { FindFormProjectListRequestDTO } from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import { GProject } from '../../../../common/dataservice/domain/gProject.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 @Component({
   selector: 'tip-contract-find-form',
-  templateUrl: './contractFindForm.html'
+  templateUrl: './contractFindForm.html',
+    standalone: false
 })
 
 export class ContractFindFormComponent implements AfterViewInit {

@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
@@ -14,7 +14,8 @@ export type DownloadAttachmentHttpParams = {
 
 @Component({
   selector: 'tip-download-file',
-  templateUrl: './tip-download-file.component.html'
+  templateUrl: './tip-download-file.component.html',
+    standalone: false
 })
 export class TipDownloadFileComponent implements OnInit {
   @Input() private vari: any[];

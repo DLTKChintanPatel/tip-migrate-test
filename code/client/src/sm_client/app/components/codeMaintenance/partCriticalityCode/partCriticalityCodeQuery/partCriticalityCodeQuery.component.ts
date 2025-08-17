@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -15,6 +15,7 @@ import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservic
 @Component({
     selector: 'part-criticality-code-query',
     templateUrl: './partCriticalityCodeQuery.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

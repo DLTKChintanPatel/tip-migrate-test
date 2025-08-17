@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
@@ -14,8 +14,9 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'prevention-control-query',
-	templateUrl: './preventionControlQuery.html'
-  })
+	templateUrl: './preventionControlQuery.html',
+    standalone: false
+})
 export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlQueryService: PreventionControlQueryService;
     angularDataService: AngularDataService;

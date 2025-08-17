@@ -4,19 +4,20 @@ import $log from 'hlog';
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {UIRouter} from '@uirouter/angular';
-import {  GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import {  GClassCode } from '../../../../common/dataservice/domain/gClassCode.model';
 import lodash from "lodash"
 
 
 @Component({
 	selector: 'criteria-classification-form-view',
-	templateUrl: './criteriaClassificationFormView.html'
+	templateUrl: './criteriaClassificationFormView.html',
+    standalone: false
 })
 
 export class CriteriaClassificationFormView extends CriteriaClassificationCommonController implements OnInit, OnDestroy {

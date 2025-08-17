@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusFormViewService } from './criteriaStatusFormView.service';
@@ -11,8 +11,8 @@ import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
-import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
-import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
+import { CriteriaStatusUpdateRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
+import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -20,12 +20,13 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './criteriaStatusFormView.html'
+    templateUrl: './criteriaStatusFormView.html',
+    standalone: false
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusFormViewService: CriteriaStatusFormViewService;

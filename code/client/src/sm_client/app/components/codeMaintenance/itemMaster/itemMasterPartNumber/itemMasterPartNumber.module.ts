@@ -5,6 +5,7 @@ import {ItemMasterPartNumber} from "./itemMasterPartNumber.component";
 import {ItemMasterPartNumberState} from "./itemMasterPartNumber.state";
 import {TipAdminUiDrawerModule} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import {TipUiSortableModule} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import {
     ProductGroupFindFormModule
@@ -36,6 +37,7 @@ import {CommonModule} from "@angular/common";
         }),
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiModule,
         ProductGroupFindFormModule,
         ProductSubGroupFindFormModule,

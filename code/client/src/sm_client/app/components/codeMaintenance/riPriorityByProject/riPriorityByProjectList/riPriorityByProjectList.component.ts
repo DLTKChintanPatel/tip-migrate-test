@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiPriorityByProjectListService } from './riPriorityByProjectList.service';
 import {RiPriorityByProjectDomain, RiPriorityByProjectDomainEventTypes} from '../riPriorityByProject.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { RiPriorityWithNamesDTO } from '../../../../common/dataservice/dto/riPriorityWithNamesDTO.model';
 
 @Component({
 	selector: 'ri-priority-by-project-list',
-	templateUrl: './riPriorityByProjectList.html'
-  })
+	templateUrl: './riPriorityByProjectList.html',
+    standalone: false
+})
 export class RiPriorityByProjectList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByProjectListService: RiPriorityByProjectListService;
     domain: RiPriorityByProjectDomain;

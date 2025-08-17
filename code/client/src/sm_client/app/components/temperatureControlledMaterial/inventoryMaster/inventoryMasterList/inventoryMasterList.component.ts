@@ -5,32 +5,33 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType, ValueSourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from '../../../../utils/objectUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../utils/dateUtils';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { KeyPressEvent } from 'devextreme/ui/text_box';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
-import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
-import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
+import { TCMInventoryMassUpdateRequestDTO } from '../../../../common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TcmInventoryMassUpdateRespObj } from '../../../../common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
+import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
     selector: 'inventory-master-list',
-    templateUrl: './inventoryMasterList.html'
+    templateUrl: './inventoryMasterList.html',
+    standalone: false
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;

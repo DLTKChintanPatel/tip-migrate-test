@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
@@ -9,11 +9,12 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureTiService} from "./tcManageIndentureTi.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
 import {TestInspectDTO} from "../../../../common/dataservice/dto/testInspectDTO.model";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tc-manage-indenture-ti',
-    templateUrl: './tcManageIndentureTi.html'
+    templateUrl: './tcManageIndentureTi.html',
+    standalone: false
 })
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

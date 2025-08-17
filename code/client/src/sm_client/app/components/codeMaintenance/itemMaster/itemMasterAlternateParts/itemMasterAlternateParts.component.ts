@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterAlternatePartsService} from "./itemMasterAlternateParts.service";
@@ -18,7 +18,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',
-    templateUrl: './itemMasterAlternateParts.html'
+    templateUrl: './itemMasterAlternateParts.html',
+    standalone: false
 })
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

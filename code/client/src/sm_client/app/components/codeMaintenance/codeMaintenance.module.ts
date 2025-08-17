@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 
-import { BrowserModule } from '@angular/platform-browser';
+
 import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
@@ -132,9 +133,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { CodeMaintenanceComponent } from "./codeMaintenance.component";
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    MachineCodeModule,
+  imports: [MachineCodeModule,
     InspectionLevelModule,
     CountryCodeModule,
     PartCriticalityCodeModule,
@@ -264,8 +263,8 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
       states: [
           codeMaintenanceState
       ]
-  }),
-  ],
+  })
+    ],
   
   declarations: [CodeMaintenanceComponent],
 })

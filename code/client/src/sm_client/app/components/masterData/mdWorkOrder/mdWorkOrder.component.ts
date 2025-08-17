@@ -1,23 +1,24 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 import { MdWorkOrderService } from "./mdWorkOrder.service";
 import { MdWorkOrderCommonController } from "./mdWorkOrderCommon.controller";
 import $log from 'hlog';
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { WorkOrderQueryRequestDTO } from "../../../common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { WorkOrderRequestDTO } from "../../../common/dataservice/dto/workOrderRequestDTO.model";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { pwAdminRequestDTO } from "../../../common/dataservice/dto/pwAdminRequestDTO.model";
 import lodash from "lodash";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 
 @Component({
     selector: 'md-work-order',
-    templateUrl: './mdWorkOrder.html'
+    templateUrl: './mdWorkOrder.html',
+    standalone: false
 })
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

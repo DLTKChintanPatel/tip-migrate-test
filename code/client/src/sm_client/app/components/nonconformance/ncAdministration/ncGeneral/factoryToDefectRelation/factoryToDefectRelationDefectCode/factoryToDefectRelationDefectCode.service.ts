@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
-import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
-import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
+import { DefectFactoryRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
+import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -43,7 +43,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'defLongDesc' ? 'defLongDesc' : null,
+                "dataField":    'defLongDesc',
                 "caption":      lang['DESCRIPTION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -51,7 +51,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -59,7 +59,7 @@ export class FactoryToDefectRelationDefectCodeService {
             {
 				"id":	'factoryToDefectRelationDefectCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang['DATE_REVISED'],
                 "allowEditing": false,
                 "cssClass":     'readonly'

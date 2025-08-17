@@ -1,15 +1,16 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { makeModalResizableAndDraggable, showModal } from '../../../utils/htmlComponentUtils';
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { InventoryRecordForTransactionOutResponse } from '../../temperatureControlledMaterial/tcmTransactionIn/tcmTransactionIn.component';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { getVariMessage } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'tip-transaction-in-and-out-warning',
-    templateUrl: './transactionInAndOutWarning.html'
+    templateUrl: './transactionInAndOutWarning.html',
+    standalone: false
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;

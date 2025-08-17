@@ -1,34 +1,35 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
-import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
-import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { RiPoLineItem } from "src/sm_client/app/common/dataservice/domain/riPoLineItem.model";
-import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/riPoLineShipment.model";
-import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { RiSetup } from "../../../common/dataservice/domain/riSetup.model";
+import { RiPwadmin } from "../../../common/dataservice/domain/riPwadmin.model";
+import { SupplierContactDTO } from "../../../common/dataservice/dto/supplierContactDTO.model";
+import { RiPoLineItem } from "../../../common/dataservice/domain/riPoLineItem.model";
+import { GItemMaster } from "../../../common/dataservice/domain/gItemMaster.model";
+import { RiPoLineShipment } from "../../../common/dataservice/domain/riPoLineShipment.model";
+import { ItemMasterDTO } from "../../../common/dataservice/dto/itemMasterDTO.model";
 import BaseComponentController from "../../baseComponent.controller";
-import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
-import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
+import { SiIdentificationRequestDTO } from "../../../common/dataservice/dto/siIdentificationRequestDTO.model";
+import { SiCreateBeginRequestDTO } from "../../../common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
 import lodash from "lodash";
 
 
 @Component({
     selector: 'source-create',
-	templateUrl: './sourceCreate.html'
+	templateUrl: './sourceCreate.html',
+    standalone: false
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
@@ -9,22 +9,23 @@ import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { CurrentBusinessUnitService } from "./currentBusinessUnit.service";
 import $log from 'hlog';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { PersonnelTitleFindFormComponent, PersonnelTitleFindFormEvent } from "../../../common/findFormAngular/personnelTitleFindForm/personnelTitleFindForm.component";
 import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "../../../common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIdsBumAudit.model";
-import { AcIdsBum } from "src/sm_client/app/common/dataservice/domain/acIdsBum.model";
-import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
+import { AcIdsBumAudit } from "../../../../common/dataservice/domain/acIdsBumAudit.model";
+import { AcIdsBum } from "../../../../common/dataservice/domain/acIdsBum.model";
+import { LoginIdRequestDTO } from "../../../../common/dataservice/dto/loginIdRequestDTO.model";
 
 
 
 @Component({
     selector: 'current-business-unit',
-    templateUrl: './currentBusinessUnit.html'
+    templateUrl: './currentBusinessUnit.html',
+    standalone: false
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

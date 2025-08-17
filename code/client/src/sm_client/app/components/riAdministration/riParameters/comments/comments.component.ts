@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {RiParametersDomain} from '../riParameters.domain';
@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CommentsService } from './comments.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RiParametersService } from '../riParameters.service';
@@ -18,8 +18,9 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-comments',
-	templateUrl: './comments.html'
-  })
+	templateUrl: './comments.html',
+    standalone: false
+})
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
     commentsService: CommentsService;
     angularDataService: AngularDataService;

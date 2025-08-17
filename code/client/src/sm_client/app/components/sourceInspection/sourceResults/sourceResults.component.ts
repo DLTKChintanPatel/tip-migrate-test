@@ -1,47 +1,48 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceResultsService } from "./sourceResults.service";
 import $log from 'hlog';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from "lodash";
 import moment from "moment";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
+import { GStandardText } from "../../../common/dataservice/domain/gStandardText.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipZoomMemoFormComponent, ZoomElementDataType } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
-import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
-import { GOperationStatus } from "src/sm_client/app/common/dataservice/domain/gOperationStatus.model";
-import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
-import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
-import { SiSerialDTO } from "src/sm_client/app/common/dataservice/dto/siSerialDTO.model";
-import { SourceInspectionCriteriaDTO } from "src/sm_client/app/common/dataservice/dto/sourceInspectionCriteriaDTO.model";
-import { NonconformanceListDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListDTO.model";
-import { GSkillsToEmp } from "src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model";
-import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
-import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { ReassignSiRequestDTO } from "../../../common/dataservice/dto/reassignSiRequestDTO.model";
+import { GDefectCodes } from "../../../common/dataservice/domain/gDefectCodes.model";
+import { GOperationStatus } from "../../../common/dataservice/domain/gOperationStatus.model";
+import { SiIdentificationResponseDTO } from "../../../common/dataservice/dto/siIdentificationResponseDTO.model";
+import { RiSetup } from "../../../common/dataservice/domain/riSetup.model";
+import { SiSerialDTO } from "../../../common/dataservice/dto/siSerialDTO.model";
+import { SourceInspectionCriteriaDTO } from "../../../common/dataservice/dto/sourceInspectionCriteriaDTO.model";
+import { NonconformanceListDTO } from "../../../common/dataservice/dto/nonconformanceListDTO.model";
+import { GSkillsToEmp } from "../../../common/dataservice/domain/gSkillsToEmp.model";
+import { RiRecord } from "../../../common/dataservice/domain/riRecord.model";
+import { SupplierContactDTO } from "../../../common/dataservice/dto/supplierContactDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
     selector: 'source-results',
-	templateUrl: './sourceResults.html'
+	templateUrl: './sourceResults.html',
+    standalone: false
 })
 export class SourceResultsComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     stateName: string;

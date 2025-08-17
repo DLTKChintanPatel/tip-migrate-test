@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -10,18 +10,19 @@ import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProjectAccessService } from "./loginIdProjectAccess.service";
 import $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import {  ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { ProjectAccessLoginIdDTO } from "../../../../common/dataservice/dto/projectAccessLoginIdDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
+import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 
 @Component({
     selector: 'login-id-project-access',
-    templateUrl: './loginIdProjectAccess.html'
+    templateUrl: './loginIdProjectAccess.html',
+    standalone: false
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

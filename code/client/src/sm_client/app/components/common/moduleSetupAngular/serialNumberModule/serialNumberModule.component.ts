@@ -4,9 +4,9 @@ import { Component, Input } from '@angular/core';
 import $log from 'hlog';
 
 import lodash from "lodash";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { SnPwadmin } from '../../../../common/dataservice/domain/snPwadmin.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
 import { SerialNumberModuleService } from './serialNumberModule.service';
@@ -14,7 +14,8 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
 
 @Component({
     selector: 'serial-number-module',
-    templateUrl: './serialNumberModule.html'
+    templateUrl: './serialNumberModule.html',
+    standalone: false
 })
 export class SerialNumberModuleComponent {
 

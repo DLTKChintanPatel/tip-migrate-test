@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { IpSkipLotAuditTrailRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotAuditTrailRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { IpSkipLotAuditTrailRequestDTO } from "../../../../common/dataservice/dto/ipSkipLotAuditTrailRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

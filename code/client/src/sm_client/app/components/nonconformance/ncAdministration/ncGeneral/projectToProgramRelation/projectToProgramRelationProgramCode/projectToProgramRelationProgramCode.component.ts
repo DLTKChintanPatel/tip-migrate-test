@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRelationProgramCode.service';
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
@@ -8,20 +8,20 @@ import $log from 'hlog';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { GProgramCode } from '../../../../../../common/dataservice/domain/gProgramCode.model';
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { ProjectProgramRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelSaveRequestDTO.model';
-import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDTO.model';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
-import { ProjectProgramRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { ProjectProgramRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/projectProgramRelSaveRequestDTO.model';
+import { ProjectProgramRelDTO } from '../../../../../../common/dataservice/dto/projectProgramRelDTO.model';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { ProgramCodeListRequestDTO } from '../../../../../../common/dataservice/dto/programCodeListRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
 
 interface ProgramCodeToSave extends GProgramCode {
     gprojectProgramRelPk?: number
@@ -29,7 +29,8 @@ interface ProgramCodeToSave extends GProgramCode {
 
 @Component({
     selector: 'project-to-program-relation-program-code',
-    templateUrl: './projectToProgramRelationProgramCode.html'
+    templateUrl: './projectToProgramRelationProgramCode.html',
+    standalone: false
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { CaVoidListService } from './caVoidList.service';
 import {CaVoidDomain, CaVoidDomainEventTypes} from '../caVoid.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMa
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
 	selector: 'ca-void-list',
-	templateUrl: './caVoidList.html'
-  })
+	templateUrl: './caVoidList.html',
+    standalone: false
+})
 export class CaVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidListService: CaVoidListService;
     domain: CaVoidDomain;

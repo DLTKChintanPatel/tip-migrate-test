@@ -3,8 +3,8 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";
@@ -13,34 +13,32 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GtMasterHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistRequestDTO.model';
-import { GTMasterMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTMasterMassUpdateRequestDTO.model';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { GtMasterHistRequestDTO } from '../../../../common/dataservice/dto/gtMasterHistRequestDTO.model';
+import { GTMasterMassUpdateRequestDTO } from '../../../../common/dataservice/dto/gTMasterMassUpdateRequestDTO.model';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
-import { TipGridConfig, TipGridConfigPreparationParams, TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { AcGtAccess } from '../../../../common/dataservice/domain/acGtAccess.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import CustomStore from 'devextreme/data/custom_store';
-import { LoadResultObject } from "devextreme/common/data/custom-store";
-import dxDataGrid from "devextreme/ui/data_grid";
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { isNullOrEmpty, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
+import { RecordLockingRequestDTO } from '../../../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { storeState } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'gt-master-grid-view',
-    templateUrl: './gtMasterGridView.html'
+    templateUrl: './gtMasterGridView.html',
+    standalone: false
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: string;

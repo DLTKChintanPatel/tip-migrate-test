@@ -2,9 +2,9 @@
 "use strict";
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AuditCommonCriteriaUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model";
+import { AuditCommonCriteriaUpdateRequestDTO } from "../../../common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
+import { GetAuditCommonCriteriaListRequestDTO } from "../../../common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
 
 @Injectable({
     providedIn: "root",

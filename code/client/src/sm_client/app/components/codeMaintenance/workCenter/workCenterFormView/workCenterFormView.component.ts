@@ -3,10 +3,10 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GWorkCenter } from '../../../../common/dataservice/domain/gWorkCenter.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
@@ -14,8 +14,9 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
 
 @Component({
     selector: 'work-center-form-view',
-    templateUrl: './workCenterFormView.html'
-  })
+    templateUrl: './workCenterFormView.html',
+    standalone: false
+})
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterFormViewService: WorkCenterFormViewService;
     dataSerice: AngularDataService;

@@ -3,23 +3,24 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupDefectCodeRelationService } from './ncTypeSetupDefectCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
-import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { NcTypDefCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTypDefCdRel.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { NcTypDefCdRel } from '../../../../../common/dataservice/domain/NcTypDefCdRel.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { DefectCodeFindFormComponent } from '../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 
 @Component({
     selector: 'nc-type-setup-defect-code-relation',
-    templateUrl: './ncTypeSetupDefectCodeRelation.html'
+    templateUrl: './ncTypeSetupDefectCodeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDefCdRel, NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService> {

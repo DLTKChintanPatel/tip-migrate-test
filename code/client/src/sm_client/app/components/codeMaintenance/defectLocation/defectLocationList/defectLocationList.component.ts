@@ -1,7 +1,7 @@
 // LINT_TAG C4DA510EFDFF77C270222147D8E8613AF193E7E7EA50280CA697EC40B7765F85
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DefectLocationListService } from './defectLocationList.service';
 import {DefectLocationDomain} from '../defectLocation.domain';
@@ -19,8 +19,9 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'defect-location-list',
-	templateUrl: './defectLocationList.html'
-  })
+	templateUrl: './defectLocationList.html',
+    standalone: false
+})
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationListService: DefectLocationListService;
     gridListContainer: string;

@@ -2,27 +2,28 @@ import $log from 'hlog';
 import { RiFaiCommonController } from './riFaiCommon.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
+import { RiFaiSaveUpdateDTO } from '../../../common/dataservice/dto/riFaiSaveUpdateDTO.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
+import { RiFaiReportRequestDTO } from '../../../common/dataservice/dto/riFaiReportRequestDTO.model';
 import lodash from 'lodash';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai',
-	templateUrl: './riFai.html'
+	templateUrl: './riFai.html',
+    standalone: false
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: any;

@@ -2,12 +2,12 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IpMasterRelationListService } from './ipMasterRelationList.service';
 import {IpMasterRelationDomain, IpMasterRelationDomainEventTypes} from '../ipMasterRelation.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { IpMaster } from 'src/sm_client/app/common/dataservice/domain/IpMaster.model';
+import { IpMaster } from '../../../../common/dataservice/domain/IpMaster.model';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -15,8 +15,9 @@ import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.cont
 
 @Component({
 	selector: 'ip-master-relation-list',
-	templateUrl: './ipMasterRelationList.html'
-  })
+	templateUrl: './ipMasterRelationList.html',
+    standalone: false
+})
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipMasterRelationListService: IpMasterRelationListService;
     domain: IpMasterRelationDomain;

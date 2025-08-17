@@ -2,7 +2,7 @@
 'use strict';
 
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {LetterListService} from './letterList.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
@@ -19,7 +19,8 @@ import {SrVendorLetter} from "../../../../common/dataservice/domain/srVendorLett
 
 @Component({
     selector: 'supplier-comm-admin-letter-list',
-    templateUrl: './letterList.html'
+    templateUrl: './letterList.html',
+    standalone: false
 })
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminListService: LetterListService;

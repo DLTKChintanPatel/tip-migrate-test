@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtFedSupplyCodeResponseDTO } from '../../../../common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
 
 @Component({
 	selector: 'federal-supply-code-list',
-	templateUrl: './federalSupplyCodeList.html'
-  })
+	templateUrl: './federalSupplyCodeList.html',
+    standalone: false
+})
 export class FederalSupplyCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyCodeListService: FederalSupplyCodeListService;
     domain: FederalSupplyCodeDomain;

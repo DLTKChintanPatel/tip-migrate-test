@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ViewConsumableTransactionsListService } from './viewConsumableTransactionsList.service';
 import {ViewConsumableTransactionsDomain, ViewConsumableTransactionsDomainEventTypes} from '../viewConsumableTransactions.domain';
@@ -13,13 +13,14 @@ import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/generic
 import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
+import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmptyModel.model';
+import { GtInventoryTrans } from '../../../../../common/dataservice/domain/gtInventoryTrans.model';
 
 @Component({
 	selector: 'view-consumable-transactions-list',
-	templateUrl: './viewConsumableTransactionsList.html'
-  })
+	templateUrl: './viewConsumableTransactionsList.html',
+    standalone: false
+})
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
     domain: ViewConsumableTransactionsDomain;

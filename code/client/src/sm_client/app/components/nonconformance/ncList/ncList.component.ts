@@ -1,12 +1,12 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { NcPwadmin } from '../../../common/dataservice/domain/ncPwadmin.model';
 import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -14,37 +14,36 @@ import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
-import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
+import { NcSQMListDTO } from '../../../common/dataservice/dto/ncSQMListDTO.model';
+import { NcTypeExtDTO } from '../../../common/dataservice/dto/ncTypeExtDTO.model';
 import lodash from 'lodash';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { NcMultipleNcsnRequestDTO } from '../../../common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
-import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { MassRecordLockRequestDTO } from "../../../common/dataservice/dto/massRecordLockRequestDTO.model";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import { CopyMultiNcFormComponent } from '../../common/copyMultiNcForm/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
-import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { Nonconform } from '../../../common/dataservice/domain/nonconform.model';
+import { NonconformanceDTO } from '../../../common/dataservice/dto/nonconformanceDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { LoadResultObject } from 'devextreme/common/data';
-import { NcTypeSetupDefectCodeRelation } from '../ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component';
+import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
     templateUrl: './ncList.html',
-    selector: 'nc-list'
+    selector: 'nc-list',
+    standalone: false
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

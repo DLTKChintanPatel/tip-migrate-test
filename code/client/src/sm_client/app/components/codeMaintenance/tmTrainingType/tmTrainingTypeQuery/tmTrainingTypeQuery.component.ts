@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmTrainingTypeQueryService } from './tmTrainingTypeQuery.service';
@@ -16,8 +16,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-training-type-query',
-	templateUrl: './tmTrainingTypeQuery.html'
-  })
+	templateUrl: './tmTrainingTypeQuery.html',
+    standalone: false
+})
 export class TmTrainingTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;
     angularDataService: AngularDataService;

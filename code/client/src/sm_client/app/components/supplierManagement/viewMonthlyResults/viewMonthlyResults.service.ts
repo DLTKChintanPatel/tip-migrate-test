@@ -3,13 +3,13 @@ import { Injectable } from "@angular/core";
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SupplierMonthlyResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierMonthlyResultRequestDTO.model';
-import { SupplierMonthlyResult } from 'src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model';
-import { SupplierRating } from 'src/sm_client/app/common/dataservice/domain/supplierRating.model';
+import { SupplierMonthlyResultRequestDTO } from '../../../common/dataservice/dto/supplierMonthlyResultRequestDTO.model';
+import { SupplierMonthlyResult } from '../../../common/dataservice/domain/supplierMonthlyResult.model';
+import { SupplierRating } from '../../../common/dataservice/domain/supplierRating.model';
 import $log from 'hlog'
-import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
-import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SrVendorType } from '../../../common/dataservice/domain/srVendorType.model';
+import { SrCategoryDTO } from '../../../common/dataservice/dto/srCategoryDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',

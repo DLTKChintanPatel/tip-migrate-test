@@ -5,34 +5,35 @@ import dxTreeList from 'devextreme/ui/tree_list';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Observable } from 'rxjs';
-import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
-import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
-import { FindFormAssetNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberResponseDTO.model';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
-import { GtCheckoutPreventValidInfo } from 'src/sm_client/app/common/dataservice/dto/gtCheckoutPreventValidInfo.model';
-import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { SaveGtTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionOutRequestDTO.model';
-import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { GtStatus } from '../../../../../common/dataservice/domain/gtStatus.model';
+import { GtTransUseInfoObj } from '../../../../../common/dataservice/domain/gtTransUseInfoObj.model';
+import { GtType } from '../../../../../common/dataservice/domain/gtType.model';
+import { FindFormAssetNumberRequestDTO } from '../../../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { FindFormAssetNumberResponseDTO } from '../../../../../common/dataservice/dto/findFormAssetNumberResponseDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { GetAssetStatusListRequestDTO } from '../../../../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { GtCheckoutPreventValidInfo } from '../../../../../common/dataservice/dto/gtCheckoutPreventValidInfo.model';
+import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { SaveGtTransactionOutRequestDTO } from '../../../../../common/dataservice/dto/saveGtTransactionOutRequestDTO.model';
+import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from '../../../../common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from '../../../../../utils/dateUtils';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOutResponseDTOType } from './checkOutTransaction.domain';
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
-import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefinedOrOnlySpaces } from '../../../../../utils/objectUtils';
 
 @Component({
     selector: 'check-out-transaction',
     templateUrl: './checkOutTransaction.html',
+    standalone: false
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

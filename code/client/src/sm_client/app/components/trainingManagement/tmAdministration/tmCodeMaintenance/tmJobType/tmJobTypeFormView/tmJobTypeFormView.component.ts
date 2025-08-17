@@ -1,7 +1,7 @@
 // LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
@@ -9,14 +9,15 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { TmJobCode } from '../../../../../../common/dataservice/domain/tmJobCode.model';
 
 
 
 @Component({
 	selector: 'tm-job-type-form-view',
-	templateUrl: './tmJobTypeFormView.html'
-  })
+	templateUrl: './tmJobTypeFormView.html',
+    standalone: false
+})
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeFormViewService: TmJobTypeFormViewService;

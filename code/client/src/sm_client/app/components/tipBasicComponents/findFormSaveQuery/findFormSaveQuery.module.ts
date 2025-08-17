@@ -1,15 +1,14 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormSaveQueryComponent } from "./findFormSaveQuery.component";
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
-        BrowserModule,
-    ],
+		TipTrimSpaceModule],
     declarations: [
         FindFormSaveQueryComponent
     ],

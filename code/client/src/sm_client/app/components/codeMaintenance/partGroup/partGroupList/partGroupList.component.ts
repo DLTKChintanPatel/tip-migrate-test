@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartGroupListService } from './partGroupList.service';
 import {PartGroupDomain, PartGroupDomainEventTypes} from '../partGroup.domain';
@@ -11,11 +11,12 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
+import { PartGroupDTO } from '../../../../common/dataservice/dto/partGroupDTO.model';
 @Component({
 	selector: 'part-group-list',
-	templateUrl: './partGroupList.html'
-  })
+	templateUrl: './partGroupList.html',
+    standalone: false
+})
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     partGroupListService: PartGroupListService;
     domain: PartGroupDomain;

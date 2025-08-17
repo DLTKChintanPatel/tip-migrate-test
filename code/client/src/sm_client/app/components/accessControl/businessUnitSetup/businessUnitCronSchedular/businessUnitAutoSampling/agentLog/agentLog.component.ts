@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import CustomStore from "devextreme/data/custom_store";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "../../../../../tipBasicComponents/grid/gridHelper.util";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { firstValueFrom } from "../../../../../../utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "../businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.service";
@@ -13,11 +13,11 @@ import { AgentLogService } from "./agentLog.service";
 import $log from 'hlog';
 import lodash from "lodash";
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
-import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
-import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
+import { ChangeAgentStatusRequestDTO } from "../../../../../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AgentProcessRequestDTO } from "../../../../../../common/dataservice/dto/agentProcessRequestDTO.model";
+import { AgentLogDTO } from "../../../../../../common/dataservice/dto/agentLogDTO.model";
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'AUTOSAMP';
@@ -28,7 +28,8 @@ const AGENT_STATUS_OPTIONS = {
 
 @Component({
     selector: 'agent-log',
-    templateUrl: "./agentLog.html"
+    templateUrl: "./agentLog.html",
+    standalone: false
 })
 export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController implements OnInit, AfterViewInit, OnDestroy {
 

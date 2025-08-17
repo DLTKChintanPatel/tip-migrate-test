@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SampleAdjustQueryService } from './sampleAdjustQuery.service';
@@ -15,8 +15,9 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'sample-adjust-query',
-	templateUrl: './sampleAdjustQuery.html'
-  })
+	templateUrl: './sampleAdjustQuery.html',
+    standalone: false
+})
 export class SampleAdjustQuery extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustQueryService: SampleAdjustQueryService;
     angularDataService: AngularDataService;

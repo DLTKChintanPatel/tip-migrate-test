@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrNonconformanceService} from "./pmrNonconformance.service";
@@ -12,7 +12,8 @@ import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model"
 
 @Component({
     selector: 'pmr-nonconformance',
-    templateUrl: './pmrNonconformance.html'
+    templateUrl: './pmrNonconformance.html',
+    standalone: false
 })
 export class PmrNonconformance extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

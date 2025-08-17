@@ -2,8 +2,8 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmCommodityService } from "./smCommodity.service";
@@ -11,20 +11,21 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX,
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { SrCommodityStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
-import { SrCommodityStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusRequestDTO.model';
-import { SrCommodityStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusResponseDTO.model';
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
+import { SrValidStatus } from '../../../common/dataservice/domain/srValidStatus.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { SrCommodityStatusSaveRequestDTO } from '../../../common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
+import { SrCommodityStatusRequestDTO } from '../../../common/dataservice/dto/srCommodityStatusRequestDTO.model';
+import { SrCommodityStatusResponseDTO } from '../../../common/dataservice/dto/srCommodityStatusResponseDTO.model';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
     selector: 'sm-commodity',
-    templateUrl: './smCommodity.html'
+    templateUrl: './smCommodity.html',
+    standalone: false
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

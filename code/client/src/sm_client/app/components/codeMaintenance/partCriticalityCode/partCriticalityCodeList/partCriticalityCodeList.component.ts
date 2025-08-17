@@ -7,7 +7,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
@@ -19,6 +19,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 @Component({
     selector: 'part-criticality-code-list',
     templateUrl: './partCriticalityCodeList.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

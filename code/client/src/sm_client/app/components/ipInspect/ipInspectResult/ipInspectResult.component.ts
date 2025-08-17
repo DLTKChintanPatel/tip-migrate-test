@@ -4,58 +4,57 @@ import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnIn
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from '../../tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IPInspectionResponseDTOExtended, IpInspectDomain } from '../ipInspect.domain';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectResultService } from './ipInspectResult.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
-import { TcDetailService } from 'src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.service';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-import { InspectionCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model';
+import { TcDetailService } from '../../traceableConfiguration/tcDetail/tcDetail.service';
+import { BasicDropdownElement } from '../../../types/tipBasicTypes';
+import { InspectionCriteriaDTO } from '../../../common/dataservice/dto/inspectionCriteriaDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { SerialDTO } from '../../../common/dataservice/dto/serialDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { SpcSetupDTO } from '../../../common/dataservice/dto/spcSetupDTO.model';
+import { SaveInspectionRowRequestDTO } from '../../../common/dataservice/dto/saveInspectionRowRequestDTO.model';
+import { Nonconform } from '../../../common/dataservice/domain/nonconform.model';
 import { KeyDownEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import { InspectionMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionMemoRequestDTO.model';
-import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
-import { DefectDTO } from 'src/sm_client/app/common/dataservice/dto/defectDTO.model';
-import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
-import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
+import { NcTypeExtDTO } from '../../../common/dataservice/dto/ncTypeExtDTO.model';
+import { InspectionMemoRequestDTO } from '../../../common/dataservice/dto/inspectionMemoRequestDTO.model';
+import { TraceableElementDTO } from '../../../common/dataservice/dto/traceableElementDTO.model';
+import { DefectDTO } from '../../../common/dataservice/dto/defectDTO.model';
+import { SnPwadmin } from '../../../common/dataservice/domain/snPwadmin.model';
+import { SnBomUpper } from '../../../common/dataservice/domain/snBomUpper.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { IpTraceableHistoryResponseDTO } from '../../../common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { Enums, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
+import { LinkedNcDTO } from '../../../common/dataservice/dto/linkedNcDTO.model';
 import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
-import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
-import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from '../../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from '../../../common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { CombineAttachmentRequestDTO } from '../../../common/dataservice/dto/combineAttachmentRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -97,7 +96,8 @@ export interface NonconformanceListDto  {
 }
 @Component({
     templateUrl: './ipInspectResult.html',
-    selector: 'ip-inspect-result'
+    selector: 'ip-inspect-result',
+    standalone: false
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
     angularDataService: AngularDataService;

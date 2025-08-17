@@ -6,12 +6,12 @@ import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { AmCommToCrit } from 'src/sm_client/app/common/dataservice/domain/amCommToCrit.model';
-import { AmCommToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { AmCommToCrit } from '../../../../common/dataservice/domain/amCommToCrit.model';
+import { AmCommToCritSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmptyZeroAsNotNull } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +24,8 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
 
 @Component({
     selector: 'am-commodity-to-common-crit',
-    templateUrl: './amCommodityToCommonCrit.html'
+    templateUrl: './amCommodityToCommonCrit.html',
+    standalone: false
 })
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
     amCommodityToCommonCritGridConfig: TipGridConfig<any>;

@@ -5,10 +5,10 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { CommCodeClauseCodeRelationDTO } from '../../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -20,8 +20,9 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.service';
 @Component({
 	selector: 'ri-maintenance-clause-code',
-	templateUrl: './riMaintenanceClauseCode.html'
-  })
+	templateUrl: './riMaintenanceClauseCode.html',
+    standalone: false
+})
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     firstLoad: boolean;
     queryButton:boolean;

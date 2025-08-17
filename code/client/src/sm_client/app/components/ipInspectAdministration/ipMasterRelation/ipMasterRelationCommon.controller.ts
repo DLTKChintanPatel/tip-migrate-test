@@ -1,13 +1,13 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { ExtendedIpMaster, IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
+import { IpSampLevelSaveUpdateRequestDTO } from '../../../common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 import lodash from 'lodash';
 import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';

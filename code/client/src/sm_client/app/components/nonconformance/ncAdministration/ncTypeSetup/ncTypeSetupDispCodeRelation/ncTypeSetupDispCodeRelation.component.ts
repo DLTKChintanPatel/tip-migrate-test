@@ -3,26 +3,27 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupDispCodeRelationService } from './ncTypeSetupDispCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
-import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { NcTypDisCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTypDisCdRel.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { FindFormDispositionCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDispositionCodeRequestDTO.model';
-import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
-import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { NcTypDisCdRel } from '../../../../../common/dataservice/domain/NcTypDisCdRel.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from '../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { listNullOrEmpty } from '../../../../../utils/listUtils';
+import { FindFormDispositionCodeRequestDTO } from '../../../../../common/dataservice/dto/findFormDispositionCodeRequestDTO.model';
+import { isNullOrUndefinedOrOnlySpaces } from '../../../../../utils/objectUtils';
+import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from '../../../../../common/dataservice/dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
 
 @Component({
     selector: 'nc-type-setup-disp-code-relation',
-    templateUrl: './ncTypeSetupDispCodeRelation.html'
+    templateUrl: './ncTypeSetupDispCodeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {

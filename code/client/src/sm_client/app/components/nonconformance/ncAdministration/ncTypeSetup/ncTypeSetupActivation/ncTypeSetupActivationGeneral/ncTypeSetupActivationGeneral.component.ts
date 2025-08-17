@@ -2,23 +2,24 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { showModal, hideModal } from '../../../../../../utils/htmlComponentUtils';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { FindFormLoginIdDTO } from '../../../../../../common/dataservice/dto/findFormLoginIdDTO.model';
 
 
 @Component({
 	selector: 'nc-type-setup-activation-general',
-	templateUrl: './ncTypeSetupActivationGeneral.html'
-  })
+	templateUrl: './ncTypeSetupActivationGeneral.html',
+    standalone: false
+})
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     prcOptions: any[];

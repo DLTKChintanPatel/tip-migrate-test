@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
@@ -14,8 +14,9 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'detection-control-query',
-	templateUrl: './detectionControlQuery.html'
-  })
+	templateUrl: './detectionControlQuery.html',
+    standalone: false
+})
 export class DetectionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlQueryService: DetectionControlQueryService;
     angularDataService: AngularDataService;

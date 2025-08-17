@@ -1,13 +1,13 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MaintenanceDetailsComponent } from "./maintenanceDetails.component";
 
 @NgModule({
     imports: [
         FormsModule,
-        BrowserModule,
         GridModule
     ],
     declarations: [

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AcWorkDayFormViewService } from './acWorkDayFormView.service';
@@ -9,15 +9,16 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../../../utils/dateUtils';
+import { WorkDayRequestDTO } from '../../../../../../common/dataservice/dto/workDayRequestDTO.model';
 
 @Component({
     selector: 'ac-work-day-form-view',
-    templateUrl: './acWorkDayFormView.html'
+    templateUrl: './acWorkDayFormView.html',
+    standalone: false
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayFormViewService: AcWorkDayFormViewService;

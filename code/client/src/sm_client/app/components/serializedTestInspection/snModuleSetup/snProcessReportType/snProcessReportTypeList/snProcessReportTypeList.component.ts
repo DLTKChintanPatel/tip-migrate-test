@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SnProcessReportTypeListService } from './snProcessReportTypeList.service';
 import {SnProcessReportTypeDomain} from '../snProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -19,8 +19,9 @@ import lodash from "lodash";
 
 @Component({
 	selector: 'sn-process-report-type-list',
-	templateUrl: './snProcessReportTypeList.html'
-  })
+	templateUrl: './snProcessReportTypeList.html',
+    standalone: false
+})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeListService: SnProcessReportTypeListService;
     domain: SnProcessReportTypeDomain;

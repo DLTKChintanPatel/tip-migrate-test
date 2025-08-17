@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -10,8 +10,9 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-integration',
-    templateUrl: './gtTypeIntegration.html'
-  })
+    templateUrl: './gtTypeIntegration.html',
+    standalone: false
+})
 export class GtTypeIntegration extends GtTypeCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

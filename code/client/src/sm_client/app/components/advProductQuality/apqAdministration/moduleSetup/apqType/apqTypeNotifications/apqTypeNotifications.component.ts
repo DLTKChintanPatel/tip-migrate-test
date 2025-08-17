@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeNotificationsService } from './apqTypeNotifications.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -10,8 +10,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-notifications',
-	templateUrl: './apqTypeNotifications.html'
-  })
+	templateUrl: './apqTypeNotifications.html',
+    standalone: false
+})
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeNotificationsService: ApqTypeNotificationsService;
     apqTypeService: ApqTypeService;

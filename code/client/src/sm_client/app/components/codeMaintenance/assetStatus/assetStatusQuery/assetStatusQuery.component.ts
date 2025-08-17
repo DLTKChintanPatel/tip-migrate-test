@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetStatusQueryService } from './assetStatusQuery.service';
@@ -16,8 +16,9 @@ import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetSta
 
 @Component({
 	selector: 'asset-status-query',
-	templateUrl: './assetStatusQuery.html'
-  })
+	templateUrl: './assetStatusQuery.html',
+    standalone: false
+})
 export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusQueryService: AssetStatusQueryService;
     angularDataService: AngularDataService;

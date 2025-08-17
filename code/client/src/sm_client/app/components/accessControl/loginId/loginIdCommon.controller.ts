@@ -1,23 +1,22 @@
 import lodash from "lodash";
-import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
-import { PersonnelIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { LoginIdQueryRequestDTO } from "../../../common/dataservice/dto/loginIdQueryRequestDTO.model";
+import { PersonnelIdResponseDTO } from "../../../common/dataservice/dto/personnelIdResponseDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailed } from "../../../utils/dateUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import $log from 'hlog';
-import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
-import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
-import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
-import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
-import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
-import { LoadResultObject } from "devextreme/common/data";
+import { AttachmentRequestDTO } from "../../../common/dataservice/dto/attachmentRequestDTO.model";
+import { SaveLoginIdRequestDTO } from "../../../common/dataservice/dto/saveLoginIdRequestDTO.model";
+import { DeleteLoginIdRequestDTO } from "../../../common/dataservice/dto/deleteLoginIdRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { PersonnelIdFindFormRequestDTO } from "../../../common/dataservice/dto/personnelIdFindFormRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "../../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { LoginIdDTO } from "../../../common/dataservice/dto/loginIdDTO.model";
 
 
 export class LoginIdCommonController extends BaseComponentController {

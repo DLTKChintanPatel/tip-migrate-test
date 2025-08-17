@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { ProcessFindFormComponent } from "./processFindForm.component";
@@ -13,10 +14,9 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         FormsModule,
 		TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [
         ProcessFindFormComponent

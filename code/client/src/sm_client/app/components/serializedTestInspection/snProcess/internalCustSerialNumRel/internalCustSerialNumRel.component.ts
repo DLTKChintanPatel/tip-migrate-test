@@ -9,12 +9,13 @@ import lodash from "lodash";
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
-    templateUrl: './internalCustSerialNumRel.html'
+    templateUrl: './internalCustSerialNumRel.html',
+    standalone: false
 })
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     domain: InternalCustSerialNumRelDomain;

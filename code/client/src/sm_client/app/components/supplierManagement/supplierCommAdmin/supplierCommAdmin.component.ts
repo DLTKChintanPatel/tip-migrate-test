@@ -1,17 +1,18 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {SupplierCommAdminService} from './supplierCommAdmin.service';
 import {SupplierCommAdminDomain} from './supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.controller";
 import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
 import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: 'supplier-comm-admin',
-    templateUrl: './supplierCommAdmin.html'
+    templateUrl: './supplierCommAdmin.html',
+    standalone: false
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;

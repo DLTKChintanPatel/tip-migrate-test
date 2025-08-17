@@ -1,21 +1,22 @@
 import { Component, OnInit, OnDestroy, ViewChild} from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
 import { DmProcessCommonController } from "../../dmProcessCommon.controller";
-import { DmDocumentSecondaryDocRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentSecondaryDocRequestDTO.model";
+import { DmDocumentSecondaryDocRequestDTO } from "../../../../../common/dataservice/dto/dmDocumentSecondaryDocRequestDTO.model";
 import { DmSecondaryDocumentService } from "./dmSecondaryDocument.service";
-import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
-import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { TipDownloadFileComponent } from "../../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { DmDocument } from "../../../../../common/dataservice/domain/dmDocument.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../../../baseComponent.controller";
 import $log from 'hlog';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { NotificationService } from "../../../../../common/notification/notification.service";
 
 @Component({
     selector: 'dm-secondary-document',
-    templateUrl: './dmSecondaryDocument.html'
+    templateUrl: './dmSecondaryDocument.html',
+    standalone: false
 })
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 	stateName: string;

@@ -1,26 +1,26 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationToDefectRelationDefectCodeService } from './defectLocationToDefectRelationDefectCode.service';
 import { DefectLocationToDefectRelationDomain } from '../defectLocationToDefectRelation.domain';
 import $log from 'hlog';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { DefectLocationDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDTO.model';
-import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { DefectLocationDefectRelDTO } from '../../../../../../common/dataservice/dto/defectLocationDefectRelDTO.model';
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
-import { DefectLocationDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelSaveRequestDTO.model';
-import { DefectLocationDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDeleteRequestDTO.model';
+import { GDefectCodes } from '../../../../../../common/dataservice/domain/gDefectCodes.model';
+import { DefectLocationDefectRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectLocationDefectRelSaveRequestDTO.model';
+import { DefectLocationDefectRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectLocationDefectRelDeleteRequestDTO.model';
 
 interface DefectCodeToSave extends GDefectCodes {
     gdefectLocRelPk?: number
@@ -28,7 +28,8 @@ interface DefectCodeToSave extends GDefectCodes {
 
 @Component({
     selector: 'defect-location-to-defect-relation-defect-code',
-    templateUrl: './defectLocationToDefectRelationDefectCode.html'
+    templateUrl: './defectLocationToDefectRelationDefectCode.html',
+    standalone: false
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;

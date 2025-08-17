@@ -2,19 +2,20 @@ import { OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupListService } from './tmSetupList.service';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 import lodash from 'lodash';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { StateParams } from '@uirouter/core/lib/params/stateParams';
 
 @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
+    standalone: false
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

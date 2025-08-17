@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {ProgramCodeCommonController} from "./programCodeCommon.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -14,6 +14,7 @@ import {ProgramCodeUpdateRequestDTO} from "../../../common/dataservice/dto/progr
 @Component({
     selector: 'program-code',
     templateUrl: './programCode.html',
+    standalone: false
 })
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{

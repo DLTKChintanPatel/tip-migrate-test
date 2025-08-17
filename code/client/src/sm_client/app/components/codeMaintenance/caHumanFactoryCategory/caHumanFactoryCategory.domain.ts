@@ -8,7 +8,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
+import { CaHumanFactorCategory } from '../../../common/dataservice/domain/caHumanFactorCategory.model';
 
 export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
 

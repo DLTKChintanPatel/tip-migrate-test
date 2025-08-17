@@ -1,7 +1,7 @@
 // LINT_TAG C9E06F00FD3A78E90806F8615301A8B29258408AAB1D8C967562575509DFD369
 'use strict';
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -15,6 +15,7 @@ import {WorkOrderTypeFormViewService} from "./workOrderTypeFormView.service";
 @Component({
     selector: 'work-order-type-form-view',
     templateUrl: './workOrderTypeFormView.html',
+    standalone: false
 })
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

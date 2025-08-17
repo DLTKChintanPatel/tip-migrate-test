@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -15,13 +15,14 @@ import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.co
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelTaskPlanTemplateService } from './caTypeRelTaskPlanTemplate.service';
-import { CaTaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.component';
-import { CaTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CaTaskPlanTemplateFindFormComponent } from '../../../../../../common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.component';
+import { CaTypeTaskPlanTempRelDTO } from '../../../../../../../common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
-    templateUrl: './catypeRelTaskPlanTemplate.html'
+    templateUrl: './catypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

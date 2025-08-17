@@ -1,17 +1,18 @@
 // LINT_TAG 93963DF4F34A54B3F8F8C8C12CD926DC09FBD9F4D4F926B098036085F9298E6A
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { RskPwadmin } from "../../../../common/dataservice/domain/rskPwadmin.model";
+import { ModuleSetupRequestDTO } from "../../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { RiskManagementModuleService } from "./riskManagementModule.service";
 
 
 @Component({
     selector: 'risk-management-module',
-    templateUrl: './riskManagementModule.html'
+    templateUrl: './riskManagementModule.html',
+    standalone: false
 })
 export class RiskManagementModuleComponent {
 

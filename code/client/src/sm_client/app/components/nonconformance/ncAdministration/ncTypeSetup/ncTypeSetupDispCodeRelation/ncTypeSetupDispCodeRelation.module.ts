@@ -6,8 +6,8 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.component';
 import { ncTypeSetupDispCodeRelationState } from './ncTypeSetupDispCodeRelation.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { DispositionCodeFindFormModule } from '../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module';
 
 @NgModule({
   imports: [

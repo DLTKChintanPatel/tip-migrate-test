@@ -4,19 +4,19 @@ import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AdvProductQualityDomain } from '../advProductQuality.domain';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
+import { ApqListResultDTO } from '../../../common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import lodash from 'lodash';
@@ -26,7 +26,8 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
 }
 @Component({
     templateUrl: './apqList.html',
-    selector: 'apq-list'
+    selector: 'apq-list',
+    standalone: false
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
     passedQuery: any;

@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
@@ -15,8 +15,9 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 
 @Component({
 	selector: 'cm-process-report-type',
-    templateUrl: './cmProcessReportType.html'
-  })
+    templateUrl: './cmProcessReportType.html',
+    standalone: false
+})
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
     angularDataService: AngularDataService;

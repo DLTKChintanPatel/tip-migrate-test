@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { FindFormLoginIdRequestDTO } from "../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
 
 

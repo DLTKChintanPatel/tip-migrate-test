@@ -4,15 +4,16 @@ import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
 	selector: 'task-code-query',
-	templateUrl: './taskCodeQuery.html'
+	templateUrl: './taskCodeQuery.html',
+    standalone: false
 })
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {

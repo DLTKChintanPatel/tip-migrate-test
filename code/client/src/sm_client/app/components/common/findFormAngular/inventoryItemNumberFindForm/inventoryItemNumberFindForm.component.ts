@@ -13,14 +13,15 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrder
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../receiverFindForm/receiverFindForm.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
-import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
+import { TCMInventoryListFindFormRecordDTO } from '../../../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString } from '../../../../utils/objectUtils';
 import lodash from 'lodash';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
-  templateUrl: './inventoryItemNumberFindForm.html'
+  templateUrl: './inventoryItemNumberFindForm.html',
+    standalone: false
 })
 
 export class InventoryItemNumberFindFormComponent implements OnInit {

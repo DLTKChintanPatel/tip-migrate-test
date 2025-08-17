@@ -13,7 +13,8 @@ import {dateToFrmtDate} from "../../../../utils/dateUtils";
 
 @Component({
   selector: 'tip-repair-order-find-form',
-  templateUrl: './repairOrderFindForm.html'
+  templateUrl: './repairOrderFindForm.html',
+    standalone: false
 })
 
 export class RepairOrderFindFormComponent implements OnInit {

@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { processCodeQueryState } from './processCodeQuery.state';
 import { ProcessCodeQuery } from './processCodeQuery.component';

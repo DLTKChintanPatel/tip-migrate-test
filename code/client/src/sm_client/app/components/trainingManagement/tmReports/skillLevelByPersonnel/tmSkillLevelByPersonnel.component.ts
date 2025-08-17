@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmSkillLevelByPersonnelService } from './tmSkillLevelByPersonnel.service';
 import {TmReportsDomain} from '../tmReports.domain';
@@ -12,15 +12,16 @@ import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../..
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
-import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TmSkillsReportRequestDTO } from '../../../../common/dataservice/dto/tmSkillsReportRequestDTO.model';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 
 @Component({
 	selector: 'tm-skill-level-by-personnel',
-	templateUrl: './tmSkillLevelByPersonnel.html'
-  })
+	templateUrl: './tmSkillLevelByPersonnel.html',
+    standalone: false
+})
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
     angularDataService: AngularDataService;

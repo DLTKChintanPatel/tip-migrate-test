@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {DepartmentCommonController} from "../departmentCommon.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {DepartmentDomain} from "../department.domain";
@@ -13,6 +13,7 @@ import lodash from "lodash";
 @Component({
     selector: 'department-form-view',
     templateUrl: './departmentFormView.html',
+    standalone: false
 })
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
     departmentFormViewService: DepartmentFormViewService;

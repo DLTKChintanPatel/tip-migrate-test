@@ -1,17 +1,18 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ExtendedGMotd } from '../motd.domain';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { showModal } from '../../../../../../utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'motd-popup',
-    templateUrl: './motdPopUp.html'
+    templateUrl: './motdPopUp.html',
+    standalone: false
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
     motdList: ExtendedGMotd[];

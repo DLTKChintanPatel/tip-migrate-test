@@ -1,29 +1,30 @@
 'use strict';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeRelPotentialAreasOfImpactService } from './rskTypeRelPotentialAreasOfImpact.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypePotAreaOfImpactRelDTO } from 'src/sm_client/app/common/dataservice/dto/RskTypePotAreaOfImpactRelDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RskTypePotAreaOfImpactRelDTO } from '../../../../../../../common/dataservice/dto/RskTypePotAreaOfImpactRelDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
-import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
-import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model';
-import { PotentialAreasOfImpactFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model';
+import { PotentialAreasOfImpactRequestDTO } from '../../../../../../../common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
+import { RskTypeRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRequestDTO.model';
+import { PotentialAreasOfImpactFindFormComponent } from '../../../../../../common/findFormAngular/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
+import { RskPotAreaOfImpact } from '../../../../../../../common/dataservice/domain/rskPotAreaOfImpact.model';
 
 @Component({
     selector: 'rsk-type-rel-potential-areas-of-impact',
-    templateUrl: './rskTypeRelPotentialAreasOfImpact.html'
+    templateUrl: './rskTypeRelPotentialAreasOfImpact.html',
+    standalone: false
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypePotAreaOfImpactRelDTO, RskTypeDomain, RskTypeRelPotentialAreasOfImpactService> {

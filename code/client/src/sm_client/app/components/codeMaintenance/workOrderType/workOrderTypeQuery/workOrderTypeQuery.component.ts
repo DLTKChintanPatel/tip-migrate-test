@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -15,6 +15,7 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
 @Component({
     selector: 'work-order-type-query',
     templateUrl: './workOrderTypeQuery.html',
+    standalone: false
 })
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

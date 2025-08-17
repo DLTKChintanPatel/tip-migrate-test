@@ -3,22 +3,23 @@
 
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonRelationQueryService } from './commodityToCommonRelationQuery.service';
 import $log from 'hlog';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
 import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'commodity-to-common-relation-query',
-	templateUrl: './commodityToCommonRelationQuery.html'
-  })
+	templateUrl: './commodityToCommonRelationQuery.html',
+    standalone: false
+})
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;
     angularDataService: AngularDataService;

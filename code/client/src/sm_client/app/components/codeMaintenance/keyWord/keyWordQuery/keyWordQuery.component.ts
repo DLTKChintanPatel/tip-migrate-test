@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { KeyWordQueryService } from './keyWordQuery.service';
@@ -15,8 +15,9 @@ import {KeywordRequestDTO} from "../../../../common/dataservice/dto/keywordReque
 
 @Component({
 	selector: 'key-word-query',
-	templateUrl: './keyWordQuery.html'
-  })
+	templateUrl: './keyWordQuery.html',
+    standalone: false
+})
 export class KeyWordQuery extends BaseComponentController implements OnInit, OnDestroy {
     keyWordQueryService: KeyWordQueryService;
     angularDataService: AngularDataService;

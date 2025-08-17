@@ -1,19 +1,19 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { PersonnelToDeptNumRequestDTO } from '../../../../common/dataservice/dto/personnelToDeptNumRequestDTO.model';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
+import { SaveClassSchedulingRequestDTO } from '../../../../common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TmClassScheduleDTO } from '../../../../common/dataservice/dto/tmClassScheduleDTO.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { TmSchedulingDTO } from '../../../../common/dataservice/dto/tmSchedulingDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
     angularDataService: AngularDataService;

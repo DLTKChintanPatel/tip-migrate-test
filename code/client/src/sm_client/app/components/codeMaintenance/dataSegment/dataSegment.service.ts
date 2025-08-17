@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
-import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { CustomElementGetByPkDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetByPkDTO.model';
+import { CustomElementCreateRequestDTO } from '../../../common/dataservice/dto/customElementCreateRequestDTO.model';
+import { CustomElementDeleteReactivateRequestDTO } from '../../../common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
+import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
+import { CustomElementGetByPkDTO } from '../../../common/dataservice/dto/customElementGetByPkDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 

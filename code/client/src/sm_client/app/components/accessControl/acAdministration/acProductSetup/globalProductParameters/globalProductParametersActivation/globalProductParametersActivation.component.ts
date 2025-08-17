@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
@@ -9,7 +9,8 @@ import {
 
 @Component({
     selector: 'GPP-activation',
-    templateUrl: './globalProductParametersActivation.html'
+    templateUrl: './globalProductParametersActivation.html',
+    standalone: false
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;

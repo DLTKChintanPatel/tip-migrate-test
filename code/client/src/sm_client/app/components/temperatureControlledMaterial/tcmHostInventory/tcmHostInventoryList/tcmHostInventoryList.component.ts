@@ -1,6 +1,6 @@
 import { TcmHostInventoryCommonController } from '../tcmHostInventoryCommon.controller';
 import { TcmHostInventoryDomain } from '../tcmHostInventory.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TcmHostInventoryListService } from './tcmHostInventoryList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -8,12 +8,13 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GLotTransactions } from 'src/sm_client/app/common/dataservice/domain/gLotTransactions.model';
+import { GLotTransactions } from '../../../../common/dataservice/domain/gLotTransactions.model';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 
 @Component({
     selector: 'tcm-host-inventory-list',
     templateUrl: './tcmHostInventoryList.html',
+    standalone: false
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;

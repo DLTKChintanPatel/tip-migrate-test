@@ -1,9 +1,9 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Enums } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { Enums } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
-import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { AttachmentUpdateRequestDTO } from '../../../../../common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 
 export type TipAttachmentFileRef = {
@@ -14,7 +14,8 @@ export type TipAttachmentFileRef = {
 
 @Component({
   selector: 'tip-attachment-bar-file-insert',
-  templateUrl: './tip-attachment-bar-file-insert.component.html'
+  templateUrl: './tip-attachment-bar-file-insert.component.html',
+    standalone: false
 })
 export class TipAttachmentBarFileInsertComponent implements OnInit {
   @Input() settings: TipAttachmentSettings;

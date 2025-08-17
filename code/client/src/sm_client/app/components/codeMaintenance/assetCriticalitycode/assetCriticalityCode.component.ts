@@ -7,12 +7,13 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { AssetCriticalityCodeService } from './assetCriticalityCode.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-criticality-code',
-    templateUrl: './assetCriticalityCode.html'
-  })
+    templateUrl: './assetCriticalityCode.html',
+    standalone: false
+})
 export class AssetCriticalityCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

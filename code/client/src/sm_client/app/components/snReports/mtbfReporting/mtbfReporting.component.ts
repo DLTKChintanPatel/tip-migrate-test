@@ -1,30 +1,31 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SnReportsDomain } from '../snReports.domain';
 import { SnReportsCommonController } from '../snReportsCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MtbfReportingService } from './mtbfReporting.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GModelNumber } from '../../../common/dataservice/domain/gModelNumber.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { MtbfReportingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mtbfReportingRequestDTO.model';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
+import { MtbfReportingRequestDTO } from '../../../common/dataservice/dto/mtbfReportingRequestDTO.model';
+import { FindPartNumberRequestDTO } from '../../../common/dataservice/dto/findPartNumberRequestDTO.model';
 
 
 @Component({
     selector: 'mtbf-reporting',
-    templateUrl: './mtbfReporting.html'
+    templateUrl: './mtbfReporting.html',
+    standalone: false
 })
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
     mtbfReportingService: MtbfReportingService;

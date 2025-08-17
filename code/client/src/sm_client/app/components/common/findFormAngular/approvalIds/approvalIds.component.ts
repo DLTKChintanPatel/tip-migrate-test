@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
+import { GApprGroups } from '../../../../common/dataservice/domain/gApprGroups.model';
 
 @Component({
   selector: 'tip-approval-ids',
-  templateUrl: './approvalIds.html'
+  templateUrl: './approvalIds.html',
+    standalone: false
 })
 
 export class ApprovalIdsComponent implements OnInit {

@@ -2,25 +2,26 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { TmSkillLevelListService } from './tmSkillLevelList.service';
 import {TmSkillLevelDomain, TmSkillLevelDomainEventTypes} from '../tmSkillLevel.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmptyModel.model';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GInspSkillLevel } from '../../../../../common/dataservice/domain/gInspSkillLevel.model';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'tm-skill-level-list',
-	templateUrl: './tmSkillLevelList.html'
-  })
+	templateUrl: './tmSkillLevelList.html',
+    standalone: false
+})
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;
     domain: TmSkillLevelDomain;

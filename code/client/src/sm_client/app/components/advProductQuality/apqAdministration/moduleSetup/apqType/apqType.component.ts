@@ -5,23 +5,24 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeService } from './apqType.service';
 import { ApqTypeDomain } from './apqType.domain';
 import ApqTypeCommonController from './apqTypeCommonController';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { LocalizationService } from '../../../../../common/localizationService/localizationService';
+import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
 	selector: 'apq-type',
-    templateUrl: './apqType.html'
-  })
+    templateUrl: './apqType.html',
+    standalone: false
+})
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;
     apqTypeDomain: ApqTypeDomain;

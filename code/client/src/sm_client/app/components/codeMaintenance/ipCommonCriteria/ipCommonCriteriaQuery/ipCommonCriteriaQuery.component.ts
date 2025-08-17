@@ -1,16 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
-import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
-import { RiCommCrit } from "src/sm_client/app/common/dataservice/domain/riCommCrit.model";
-import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GClassCode } from "../../../../common/dataservice/domain/gClassCode.model";
+import { GDefectLocation } from "../../../../common/dataservice/domain/gDefectLocation.model";
+import { GInspSkillLevel } from "../../../../common/dataservice/domain/gInspSkillLevel.model";
+import { RiCommCrit } from "../../../../common/dataservice/domain/riCommCrit.model";
+import { FindFormLoginIdDTO } from "../../../../common/dataservice/dto/findFormLoginIdDTO.model";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate } from "../../../../utils/dateUtils";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { CommonCriteriaFindFormComponent } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import { CriteriaClassCodeFindFormComponent } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component";
 import { DefectLocationFindFormComponent } from "../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
@@ -26,8 +26,9 @@ import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
 
 @Component({
 	selector: 'ip-common-criteria-query',
-    templateUrl: './ipCommonCriteriaQuery.html'
-  })
+    templateUrl: './ipCommonCriteriaQuery.html',
+    standalone: false
+})
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     skillLevelMRUValues: string[];

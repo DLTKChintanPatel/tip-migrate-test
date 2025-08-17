@@ -4,7 +4,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
@@ -15,6 +15,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 @Component({
     selector: 'machine-code-form-view',
     templateUrl: './machineCodeFormView.html',
+    standalone: false
 })
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{

@@ -9,11 +9,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormWarehouseRequestDTO } from '../../../../common/dataservice/dto/findFormWarehouseRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
+import { GWarehouse } from '../../../../common/dataservice/domain/gWarehouse.model';
 
 @Component({
   selector: 'tip-warehouse-find-form',
-  templateUrl: './warehouseFindForm.html'
+  templateUrl: './warehouseFindForm.html',
+    standalone: false
 })
 
 export class WarehouseFindFormComponent implements OnInit {

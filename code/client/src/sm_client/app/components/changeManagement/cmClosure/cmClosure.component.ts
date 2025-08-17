@@ -1,10 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { LoadLayoutResponseDTO } from "../../../common/dataservice/dto/loadLayoutResponseDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -13,14 +13,14 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmClosureService } from "./cmClosure.svs";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { InfoDrilldownRequestDTO } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
+import { CmRecord } from "../../../common/dataservice/domain/cmRecord.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
     closureComment?: string,
@@ -28,7 +28,8 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 
 @Component({
     templateUrl: './cmClosure.html',
-    selector: 'cm-closure'
+    selector: 'cm-closure',
+    standalone: false
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;

@@ -3,11 +3,12 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, View
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
   selector: 'find-form',
-  templateUrl: './findForm.html'
+  templateUrl: './findForm.html',
+    standalone: false
 })
 export class FindFormComponent implements AfterViewInit {
 	

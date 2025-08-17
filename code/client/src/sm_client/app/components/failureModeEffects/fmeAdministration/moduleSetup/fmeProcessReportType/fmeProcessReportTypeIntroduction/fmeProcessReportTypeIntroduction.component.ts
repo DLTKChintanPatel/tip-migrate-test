@@ -2,7 +2,7 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FmeProcessReportTypeIntroductionService } from './fmeProcessReportTypeIntroduction.service';
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
@@ -19,8 +19,9 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'fme-process-report-type-introduction',
-	templateUrl: './fmeProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './fmeProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

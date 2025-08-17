@@ -1,22 +1,23 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SerialNumAssignmentsTransactionsService } from "./serialNumAssignmentsTransactions.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
-import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { TraceElemTransactionsQueryResponseObj } from '../../../../../common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 
 @Component({
     selector: 'serial-num-assignments-transactions',
-    templateUrl: './serialNumAssignmentsTransactions.html'
-    })
+    templateUrl: './serialNumAssignmentsTransactions.html',
+    standalone: false
+})
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     transGenericName: GRID_CONTAINERS_GENERIC_NAMES;

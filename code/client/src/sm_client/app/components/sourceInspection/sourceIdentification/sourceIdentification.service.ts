@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
-import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
-import { SiInitiateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateRequestDTO.model";
-import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { SerialNumberRangeRequestDTO } from "../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { SiIdentificationRequestDTO } from "../../../common/dataservice/dto/siIdentificationRequestDTO.model";
+import { SiInitiateRequestDTO } from "../../../common/dataservice/dto/siInitiateRequestDTO.model";
+import { ValidateSerialNumbersRequestDTO } from "../../../common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 
 
 @Injectable({

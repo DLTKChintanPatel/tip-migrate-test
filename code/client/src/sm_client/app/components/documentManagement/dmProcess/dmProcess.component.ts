@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -13,46 +13,47 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
+import { pwAdminRequestDTO } from "../../../common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
-import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
-import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
+import { DmTypeListRequestDTO } from "../../../common/dataservice/dto/dmTypeListRequestDTO.model";
+import { DmType } from "../../../common/dataservice/domain/dmType.model";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { DmDocumentManagementRequestDTO } from "../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model";
 import lodash from "lodash";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { upload } from "src/sm_client/app/utils/fileReadUtils";
-import { DmValidateFilesRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmValidateFilesRequestDTO.model";
-import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
-import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
-import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
-import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
-import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
-import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
-import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
-import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { DmDocumentToKeyword } from "../../../common/dataservice/domain/dmDocumentToKeyword.model";
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { upload } from "../../../utils/fileReadUtils";
+import { DmValidateFilesRequestDTO } from "../../../common/dataservice/dto/dmValidateFilesRequestDTO.model";
+import { DmCreateAttachmentWithoutContentDTO } from "../../../common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
+import { DmCreateRequestDTO } from "../../../common/dataservice/dto/dmCreateRequestDTO.model";
+import { DmDocument } from "../../../common/dataservice/domain/dmDocument.model";
+import { DmAttachmentToRiLinkRequestDTO } from "../../../common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
+import { DmDocumentRequestDTO } from "../../../common/dataservice/dto/dmDocumentRequestDTO.model";
+import { GApprGroupsToLoginRel } from "../../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { DmLoadProcessedChildDocumentsRequestDTO } from "../../../common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { RecordLockStatusDTO } from "../../../common/dataservice/dto/recordLockStatusDTO.model";
+import { DmDocumentReverseRequestDTO } from "../../../common/dataservice/dto/dmDocumentReverseRequestDTO.model";
+import { ReassignDmRequestDTO } from "../../../common/dataservice/dto/reassignDmRequestDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { copyLinkToClipboard } from "../../../utils/clipboardUtils";
 import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
-import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
+import { ClipboardLinkParamsType } from "../../../utils/utilTypes";
 import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
     selector: 'dmProcess',
-    templateUrl: './dmProcess.html'
+    templateUrl: './dmProcess.html',
+    standalone: false
 })
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

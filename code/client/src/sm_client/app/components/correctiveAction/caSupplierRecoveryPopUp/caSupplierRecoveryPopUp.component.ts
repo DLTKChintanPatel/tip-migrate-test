@@ -3,33 +3,33 @@
 import $log from 'hlog';
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { caSupplierRecoverySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caSupplierRecoverySaveRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { CaSuprecPopDetailAudit } from 'src/sm_client/app/common/dataservice/domain/caSuprecPopDetailAudit.model';
-import { CaSuprecPopHeader } from 'src/sm_client/app/common/dataservice/domain/caSuprecPopHeader.model';
-import { CaSuprecPopHeaderAudit } from 'src/sm_client/app/common/dataservice/domain/caSuprecPopHeaderAudit.model';
-import { CaSuprecPopDetailDTO } from 'src/sm_client/app/common/dataservice/dto/caSuprecPopDetailDTO.model';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
+import { caSupplierRecoverySaveRequestDTO } from '../../../common/dataservice/dto/caSupplierRecoverySaveRequestDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { CaSuprecPopDetailAudit } from '../../../common/dataservice/domain/caSuprecPopDetailAudit.model';
+import { CaSuprecPopHeader } from '../../../common/dataservice/domain/caSuprecPopHeader.model';
+import { CaSuprecPopHeaderAudit } from '../../../common/dataservice/domain/caSuprecPopHeaderAudit.model';
+import { CaSuprecPopDetailDTO } from '../../../common/dataservice/dto/caSuprecPopDetailDTO.model';
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
+import { dateToFrmtDate, frmtDateToDate } from '../../../utils/dateUtils';
+import { CaClsLetterRequestDTO } from '../../../common/dataservice/dto/caClsLetterRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { CaLineItem } from '../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from '../correctiveAction.domain';
-import { SupplierRecoveryDocTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { SupplierRecoveryDocTypeResponseDTO } from '../../../common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { ContentReadyEvent } from 'devextreme/ui/data_grid';
 
 type DateType = "dateModified" | "dateCompleted";
@@ -48,6 +48,7 @@ export type CaSupRecPopUpInitParamType = {
 @Component({
 	selector: 'ca-supplier-recovery-popUp',
 	templateUrl: './caSupplierRecoveryPopUp.html',
+    standalone: false
 })
 
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {

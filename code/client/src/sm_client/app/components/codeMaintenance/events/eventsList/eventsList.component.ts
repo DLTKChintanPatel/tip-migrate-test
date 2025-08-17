@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EventsListService } from './eventsList.service';
 import {EventsDomain, EventsDomainEventTypes} from '../events.domain';
@@ -16,7 +16,8 @@ import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
 
 @Component({
     selector: 'events-list',
-    templateUrl: './eventsList.html'
+    templateUrl: './eventsList.html',
+    standalone: false
 })
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventsListService: EventsListService;

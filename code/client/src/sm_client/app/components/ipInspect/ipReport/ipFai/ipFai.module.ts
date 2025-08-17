@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { IpFai } from './ipFai.component';
 import { UIRouterModule } from '@uirouter/angular';
@@ -8,7 +8,7 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
 import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-file/tip-download-file.module';
 
 

@@ -12,15 +12,16 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasic
 import { Enums } from '../enums-angular';
 import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.component";
 import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/userSkillLevelAccessInfo.model';
-import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
-import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
+import { SkillLevelOverrideDTO } from '../../../common/dataservice/dto/skillLevelOverrideDTO.model';
+import { GSkillLevelOverride } from '../../../common/dataservice/domain/gSkillLevelOverride.model';
 import { map } from 'rxjs/operators';
 
 const USER = new WeakMap();
 
 @Component({
     selector: 'tip-skill-validation',
-    templateUrl: './tipSkillValidation.html'
+    templateUrl: './tipSkillValidation.html',
+    standalone: false
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 

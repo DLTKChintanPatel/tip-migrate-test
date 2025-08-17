@@ -1,11 +1,11 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import $log from 'hlog';
 import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -33,9 +33,9 @@ import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelpe
 import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
-import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
+import TaskPlanUtil from "../../../utils/taskPlan.util";
+import { TaskPlanUtilParamsType } from "../../../utils/utilTypes";
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
 import DataSource from "devextreme/data/data_source";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
@@ -44,6 +44,7 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 @Component({
 	selector: 'ca-task-plan',
 	templateUrl: './caTaskPlan.html',
+    standalone: false
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

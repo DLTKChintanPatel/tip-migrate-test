@@ -1,42 +1,43 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
-import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
-import { AgentAdministrationDTO } from "src/sm_client/app/common/dataservice/dto/agentAdministrationDTO.model";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { AgentsAdministrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationRequestDTO.model";
-import { AgentsAdministrationSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationSaveRequestDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { D365RestConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/d365RestConnectionRequestDTO.model";
-import { DbConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/dbConnectionRequestDTO.model";
-import { InterfaceProfileRequestDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model";
-import { InterfaceProfileToBuDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileToBuDTO.model";
-import { MrpVersionsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mrpVersionsRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { RestConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/restConnectionRequestDTO.model";
-import { SoapConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/soapConnectionRequestDTO.model";
-import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
-import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
-import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
-import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
-import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AcPwadmin } from "../../../../../common/dataservice/domain/acPwadmin.model";
+import { IpType } from "../../../../../common/dataservice/domain/ipType.model";
+import { AgentAdministrationDTO } from "../../../../../common/dataservice/dto/agentAdministrationDTO.model";
+import { AgentInfoDTO } from "../../../../../common/dataservice/dto/agentInfoDTO.model";
+import { AgentsAdministrationRequestDTO } from "../../../../../common/dataservice/dto/agentsAdministrationRequestDTO.model";
+import { AgentsAdministrationSaveRequestDTO } from "../../../../../common/dataservice/dto/agentsAdministrationSaveRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { D365RestConnectionRequestDTO } from "../../../../../common/dataservice/dto/d365RestConnectionRequestDTO.model";
+import { DbConnectionRequestDTO } from "../../../../../common/dataservice/dto/dbConnectionRequestDTO.model";
+import { InterfaceProfileRequestDTO } from "../../../../../common/dataservice/dto/interfaceProfileRequestDTO.model";
+import { InterfaceProfileToBuDTO } from "../../../../../common/dataservice/dto/interfaceProfileToBuDTO.model";
+import { MrpVersionsRequestDTO } from "../../../../../common/dataservice/dto/mrpVersionsRequestDTO.model";
+import { pwAdminRequestDTO } from "../../../../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { RestConnectionRequestDTO } from "../../../../../common/dataservice/dto/restConnectionRequestDTO.model";
+import { SoapConnectionRequestDTO } from "../../../../../common/dataservice/dto/soapConnectionRequestDTO.model";
+import { SrCategoryDTO } from "../../../../../common/dataservice/dto/srCategoryDTO.model";
+import { SrCategoryListRequestDTO } from "../../../../../common/dataservice/dto/srCategoryListRequestDTO.model";
+import { TimeZoneInfo } from "../../../../../common/dataservice/dto/timeZoneInfo.model";
+import { UpdateHostOrganizationRequestDTO } from "../../../../../common/dataservice/dto/updateHostOrganizationRequestDTO.model";
+import { NotificationTemplateFindFormComponent } from "../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "../../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { firstValueFrom } from "../../../../../utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceCommon.controller";
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
-import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
+import { SaveOrUpdateBusinessUnitRequestDTO } from "../../../../../common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt.service";
 
 
 @Component({
     selector: 'business-unit-general-interface',
     templateUrl: './businessUnitGeneralInterface.html',
+    standalone: false
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     

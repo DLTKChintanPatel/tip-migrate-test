@@ -6,20 +6,21 @@ import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.
 import { FmeListService } from "./fmeList.service";
 import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { Column } from 'devextreme/ui/data_grid';
-import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
-import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { FmeListResultDTO } from '../../../common/dataservice/dto/fmeListResultDTO.model';
+import { storeState } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'fme-list',
-    templateUrl: './fmeList.html'
+    templateUrl: './fmeList.html',
+    standalone: false
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

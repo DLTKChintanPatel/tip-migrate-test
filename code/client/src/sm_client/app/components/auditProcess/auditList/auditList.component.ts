@@ -4,7 +4,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditListService } from "./auditList.service";
 import { AuditProcessService } from "../auditProcess.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { AuditProcessDomain } from "../auditProcess.domain";
 import DataSource from 'devextreme/data/data_source';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
@@ -15,21 +15,21 @@ import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/t
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { AuditListResultDTO } from '../../../common/dataservice/dto/auditListResultDTO.model';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from '../../../utils/objectUtils';
-import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
-import { ColumnMappingUtil } from '../../tipBasicComponents/grid/columnMappingUtil.util';
-import dxDataGrid from 'devextreme/ui/data_grid';
-import { LoadResultObject } from 'devextreme/common/data';
+import { RecordLockingRequestDTO } from '../../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { ColumnMappingUtil, ColumnMetadata } from '../../tipBasicComponents/grid/columnMappingUtil.util';
+import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'audit-list',
-    templateUrl: './auditList.html'
+    templateUrl: './auditList.html',
+    standalone: false
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

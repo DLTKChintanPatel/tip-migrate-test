@@ -4,39 +4,40 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../../../utils/dateUtils';
 import { OutByEmployeeService } from './outByEmployee.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
-import { GetToolsForLabelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getToolsForLabelRequestDTO.model';
+import { GetToolsForLabelRequestDTO } from '../../../../../../common/dataservice/dto/getToolsForLabelRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model';
-import { GtTransactionOutCvsDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutCvsDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { SaveLabelDataRequestDTO } from '../../../../../../common/dataservice/dto/saveLabelDataRequestDTO.model';
+import { GtTransactionOutCvsDTO } from '../../../../../../common/dataservice/dto/gtTransactionOutCvsDTO.model';
+import { isNullOrEmpty } from '../../../../../../utils/objectUtils';
+import { WorkOrderRequestDTO } from '../../../../../../common/dataservice/dto/workOrderRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GtTransUseInfoObj } from '../../../../../../common/dataservice/domain/gtTransUseInfoObj.model';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
+    standalone: false
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     workOrderMRUValues: string[];

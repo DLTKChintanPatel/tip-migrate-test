@@ -1,7 +1,7 @@
 // LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsCriteriaService } from './ipTypeParamsCriteria.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
@@ -9,8 +9,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-criteria',
-	templateUrl: './ipTypeParamsCriteria.html'
-  })
+	templateUrl: './ipTypeParamsCriteria.html',
+    standalone: false
+})
 export class IpTypeParamsCriteria extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
     specGrpOrdOptions: number[];

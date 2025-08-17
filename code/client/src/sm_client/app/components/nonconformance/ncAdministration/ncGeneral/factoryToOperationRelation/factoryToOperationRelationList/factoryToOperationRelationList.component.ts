@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { FactoryToOperationRelationListService } from './factoryToOperationRelationList.service';
 import {FactoryToOperationRelationDomain, FactoryToOperationRelationDomainEventTypes} from '../factoryToOperationRelation.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 
 @Component({
 	selector: 'factory-to-operation-relation-list',
-	templateUrl: './factoryToOperationRelationList.html'
-  })
+	templateUrl: './factoryToOperationRelationList.html',
+    standalone: false
+})
 export class FactoryToOperationRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationListService: FactoryToOperationRelationListService;
     domain: FactoryToOperationRelationDomain;

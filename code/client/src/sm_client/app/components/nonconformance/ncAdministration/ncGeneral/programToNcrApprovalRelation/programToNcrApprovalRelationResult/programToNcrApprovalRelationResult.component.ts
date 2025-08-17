@@ -1,36 +1,37 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProgramToNcrApprovalRelationResultService } from './programToNcrApprovalRelationResult.service';
 import { ProgramToNcrApprovalRelationDomain } from '../programToNcrApprovalRelation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { ProgramToNcrApprovalRelationService } from '../programToNcrApprovalRelation.service';
-import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
-import { ProgramNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
+import { ProgramListRequestDTO } from '../../../../../../common/dataservice/dto/programListRequestDTO.model';
+import { ProgramNcrApprovalRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ProgramNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
-import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
-import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
-import { NcProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/ncProgramToLogin.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ProgramNcrApprovalRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
+import { NcGeneralProgramDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralProgramDataDTO.model';
+import { ProgramLoginRelDTO } from '../../../../../../common/dataservice/dto/programLoginRelDTO.model';
+import { NcProgramToLogin } from '../../../../../../common/dataservice/domain/ncProgramToLogin.model';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 
 @Component({
     selector: 'program-to-ncr-approval-relation-form-view',
-    templateUrl: './programToNcrApprovalRelationResult.html'
+    templateUrl: './programToNcrApprovalRelationResult.html',
+    standalone: false
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;

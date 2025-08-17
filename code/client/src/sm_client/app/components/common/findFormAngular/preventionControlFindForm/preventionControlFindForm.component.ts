@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domain/fmePreventionControl.model';
+import { FmePreventionControl } from '../../../../common/dataservice/domain/fmePreventionControl.model';
 
 @Component({
   selector: 'tip-prevention-control-find-form',
-  templateUrl: './preventionControlFindForm.html'
+  templateUrl: './preventionControlFindForm.html',
+    standalone: false
 })
 export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;

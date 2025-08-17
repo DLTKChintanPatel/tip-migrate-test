@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
@@ -18,6 +18,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'export-classification-list',
     templateUrl: './exportClassificationList.html',
+    standalone: false
 })
 
 export class ExportClassificationList extends ExportClassificationCommonController implements OnInit, OnDestroy, AfterViewInit {

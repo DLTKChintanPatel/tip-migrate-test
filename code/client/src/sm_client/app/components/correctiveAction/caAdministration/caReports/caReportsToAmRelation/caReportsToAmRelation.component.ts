@@ -2,13 +2,13 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CAToAMRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CAToAMRelationRequestDTO } from '../../../../../common/dataservice/dto/cAToAMRelationRequestDTO.model';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipDownloadFileComponent } from '../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { CaReportsDomain } from '../caReports.domain';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
@@ -16,8 +16,9 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
 
 @Component({
 	selector: 'ca-reports-to-am-relation',
-    templateUrl: './caReportsToAmRelation.html'
-  })
+    templateUrl: './caReportsToAmRelation.html',
+    standalone: false
+})
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

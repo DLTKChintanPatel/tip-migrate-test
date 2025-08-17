@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiSkipLotGeneralQueryService } from './riSkipLotGeneralQuery.service';
@@ -17,8 +17,9 @@ import { PartGroupFindFormComponent } from '../../../common/findFormAngular/part
 
 @Component({
 	selector: 'ri-skip-lot-general-query',
-	templateUrl: './riSkipLotGeneralQuery.html'
-  })
+	templateUrl: './riSkipLotGeneralQuery.html',
+    standalone: false
+})
 export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
     angularDataService: AngularDataService;

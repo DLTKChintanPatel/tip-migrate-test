@@ -8,7 +8,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -26,12 +26,13 @@ import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 
 @Component({
 	selector: 'md-manufacturing-plan',
-    templateUrl: './mdManufacturingPlan.html'
-  })
+    templateUrl: './mdManufacturingPlan.html',
+    standalone: false
+})
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;

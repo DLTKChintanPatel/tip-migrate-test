@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { IpMasterRelationSamplingService } from './ipMasterRelationSampling.service';
@@ -8,25 +8,26 @@ import { ExtendedIpMaster, ExtendedIpSampLevel, IpMasterRelationDomain } from '.
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import lodash from 'lodash';
-import { IpMaster } from 'src/sm_client/app/common/dataservice/domain/ipMaster.model';
-import { IpSampLevel } from 'src/sm_client/app/common/dataservice/domain/ipSampLevel.model';
+import { IpMaster } from '../../../../common/dataservice/domain/ipMaster.model';
+import { IpSampLevel } from '../../../../common/dataservice/domain/ipSampLevel.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { IpSampLevelHist } from 'src/sm_client/app/common/dataservice/domain/ipSampLevelHist.model';
-import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
+import { IpSampLevelHist } from '../../../../common/dataservice/domain/ipSampLevelHist.model';
+import { GAutoLevel } from '../../../../common/dataservice/domain/gAutoLevel.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { IpSampLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
-import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { IpSampLevelQueryRequestDTO } from '../../../../common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
+import { IpSampLevelSaveUpdateRequestDTO } from '../../../../common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 
 
 @Component({
     selector: 'ip-master-relation-sampling',
-    templateUrl: './ipMasterRelationSampling.html'
+    templateUrl: './ipMasterRelationSampling.html',
+    standalone: false
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
     ipMasterRelationSamplingService: IpMasterRelationSamplingService;

@@ -1,34 +1,35 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { PopupCodeSetupDomain } from "./popupCodeSetup.domain";
 import { PopupCodeSetupService } from "./popupCodeSetup.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { PopupSetupResponseDTO } from "../../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { GDllCodes } from "src/sm_client/app/common/dataservice/domain/gDllCodes.model";
+import { GDllCodes } from "../../../common/dataservice/domain/gDllCodes.model";
 import { TipTreeListConfig } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
-import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
-import { GDllCodeTypesDTO } from "src/sm_client/app/common/dataservice/dto/gDllCodeTypesDTO.model";
-import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
+import { GDllForms } from "../../../common/dataservice/domain/gDllForms.model";
+import { GDllCodeTypesDTO } from "../../../common/dataservice/dto/gDllCodeTypesDTO.model";
+import { TipBooleanType } from "../../../types/tipBasicTypes";
 import { TipTreeListComponent } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import lodash from 'lodash';
 import dxTreeList from "devextreme/ui/tree_list";
-import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
+import { PopupSetupDataSaveRequestDTO } from "../../../common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListHelper } from "../../tipBasicComponents/tip-tree-list/tip-tree-list-helper";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { firstValueFrom } from "rxjs";
 
 @Component({
     selector: 'popup-code-setup',
     templateUrl: './popupCodeSetup.html',
+    standalone: false
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

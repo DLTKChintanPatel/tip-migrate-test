@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { BrowserModule } from "@angular/platform-browser";
+import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
@@ -25,8 +25,7 @@ import { unauthorizedDocumentViewerQueryState } from "./dmViewerQuery.state";
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
-    TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     TipDateFieldModule,
     PartNumberFindFormModule,
@@ -46,8 +45,8 @@ import { unauthorizedDocumentViewerQueryState } from "./dmViewerQuery.state";
       states: [
         unauthorizedDocumentViewerQueryState
       ]
-    }),
-  ],
+    })
+    ],
 })
 class UnauthorizedDocumentViewerQueryModule { }
 

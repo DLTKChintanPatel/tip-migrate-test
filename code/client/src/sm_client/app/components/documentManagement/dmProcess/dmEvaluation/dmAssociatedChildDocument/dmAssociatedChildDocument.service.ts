@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { DmDocumentManagementRequestDTO } from '../../../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { DmDocumentRequestDTO } from '../../../../../common/dataservice/dto/dmDocumentRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 
 @Injectable({
     providedIn: 'root',

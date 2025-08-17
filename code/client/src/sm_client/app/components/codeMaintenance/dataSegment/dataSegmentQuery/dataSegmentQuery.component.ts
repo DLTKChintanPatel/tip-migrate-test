@@ -3,17 +3,20 @@
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FindCustomElementsRequestDTO } from "../../../../common/dataservice/dto/findCustomElementsRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { DataSegmentDomain } from "../dataSegment.domain";
 import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 
 
 @Component({
     selector: 'data-segment-query',
-    templateUrl: './dataSegmentQuery.html'
+    templateUrl: './dataSegmentQuery.html',
+    standalone: false
 })
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;

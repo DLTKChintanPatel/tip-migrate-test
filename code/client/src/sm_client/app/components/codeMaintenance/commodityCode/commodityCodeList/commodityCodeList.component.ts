@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CommodityCodeListService } from './commodityCodeList.service';
 import {CommodityCodeDomain, CommodityCodeDomainEventTypes} from '../commodityCode.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode.model';
+import { GCommCode } from '../../../../common/dataservice/domain/GCommCode.model';
 
 @Component({
 	selector: 'commodity-code-list',
-	templateUrl: './commodityCodeList.html'
-  })
+	templateUrl: './commodityCodeList.html',
+    standalone: false
+})
 export class CommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;

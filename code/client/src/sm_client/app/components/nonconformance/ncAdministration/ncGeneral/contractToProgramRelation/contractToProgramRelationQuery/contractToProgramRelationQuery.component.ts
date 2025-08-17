@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ContractToProgramRelationQueryService } from './contractToProgramRelationQuery.service';
 import {ContractToProgramRelationDomain} from '../contractToProgramRelation.domain';
@@ -10,18 +10,19 @@ import MessageDialogBoxService from "../../../../../messageDialogBox/messageDial
 import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../../common/enums-angular";
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { ContractFindFormComponent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
+import { ContractListRequestDTO } from '../../../../../../common/dataservice/dto/contractListRequestDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
 
 
 @Component({
 	selector: 'contract-to-program-relation-query',
-	templateUrl: './contractToProgramRelationQuery.html'
-  })
+	templateUrl: './contractToProgramRelationQuery.html',
+    standalone: false
+})
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
     angularDataService: AngularDataService;

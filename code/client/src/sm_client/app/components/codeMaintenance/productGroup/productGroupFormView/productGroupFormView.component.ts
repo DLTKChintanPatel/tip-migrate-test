@@ -4,19 +4,20 @@ import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import {UIRouter} from '@uirouter/angular';
-import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import {  ChProductGroup } from '../../../../common/dataservice/domain/chProductGroup.model';
 import lodash from "lodash"
 
 
 @Component({
 	selector: 'product-group-form-view',
-	templateUrl: './productGroupFormView.html'
+	templateUrl: './productGroupFormView.html',
+    standalone: false
 })
 
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {

@@ -1,23 +1,24 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
 import {ProgramToPlanApprovalRelationDomain} from '../programToPlanApprovalRelation.domain';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ProgramCodeListRequestDTO } from '../../../../../common/dataservice/dto/programCodeListRequestDTO.model';
+import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-query',
-	templateUrl: './programToPlanApprovalRelationQuery.html'
-  })
+	templateUrl: './programToPlanApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
     vari: any[];

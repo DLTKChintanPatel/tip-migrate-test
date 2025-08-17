@@ -1,22 +1,23 @@
 // LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { BasicDropdownElement } from '../../../../types/tipBasicTypes';
+import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { FindFormLoginIdDTO } from '../../../../common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
 	selector: 'ip-type-params-activation',
-	templateUrl: './ipTypeParamsActivation.html'
-  })
+	templateUrl: './ipTypeParamsActivation.html',
+    standalone: false
+})
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
     findFormField: string;

@@ -1,7 +1,7 @@
 // LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
@@ -12,14 +12,15 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from './../../../components
 import { GetPartGroupForAMRequestDTO } from '../../../common/dataservice/dto/GetPartGroupForAMRequestDTO.model';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { GPartGroup } from '../../../common/dataservice/domain/gPartGroup.model';
 
 @Component({
 	selector: 'part-group-to-common-query',
-	templateUrl: './partGroupToCommonQuery.html'
-  })
+	templateUrl: './partGroupToCommonQuery.html',
+    standalone: false
+})
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;
     angularDataService : AngularDataService;

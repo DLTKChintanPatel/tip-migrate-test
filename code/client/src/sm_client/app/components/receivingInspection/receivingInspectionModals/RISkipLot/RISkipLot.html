@@ -22,7 +22,7 @@
                         [(list)]="criticalView"
                         [options]="sortableOptionsCriticalView">
                         <div *ngFor="let element of criticalView"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}"
                                 >
                             <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>

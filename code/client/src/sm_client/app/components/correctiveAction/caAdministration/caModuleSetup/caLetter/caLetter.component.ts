@@ -2,16 +2,16 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
 import { CaLetterService } from './caLetter.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { CaLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLetterRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { CaLetterUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLetterUpdateSaveRequestDTO.model';
-import { CaLetterDTO } from 'src/sm_client/app/common/dataservice/dto/caLetterDTO.model';
+import { CaLetterRequestDTO } from '../../../../../common/dataservice/dto/caLetterRequestDTO.model';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { CaLetterUpdateSaveRequestDTO } from '../../../../../common/dataservice/dto/caLetterUpdateSaveRequestDTO.model';
+import { CaLetterDTO } from '../../../../../common/dataservice/dto/caLetterDTO.model';
 
 interface CaLetterRecordType extends CaLetterDTO {
   rstatus?: string
@@ -19,7 +19,8 @@ interface CaLetterRecordType extends CaLetterDTO {
 
 @Component({
   selector: 'ca-letter',
-  templateUrl: './caLetter.html'
+  templateUrl: './caLetter.html',
+    standalone: false
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
   closeLoading: boolean;

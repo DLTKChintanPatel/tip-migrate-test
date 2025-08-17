@@ -1,19 +1,20 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsOperationRoutesService } from './snParamsOperationRoutes.service';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 
 
 @Component({
 	selector: 'sn-params-operation-routes',
-    templateUrl: './snParamsOperationRoutes.html'
-  })
+    templateUrl: './snParamsOperationRoutes.html',
+    standalone: false
+})
 export class SnParamsOperationRoutes extends SnParamsCommonController implements OnInit, OnDestroy  {
     nmpOptions: { id: string; name: string; }[];
     opCodeFfFrom: string;

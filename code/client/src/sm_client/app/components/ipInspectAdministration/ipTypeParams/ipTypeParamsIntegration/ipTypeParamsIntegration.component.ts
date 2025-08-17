@@ -1,7 +1,7 @@
 // LINT_TAG E0C02A0B9FB5AD1EFAF768576786FC3F096B018BD79EFFE02D4F02ECF20FB7EB
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsIntegrationService } from './ipTypeParamsIntegration.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
@@ -9,8 +9,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-integration',
-	templateUrl: './ipTypeParamsIntegration.html'
-  })
+	templateUrl: './ipTypeParamsIntegration.html',
+    standalone: false
+})
 export class IpTypeParamsIntegration extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 
     constructor(ipTypeParamsIntegrationService: IpTypeParamsIntegrationService, ipTypeParamsDomain: IpTypeParamsDomain, 

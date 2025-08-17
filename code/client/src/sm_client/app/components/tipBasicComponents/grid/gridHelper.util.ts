@@ -5,7 +5,7 @@ import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
 import { GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';

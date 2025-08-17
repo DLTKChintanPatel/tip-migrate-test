@@ -1,5 +1,5 @@
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation.domain';
 import { UIRouter } from '@uirouter/core';
 

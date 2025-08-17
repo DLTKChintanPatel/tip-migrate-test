@@ -21,14 +21,15 @@ import { MdRoutingOpStepService } from './mdRoutingOpStep.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { positiveIntegerValidation } from '../../../../utils/numberUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
+    standalone: false
 })
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

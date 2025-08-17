@@ -2,14 +2,14 @@
 import $log from 'hlog';
 
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { AcSecurityGroupDTO } from '../../../common/dataservice/dto/acSecurityGroupDTO.model';
 import lodash from 'lodash';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { MenuItemAccess } from './menuItemAccess.component';
-import { MenuGtAccessListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessListResponseDTO.model';
-import { MenuGtAccessDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessDTO.model';
+import { MenuGtAccessListResponseDTO } from '../../../common/dataservice/dto/menuGtAccessListResponseDTO.model';
+import { MenuGtAccessDTO } from '../../../common/dataservice/dto/menuGtAccessDTO.model';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 
 export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED" 

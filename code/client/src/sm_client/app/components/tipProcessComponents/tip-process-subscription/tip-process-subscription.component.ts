@@ -10,16 +10,16 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GSubscriptionIdent } from "src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model";
-import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
-import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { getRestrictSupplierParamInfoObj, getVariMessage } from "../../../utils/tipUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GSubscriptionIdent } from "../../../common/dataservice/domain/gSubscriptionIdent.model";
+import { SubscriptionIdentifierListRequestDTO } from "../../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { SubscriptionRelationRecord, TipProcessSubscriptionDataSource } from "./tip-process-subscription-data-source";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
  
 export type SubscriptionParentInfo = {
     siteCode?: any;
@@ -30,7 +30,8 @@ export type SubscriptionParentInfo = {
 }
 @Component({
     templateUrl: './tip-process-subscription.component.html',
-    selector: "tip-process-subscription"
+    selector: "tip-process-subscription",
+    standalone: false
 })
 export class TipProcessSubscriptionComponent implements OnInit {
     @Input() vari: any;

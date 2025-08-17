@@ -32,22 +32,23 @@ import {firstValueFrom} from "../../../utils/observableUtils";
 import {InspectionSaveCritDTO} from "../../../common/dataservice/dto/inspectionSaveCritDTO.model";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 import { DomSanitizer } from '@angular/platform-browser';
-import { IpToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/ipToolUsageDTO.model';
-import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
-import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
+import { IpToolUsageDTO } from '../../../common/dataservice/dto/ipToolUsageDTO.model';
+import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
+import { GFindingCodes } from '../../../common/dataservice/domain/gFindingCodes.model';
 import { map } from 'rxjs/operators';
-import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
+import { QIFUploadDTO } from '../../../common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
-import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { SaveInspectionRowRequestDTO } from '../../../common/dataservice/dto/saveInspectionRowRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
 var inputElem = null;
 
 @Component({
     selector: 'ip-inspect-inspect',
-    templateUrl: './ipInspectInspect.html'
+    templateUrl: './ipInspectInspect.html',
+    standalone: false
 })
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;

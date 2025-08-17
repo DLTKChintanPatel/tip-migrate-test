@@ -7,13 +7,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtIndustrialSecClassResponseDTO } from '../../../../common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 
 @Component({
     selector: 'industrial-security-classification-form-view',
-    templateUrl: './industrialSecurityClassificationFormView.html'
+    templateUrl: './industrialSecurityClassificationFormView.html',
+    standalone: false
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

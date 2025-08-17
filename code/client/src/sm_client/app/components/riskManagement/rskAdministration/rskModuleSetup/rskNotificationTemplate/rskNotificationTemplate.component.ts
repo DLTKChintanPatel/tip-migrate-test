@@ -1,11 +1,12 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from "../../../../baseComponent.controller";
 
 
 @Component({
     selector: 'rsk-notification-template',
-    templateUrl: './rskNotificationTemplate.html'
+    templateUrl: './rskNotificationTemplate.html',
+    standalone: false
 })
 export class RskNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

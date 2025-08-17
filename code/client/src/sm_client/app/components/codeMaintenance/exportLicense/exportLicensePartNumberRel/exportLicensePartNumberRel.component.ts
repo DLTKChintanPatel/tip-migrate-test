@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ExportLicensePartNumberRelService } from './exportLicensePartNumberRel.service';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -14,18 +14,19 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { showModal } from './../../../../utils/htmlComponentUtils';
-import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model';
-import { SnBomLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snBomLowerRequestDTO.model';
-import { SnBOMResponse } from 'src/sm_client/app/common/dataservice/dto/snBOMResponse.model';
-import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
+import { TcBOMUpperRequestDTO } from '../../../../common/dataservice/dto/tcBOMUpperRequestDTO.model';
+import { SnBomLowerRequestDTO } from '../../../../common/dataservice/dto/snBomLowerRequestDTO.model';
+import { SnBOMResponse } from '../../../../common/dataservice/dto/snBOMResponse.model';
+import { SnBomUpper } from '../../../../common/dataservice/domain/snBomUpper.model';
+import { AcExportLicenseDetailDTO } from '../../../../common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
-import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 
 @Component({
     selector: 'export-license-part-number-rel',
-    templateUrl: './exportLicensePartNumberRel.html'
+    templateUrl: './exportLicensePartNumberRel.html',
+    standalone: false
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

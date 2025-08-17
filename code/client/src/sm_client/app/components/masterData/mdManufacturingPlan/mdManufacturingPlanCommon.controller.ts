@@ -1,16 +1,16 @@
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
-import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
+import { ManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { firstValueFrom } from 'rxjs';
 import lodash from 'lodash';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 
 export class MdManufacturingPlanCommonController extends  BaseComponentController  {
     domain: MdManufacturingPlanDomain;

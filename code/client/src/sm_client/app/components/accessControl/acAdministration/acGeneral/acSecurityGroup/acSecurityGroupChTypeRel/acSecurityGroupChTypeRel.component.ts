@@ -20,6 +20,7 @@ import { firstValueFrom } from '../../../../../../utils/observableUtils';
 @Component({
     selector: 'ac-security-group-ch-type-rel',
     templateUrl: './acSecurityGroupChTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

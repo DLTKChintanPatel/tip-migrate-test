@@ -1,16 +1,17 @@
 import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
 import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from 'lodash';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     selector: "spec-inst-with-data-segments",
-    templateUrl: "./specInstWithDataSegments.html"
+    templateUrl: "./specInstWithDataSegments.html",
+    standalone: false
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {
 

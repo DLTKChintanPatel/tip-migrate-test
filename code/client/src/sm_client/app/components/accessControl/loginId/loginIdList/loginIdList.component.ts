@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
@@ -12,27 +12,28 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig, TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipPivotGridConfig } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { TipPivotGridHelper } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { TipPivotGridComponent } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { LoginIdService } from "../loginId.service";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
-import { LoginIdMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdMassUpdateRequestDTO.model";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { LoginIdDTO } from "../../../../common/dataservice/dto/loginIdDTO.model";
+import { LoginIdMassUpdateRequestDTO } from "../../../../common/dataservice/dto/loginIdMassUpdateRequestDTO.model";
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
+import { LoginIdQueryRequestDTO } from "../../../../common/dataservice/dto/loginIdQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 
 
 @Component({
     selector: 'login-id-list',
-    templateUrl: './loginIdList.html'
+    templateUrl: './loginIdList.html',
+    standalone: false
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
     loginIdListGridContainer: string;

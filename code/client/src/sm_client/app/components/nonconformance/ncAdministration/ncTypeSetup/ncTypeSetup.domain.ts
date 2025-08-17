@@ -3,17 +3,17 @@
 
 import lodash from 'lodash';
 import { Injectable } from '@angular/core';
-import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
-import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model';
-import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
+import {EventQueueService} from '../../../../appEvent/event.queue.service';
+import { NcTypeExtDTO } from '../../../../common/dataservice/dto/ncTypeExtDTO.model';
+import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { RelationTabDomainInterface } from '../../../../interfaces/relationTabInterfaces/relationTabDomain.interface';
+import { LocalizationService } from '../../../../common/localizationService/localizationService';
+import { NcProcessReport } from '../../../../common/dataservice/domain/ncProcessReport.model';
+import { GDispCodes } from '../../../../common/dataservice/domain/gDispCodes.model';
+import { GCauseCodes } from '../../../../common/dataservice/domain/gCauseCodes.model';
+import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { PopupSetupResponseDTO } from '../../../../common/dataservice/dto/popupSetupResponseDTO.model';
 
 export type NcTypeDomainEventTypes =
     'RECORD_CHANGED' |

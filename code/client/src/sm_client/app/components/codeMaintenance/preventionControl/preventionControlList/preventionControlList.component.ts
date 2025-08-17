@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PreventionControlListService } from './preventionControlList.service';
 import {PreventionControlDomain, PreventionControlDomainEventTypes} from '../preventionControl.domain';
@@ -17,8 +17,9 @@ import { FmePreventionControl } from '../../../../common/dataservice/domain/fmeP
 
 @Component({
 	selector: 'prevention-control-list',
-	templateUrl: './preventionControlList.html'
-  })
+	templateUrl: './preventionControlList.html',
+    standalone: false
+})
 export class PreventionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     preventionControlListService: PreventionControlListService;
     domain: PreventionControlDomain;

@@ -1,23 +1,23 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
+import { SkillLevelListByLogInIdRequestDTO } from '../../../common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -25,31 +25,31 @@ import { SkillValidationParams, TipSkillValidationComponent } from '../../common
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { DeleteGtProcessRowRequestDTO } from '../../../common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { GtResultToolUsage } from '../../../common/dataservice/domain/gtResultToolUsage.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
-import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
+import { GFindingCodes } from '../../../common/dataservice/domain/gFindingCodes.model';
+import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { map } from 'rxjs/operators';
 import { DomSanitizer } from '@angular/platform-browser';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { GSkillLevelOverride } from '../../../common/dataservice/domain/gSkillLevelOverride.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import {  SaveGSkillLevelOverrideRequestDTO } from '../../../common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'gt-process-query',
-	templateUrl: './gtProcessToolCriteria.html'
-  })
+	templateUrl: './gtProcessToolCriteria.html',
+    standalone: false
+})
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
     angularDataService: AngularDataService;

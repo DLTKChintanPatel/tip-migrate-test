@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeListService } from './taskCodeList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -20,7 +20,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'task-code--list',
-	templateUrl: './taskCodeList.html'
+	templateUrl: './taskCodeList.html',
+    standalone: false
 })
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
 

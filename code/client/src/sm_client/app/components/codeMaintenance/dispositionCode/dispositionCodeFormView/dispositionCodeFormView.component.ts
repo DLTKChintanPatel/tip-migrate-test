@@ -7,13 +7,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GDispCodes } from '../../../../common/dataservice/domain/gDispCodes.model';
 
 @Component({
     selector: 'disposition-code-form-view',
-    templateUrl: './dispositionCodeFormView.html'
+    templateUrl: './dispositionCodeFormView.html',
+    standalone: false
 })
 export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

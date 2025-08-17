@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrCorrectiveActionService} from "./pmrCorrectiveAction.service";
@@ -12,7 +12,8 @@ import {SupplierCaTransaction} from "../../../common/dataservice/domain/supplier
 
 @Component({
     selector: 'pmr-corrective-action',
-    templateUrl: './pmrCorrectiveAction.html'
+    templateUrl: './pmrCorrectiveAction.html',
+    standalone: false
 })
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

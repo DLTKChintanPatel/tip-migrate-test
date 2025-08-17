@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
@@ -9,7 +9,8 @@ import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.
 
 @Component({
     selector: 'ip-global-params-auto-sampling',
-    templateUrl: './ipGlobalParamsAutoSampling.html'
+    templateUrl: './ipGlobalParamsAutoSampling.html',
+    standalone: false
 })
 export class IpGlobalParamsAutoSampling extends IpGlobalParamsController implements OnInit, OnDestroy {
 

@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +12,8 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'end-use-part-model-query',
-	templateUrl: './endUsePartModelQuery.html'
+	templateUrl: './endUsePartModelQuery.html',
+    standalone: false
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;

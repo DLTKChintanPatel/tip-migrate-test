@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmEscalationListService } from './tmEscalationList.service';
 import {TmEscalationDomain, TmEscalationDomainEventTypes} from '../tmEscalation.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/GSkillsToEmp.model';
+import { GSkillsToEmp } from '../../../../common/dataservice/domain/GSkillsToEmp.model';
 
 @Component({
 	selector: 'tm-escalation-list',
-	templateUrl: './tmEscalationList.html'
-  })
+	templateUrl: './tmEscalationList.html',
+    standalone: false
+})
 export class TmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmEscalationListService: TmEscalationListService;
     domain: TmEscalationDomain;

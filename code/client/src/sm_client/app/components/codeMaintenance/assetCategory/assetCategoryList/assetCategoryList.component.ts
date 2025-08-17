@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GtCategoryResponseDTO } from '../../../../common/dataservice/dto/gtCategoryResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-category-list',
-	templateUrl: './assetCategoryList.html'
-  })
+	templateUrl: './assetCategoryList.html',
+    standalone: false
+})
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCategoryListService: AssetCategoryListService;
     domain: AssetCategoryDomain;

@@ -1,14 +1,14 @@
 import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { DmWhereUsedRequestDTO } from '../../../common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { BaseDTO } from '../../../common/dataservice/dto/baseDTO.model';
 import { Observable } from 'rxjs';
-import { IpRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model';
-import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { IpRecordRequestDTO } from '../../../common/dataservice/dto/ipRecordRequestDTO.model';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from '../../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

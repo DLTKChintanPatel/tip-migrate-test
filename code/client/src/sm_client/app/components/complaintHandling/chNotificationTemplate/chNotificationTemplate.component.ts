@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 
 @Component({
     selector: 'ch-notification-template',
-	templateUrl: './chNotificationTemplate.html'
+	templateUrl: './chNotificationTemplate.html',
+    standalone: false
 })
 export class ChNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

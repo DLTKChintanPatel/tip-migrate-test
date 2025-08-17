@@ -2,28 +2,29 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/FmeTypeApprGroupRelDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { FmeTypeApprGroupRelDTO } from '../../../../../../../common/dataservice/dto/FmeTypeApprGroupRelDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { FmeTypeDomain } from '../../fmeType.domain';
 import { FmeTypeCommonController } from '../../fmeTypeCommon.controller';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
+import { ReassigneeFindFormComponent } from '../../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
+import { FmeTypeRequestDTO } from '../../../../../../../common/dataservice/dto/fmeTypeRequestDTO.model';
 import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from './../../../../../../../common/dataservice/dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { FmeTypeService } from './../../fmeType.service';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { AssigneeRecordDataDTO } from '../../../../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
     selector: 'fme-type-rel-approval-group',
-    templateUrl: './fmeTypeRelApprovalGroup.html'
+    templateUrl: './fmeTypeRelApprovalGroup.html',
+    standalone: false
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {

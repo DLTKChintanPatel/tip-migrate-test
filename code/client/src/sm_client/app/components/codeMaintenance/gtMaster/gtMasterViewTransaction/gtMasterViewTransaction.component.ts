@@ -2,21 +2,22 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterViewTransactionService } from "./gtMasterViewTransaction.service";
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
+import { GtTransRecordDTO } from '../../../../common/dataservice/dto/gtTransRecordDTO.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'gt-master-view-transaction',
-    templateUrl: './gtMasterViewTransaction.html'
+    templateUrl: './gtMasterViewTransaction.html',
+    standalone: false
 })
 
 export class GtMasterViewTransactionComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

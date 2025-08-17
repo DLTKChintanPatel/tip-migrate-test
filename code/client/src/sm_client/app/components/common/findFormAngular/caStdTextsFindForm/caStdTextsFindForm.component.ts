@@ -15,7 +15,8 @@ import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAtta
 
 @Component({
   selector: 'tip-ca-std-texts-find-form',
-  templateUrl: './caStdTextsFindForm.html'
+  templateUrl: './caStdTextsFindForm.html',
+    standalone: false
 })
 
 export class CaStdTextsFindFormComponent implements OnInit{

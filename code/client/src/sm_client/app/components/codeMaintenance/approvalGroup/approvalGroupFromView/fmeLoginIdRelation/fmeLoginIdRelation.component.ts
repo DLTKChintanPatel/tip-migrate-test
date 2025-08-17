@@ -3,34 +3,35 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { FmeLoginIdRelationService } from './fmeLoginIdRelation.service';
 
 // Module Specific common controler that extends BaseComponentController can be used
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { ApprovalGroupCommonController } from '../../approvalGroupCommon.controller';
 import { ApprovalGroupDomain } from '../../approvalGroup.domain';
 import { ApprovalGroupService } from '../../approvalGroup.service';
-import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { ApprGroupsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model';
-import { removeApprGroupRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/removeApprGroupRelRequestDTO.model';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { ApprGroupsRelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apprGroupsRelUpdateRequestDTO.model';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { GApprGroupsToLoginRel } from '../../../../../common/dataservice/domain/gApprGroupsToLoginRel.model';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import { ApprGroupsRequestDTO } from '../../../../../common/dataservice/dto/apprGroupsRequestDTO.model';
+import { removeApprGroupRelRequestDTO } from '../../../../../common/dataservice/dto/removeApprGroupRelRequestDTO.model';
+import { FindFormLoginIdDTO } from '../../../../../common/dataservice/dto/findFormLoginIdDTO.model';
+import { ApprGroupsRelUpdateRequestDTO } from '../../../../../common/dataservice/dto/apprGroupsRelUpdateRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { InfoDrilldownRequestDTO } from '../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
     selector: 'fme-login-id-relation',
-    templateUrl: './fmeLoginIdRelation.html'
+    templateUrl: './fmeLoginIdRelation.html',
+    standalone: false
 })
 export class FmeLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, FmeLoginIdRelationService> {

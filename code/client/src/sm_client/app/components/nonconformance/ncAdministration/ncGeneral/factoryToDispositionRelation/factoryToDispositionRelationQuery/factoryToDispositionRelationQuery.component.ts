@@ -2,19 +2,20 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationQueryService } from './factoryToDispositionRelationQuery.svc';
 import { FactoryToDispositionRelationDomain } from '../factoryToDispositionRelation.domain';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { FactoryListRequestDTO } from '../../../../../../common/dataservice/dto/factoryListRequestDTO.model';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 
 @Component({
 	selector:    'factory-to-disposition-relation-query',
-	templateUrl: './factoryToDispositionRelationQuery.html'
+	templateUrl: './factoryToDispositionRelationQuery.html',
+    standalone: false
 })
 
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {

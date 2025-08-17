@@ -6,11 +6,11 @@ import { AngularDataService } from '../../../../../../common/dataservice/angular
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ConsumableTransactionRequestDTO } from '../../../../../../common/dataservice/dto/consumableTransactionRequestDTO.model';
 import { ConsumableTransactionDomain } from '../consumableTransaction.domain';
 import { ConsumableTransactionCommonController } from "../consumableTransactionCommon.controller";
@@ -20,7 +20,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
 	selector: 'in-transaction',
-	templateUrl: './inTransaction.html'
+	templateUrl: './inTransaction.html',
+    standalone: false
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AssetRepairService} from './assetRepair.service';
@@ -12,11 +12,12 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { AssetRepairRequestDTO } from '../../../common/dataservice/dto/assetRepairRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
 
 @Component({
 	selector: 'asset-repair',
-    templateUrl: './assetRepair.html'
+    templateUrl: './assetRepair.html',
+    standalone: false
 })
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{

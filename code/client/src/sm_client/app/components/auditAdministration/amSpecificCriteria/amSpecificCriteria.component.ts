@@ -6,16 +6,16 @@ import {AmSpecificCriteriaDomain} from './amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { AmSpecificCriteriaService } from './amSpecificCriteria.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../utils/dateUtils';
 import lodash from 'lodash';
-import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
+import { AmCriteria } from '../../../common/dataservice/domain/amCriteria.model';
 import { AmSpecificCriteriaCommonController } from './amSpecificCriteriaCommon.controller';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
@@ -23,8 +23,9 @@ import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelpe
 
 @Component({
 	selector: 'am-specific-criteria',
-    templateUrl: './amSpecificCriteria.html'
-  })
+    templateUrl: './amSpecificCriteria.html',
+    standalone: false
+})
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];

@@ -4,9 +4,9 @@ import { GridComponent } from '../../../../tipBasicComponents/grid/grid.componen
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { DefectFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { NcGeneralFactoryDataDTO } from '../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { DefectFactoryRelDTO } from '../../../../../common/dataservice/dto/defectFactoryRelDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 export type FactoryToDefectRelationDomainEventTypes = DomainEventTypes | "FACTORY_CHANGED";
 
 @Injectable({

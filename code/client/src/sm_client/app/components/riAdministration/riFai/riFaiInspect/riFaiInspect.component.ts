@@ -2,31 +2,32 @@ import $log from 'hlog';
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiFaiInspectService } from './riFaiInspect.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiService } from '../riFai.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../utils/dateUtils';
+import { RiFaiSaveUpdateDTO } from '../../../../common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import lodash from 'lodash';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
+import { RiFirstArticleTransact } from '../../../../common/dataservice/domain/riFirstArticleTransact.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
+import { RiRecordRequestDTO } from '../../../../common/dataservice/dto/riRecordRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { GetTotalNcQtyForLinkedNCRequestDTO } from '../../../../common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai-inspect',
-	templateUrl: './riFaiInspect.html'
+	templateUrl: './riFaiInspect.html',
+    standalone: false
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;

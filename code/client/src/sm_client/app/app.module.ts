@@ -1,9 +1,7 @@
 import {BrowserModule} from '@angular/platform-browser';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
-// import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
-// import {UpgradeModule} from '@angular/upgrade/static';
 import { ComponentModule } from './components/components.module';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -15,7 +13,7 @@ import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfe
 import { DxHtmlEditorModule, DxLoadPanelModule } from 'devextreme-angular';
 import { TipTreeListModule } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttachmentBarModule } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import AppComponent from './app.component';
+import { AppComponent } from './app.component';
 import { setTheme } from 'ngx-bootstrap/utils';
 import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
@@ -41,8 +39,6 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
     declarations: [AppComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA], 
     imports: [BrowserModule,
-        // UpgradeModule,
-        // UIRouterUpgradeModule,
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
@@ -81,20 +77,13 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
 export class AppNgModule {
 
   constructor(private injector: Injector) {
+      setTheme("bs5");
 
       const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
       if(!customElements.get("spec-inst-with-ds-element")) {
           customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
       }
   }
-
-    // constructor(private upgrade: UpgradeModule) {
-    //   setTheme("bs3");
-    // }
-
-    // public ngDoBootstrap() {
-    //     this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
-    // }
 }
 
 export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService) {

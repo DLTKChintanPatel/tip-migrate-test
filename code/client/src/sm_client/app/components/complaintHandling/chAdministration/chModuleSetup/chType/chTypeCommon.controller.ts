@@ -1,8 +1,8 @@
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LocalizationService } from "../../../../../common/localizationService/localizationService";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ChTypeDomain } from "./chType.domain";
 
 export class ChTypeCommonController extends BaseComponentController {

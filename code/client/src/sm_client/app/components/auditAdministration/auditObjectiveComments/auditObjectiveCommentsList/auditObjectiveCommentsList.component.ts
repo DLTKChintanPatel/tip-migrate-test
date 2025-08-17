@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AuditObjectiveCommentsListService } from './auditObjectiveCommentsList.service';
 import { AuditObjectiveCommentsDomain, AuditObjectiveCommentsDomainEventTypes } from '../auditObjectiveComments.domain';
@@ -16,7 +16,8 @@ import { AmObjComments } from '../../../../common/dataservice/domain/amObjCommen
 
 @Component({
     selector: 'audit-objective-comments-list',
-    templateUrl: './auditObjectiveCommentsList.html'
+    templateUrl: './auditObjectiveCommentsList.html',
+    standalone: false
 })
 export class AuditObjectiveCommentsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsListService: AuditObjectiveCommentsListService;

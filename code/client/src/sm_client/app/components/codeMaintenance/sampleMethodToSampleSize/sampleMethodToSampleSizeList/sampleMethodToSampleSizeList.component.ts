@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeListService } from './sampleMethodToSampleSizeList.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -13,12 +13,13 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import lodash from 'lodash';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GSamplePlansDTO } from '../../../../common/dataservice/dto/gSamplePlansDTO.model';
+import { GSamplePlans } from '../../../../common/dataservice/domain/GSamplePlans.model';
 
 @Component({
     selector: 'sample-method-to-sample-size-list',
-    templateUrl: './sampleMethodToSampleSizeList.html'
+    templateUrl: './sampleMethodToSampleSizeList.html',
+    standalone: false
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SampleMethodToSampleSizeDomain;

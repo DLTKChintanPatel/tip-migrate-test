@@ -1,10 +1,10 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaListService } from './riCommonCriteriaList.service';
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
+import { RiCommCrit } from '../../../../common/dataservice/domain/riCommCrit.model';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -15,8 +15,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria-list',
-	templateUrl: './riCommonCriteriaList.html'
-  })
+	templateUrl: './riCommonCriteriaList.html',
+    standalone: false
+})
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;
 	riCommonCriteriaListGenericName: string;

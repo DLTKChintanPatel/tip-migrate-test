@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TmSetupList } from "./tmSetupList.component";
 import { tmSetupListState } from "./tmSetupList.state";
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
 
 
 @NgModule({

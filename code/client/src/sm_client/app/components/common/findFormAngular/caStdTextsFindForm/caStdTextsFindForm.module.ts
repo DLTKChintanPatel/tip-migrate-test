@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { CaStdTextsFindFormComponent } from "./caStdTextsFindForm.component";
@@ -11,7 +12,6 @@ import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAtt
     imports: [
         FormsModule,
         FindFormModule,
-        BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         FindFormTextAttachmentModule

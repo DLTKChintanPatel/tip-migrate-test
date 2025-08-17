@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { InternalCustSerialNumRelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model';
-import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { InternalCustSerialNumRelQueryRequestDTO } from '../../../../../common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model';
+import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

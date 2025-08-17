@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
-import { ChSerialEvaluation } from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
-import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
-import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
-import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
-import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ChPwadmin } from "../../../common/dataservice/domain/chPwadmin.model";
+import { ChSerialEvaluation } from "../../../common/dataservice/domain/chSerialEvaluation.model";
+import { ChSerialMaster } from "../../../common/dataservice/domain/chSerialMaster.model";
+import { ChType } from "../../../common/dataservice/domain/ChType.model";
+import { GApprGroupsToLoginRel } from "../../../common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { ChEvaluationDTO } from "../../../common/dataservice/dto/chEvaluationDTO.model";
+import { ChLetterListResponseDTO } from "../../../common/dataservice/dto/chLetterListResponseDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -33,26 +33,26 @@ import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.co
 import { ChEvaluationService } from "./chEvaluation.service";
 import lodash from 'lodash';
 import $log from 'hlog';
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { ChCostWorkType } from "src/sm_client/app/common/dataservice/domain/chCostWorkType.model";
-import { GComplaintCode } from "src/sm_client/app/common/dataservice/domain/gComplaintCode.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
+import { ChCostWorkType } from "../../../common/dataservice/domain/chCostWorkType.model";
+import { GComplaintCode } from "../../../common/dataservice/domain/gComplaintCode.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
+import { ChProcessToNextStatusRequestDTO } from "../../../common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { ChRecordGetRequestDTO } from "../../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
-import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { ChLetterListRequestDTO } from "../../../common/dataservice/dto/chLetterListRequestDTO.model";
+import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/correctiveActionRequestDTO.model";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
+import { CaLinkedDocumentUpdateRequestDTO } from "../../../common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { isNullOrEmpty } from "../../../utils/objectUtils";
-import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { prepareSingularMessage } from "../../../utils/tipUtils";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -64,7 +64,8 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
 
 @Component({
     selector: 'ch-evaluation',
-    templateUrl: './chEvaluation.html'
+    templateUrl: './chEvaluation.html',
+    standalone: false
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

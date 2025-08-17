@@ -21,6 +21,7 @@ import { AcSecurityGroupNcTypeRelService } from './acSecurityGroupNcTypeRel.serv
 @Component({
     selector: 'ac-security-group-nc-type-rel',
     templateUrl: './acSecurityGroupNcTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

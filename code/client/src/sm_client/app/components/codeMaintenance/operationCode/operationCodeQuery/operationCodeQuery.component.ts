@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {any, UIRouter} from '@uirouter/angular';
@@ -14,7 +14,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { OperationCodeDomain } from '../operationCode.domain';
 import { OperationCodeQueryService } from './operationCodeQuery.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -25,8 +25,9 @@ import { DataSegmentService } from '../../dataSegment/dataSegment.service';
 
 @Component({
 	selector: 'operation-code-query',
-    templateUrl: './operationCodeQuery.html'
-  })
+    templateUrl: './operationCodeQuery.html',
+    standalone: false
+})
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;

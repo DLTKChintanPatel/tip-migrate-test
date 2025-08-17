@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrEmptyString } from '../../../../utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
@@ -27,30 +27,31 @@ import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainIdentService } from "./ipMainIdent.service";
 import $log from 'hlog';
 import { ProcessFindFormComponent } from "../../../common/findFormAngular/processFindForm/processFindForm.component";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { dateToFrmtDate, frmtDateToDate } from "../../../../utils/dateUtils";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAuditTrailComponent } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { TipUiSortableOptions } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { uiLayoutUtils } from "../../../../utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipZoomMemoFormComponent, ZoomElementDataType, ZoomMemoFormResponse } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import { IpType } from "../../../../common/dataservice/domain/ipType.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { IpRecordToProcDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
-import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { IpRecordToProcDTO } from "../../../../common/dataservice/dto/ipRecordToProcDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
+import { GLocationCodes } from "../../../../common/dataservice/domain/gLocationCodes.model";
 import { FactoryFindFormComponent } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationCodeListRequestDTO } from "../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFactoryRelDTO } from "../../../../common/dataservice/dto/locationFactoryRelDTO.model";
 
 
 @Component({
     selector: 'ip-main-ident',
-    templateUrl: './ipMainIdent.html'
+    templateUrl: './ipMainIdent.html',
+    standalone: false
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 

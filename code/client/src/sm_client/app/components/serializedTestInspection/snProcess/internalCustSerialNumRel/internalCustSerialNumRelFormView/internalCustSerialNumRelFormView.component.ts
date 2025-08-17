@@ -29,7 +29,8 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
 
 @Component({
     selector: 'internal-cust-serial-num-rel-form-view',
-    templateUrl: './internalCustSerialNumRelFormView.html'
+    templateUrl: './internalCustSerialNumRelFormView.html',
+    standalone: false
 })
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {
     domain: InternalCustSerialNumRelDomain;

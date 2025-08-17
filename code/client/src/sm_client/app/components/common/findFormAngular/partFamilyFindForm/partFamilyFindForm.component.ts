@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 
 @Component({
   selector: 'tip-part-family-find-form',
-  templateUrl: './partFamilyFindForm.html'
+  templateUrl: './partFamilyFindForm.html',
+    standalone: false
 })
 
 export class PartFamilyFindFormComponent implements OnInit {

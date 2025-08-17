@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chVoidComplaintResponseDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { ChVoidComplaintResponseDTO } from '../../../../../common/dataservice/dto/chVoidComplaintResponseDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 
 export type ChVoidComplaintDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

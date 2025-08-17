@@ -2,13 +2,13 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProcessToCommonRelationQueryService } from './processToCommonRelationQuery.service';
 import {ProcessToCommonRelationDomain} from '../processToCommonRelation.domain';
-import { GetProcessCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getProcessCodesRequestDTO.model';
+import { GetProcessCodesRequestDTO } from '../../../common/dataservice/dto/getProcessCodesRequestDTO.model';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
@@ -16,8 +16,9 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 @Component({
 	selector: 'process-to-common-relation-query',
-	templateUrl: './processToCommonRelationQuery.html'
-  })
+	templateUrl: './processToCommonRelationQuery.html',
+    standalone: false
+})
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;

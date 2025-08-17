@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdResponseDTO.model';
+import { GtRepairCdResponseDTO } from '../../../common/dataservice/dto/gtRepairCdResponseDTO.model';
 
 export type RepairDomainEventTypes = DomainEventTypes;
 

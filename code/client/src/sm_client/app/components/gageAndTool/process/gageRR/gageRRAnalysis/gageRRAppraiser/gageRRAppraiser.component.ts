@@ -1,24 +1,25 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRAppraiserService } from "./gageRRAppraiser.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";
 import { GageRRDomain } from "../../gageRR.domain";
-import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { GageRRDetailsRequestDTO } from "../../../../../../common/dataservice/dto/gageRRDetailsRequestDTO.model";
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { LoginIdFindFormComponent } from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { GtRrDetailsResultsDTO } from "../../../../../../common/dataservice/dto/gtRrDetailsResultsDTO.model";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import lodash from "lodash";
-import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { StateTransitionInfo } from "../../../../../baseComponent.controller";
 
 @Component({
     selector: 'gage-rr-appraiser',
     templateUrl: './gageRRAppraiser.html',
+    standalone: false
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{

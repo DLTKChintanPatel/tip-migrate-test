@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ApqEscalationFormViewService } from './apqEscalationFormView.service';
@@ -9,16 +9,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { ApqRecord } from '../../../../common/dataservice/domain/apqRecord.model';
 
 @Component({
     selector: 'apq-escalation-form-view',
-    templateUrl: './apqEscalationFormView.html'
+    templateUrl: './apqEscalationFormView.html',
+    standalone: false
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationFormViewService: ApqEscalationFormViewService;

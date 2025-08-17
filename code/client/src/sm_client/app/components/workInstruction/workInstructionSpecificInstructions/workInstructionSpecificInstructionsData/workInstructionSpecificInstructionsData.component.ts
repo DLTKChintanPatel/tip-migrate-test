@@ -7,11 +7,11 @@ import { WorkInstructionSpecificInstructionsDataService } from "./workInstructio
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
+import { GOperation } from "../../../../common/dataservice/domain/GOperation.model";
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -23,16 +23,17 @@ import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpd
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { map } from "rxjs/operators";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
 import { EditorComponent } from '@tinymce/tinymce-angular';
-import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultTinyMCEEditorConfig } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from "@angular/platform-browser";
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
-    templateUrl: './workinstructionspecificinstructionsdata.html'
+    templateUrl: './workinstructionspecificinstructionsdata.html',
+    standalone: false
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 

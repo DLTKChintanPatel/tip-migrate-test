@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
-import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-import { ApprovalGroupSuppRelDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelDTO.model";
-import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { GApprGroups } from "../../../common/dataservice/domain/gApprGroup.model";
+import { ApprGroupsRequestDTO } from "../../../common/dataservice/dto/apprGroupsRequestDTO.model";
+import { ApprovalGroupSuppRelDTO } from "../../../common/dataservice/dto/approvalGroupSuppRelDTO.model";
+import { RelationTabDomainInterface } from "../../../interfaces/relationTabInterfaces/relationTabDomain.interface";
 
 
 type ApprovalGroupEventType = "RECORD_CHANGED" | "SAVE_DATA" | "CANCEL_DATA" | "CREATE_RECORD" | "REACTIVATE_RECORD";

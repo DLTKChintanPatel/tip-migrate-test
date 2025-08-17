@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { GCauseCodes } from '../../../common/dataservice/domain/gCauseCodes.model';
 
 export type CauseCodeDomainEventTypes = 'RECORD_CHANGED' 
     | 'DELETE_DATA' 

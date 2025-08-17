@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
-import { GtTestStationAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTestStationAuditRequestDTO.model";
+import { GtTestStationAuditRequestDTO } from "../../../../common/dataservice/dto/gtTestStationAuditRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { GtTstStationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model";
-import { GtTstStationRequestListDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model";
-import { FindFormAssetNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model";
+import { GtTstStationRequestDTO } from "../../../../common/dataservice/dto/gtTstStationRequestDTO.model";
+import { GtTstStationRequestListDTO } from "../../../../common/dataservice/dto/gtTstStationRequestListDTO.model";
+import { FindFormAssetNumberRequestDTO } from "../../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

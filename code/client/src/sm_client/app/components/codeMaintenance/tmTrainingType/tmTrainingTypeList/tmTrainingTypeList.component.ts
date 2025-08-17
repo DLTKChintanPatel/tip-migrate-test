@@ -3,7 +3,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmTrainingTypeListService } from './tmTrainingTypeList.service';
 import {TmTrainingTypeDomain, TmTrainingTypeDomainEventTypes} from '../tmTrainingType.domain';
@@ -14,12 +14,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/TmTrainingType.model';
+import { TmTrainingType } from '../../../../common/dataservice/domain/TmTrainingType.model';
 
 @Component({
 	selector: 'tm-training-type-list',
-	templateUrl: './tmTrainingTypeList.html'
-  })
+	templateUrl: './tmTrainingTypeList.html',
+    standalone: false
+})
 export class TmTrainingTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingTypeListService: TmTrainingTypeListService;
     domain: TmTrainingTypeDomain;

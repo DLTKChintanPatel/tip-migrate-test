@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AssetInventoryService} from './assetInventory.service';
@@ -12,7 +12,8 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 
 @Component({
 	selector: 'asset-inventory',
-    templateUrl: './assetInventory.html'
+    templateUrl: './assetInventory.html',
+    standalone: false
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{

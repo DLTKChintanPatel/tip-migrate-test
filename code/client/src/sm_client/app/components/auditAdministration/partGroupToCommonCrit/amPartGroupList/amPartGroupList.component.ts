@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmPartGroupListService } from './amPartGroupList.service';
 import {PartGroupToCommonCritDomain, PartGroupToCommonCritDomainEventTypes} from '../amPartGroupToCommonRelation.domain';
@@ -14,12 +14,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { GPartGroup } from '../../../../common/dataservice/domain/gPartGroup.model';
 
 @Component({
 	selector: 'part-group-to-common-crit-list',
-	templateUrl: './amPartGroupList.html'
-  })
+	templateUrl: './amPartGroupList.html',
+    standalone: false
+})
 export class AmPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPartGroupListService: AmPartGroupListService;
     domain: PartGroupToCommonCritDomain;

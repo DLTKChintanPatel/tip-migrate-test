@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { PartGroupQueryService } from './partGroupQuery.service';
@@ -12,12 +12,13 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
-import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupListRequestDTO.model';
+import { PartGroupListRequestDTO } from '../../../../common/dataservice/dto/partGroupListRequestDTO.model';
 
 @Component({
 	selector: 'part-group-query',
-	templateUrl: './partGroupQuery.html'
-  })
+	templateUrl: './partGroupQuery.html',
+    standalone: false
+})
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;
     angularDataService: AngularDataService;

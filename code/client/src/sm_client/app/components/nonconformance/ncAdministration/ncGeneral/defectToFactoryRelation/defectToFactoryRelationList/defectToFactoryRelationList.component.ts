@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { DefectToFactoryRelationListService } from './defectToFactoryRelationList.service';
 import {DefectToFactoryRelationDomain, DefectToFactoryRelationDomainEventTypes} from '../defectToFactoryRelation.domain';
@@ -13,14 +13,15 @@ import { GenericCodeMaintenanceUtils } from '../../../../../../../app/components
 import { CodeMaintenanceGridInfo } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../../../../common/dataservice/domain/tempEmptyModel.model';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'defect-to-factory-relation-list',
-	templateUrl: './defectToFactoryRelationList.html'
-  })
+	templateUrl: './defectToFactoryRelationList.html',
+    standalone: false
+})
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectToFactoryRelationListService: DefectToFactoryRelationListService;
     domain: DefectToFactoryRelationDomain;

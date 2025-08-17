@@ -1,7 +1,7 @@
 // LINT_TAG FFC06A22A6E9606BEB47599FE6BB735B55FC0570E8A25926D93675084042C623
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
 import DataSource from 'devextreme/data/data_source';
 

@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { apqTrackingReportState } from "./apqTrackingReport.state";
@@ -18,7 +18,7 @@ import {ProductGroupFindFormModule} from "../../../common/findFormAngular/produc
 import {ReassigneeFindFormModule} from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import {TipDownloadFileModule} from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import {FormsModule} from "@angular/forms";
-import {BrowserModule} from "@angular/platform-browser";
+
 import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
@@ -28,7 +28,6 @@ import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFind
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         TipDateFieldModule,
         UIRouterModule.forChild({
             states: [

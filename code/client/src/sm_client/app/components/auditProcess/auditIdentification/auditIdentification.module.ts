@@ -1,11 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { auditIdentificationState } from "./auditIdentification.state";
 import { AuditIdentificationComponent } from "./auditIdentification.component";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -24,7 +25,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { FormsModule } from "@angular/forms";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 
 @NgModule({
@@ -38,6 +39,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
         }),
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+    DragDropModule,
         GridModule,
         MemoTextFindFormModule,
         CommodityFindFormModule,

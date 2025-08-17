@@ -12,11 +12,12 @@ import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsListService } from './spcPastResultsList.service';
-import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { SpcSubgroupDTO } from '../../../../../common/dataservice/dto/spcSubgroupDTO.model';
 
 @Component({
     selector: 'spc-past-results-list',
     templateUrl: './spcPastResultsList.html',
+    standalone: false
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsListService: SpcPastResultsListService;

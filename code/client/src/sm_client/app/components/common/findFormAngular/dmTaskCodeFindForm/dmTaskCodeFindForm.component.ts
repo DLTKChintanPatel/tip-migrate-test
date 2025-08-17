@@ -11,11 +11,12 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
-import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
+import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
 
 @Component({
   selector: 'tip-dm-task-code-find-form',
-  templateUrl: './dmTaskCodeFindForm.html'
+  templateUrl: './dmTaskCodeFindForm.html',
+    standalone: false
 })
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -2,16 +2,16 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
 import { Observable } from 'rxjs';
-import { GtProcessResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseListDTO.model';
+import { GtProcessResponseListDTO } from '../../../common/dataservice/dto/gtProcessResponseListDTO.model';
 import { map } from 'rxjs/operators';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
-import { GtProcessResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseDTO.model';
-import { GtStockRoomListResponse } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomListResponse.model';
+import { BaseRequestDTO } from '../../../common/dataservice/dto/baseRequestDTO.model';
+import { GtProcessRequestDTO } from '../../../common/dataservice/dto/gtProcessRequestDTO.model';
+import { GtProcessResponseDTO } from '../../../common/dataservice/dto/gtProcessResponseDTO.model';
+import { GtStockRoomListResponse } from '../../../common/dataservice/dto/gtStockRoomListResponse.model';
 
 @Injectable({
     providedIn: 'root',

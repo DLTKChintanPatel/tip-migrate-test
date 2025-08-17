@@ -6,8 +6,8 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { EventAuditAtRevisionRequestDTO } from "../../../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 import { EventListRequestDTO } from "../../../../common/dataservice/dto/eventListRequestDTO.model";
 import { Observable } from "rxjs";
-import { EventAuditAtRevisionResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionResponseDTO.model";
-import { EventListResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventListResponseDTO.model";
+import { EventAuditAtRevisionResponseDTO } from "../../../../common/dataservice/dto/eventAuditAtRevisionResponseDTO.model";
+import { EventListResponseDTO } from "../../../../common/dataservice/dto/eventListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

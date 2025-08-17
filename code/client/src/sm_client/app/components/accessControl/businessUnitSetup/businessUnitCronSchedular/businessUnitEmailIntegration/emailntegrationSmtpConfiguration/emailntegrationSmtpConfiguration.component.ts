@@ -1,16 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TEmailOptions } from "../../../../../../common/dataservice/domain/tEmailOptions.model";
+import { AgentInfoDTO } from "../../../../../../common/dataservice/dto/agentInfoDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { NcBaseDTO } from "../../../../../../common/dataservice/dto/ncBaseDTO.model";
+import { SmtpConnectionTestRequestDTO } from "../../../../../../common/dataservice/dto/smtpConnectionTestRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { firstValueFrom } from "../../../../../../utils/observableUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
@@ -20,6 +20,7 @@ import $log from 'hlog';
 @Component({
     selector: 'email-integration-smtp-configuration',
     templateUrl: './emailntegrationSmtpConfiguration.html',
+    standalone: false
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {

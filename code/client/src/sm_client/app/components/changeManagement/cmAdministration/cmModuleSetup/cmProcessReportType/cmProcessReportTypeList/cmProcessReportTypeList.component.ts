@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CmProcessReportTypeListService } from './cmProcessReportTypeList.service';
 import {CmProcessReportTypeDomain} from '../cmProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -20,8 +20,9 @@ import lodash from "lodash";
 
 @Component({
 	selector: 'cm-process-report-type-list',
-	templateUrl: './cmProcessReportTypeList.html'
-  })
+	templateUrl: './cmProcessReportTypeList.html',
+    standalone: false
+})
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeListService: CmProcessReportTypeListService;
     domain: CmProcessReportTypeDomain;

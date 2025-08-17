@@ -2,26 +2,27 @@
 'use strict';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionByEmployeeService } from './byEmployee.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
-import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
+import { GetAssetStatusListRequestDTO } from '../../../../../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { GtStatus } from '../../../../../../common/dataservice/domain/gtStatus.model';
 import dxTreeList from 'devextreme/ui/tree_list';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
-import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { StockRoomLocFindFormEvent } from '../../../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { AssetCriticalityFindFormComponent } from '../../../../../common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
+import { StockRoomFindFormComponent } from '../../../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GtToolCriticalityRequestDTO } from '../../../../../../common/dataservice/dto/gtToolCriticalityRequestDTO.model';
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'check-in-transaction-by-employee',
-    templateUrl: './byEmployee.html'
+    templateUrl: './byEmployee.html',
+    standalone: false
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 

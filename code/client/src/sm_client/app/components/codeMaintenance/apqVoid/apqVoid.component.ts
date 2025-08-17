@@ -11,13 +11,14 @@ import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
 import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 
 @Component({
 	selector: 'apq-void',
-    templateUrl: './apqVoid.html'
-  })
+    templateUrl: './apqVoid.html',
+    standalone: false
+})
 
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;

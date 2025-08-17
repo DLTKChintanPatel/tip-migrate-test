@@ -1,12 +1,13 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 
 @Component({
     selector: 'supplier-comm-admin-chart',
-    templateUrl: './chart.html'
+    templateUrl: './chart.html',
+    standalone: false
 })
 export class Chart extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     domain: SupplierCommAdminDomain;

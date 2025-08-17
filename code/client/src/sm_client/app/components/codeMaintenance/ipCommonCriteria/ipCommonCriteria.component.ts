@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
@@ -10,8 +10,9 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
 
 @Component({
 	selector: 'ip-common-criteria',
-    templateUrl: './ipCommonCriteria.html'
-  })
+    templateUrl: './ipCommonCriteria.html',
+    standalone: false
+})
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     ipCommonCriteriaService: IpCommonCriteriaService;

@@ -3,7 +3,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { programToNcrApprovalRelationListState } from './programToNcrApprovalRelationList.state';
 import { ProgramToNcrApprovalRelationList } from './programToNcrApprovalRelationList.component';
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 
 @NgModule({

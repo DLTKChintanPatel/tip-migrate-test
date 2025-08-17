@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
@@ -14,6 +14,7 @@ import {AcExportClassificationRequestDTO} from "../../../../common/dataservice/d
 @Component({
     selector: 'export-classification-query',
     templateUrl: './exportClassificationQuery.html',
+    standalone: false
 })
 
 export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{

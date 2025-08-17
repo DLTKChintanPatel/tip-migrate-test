@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindingCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({

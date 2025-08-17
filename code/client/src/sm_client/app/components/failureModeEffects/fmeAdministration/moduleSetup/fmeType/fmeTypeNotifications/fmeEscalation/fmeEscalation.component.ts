@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -9,7 +9,8 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
 
 @Component({
     selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html' 
+    templateUrl: './fmeEscalation.html',
+    standalone: false
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;

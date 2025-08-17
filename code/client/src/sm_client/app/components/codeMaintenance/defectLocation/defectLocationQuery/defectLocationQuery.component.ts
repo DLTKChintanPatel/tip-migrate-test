@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
@@ -15,8 +15,9 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 
 @Component({
 	selector: 'defect-location-query',
-	templateUrl: './defectLocationQuery.html'
-  })
+	templateUrl: './defectLocationQuery.html',
+    standalone: false
+})
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;
     angularDataService: AngularDataService;

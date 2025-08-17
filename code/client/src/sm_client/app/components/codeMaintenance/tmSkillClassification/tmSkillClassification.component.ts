@@ -11,12 +11,13 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-skill-classification',
-    templateUrl: './tmSkillClassification.html'
-  })
+    templateUrl: './tmSkillClassification.html',
+    standalone: false
+})
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
     tmSkillClassificationService: TmSkillClassificationService;
     angularDataService: AngularDataService;

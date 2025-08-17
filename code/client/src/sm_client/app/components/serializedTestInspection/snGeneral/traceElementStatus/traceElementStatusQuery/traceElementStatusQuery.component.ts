@@ -2,33 +2,34 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {StateParams, UIRouter} from '@uirouter/angular';
 import { TraceElementStatusQueryService } from './traceElementStatusQuery.service';
 import {TraceElementStatusDomain} from '../traceElementStatus.domain';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from '../../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
+import { TraceElementStatusQueryRequestDTO } from '../../../../../common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
 
 @Component({
 	selector: 'trace-element-status-query',
-	templateUrl: './traceElementStatusQuery.html'
-  })
+	templateUrl: './traceElementStatusQuery.html',
+    standalone: false
+})
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
     angularDataService: AngularDataService;

@@ -49,7 +49,7 @@
                 [options]="sortableOptionsCriticalView"
                 *ngIf="isFromNcUIConfig || (criticalView && criticalView.length > 0)">
                 <div *ngFor="let element of criticalView"
-                    class="tip-ui-sortable-item"
+                    class="tip-ui-sortable-item" cdkDrag>
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -62,7 +62,7 @@
                 [options]="sortableOptionsQuantityView"
                 *ngIf="isFromNcUIConfig || (quantityView && quantityView.length > 0)">
                 <div *ngFor="let element of quantityView"
-                    class="tip-ui-sortable-item"
+                    class="tip-ui-sortable-item" cdkDrag>
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -75,7 +75,7 @@
                 [options]="sortableOptionsPartView"
                 *ngIf="isFromNcUIConfig || (partView && partView.length > 0)">
                 <div *ngFor="let element of partView"
-                    class="tip-ui-sortable-item"
+                    class="tip-ui-sortable-item" cdkDrag>
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -88,7 +88,7 @@
                 [options]="sortableOptionsStandardView"
                 *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
                 <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item"
+                    class="tip-ui-sortable-item" cdkDrag>
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -101,7 +101,7 @@
                 [options]="sortableOptionsPopupView"
                 *ngIf="(popupView && popupView.length > 0)">
                 <div *ngFor="let element of popupView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                    class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>

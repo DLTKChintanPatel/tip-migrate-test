@@ -2,16 +2,17 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain } from "./loggedInUsers.domain";
 import { LoggedInUsersService } from "./loggedInUsers.service";
 import { LoggedInUsersCommonController } from "./loggedInUsersCommon.controller";
 
 @Component({
     selector: 'logged-in-users',
-    templateUrl: './loggedInUsers.html'
+    templateUrl: './loggedInUsers.html',
+    standalone: false
 })
 
 export class LoggedInUsersComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {

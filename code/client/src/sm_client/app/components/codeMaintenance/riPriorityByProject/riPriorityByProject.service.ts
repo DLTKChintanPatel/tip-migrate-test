@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityDeleteRequestDTO.model';
+import { RiPriorityDeleteRequestDTO } from '../../../common/dataservice/dto/riPriorityDeleteRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

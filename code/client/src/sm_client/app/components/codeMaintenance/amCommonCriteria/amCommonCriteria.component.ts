@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -10,13 +10,14 @@ import {AmCommonCriteriaDomain} from './amCommonCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
+import { AuditCommonCriteriaUpdateRequestDTO } from '../../../common/dataservice/dto/auditCommonCriteriaUpdateRequestDTO.model';
 import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.controller';
 
 @Component({
 	selector: 'am-common-criteria',
-    templateUrl: './amCommonCriteria.html'
-  })
+    templateUrl: './amCommonCriteria.html',
+    standalone: false
+})
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
     angularDataService: AngularDataService;

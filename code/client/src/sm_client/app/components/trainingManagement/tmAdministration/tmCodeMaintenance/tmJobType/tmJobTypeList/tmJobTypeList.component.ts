@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +24,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'tm-job-type-list',
-	templateUrl: './tmJobTypeList.html'
-  })
+	templateUrl: './tmJobTypeList.html',
+    standalone: false
+})
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeListService: TmJobTypeListService;
     tmJobTypeListGridContainer: string;

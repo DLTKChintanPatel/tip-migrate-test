@@ -1,25 +1,26 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain } from "../gageRR.domain";
 import { GageRRQueryService } from "./gageRRQuery.service";
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceQueryComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
-import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import { GenericCodeMaintenanceQueryComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../sharedTools/LazyLoadedChildHelper";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { GtToolFamilyResponseDTO } from "../../../../../common/dataservice/dto/gtToolFamilyResponseDTO.model";
+import { AssetFamilyFindFormComponent } from "../../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 
 @Component({
     selector: 'gage-rr-query',
     templateUrl: './gageRRQuery.html',
+    standalone: false
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{

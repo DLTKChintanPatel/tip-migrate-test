@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
@@ -7,35 +7,36 @@ import { SfeListService } from "./sfeList.service";
 import lodash from 'lodash';
 import { StateParams } from "@uirouter/core";
 import { ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
-import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
+import { TipBooleanType } from "../../../types/tipBasicTypes";
 import { SfeQueryBuilderComponent } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
 import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipConditionFormatComponent } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import moment from 'moment';
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { ModuleSetupRequestDTO } from "../../../common/dataservice/dto/moduleSetupRequestDTO.model";
 import DataSource from "devextreme/data/data_source";
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from "devextreme/ui/data_grid";
 import { ShopFloorWorkOrderItem } from "../shopFloorExecution.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { map } from "rxjs/operators";
 import { HttpResponse } from "@angular/common/http";
 import { interval, Observable } from "rxjs";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { SnCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/snCustomElementDataDTO.model";
-import { SfeMaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/sfeMaterialAllocationDTO.model";
-import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
-import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
-import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
-import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from "../../../utils/dateUtils";
+import { SnCustomElementDataDTO } from "../../../common/dataservice/dto/snCustomElementDataDTO.model";
+import { SfeMaterialAllocationDTO } from "../../../common/dataservice/dto/sfeMaterialAllocationDTO.model";
+import { CustomElementSaveRequestDto } from "../../../common/dataservice/dto/customElementSaveRequestDto.model";
+import { CustomDataFieldDTO } from "../../../common/dataservice/dto/customDataFieldDTO.model";
+import { UpdateWorkOrderOperationStepsRequestDTO } from "../../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: "sfe-list",
-    templateUrl: "./sfeList.html"
+    templateUrl: "./sfeList.html",
+    standalone: false
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

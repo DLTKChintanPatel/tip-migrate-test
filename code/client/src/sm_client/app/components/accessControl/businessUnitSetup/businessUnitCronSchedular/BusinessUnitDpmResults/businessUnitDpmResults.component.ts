@@ -1,13 +1,13 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 
 import $log from 'hlog';
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
-import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { ChangeAgentStatusRequestDTO } from "../../../../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { BusinessUnitDpmResultsCommonController } from "./businessUnitDpmResultsCommon.controller";
 
 
@@ -20,6 +20,7 @@ const AGENT_STATUS_OPTIONS = {
 @Component({
     selector: 'business-unit-auto-sampling',
     templateUrl: './businessUnitDpmResults.html',
+    standalone: false
 })
 export class BusinessUnitDpmResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
 

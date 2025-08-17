@@ -2,17 +2,18 @@ import $log from 'hlog';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeEscalationService } from './dmTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-escalation',
-    templateUrl: './dmTypeEscalation.html'
-  })
+    templateUrl: './dmTypeEscalation.html',
+    standalone: false
+})
 export class DmTypeEscalation extends DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

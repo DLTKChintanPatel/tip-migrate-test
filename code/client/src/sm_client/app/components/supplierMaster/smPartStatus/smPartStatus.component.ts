@@ -2,42 +2,43 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartStatusService } from "./smPartStatus.service";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from '../../common/enums-angular';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { SelectionConfig, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
-import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { PartStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusRequestDTO.model';
-import { PartStatusMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusMassUpdateRequestDTO.model';
-import { PartStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveRequestDTO.model';
-import { ValidatePartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
-import { SrSetup } from 'src/sm_client/app/common/dataservice/domain/srSetup.model';
-import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
-import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveResponseDTO.model';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
-import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
-import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GVendorRequestDTO } from '../../../common/dataservice/dto/gVendorRequestDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { PartStatusRequestDTO } from '../../../common/dataservice/dto/partStatusRequestDTO.model';
+import { PartStatusMassUpdateRequestDTO } from '../../../common/dataservice/dto/partStatusMassUpdateRequestDTO.model';
+import { PartStatusSaveRequestDTO } from '../../../common/dataservice/dto/partStatusSaveRequestDTO.model';
+import { ValidatePartNumberRequestDTO } from '../../../common/dataservice/dto/validatePartNumberRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { GBusinessUnit } from '../../../common/dataservice/domain/gBusinessUnit.model';
+import { SrSetup } from '../../../common/dataservice/domain/srSetup.model';
+import { SrValidStatus } from '../../../common/dataservice/domain/srValidStatus.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { PartStatusResponseDTO } from '../../../common/dataservice/dto/partStatusResponseDTO.model';
+import { PartStatusSaveResponseDTO } from '../../../common/dataservice/dto/partStatusSaveResponseDTO.model';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { DmVendorRelValidationRequestDTO } from '../../../common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
+import { DmDocumentResultDTO } from '../../../common/dataservice/dto/dmDocumentResultDTO.model';
+import { GDmVendorRel } from '../../../common/dataservice/domain/gDmVendorRel.model';
+import { GDmVendorRelRequestFromSmDTO } from '../../../common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestDTO } from '../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
 
 @Component({
     selector: 'sm-part-status',
-    templateUrl: './smPartStatus.html'
+    templateUrl: './smPartStatus.html',
+    standalone: false
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

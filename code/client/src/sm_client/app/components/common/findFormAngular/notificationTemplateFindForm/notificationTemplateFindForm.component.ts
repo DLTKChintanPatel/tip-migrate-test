@@ -8,18 +8,19 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import lodash, { merge } from 'lodash';
-import { SaveNotificationTemplateDTO } from 'src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model';
-import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
-import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
+import { SaveNotificationTemplateDTO } from '../../../../common/dataservice/dto/saveNotificationTemplateDTO.model';
+import { GetNotificationTemplateRequestDTO } from '../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { GNotificationTemplate } from '../../../../common/dataservice/domain/gNotificationTemplate.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { hideModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { hideModal, makeModalResizableAndDraggable } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 
 
 @Component({
   selector: 'tip-notification-template-find-form',
-  templateUrl: './notificationTemplateFindForm.html'
+  templateUrl: './notificationTemplateFindForm.html',
+    standalone: false
 })
 
 export class NotificationTemplateFindFormComponent implements OnInit {

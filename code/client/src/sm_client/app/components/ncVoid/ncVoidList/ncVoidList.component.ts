@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { NcVoidListService } from './ncVoidList.service';
 import {NcVoidDomain, NcVoidDomainEventTypes} from '../ncVoid.domain';
@@ -17,8 +17,9 @@ import { NcVoidDTO } from '../../../common/dataservice/dto/ncVoidDTO.model';
 
 @Component({
 	selector: 'nc-void-list',
-	templateUrl: './ncVoidList.html'
-  })
+	templateUrl: './ncVoidList.html',
+    standalone: false
+})
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidListService: NcVoidListService;
     domain: NcVoidDomain;

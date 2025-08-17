@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
@@ -15,8 +15,9 @@ import { GOperationStatus } from '../../../../common/dataservice/domain/gOperati
 
 @Component({
 	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html'
-  })
+	templateUrl: './criteriaStatusQuery.html',
+    standalone: false
+})
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
     angularDataService: AngularDataService;

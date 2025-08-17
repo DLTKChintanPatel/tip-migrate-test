@@ -1,6 +1,6 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TestInspectDomain } from "./testInspect.domain";

@@ -1,20 +1,21 @@
 'use strict';
 import $log from 'hlog';
 import { OnInit, Component, Input, ViewChild } from '@angular/core';
-import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { SfeClockSubDTO } from '../../../common/dataservice/domain/SfeClockSubDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { getVariMessage } from '../../../utils/tipUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
-import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClockOffRequestDTO.model';
+import { SaveClockOffRequestDTO } from '../../../common/dataservice/dto/saveClockOffRequestDTO.model';
 
 @Component({
     selector: 'tip-sfe-multi-op-clock',
-    templateUrl: './tipSfeMultiOpClock.html'
-  })
+    templateUrl: './tipSfeMultiOpClock.html',
+    standalone: false
+})
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;
     @Input() gridData: SfeClockSubDTO[];

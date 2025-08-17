@@ -3,15 +3,16 @@
 
 import { Component, Input, OnInit, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TabInfo } from '../genericCodeMaintenance.types';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 
 @Component({
 	selector: 'tip-code-maintenance-tabs',
-	templateUrl: './genericCodeMaintenanceTabs.html'
-  })
+	templateUrl: './genericCodeMaintenanceTabs.html',
+    standalone: false
+})
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;

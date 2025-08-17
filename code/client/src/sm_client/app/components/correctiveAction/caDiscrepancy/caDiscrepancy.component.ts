@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import $log from 'hlog';
 import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -10,47 +10,48 @@ import { NotificationService } from "../../../common/notification/notification.s
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaDiscrepancyService } from "./caDiscrepancy.service";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { SupplierContactDTO } from "../../../common/dataservice/dto/supplierContactDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
-import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { stripTagsAndWhitespaceFromHTML } from "../../../utils/stringUtils";
+import { AcIds } from "../../../common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent,gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
+import { GStandardText } from "../../../common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { CaProcessRequestDTO } from "../../../common/dataservice/dto/caProcessRequestDTO.model";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
-import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
+import { SupplierRecoveryDocTypeResponseDTO } from "../../../common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
-import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
-import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
-import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import { CaTypeHist } from "../../../common/dataservice/domain/caTypeHist.model";
+import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "../../../utils/tipUtils";
+import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { StandardTextListRequestDTO } from "../../../common/dataservice/dto/standardTextListRequestDTO.model";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 
 @Component({
 	selector: 'ca-discrepancy',
 	templateUrl: './caDiscrepancy.html',
+    standalone: false
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

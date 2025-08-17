@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByProjectQueryService } from './riPriorityByProjectQuery.service';
@@ -12,15 +12,16 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 import { ProjectFindFormComponent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 
 
 
 @Component({
 	selector: 'ri-priority-by-project-query',
-	templateUrl: './riPriorityByProjectQuery.html'
-  })
+	templateUrl: './riPriorityByProjectQuery.html',
+    standalone: false
+})
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
     angularDataService: AngularDataService;

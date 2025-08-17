@@ -5,22 +5,23 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiAuditTrailService } from './RiAuditTrail.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRecordAudit.model';
-import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
+import { RiRecordAudit } from '../../../../common/dataservice/domain/riRecordAudit.model';
+import { RiTransactHist } from '../../../../common/dataservice/domain/riTransactHist.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { ExtendedRiSetup } from '../../../riAdministration/riParameters/riParameters.domain';
 import { Column } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'ri-audit-trail-modal',
-    templateUrl: './RiAuditTrail.html'
+    templateUrl: './RiAuditTrail.html',
+    standalone: false
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     modalParams: RiAuditTrailModalParams;

@@ -20,7 +20,8 @@ import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto
 
 @Component({
 	selector: 'consumable-transaction',
-    templateUrl: './consumableTransaction.html'
+    templateUrl: './consumableTransaction.html',
+    standalone: false
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {

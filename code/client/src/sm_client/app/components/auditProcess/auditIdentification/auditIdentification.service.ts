@@ -1,28 +1,28 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AmAuditToCommSaveOrDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/amAuditToCommSaveOrDeleteRequestDTO.model";
-import { AmAuditToPartGroupSaveOrDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/amAuditToPartGroupSaveOrDeleteRequestDTO.model";
-import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model";
-import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/amAuditToProcessCodeSaveOrDeleteRequestDTO.model";
-import { AmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model";
-import { AmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataSaveRequestDTO.model";
-import { AuditIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model";
-import { AuditInitiateRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditInitiateRequestDTO.model";
-import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AmAuditToCommSaveOrDeleteRequestDTO } from "../../../common/dataservice/dto/amAuditToCommSaveOrDeleteRequestDTO.model";
+import { AmAuditToPartGroupSaveOrDeleteRequestDTO } from "../../../common/dataservice/dto/amAuditToPartGroupSaveOrDeleteRequestDTO.model";
+import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from "../../../common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model";
+import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from "../../../common/dataservice/dto/amAuditToProcessCodeSaveOrDeleteRequestDTO.model";
+import { AmCustomDataGetRequestDTO } from "../../../common/dataservice/dto/amCustomDataGetRequestDTO.model";
+import { AmCustomDataSaveRequestDTO } from "../../../common/dataservice/dto/amCustomDataSaveRequestDTO.model";
+import { AuditIdentificationRequestDTO } from "../../../common/dataservice/dto/auditIdentificationRequestDTO.model";
+import { AuditInitiateRequestDTO } from "../../../common/dataservice/dto/auditInitiateRequestDTO.model";
+import { CreateOrUpdateAuditRequestDTO } from "../../../common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationCodeListRequestDTO } from "../../../common/dataservice/dto/locationCodeListRequestDTO.model";
 import { Observable } from "rxjs";
-import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
-import { AuditIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model";
-import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
+import { SupplierNameResponseDTO } from "../../../common/dataservice/dto/supplierNameResponseDTO.model";
+import { AuditIdentificationResponseDTO } from "../../../common/dataservice/dto/auditIdentificationResponseDTO.model";
+import { LocationFactoryRelListResponseDTO } from "../../../common/dataservice/dto/locationFactoryRelListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root'

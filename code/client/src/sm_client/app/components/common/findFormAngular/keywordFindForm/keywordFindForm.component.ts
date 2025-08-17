@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.model';
+import { GKeyword } from '../../../../common/dataservice/domain/gKeyword.model';
 
 @Component({
   selector: 'tip-keyword-find-form',
-  templateUrl: './keywordFindForm.html'
+  templateUrl: './keywordFindForm.html',
+    standalone: false
 })
 
 export class KeywordFindFormComponent implements OnInit {

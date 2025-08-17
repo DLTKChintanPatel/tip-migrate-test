@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProjectDomain } from '../project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +24,9 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'project-list',
-	templateUrl: './projectList.html'
-  })
+	templateUrl: './projectList.html',
+    standalone: false
+})
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;
     projectListGridContainer: string;

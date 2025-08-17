@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
@@ -14,6 +14,7 @@ import $log from 'hlog';
 @Component({
     selector: 'business-unit-integration',
     templateUrl: './businessUnitIntegration.html',
+    standalone: false
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     

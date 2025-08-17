@@ -2,18 +2,18 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { FmeTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/fmeTypeCaTypeRel.model';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { FmeTypeCaTypeRel } from '../../../../../../../common/dataservice/domain/fmeTypeCaTypeRel.model';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { CaType } from '../../../../../../../common/dataservice/domain/caType.model';
 import { FmeCaTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
 import { FmeCaTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
@@ -24,7 +24,8 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 
 @Component({
     selector: 'fme-type-rel-ca-type',
-    templateUrl: './fmeTypeRelCaType.html'
+    templateUrl: './fmeTypeRelCaType.html',
+    standalone: false
 })
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {

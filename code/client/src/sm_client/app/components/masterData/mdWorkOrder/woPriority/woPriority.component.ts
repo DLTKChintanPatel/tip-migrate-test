@@ -1,13 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
-import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { SfePriorityResponseDTO } from "src/sm_client/app/common/dataservice/dto/sfePriorityResponseDTO.model";
-import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { SfePriority } from "../../../../common/dataservice/domain/sfePriority.model";
+import { GetSfePriorityRequestDTO } from "../../../../common/dataservice/dto/getSfePriorityRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { SfePriorityResponseDTO } from "../../../../common/dataservice/dto/sfePriorityResponseDTO.model";
+import { UpdateOrSaveSfePriorityRequestDTO } from "../../../../common/dataservice/dto/updateOrSaveSfePriorityRequestDTO.model";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
@@ -17,7 +17,8 @@ import { WOPriorityService } from "./woPriority.service";
 
 @Component({
     selector: 'work-order-priority',
-    templateUrl: './woPriority.html'
+    templateUrl: './woPriority.html',
+    standalone: false
 })
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

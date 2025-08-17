@@ -4,16 +4,16 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { ReceivingInspectionIdentificationService } from './riMaintenanceIdentification.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AlternatePartFindFormComponent } from '../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -33,25 +33,18 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../../utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
-import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
-import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
-import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
-import { firstValueFrom } from 'rxjs';
-import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
-import { RiCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCustomDataSaveRequestDTO.model';
-import { NcCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomElementDataDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { AttachmentModuleName } from '../../baseComponent.controller';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RiRecord } from '../../../common/dataservice/domain/riRecord.model';
+import { LocationCodeListRequestDTO } from '../../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationFactoryRelDTO } from '../../../common/dataservice/dto/locationFactoryRelDTO.model';
+import { getCustomerName, populateCustomerName } from '../../../utils/customerUtils';
 @Component({
 	selector: 'ri-maintenance-identification',
-	templateUrl: './riMaintenanceIdentification.html'
-  })
+	templateUrl: './riMaintenanceIdentification.html',
+    standalone: false
+})
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;

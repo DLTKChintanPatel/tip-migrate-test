@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { SfeDashboardDomain } from "./sfeDashboard.domain";
 import { SfeDashboardService } from "./sfeDashboard.service";
@@ -11,23 +11,24 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { SFEDashboardOperatorDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorDataDTO.model";
-import { SFEDashboardOperatorRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model";
-import { SFEDashboardWorkAssignmentsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardWorkAssignmentsDataDTO.model";
-import { hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { SFEDashboardRecentActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardRecentActivityDataDTO.model";
-import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
-import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { SFEDashboardOperatorDataDTO } from "../../common/dataservice/dto/sFEDashboardOperatorDataDTO.model";
+import { SFEDashboardOperatorRequestDTO } from "../../common/dataservice/dto/sFEDashboardOperatorRequestDTO.model";
+import { SFEDashboardWorkAssignmentsDataDTO } from "../../common/dataservice/dto/sFEDashboardWorkAssignmentsDataDTO.model";
+import { hideModal } from '../../utils/htmlComponentUtils';
+import { SFEDashboardRecentActivityDataDTO } from "../../common/dataservice/dto/sFEDashboardRecentActivityDataDTO.model";
+import { SFEDashboardNcActivityDataDTO } from "../../common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
+import { SFEDashboardSkillsDataDTO } from "../../common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { SkillPersonnelFindFormComponent } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
 import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from '../../utils/objectUtils';
 
 @Component({
     selector: 'sfe-dashboard',
     templateUrl: './sfeDashboard.html',
+    standalone: false
 })
 
 export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

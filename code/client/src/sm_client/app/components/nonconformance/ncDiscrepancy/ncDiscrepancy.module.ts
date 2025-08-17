@@ -12,6 +12,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 import { NcDiscrepancyState } from "./ncDiscrepancy.state";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -25,6 +26,7 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         DxCheckBoxModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,

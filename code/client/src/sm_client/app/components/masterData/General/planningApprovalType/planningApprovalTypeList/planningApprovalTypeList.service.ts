@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GPlanningApprovalType } from "../../../../../common/dataservice/domain/gPlanningApprovalType.model";
+import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"

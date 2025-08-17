@@ -6,12 +6,12 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 
 import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, } from '../../tipBasicComponents/grid/grid.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
@@ -19,25 +19,26 @@ import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import DataSource from 'devextreme/data/data_source';
 import { ReceivingInspectionListService } from './receivingInspectionList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model';
+import { RiMassReassignRequestDTO } from '../../../common/dataservice/dto/riMassReassignRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { storeState } from '../../../utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { LoadResultObject } from 'devextreme/common/data';
-import dxDataGrid from 'devextreme/ui/data_grid';
+import { ReceivingInspectionRecordDTO } from '../../../common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
-    selector: 'receiving-inspection-list'
+    selector: 'receiving-inspection-list',
+    standalone: false
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

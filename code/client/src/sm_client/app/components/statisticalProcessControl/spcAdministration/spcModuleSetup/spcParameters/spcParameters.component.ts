@@ -1,17 +1,18 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
 import {SpcParametersCommonController} from "./spcParametersCommon.controller";
 import lodash from "lodash";
 import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'spc-parameters',
-    templateUrl: './spcParameters.html'
+    templateUrl: './spcParameters.html',
+    standalone: false
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
     spcParametersService: SpcParametersService;

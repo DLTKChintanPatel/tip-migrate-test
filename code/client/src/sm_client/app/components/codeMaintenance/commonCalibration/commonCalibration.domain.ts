@@ -1,13 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
-import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { GtCommCrit } from '../../../common/dataservice/domain/gtCommCrit.model';
+import { GClassCode } from '../../../common/dataservice/domain/gClassCode.model';
+import { GInspSkillLevel } from '../../../common/dataservice/domain/gInspSkillLevel.model';
 
 export type CommonCalibrationDomainEventTypes = DomainEventTypes;
 

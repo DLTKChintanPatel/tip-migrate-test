@@ -5,10 +5,8 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
-import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-import CustomStore from 'devextreme/data/custom_store';
+import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
+import { SfeSpcDataEntryUpdateRequestDTO } from '../../../common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'

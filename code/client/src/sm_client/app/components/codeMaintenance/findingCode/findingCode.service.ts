@@ -3,7 +3,7 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { FindingCodeDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeDeleteOrReactivateRequestDTO.model';
+import { FindingCodeDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/findingCodeDeleteOrReactivateRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 

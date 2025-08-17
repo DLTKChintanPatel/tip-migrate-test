@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { GtFedSupplyClassRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyClassRequestDTO.model';
+import { GtFedSupplyClassRequestDTO } from '../../../common/dataservice/dto/gtFedSupplyClassRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

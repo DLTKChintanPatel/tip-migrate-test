@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";
@@ -19,6 +19,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'work-shift-list',
     templateUrl: './workShiftList.html',
+    standalone: false
 })
 
 export class WorkShiftList extends WorkShiftCommonController implements OnInit, OnDestroy, AfterViewInit {

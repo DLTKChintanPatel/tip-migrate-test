@@ -1,16 +1,16 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkillRelationCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
 
 @Component({
     selector: 'tm-personnel-to-skill-relation',
-    templateUrl: './tmPersonnelToSkillRelation.html'
+    templateUrl: './tmPersonnelToSkillRelation.html',
+    standalone: false
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

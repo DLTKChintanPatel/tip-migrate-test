@@ -3,8 +3,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GSamplePlans } from '../../../common/dataservice/domain/GSamplePlans.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SampleMethodToSampleSizeDomain } from './sampleMethodToSampleSize.domain';
@@ -13,7 +13,8 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
 
 @Component({
     selector: 'sample-method-to-sample-size',
-    templateUrl: './sampleMethodToSampleSize.html'
+    templateUrl: './sampleMethodToSampleSize.html',
+    standalone: false
 })
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;

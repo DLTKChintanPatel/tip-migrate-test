@@ -1,16 +1,16 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
-import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
-import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
-import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
-import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
-import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeResponseDTO.model";
-import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { GWorkOrders } from "../../../common/dataservice/domain/gWorkOrders.model";
+import { IpType } from "../../../common/dataservice/domain/ipType.model";
+import { IPInspectionResponseDTO } from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import { IPInspectRecord } from "../../../common/dataservice/dto/iPInspectRecord.model";
+import { ItemMasterDTO } from "../../../common/dataservice/dto/itemMasterDTO.model";
+import { OperationCodeResponseDTO } from "../../../common/dataservice/dto/operationCodeResponseDTO.model";
+import { SerialDTO } from "../../../common/dataservice/dto/serialDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import {  TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { IpSetup } from "../../../common/dataservice/domain/ipSetup.model";
 
 
 type IpMainEventType = "PREP_QUERYBUILDER" | "IP_RECORD_CREATE"

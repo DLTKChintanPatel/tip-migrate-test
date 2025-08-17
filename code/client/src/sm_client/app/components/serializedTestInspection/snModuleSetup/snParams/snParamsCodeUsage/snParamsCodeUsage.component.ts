@@ -1,16 +1,17 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCodeUsageService } from './snParamsCodeUsage.service';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-code-usage',
-    templateUrl: './snParamsCodeUsage.html'
-  })
+    templateUrl: './snParamsCodeUsage.html',
+    standalone: false
+})
 export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

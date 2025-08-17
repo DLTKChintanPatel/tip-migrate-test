@@ -6,45 +6,46 @@ import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.
 import { FmeTaskPlanService } from "./fmeTaskPlan.service";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.domain";
 import { GridComponent, gridSaveEditData } from "../../tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { DetectionControlFindFormComponent } from '../../common/findFormAngular/detectionControlFindForm/detectionControlFindForm.component';
 import { PreventionControlFindFormComponent } from '../../common/findFormAngular/preventionControlFindForm/preventionControlFindForm.component';
 import { FailureModeFindFormComponent, FailureModeFindFormEvent } from '../../common/findFormAngular/failureModeFindForm/failureModeFindForm.component';
-import { dateToFrmtDate, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { DetectionControlListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/detectionControlListRequestDTO.model';
-import { PreventionControlListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/preventionControlListRequestDTO.model';
-import { FailureModeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/failureModeListRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../../../utils/dateUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { DetectionControlListRequestDTO } from '../../../common/dataservice/dto/detectionControlListRequestDTO.model';
+import { PreventionControlListRequestDTO } from '../../../common/dataservice/dto/preventionControlListRequestDTO.model';
+import { FailureModeListRequestDTO } from '../../../common/dataservice/dto/failureModeListRequestDTO.model';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
-import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domain/fmePreventionControl.model';
+import { AssigneeRecordDataDTO } from '../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { FmeDetectionControl } from '../../../common/dataservice/domain/fmeDetectionControl.model';
+import { FmePreventionControl } from '../../../common/dataservice/domain/fmePreventionControl.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
-import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
-import { FmeTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model';
-import { FmeTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanDTO.model';
+import { FmeTaskPlanListRequestDTO } from '../../../common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
+import { FmeFailureMode } from '../../../common/dataservice/domain/fmeFailureMode.model';
+import { FmeTaskPlanSaveRequestDTO } from '../../../common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model';
+import { FmeTaskPlanDTO } from '../../../common/dataservice/dto/fmeTaskPlanDTO.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
-import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
+import { NcBaseDTO } from '../../../common/dataservice/dto/ncBaseDTO.model';
+import { FmeTypeHist } from '../../../common/dataservice/domain/fmeTypeHist.model';
+import { FmeSaveMemoRequestDTO } from '../../../common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
-import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
+import TaskPlanUtil from '../../../utils/taskPlan.util';
 
 @Component({
     selector: 'fme-task-plan',
-    templateUrl: './fmeTaskPlan.html'
+    templateUrl: './fmeTaskPlan.html',
+    standalone: false
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTaskPlanGridContainer: string;

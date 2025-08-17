@@ -1,23 +1,24 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GTaskPlanTemplateUpper } from '../../../../common/dataservice/domain/gTaskPlanTemplateUpper.model';
+import BaseComponentController from '../../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTaskPlanTemplateDomain, DmTaskPlanTemplateDomainEventTypes } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateListService } from './dmTaskPlanTemplateList.service';
 
 @Component({
 	selector: 'dm-task-plan-template-list',
-	templateUrl: './dmTaskPlanTemplateList.html'
-  })
+	templateUrl: './dmTaskPlanTemplateList.html',
+    standalone: false
+})
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;
     domain: DmTaskPlanTemplateDomain;

@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -28,6 +28,7 @@ import { ItemMasterControlFindFormModule } from "../../common/findFormAngular/it
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -41,7 +42,6 @@ import { SfeIpInspectResultModule } from "./sfeIPInspectResult/sfeIpInspectResul
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         UIRouterModule.forChild({
             states: [
                 sfeIpInspectState
@@ -74,6 +74,7 @@ import { SfeIpInspectResultModule } from "./sfeIPInspectResult/sfeIpInspectResul
         SfeIpInspectInspectModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiLabelModule,
         SfeIpInspectResultModule,
         TipSfeClockModule,

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiPriorityByInspectionListService } from './riPriorityByInspectionList.service';
 import {RiPriorityByInspectionDomain, RiPriorityByInspectionDomainEventTypes} from '../riPriorityByInspection.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/generic
 import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { RiPriorityByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspDTO.model';
+import { RiPriorityByInspDTO } from '../../../../../common/dataservice/dto/riPriorityByInspDTO.model';
 
 @Component({
 	selector: 'ri-priority-by-inspection-list',
-	templateUrl: './riPriorityByInspectionList.html'
-  })
+	templateUrl: './riPriorityByInspectionList.html',
+    standalone: false
+})
 export class RiPriorityByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByInspectionListService: RiPriorityByInspectionListService;
     domain: RiPriorityByInspectionDomain;

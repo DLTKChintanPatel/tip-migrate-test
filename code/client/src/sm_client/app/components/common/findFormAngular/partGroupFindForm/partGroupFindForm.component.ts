@@ -7,12 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { GPartGroup } from '../../../../common/dataservice/domain/gPartGroup.model';
 
 @Component({
   selector: 'tip-part-group-find-form',
-  templateUrl: './partGroupFindForm.html'
+  templateUrl: './partGroupFindForm.html',
+    standalone: false
 })
 
 export class PartGroupFindFormComponent implements OnInit {

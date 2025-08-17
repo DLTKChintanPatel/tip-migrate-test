@@ -3,8 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
@@ -12,8 +12,9 @@ import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.serv
 
 @Component({
     selector: 'risk-assessment-level-query',
-    templateUrl: './riskAssessmentLevelQuery.html'
-  })
+    templateUrl: './riskAssessmentLevelQuery.html',
+    standalone: false
+})
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
     dataSerice: AngularDataService;

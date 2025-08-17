@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
@@ -16,8 +16,9 @@ import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/am
 
 @Component({
 	selector: 'am-pass-fail-code-query',
-	templateUrl: './amPassFailCodeQuery.html'
-  })
+	templateUrl: './amPassFailCodeQuery.html',
+    standalone: false
+})
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
     angularDataService: AngularDataService;

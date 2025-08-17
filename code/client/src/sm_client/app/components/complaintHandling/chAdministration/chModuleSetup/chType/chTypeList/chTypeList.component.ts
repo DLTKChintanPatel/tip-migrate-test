@@ -4,23 +4,24 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
-import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { ChType } from '../../../../../../common/dataservice/domain/ChType.model';
+import { ChTypeListRequestDTO } from '../../../../../../common/dataservice/dto/chTypeListRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChTypeListService } from './chTypeList.service';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'ch-type-list',
-    templateUrl: './chTypeList.html'
+    templateUrl: './chTypeList.html',
+    standalone: false
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 

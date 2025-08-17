@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
-import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { BaseDTO } from "../../../common/dataservice/dto/baseDTO.model";
+import { PopupSetupDataSaveRequestDTO } from "../../../common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { Observable } from "rxjs";
-import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
+import { PopupSetupResponseDTO } from "../../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { TIP_POPUP_IDS } from "../../common/enums-angular";
 
 @Injectable({

@@ -3,7 +3,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { documentViewerListState } from './documentViewerList.state';
 import { DocumentViewerList } from './documentViewerList.component';
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { TipNodeViewModule } from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";

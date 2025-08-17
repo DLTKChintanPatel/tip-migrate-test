@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByProjectFormViewService } from './riPriorityByProjectFormView.service';
@@ -8,17 +8,18 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
+import { RiPriorityWithNamesDTO } from '../../../../common/dataservice/dto/riPriorityWithNamesDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
+import { RiPriorityUpdateRequestDTO } from '../../../../common/dataservice/dto/riPriorityUpdateRequestDTO.model';
 
 @Component({
     selector: 'ri-priority-by-project-form-view',
-    templateUrl: './riPriorityByProjectFormView.html'
+    templateUrl: './riPriorityByProjectFormView.html',
+    standalone: false
 })
 export class RiPriorityByProjectFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService;

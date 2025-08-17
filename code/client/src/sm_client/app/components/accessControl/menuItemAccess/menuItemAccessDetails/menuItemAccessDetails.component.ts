@@ -8,18 +8,18 @@ import { MenuItemAccessCommonController } from '../../menuItemAccess/menuItemAcc
 import { MenuItemAccessDetailsService } from './menuItemAccessDetails.service';
 import { MenuItemAccessDomain } from '../../menuItemAccess/menuItemAccess.domain';
 import { MenuItemAccessService } from '../../menuItemAccess/menuItemAccess.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { UIRouter } from '@uirouter/core';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuItemDTO.model';
+import { BasicDropdownElement } from '../../../../types/tipBasicTypes';
+import { AcMenuItemDTO } from '../../../../common/dataservice/dto/acMenuItemDTO.model';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
 import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
 import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
@@ -45,8 +45,9 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
 
 @Component({
 	selector: 'menu-item-access-details',
-	templateUrl: './menuItemAccessDetails.html'
-  })
+	templateUrl: './menuItemAccessDetails.html',
+    standalone: false
+})
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;
     viewonlyAccessType: string;

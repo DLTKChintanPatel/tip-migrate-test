@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmPassFailCodeListService } from './amPassFailCodeList.service';
 import {AmPassFailCodeDomain, AmPassFailCodeDomainEventTypes} from '../amPassFailCode.domain';
@@ -17,8 +17,9 @@ import { AmPfCodes } from '../../../../common/dataservice/domain/amPfCodes.model
 
 @Component({
 	selector: 'am-pass-fail-code-list',
-	templateUrl: './amPassFailCodeList.html'
-  })
+	templateUrl: './amPassFailCodeList.html',
+    standalone: false
+})
 export class AmPassFailCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPassFailCodeListService: AmPassFailCodeListService;
     domain: AmPassFailCodeDomain;

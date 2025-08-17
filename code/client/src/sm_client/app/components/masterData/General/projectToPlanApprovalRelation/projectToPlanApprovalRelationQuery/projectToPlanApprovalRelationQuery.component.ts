@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
@@ -11,17 +11,18 @@ import BaseComponentController from "../../../../baseComponent.controller";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../common/enums-angular";
-import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
+import { GetContractRequestDTO } from '../../../../../common/dataservice/dto/getContractRequestDTO.model';
 import lodash from 'lodash';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ProjectFindFormComponent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ContractFindFormComponent } from '../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
 
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
-	templateUrl: './projectToPlanApprovalRelationQuery.html'
-  })
+	templateUrl: './projectToPlanApprovalRelationQuery.html',
+    standalone: false
+})
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
     vari: any[];

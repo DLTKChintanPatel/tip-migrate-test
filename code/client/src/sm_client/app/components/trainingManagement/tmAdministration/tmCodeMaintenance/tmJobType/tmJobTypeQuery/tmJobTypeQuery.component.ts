@@ -3,7 +3,7 @@
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -13,8 +13,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-job-type-query',
-	templateUrl: './tmJobTypeQuery.html'
-  })
+	templateUrl: './tmJobTypeQuery.html',
+    standalone: false
+})
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;
     vari: any[];

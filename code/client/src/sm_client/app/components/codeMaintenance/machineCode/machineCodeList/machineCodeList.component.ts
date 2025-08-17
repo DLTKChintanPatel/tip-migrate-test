@@ -6,7 +6,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
@@ -18,6 +18,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 @Component({
     selector: 'machine-code-list',
     templateUrl: './machineCodeList.html',
+    standalone: false
 })
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

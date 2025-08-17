@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
+import { TmPersonnelType } from '../../../../common/dataservice/domain/tmPersonnelType.model';
 
 @Component({
   selector: 'tip-personnel-type-find-form',
-  templateUrl: './personnelTypeFindForm.html'
+  templateUrl: './personnelTypeFindForm.html',
+    standalone: false
 }) 
 export class PersonnelTypeFindFormComponent implements OnInit {
 	@Input() lang: any;

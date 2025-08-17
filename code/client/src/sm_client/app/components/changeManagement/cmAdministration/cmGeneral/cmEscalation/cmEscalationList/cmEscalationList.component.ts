@@ -3,19 +3,20 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { CmEscalationListService } from './cmEscalationList.service';
 import {CmEscalationDomain, CmEscalationDomainEventTypes} from '../cmEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CmRecord } from '../../../../../../common/dataservice/domain/cmRecord.model';
 
 @Component({
 	selector: 'cm-escalation-list',
-	templateUrl: './cmEscalationList.html'
-  })
+	templateUrl: './cmEscalationList.html',
+    standalone: false
+})
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmEscalationListService: CmEscalationListService;
     domain: CmEscalationDomain;

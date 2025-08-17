@@ -3,7 +3,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import lodash from 'lodash';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -17,7 +18,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'data-segment-list',
-    templateUrl: './dataSegmentList.html'
+    templateUrl: './dataSegmentList.html',
+    standalone: false
 })
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];

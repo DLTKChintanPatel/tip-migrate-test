@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RskEscalationQueryService } from './rskEscalationQuery.service';
@@ -11,16 +11,17 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { RskType } from 'src/sm_client/app/common/dataservice/domain/rskType.model';
-import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskListForEscRequestDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { RskType } from '../../../../../../common/dataservice/domain/rskType.model';
+import { RskListForEscRequestDTO } from '../../../../../../common/dataservice/dto/rskListForEscRequestDTO.model';
+import { BaseRequestDTO } from '../../../../../../common/dataservice/dto/baseRequestDTO.model';
 
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'rsk-escalation-query',
-	templateUrl: './rskEscalationQuery.html'
-  })
+	templateUrl: './rskEscalationQuery.html',
+    standalone: false
+})
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationQueryService: RskEscalationQueryService;
     angularDataService: AngularDataService;

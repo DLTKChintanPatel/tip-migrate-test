@@ -2,27 +2,28 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ContractToProgramRelationListService } from './contractToProgramRelationList.service';
 import {ContractToProgramRelationDomain, ContractToProgramRelationDomainEventTypes} from '../contractToProgramRelation.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../../../../common/dataservice/domain/tempEmptyModel.model';
 import {GenericCodeMaintenanceListComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../../baseComponent.controller";
 import {GenericCodeMaintenanceUtils} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceGridInfo} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { NcGeneralContractDataDTO } from '../../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { ContractToLocationRelationCommonController } from '../../contractToLocationRelation/contractToLocationRelationCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
 
 @Component({
 	selector: 'contract-to-program-relation-list',
-	templateUrl: './contractToProgramRelationList.html'
-  })
+	templateUrl: './contractToProgramRelationList.html',
+    standalone: false
+})
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToProgramRelationListService: ContractToProgramRelationListService;
     domain: ContractToProgramRelationDomain;

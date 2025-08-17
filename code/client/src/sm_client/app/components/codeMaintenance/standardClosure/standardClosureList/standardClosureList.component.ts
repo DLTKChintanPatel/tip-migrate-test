@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GStandardClosure } from '../../../../common/dataservice/domain/gStandardClosure.model';
 
 @Component({
 	selector: 'standard-closure-list',
-	templateUrl: './standardClosureList.html'
-  })
+	templateUrl: './standardClosureList.html',
+    standalone: false
+})
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;

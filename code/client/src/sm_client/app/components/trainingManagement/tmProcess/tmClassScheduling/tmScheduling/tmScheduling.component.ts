@@ -5,35 +5,36 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { TmSchedulingService } from './tmScheduling.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSchedulingDTO.model';
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { ExpiredSkillSearchFormComponent } from 'src/sm_client/app/components/common/findFormAngular/expiredSkillSearchForm/expiredSkillSearchForm.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ExpiredSkillPersonnelIdInfoRespObj } from 'src/sm_client/app/common/dataservice/domain/expiredSkillPersonnelIdInfoRespObj.model';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { TmSchedulingDTO } from '../../../../../common/dataservice/dto/tmSchedulingDTO.model';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { ExpiredSkillSearchFormComponent } from '../../../../common/findFormAngular/expiredSkillSearchForm/expiredSkillSearchForm.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { ExpiredSkillPersonnelIdInfoRespObj } from '../../../../../common/dataservice/domain/expiredSkillPersonnelIdInfoRespObj.model';
+import { TmClassScheduleDTO } from '../../../../../common/dataservice/dto/tmClassScheduleDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import dxDataGrid, { CellClickEvent, ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { PersonnelIdFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model';
-import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
-import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { PersonnelIdFindFormRequestDTO } from '../../../../../common/dataservice/dto/personnelIdFindFormRequestDTO.model';
+import { PersonnelIdResponseDTO } from '../../../../../common/dataservice/dto/personnelIdResponseDTO.model';
+import { SaveClassSchedulingRequestDTO } from '../../../../../common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 
 @Component({
     selector: 'tm-scheduling',
-    templateUrl: './tmScheduling.html'
+    templateUrl: './tmScheduling.html',
+    standalone: false
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -2,9 +2,9 @@ import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attach
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from '../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import $log from 'hlog';
@@ -12,8 +12,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'ri-common-criteria',
-	templateUrl: './riCommonCriteria.html'
-  })
+	templateUrl: './riCommonCriteria.html',
+    standalone: false
+})
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	gridCanEdit: boolean;
 	isCritCreated: boolean;

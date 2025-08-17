@@ -2,8 +2,8 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterRevisionHistoryService } from "./gtMasterRevisionHistory.service";
@@ -12,12 +12,13 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GtMasterHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistRequestDTO.model';
-import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model';
+import { GtMasterHistRequestDTO } from '../../../../common/dataservice/dto/gtMasterHistRequestDTO.model';
+import { GtMasterHistResponseDTO } from '../../../../common/dataservice/dto/gtMasterHistResponseDTO.model';
 
 @Component({
     selector: 'gt-master-revision-history',
-    templateUrl: './gtMasterRevisionHistory.html'
+    templateUrl: './gtMasterRevisionHistory.html',
+    standalone: false
 })
 
 export class GtMasterRevisionHistoryComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

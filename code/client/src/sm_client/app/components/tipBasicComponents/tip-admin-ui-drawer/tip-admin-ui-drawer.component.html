@@ -14,7 +14,7 @@
                 [options]="sortableOptions"
                 style="padding:10px; height: inherit;"
                 [hidden]="!isVisible">
-                <div class="form-group col-md-12 tip-ui-sortable-item" *ngFor="let element of elementsArray">
+                <div class="form-group col-md-12 tip-ui-sortable-item" *ngFor="let element of elementsArray" cdkDrag>
                     <tip-qa-ui [element]="element" [lang]="lang"></tip-qa-ui>
                 </div>
                 <div style="clear:both"></div>

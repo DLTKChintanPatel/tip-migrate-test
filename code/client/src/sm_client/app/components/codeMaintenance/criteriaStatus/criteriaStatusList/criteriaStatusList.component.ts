@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CriteriaStatusListService } from './criteriaStatusList.service';
 import { CriteriaStatusService } from '../criteriaStatus.service';
@@ -20,8 +20,9 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'criteria-status-list',
-	templateUrl: './criteriaStatusList.html'
-  })
+	templateUrl: './criteriaStatusList.html',
+    standalone: false
+})
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
     criteriaStatusListService: CriteriaStatusListService;
     criteriaStatusService: CriteriaStatusService;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmEscalationListService } from './dmEscalationList.service';
 import {DmEscalationDomain, DmEscalationDomainEventTypes} from '../dmEscalation.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/DmDocument.model';
+import { DmDocument } from '../../../../common/dataservice/domain/DmDocument.model';
 
 @Component({
 	selector: 'dm-escalation-list',
-	templateUrl: './dmEscalationList.html'
-  })
+	templateUrl: './dmEscalationList.html',
+    standalone: false
+})
 export class DmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmEscalationListService: DmEscalationListService;
     domain: DmEscalationDomain;

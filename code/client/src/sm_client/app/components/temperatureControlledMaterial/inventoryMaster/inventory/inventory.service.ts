@@ -1,21 +1,20 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormLocationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model";
-import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
-import { GtToolNumRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolNumRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
-import { StockRoomValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/stockRoomValidationRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { TCMInventoryPartDataDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryPartDataDTO.model";
-import { TCMInventoryPoValidationDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryPoValidationDTO.model";
-import { TCMInventorySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
-import { TCMInventorySaveOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateResponseDTO.model";
-import { TCMTransactionUpdateLocationCodeDTO } from "src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model";
-import { ToolNumLookUpRequestDTO } from "src/sm_client/app/common/dataservice/dto/toolNumLookUpRequestDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { FindFormLocationCodeRequestDTO } from '../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model';
+import { GtAssetToStockRoomDTO } from '../../../../common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { GtToolNumRequestDTO } from '../../../../common/dataservice/dto/gtToolNumRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { StockRoomValidationRequestDTO } from '../../../../common/dataservice/dto/stockRoomValidationRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { TCMInventoryPartDataDTO } from '../../../../common/dataservice/dto/tCMInventoryPartDataDTO.model';
+import { TCMInventoryPoValidationDTO } from '../../../../common/dataservice/dto/tCMInventoryPoValidationDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TCMInventorySaveOrUpdateResponseDTO } from '../../../../common/dataservice/dto/tCMInventorySaveOrUpdateResponseDTO.model';
+import { TCMTransactionUpdateLocationCodeDTO } from '../../../../common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
+import { ToolNumLookUpRequestDTO } from '../../../../common/dataservice/dto/toolNumLookUpRequestDTO.model';
+import { WorkOrderRequestDTO } from '../../../../common/dataservice/dto/workOrderRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

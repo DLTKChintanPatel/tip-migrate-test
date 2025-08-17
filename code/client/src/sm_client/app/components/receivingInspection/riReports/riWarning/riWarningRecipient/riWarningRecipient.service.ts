@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { LoginIdDetailListDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDetailListDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { LoginIdDetailListDTO } from "../../../../../common/dataservice/dto/loginIdDetailListDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

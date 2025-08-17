@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 @Component({
     selector: 'process-code-form-view',
     templateUrl: './processCodeFormView.html',
+    standalone: false
 })
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {

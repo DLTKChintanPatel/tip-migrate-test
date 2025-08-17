@@ -1,21 +1,22 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import lodash from 'lodash';
 import { PositionConfig } from 'devextreme/animation/position';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentBarLinkUrlComponent } from './tip-attachment-bar-link-url/tip-attachment-bar-link-url.component';
 import { TipAttachmentBarDmInsertComponent } from './tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.component';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
-import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { AttachmentUpdateRequestDTO } from '../../../../common/dataservice/dto/attachmentUpdateRequestDTO.model';
 
 export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "linkFile" | "linkDm" | "linkDmTemplate" | "";
 
 @Component({
   selector: 'tip-attachment-bar-maintenance',
   templateUrl: './tip-attachment-bar-maintenance.component.html',
-  styleUrls: ['./tip-attachment-bar-maintenance.component.scss']
+  styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];

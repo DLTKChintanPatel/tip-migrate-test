@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
-import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { RiPriorityWithNamesDTO } from '../../../../common/dataservice/dto/riPriorityWithNamesDTO.model';
 
 export type RiPriorityByPoLineNumberDomainEventTypes = DomainEventTypes;
 

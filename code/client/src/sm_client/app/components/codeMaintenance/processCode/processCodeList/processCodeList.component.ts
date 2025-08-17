@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ProcessCodeDomain} from '../processCode.domain';
@@ -19,6 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 @Component({
     selector: 'process-code-list',
     templateUrl: './processCodeList.html',
+    standalone: false
 })
 
 export class ProcessCodeList extends ProcessCodeCommonController implements OnInit, OnDestroy, AfterViewInit{

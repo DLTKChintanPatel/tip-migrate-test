@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationDetailsService } from './titleOccupationDetails.service';
@@ -13,12 +13,13 @@ import lodash from 'lodash';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
-import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
-import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { AcPersonnelTitle } from '../../../../common/dataservice/domain/acPersonnelTitle.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './titleOccupationDetails.html'
+    templateUrl: './titleOccupationDetails.html',
+    standalone: false
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationDetailsService: TitleOccupationDetailsService;

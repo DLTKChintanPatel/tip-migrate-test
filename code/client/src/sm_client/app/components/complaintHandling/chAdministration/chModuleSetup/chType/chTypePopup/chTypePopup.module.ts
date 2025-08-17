@@ -5,8 +5,8 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ChTypePopup }  from './chTypePopup.component';
 import { chTypePopupState } from '././chTypePopup.state';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopup.module";
+import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { Popup5WhyModule } from "../../../../../5WhyPopup/5WhyPopup.module";
 
 
 @NgModule({

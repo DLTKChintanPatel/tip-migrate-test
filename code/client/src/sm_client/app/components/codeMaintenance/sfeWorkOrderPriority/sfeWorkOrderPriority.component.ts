@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +14,9 @@ import { SfeWorkOrderPriorityService } from './sfeWorkOrderPriority.service';
 
 @Component({
 	selector: 'sfe-work-order-priority',
-    templateUrl: './sfeWorkOrderPriority.html'
-  })
+    templateUrl: './sfeWorkOrderPriority.html',
+    standalone: false
+})
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
     sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
     angularDataService: AngularDataService;

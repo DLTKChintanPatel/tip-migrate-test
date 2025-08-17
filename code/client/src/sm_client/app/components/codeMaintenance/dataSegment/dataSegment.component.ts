@@ -3,9 +3,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { CustomElementDeleteReactivateRequestDTO } from '../../../common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DataSegmentDomain } from './dataSegment.domain';
@@ -15,7 +15,8 @@ import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/
 
 @Component({
     selector: 'data-segment',
-    templateUrl: './dataSegment.html'
+    templateUrl: './dataSegment.html',
+    standalone: false
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;

@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 
@@ -23,7 +23,7 @@ import { NcIdentificationModule } from "./ncIdentification/ncIdentification.modu
 import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
 import { NcDispositionModule } from "./ncDisposition/ncDisposition.module";
 import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
-import { BrowserModule } from "@angular/platform-browser";
+
 import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
@@ -43,7 +43,6 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         TipAuditTrailModule,
         NcAdministrationModule,
         TipDownloadFileModule,
@@ -79,7 +78,7 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
             states: [
                 nonconformanceState
             ]
-          }),
+          })
     ],
     declarations: [NonconformanceComponent],
 })

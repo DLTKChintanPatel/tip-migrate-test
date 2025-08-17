@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -26,7 +26,8 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'events-part-number-relation',
-    templateUrl: './eventsPartNumberRelation.html'
+    templateUrl: './eventsPartNumberRelation.html',
+    standalone: false
 })
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;

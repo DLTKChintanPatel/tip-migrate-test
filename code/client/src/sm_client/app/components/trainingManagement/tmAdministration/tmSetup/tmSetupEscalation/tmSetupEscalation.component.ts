@@ -1,16 +1,17 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "../tmSetup.domain";
 import { TmSetupCommonController } from "../tmSetupCommon.controller";
 import { TmSetupEscalationService } from "./tmSetupEscalation.service";
-import { PersonnelIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
+import { PersonnelIdFindFormComponent } from '../../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { PersonnelIdResponseDTO } from '../../../../../common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
     selector: 'tm-setup-escalation',
     templateUrl: './tmSetupEscalation.html',
+    standalone: false
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupEscalationService: TmSetupEscalationService;

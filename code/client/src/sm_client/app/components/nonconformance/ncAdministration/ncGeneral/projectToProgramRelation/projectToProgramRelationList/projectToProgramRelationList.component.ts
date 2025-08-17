@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ProjectToProgramRelationListService } from './projectToProgramRelationList.service';
 import {ProjectToProgramRelationDomain, ProjectToProgramRelationDomainEventTypes} from '../projectToProgramRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -15,14 +15,15 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { NcGeneralProjectDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralProjectDataDTO.model';
 
 
 @Component({
 	selector: 'project-to-program-relation-list',
-	templateUrl: './projectToProgramRelationList.html'
-  })
+	templateUrl: './projectToProgramRelationList.html',
+    standalone: false
+})
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     projectToProgramRelationListService: ProjectToProgramRelationListService;
     domain: ProjectToProgramRelationDomain;

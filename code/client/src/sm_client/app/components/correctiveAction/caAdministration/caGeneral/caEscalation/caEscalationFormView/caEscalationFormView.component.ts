@@ -3,28 +3,29 @@ import { UIRouter } from '@uirouter/angular';
 import { CaEscalationFormViewService } from './caEscalationFormView.service';
 import { CaEscalationDomain } from '../caEscalation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
-import { CaTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController, { StateTransitionInfo } from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { Correct } from '../../../../../../common/dataservice/domain/correct.model';
+import { CaTaskPlanDTO } from '../../../../../../common/dataservice/dto/caTaskPlanDTO.model';
 import lodash from 'lodash';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 
 @Component({
     selector: 'ca-escalation-form-view',
-    templateUrl: './caEscalationFormView.html'
+    templateUrl: './caEscalationFormView.html',
+    standalone: false
 })
 export class CaEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: CaEscalationDomain;

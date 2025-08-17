@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { ProductGroupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/productGroupUpdateRequestDTO.model";
+import { ProductGroupUpdateRequestDTO } from "../../../common/dataservice/dto/productGroupUpdateRequestDTO.model";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

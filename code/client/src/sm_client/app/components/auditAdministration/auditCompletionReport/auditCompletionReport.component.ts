@@ -1,11 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AuditCompletionReportService } from "./auditCompletionReport.service";
 import { AuditCompletionReportDomain } from "./auditCompletionReport.domain";
 import { AuditCompletionReportCommonController } from "./auditCompletionReportCommon.controller";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -16,15 +16,16 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import { ProcessFindFormComponent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
-import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
+import { AmType } from "../../../common/dataservice/domain/amType.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import moment from "moment";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-completion-report',
     templateUrl: './auditCompletionReport.html',
+    standalone: false
 })
 
 export class AuditCompletionReport extends AuditCompletionReportCommonController implements OnInit, OnDestroy{

@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ProductGroupCommonController } from './productGroupCommon.controller'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -15,8 +15,9 @@ import lodash from "lodash"
 
 @Component({
 	selector: 'product-group',
-    templateUrl: './productGroup.html'
-  })
+    templateUrl: './productGroup.html',
+    standalone: false
+})
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
     
     domain: ProductGroupDomain;

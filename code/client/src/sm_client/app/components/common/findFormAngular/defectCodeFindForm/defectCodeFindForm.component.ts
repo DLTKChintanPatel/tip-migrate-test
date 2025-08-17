@@ -6,13 +6,14 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { map } from 'rxjs/operators';
 import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes.model';
 
 @Component({
   selector: 'tip-defect-code-find-form',
-  templateUrl: './defectCodeFindForm.html'
+  templateUrl: './defectCodeFindForm.html',
+    standalone: false
 })
 
 export class DefectCodeFindFormComponent implements OnInit {

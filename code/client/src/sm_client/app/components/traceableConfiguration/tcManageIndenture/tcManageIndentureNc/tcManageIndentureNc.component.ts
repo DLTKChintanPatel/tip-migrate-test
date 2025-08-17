@@ -1,7 +1,7 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
@@ -13,7 +13,8 @@ import {Nonconform} from "../../../../common/dataservice/domain/nonconform.model
 
 @Component({
     selector: 'tc-manage-indenture-nc',
-    templateUrl: './tcManageIndentureNc.html'
+    templateUrl: './tcManageIndentureNc.html',
+    standalone: false
 })
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

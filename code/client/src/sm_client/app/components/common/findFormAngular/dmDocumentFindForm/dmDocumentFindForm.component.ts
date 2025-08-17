@@ -19,15 +19,16 @@ import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.com
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
 import { ListDMDocumentsRequestDTO } from '../../../../common/dataservice/dto/listDmDocumentsRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { UserData } from 'src/sm_client/app/common/user/user';
-import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { UserData } from '../../../../common/user/user';
+import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
 import { firstValueFrom, map } from 'rxjs';
-import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
+import { DmType } from '../../../../common/dataservice/domain/dmType.model';
 
 @Component({
   selector: 'tip-dm-document-find-form',
-  templateUrl: './dmDocumentFindForm.html'
+  templateUrl: './dmDocumentFindForm.html',
+    standalone: false
 })
 
 export class DmDocumentFindFormComponent implements OnInit {

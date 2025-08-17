@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 
 import {UIRouter} from '@uirouter/angular';
@@ -12,23 +12,24 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../commo
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import $log from 'hlog';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
-import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { RiFaiReportRequestDTO } from '../../../../common/dataservice/dto/riFaiReportRequestDTO.model';
+import { GManufacturer } from '../../../../common/dataservice/domain/gManufacturer.model';
 
 @Component({
 	selector: 'ri-fai-report',
-    templateUrl: './riFaiReport.html'
-  })
+    templateUrl: './riFaiReport.html',
+    standalone: false
+})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;
     angularDataService: AngularDataService;

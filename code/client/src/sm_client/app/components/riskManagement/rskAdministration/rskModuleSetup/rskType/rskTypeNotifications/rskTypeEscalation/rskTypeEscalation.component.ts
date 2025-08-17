@@ -1,16 +1,17 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { RskTypeEscalationService } from './rskTypeEscalation.svc';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'rsk-type-notifications-escalation',
-	templateUrl: './rskTypeEscalation.html'
+	templateUrl: './rskTypeEscalation.html',
+    standalone: false
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

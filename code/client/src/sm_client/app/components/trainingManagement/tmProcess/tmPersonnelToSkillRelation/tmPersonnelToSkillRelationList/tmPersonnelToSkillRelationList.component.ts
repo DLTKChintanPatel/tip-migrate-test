@@ -2,24 +2,23 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { GridComponent, getAllSortOptions, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { TmPersonnelToSkillRelationCommonController } from './../tmPersonnelToSkillRelationCommon.controller';
 import { TmPersonnelToSkillRelationService } from './../tmPersonnelToSkillRelation.service';
 import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelation.domain';
 import { TmPersonnelToSkillRelationListService } from './tmPersonnelToSkillRelationList.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { QueryBuilderQueryType, QueryParamsType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CustomStore, LoadResultObject } from 'devextreme/common/data';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from '../../../../tipBasicComponents/query-builder/query-builder.types';
+import DataSource from 'devextreme/data/data_source';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
-	templateUrl: './tmPersonnelToSkillRelationList.html'
+	templateUrl: './tmPersonnelToSkillRelationList.html',
+    standalone: false
 })
 
 export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

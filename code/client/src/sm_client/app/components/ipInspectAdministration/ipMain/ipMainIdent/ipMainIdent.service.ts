@@ -1,14 +1,14 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AutoFillInspectionProcessCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AutoFillInspectionProcessCodeRequestDTO } from "../../../../common/dataservice/dto/autoFillInspectionProcessCodeRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { WorkOrderRequestDTO } from "../../../../common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { IPSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPSetupResponseDTO.model";
+import { LocationCodeListRequestDTO } from "../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { IPSetupResponseDTO } from "../../../../common/dataservice/dto/iPSetupResponseDTO.model";
 import { Observable } from 'rxjs';
 
 @Injectable({

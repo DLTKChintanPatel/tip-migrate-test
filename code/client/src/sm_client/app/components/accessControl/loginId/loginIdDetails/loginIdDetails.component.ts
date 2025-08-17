@@ -1,32 +1,33 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdDetailsService } from "./loginIdDetails.service";
 import $log from 'hlog';
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import { AcIdCountryCodeRelAuditDTO } from "src/sm_client/app/common/dataservice/dto/acIdCountryCodeRelAuditDTO.model";
-import { AcIdsDTO } from "src/sm_client/app/common/dataservice/dto/acIdsDTO.model";
-import { AcIdAssociationAudit } from "src/sm_client/app/common/dataservice/domain/acIdAssociationAudit.model";
-import { GCountryCode } from "src/sm_client/app/common/dataservice/domain/gCountryCode.model";
-import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acIdAssociation.model";
+import { AcIdCountryCodeRelAuditDTO } from "../../../../common/dataservice/dto/acIdCountryCodeRelAuditDTO.model";
+import { AcIdsDTO } from "../../../../common/dataservice/dto/acIdsDTO.model";
+import { AcIdAssociationAudit } from "../../../../common/dataservice/domain/acIdAssociationAudit.model";
+import { GCountryCode } from "../../../../common/dataservice/domain/gCountryCode.model";
+import { AcIdAssociation } from "../../../../common/dataservice/domain/acIdAssociation.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomSanitizer } from "@angular/platform-browser";
-import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
+import { LoginIdRequestDTO } from "../../../../common/dataservice/dto/loginIdRequestDTO.model";
 
 
 @Component({
     selector: 'login-id-details',
-    templateUrl: './loginIdDetails.html'
+    templateUrl: './loginIdDetails.html',
+    standalone: false
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

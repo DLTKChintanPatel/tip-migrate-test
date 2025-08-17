@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { gtTypeUiConfigState } from './gtTypeUiConfig.state';
 import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../common/languageOptionsAngular/languageOptions.module';
 import { GtTypeUiConfigGtMasterIdentificationModule } from "./gtTypeUiConfigGtMasterIdentification/gtTypeUiConfigGtMasterIdentification.module";
 import { GtTypeUiConfigGtMasterCalibrationModule } from "./gtTypeUiConfigGtMasterCalibration/gtTypeUiConfigGtMasterCalibration.module";
 import { GtTypeUiConfigGtMasterToolStatusModule } from "./gtTypeUiConfigGtMasterMasterToolStatus/gtTypeUiConfigGtMasterMasterToolStatus.module";

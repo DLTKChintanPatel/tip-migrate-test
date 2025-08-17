@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
+import { AgentInfoDTO } from "../../../../../common/dataservice/dto/agentInfoDTO.model";
 
 type EventType = "INITIALIZE_PO_DETAIL_CRON" | "SAVE_PO_DETAIL_CHANGES" | "CANCEL_PO_DETAIL_CHANGES";
 

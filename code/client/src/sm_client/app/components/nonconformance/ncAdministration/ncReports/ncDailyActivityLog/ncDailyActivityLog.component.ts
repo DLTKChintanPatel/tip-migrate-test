@@ -6,31 +6,32 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NCDailyActivityLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { NCDailyActivityLogRequestDTO } from '../../../../../common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { ContractFindFormComponent } from '../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { FactoryFindFormComponent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProgramFindFormComponent } from '../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 
 
 @Component({
 	selector: 'nc-daily-activity-log',
-    templateUrl: './ncDailyActivityLog.html'
-  })
+    templateUrl: './ncDailyActivityLog.html',
+    standalone: false
+})
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
     angularDataService: AngularDataService;

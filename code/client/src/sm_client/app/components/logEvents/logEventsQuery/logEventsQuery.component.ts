@@ -3,9 +3,9 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GenericCodeMaintenanceQueryComponent } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -19,7 +19,8 @@ import lodash from "lodash";
 
 @Component({
     selector: 'log-events-query',
-    templateUrl: './logEventsQuery.html'
+    templateUrl: './logEventsQuery.html',
+    standalone: false
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {

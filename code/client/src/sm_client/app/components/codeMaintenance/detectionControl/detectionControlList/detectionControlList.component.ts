@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DetectionControlListService } from './detectionControlList.service';
 import {DetectionControlDomain, DetectionControlDomainEventTypes} from '../detectionControl.domain';
@@ -17,8 +17,9 @@ import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDe
 
 @Component({
 	selector: 'detection-control-list',
-	templateUrl: './detectionControlList.html'
-  })
+	templateUrl: './detectionControlList.html',
+    standalone: false
+})
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     detectionControlListService: DetectionControlListService;
     domain: DetectionControlDomain;

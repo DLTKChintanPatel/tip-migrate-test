@@ -8,7 +8,7 @@ import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommo
 import { PartCriticalityCodeFormViewService } from './partCriticalityCodeFormView.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service'; 
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -17,6 +17,7 @@ import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/
 @Component({
     selector: 'part-criticality-code-form-view',
     templateUrl: './partCriticalityCodeFormView.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

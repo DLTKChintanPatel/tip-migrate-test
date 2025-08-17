@@ -1,21 +1,21 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { SpecificCriteriaDomain } from './specificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils';
 import $log from 'hlog';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import { SaveIpCriteriaRequestDTO } from '../../../common/dataservice/dto/saveIpCriteriaRequestDTO.model';
+import { IpCriteria } from '../../../common/dataservice/domain/ipCriteria.model';
 import lodash from 'lodash';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
-import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { IpCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
+import { SaveMultipleIpSpecCritRequestDTO } from '../../../common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
+import { hideModal } from '../../../utils/htmlComponentUtils';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;

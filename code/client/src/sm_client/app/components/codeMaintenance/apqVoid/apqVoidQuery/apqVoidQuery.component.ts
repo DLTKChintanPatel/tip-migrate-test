@@ -10,13 +10,14 @@ import { ApqVoidDomain } from '../apqVoid.domain';
 import $log from 'hlog';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 
 @Component({
 	selector: 'apq-void-query',
-	templateUrl: './apqVoidQuery.html'
-  })
+	templateUrl: './apqVoidQuery.html',
+    standalone: false
+})
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;

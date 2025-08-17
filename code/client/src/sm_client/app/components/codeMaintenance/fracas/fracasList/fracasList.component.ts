@@ -1,7 +1,7 @@
 // LINT_TAG 7AF774D8028A0ADEBECC4A8A68444C1BF2B4940D97F3FDFD1250F4B2C2987440
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
@@ -18,6 +18,7 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 @Component({
     selector: 'fracas-list',
     templateUrl: './fracasList.html',
+    standalone: false
 })
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {

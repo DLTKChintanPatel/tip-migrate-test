@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CauseCodeQueryService } from './causeCodeQuery.service';
@@ -14,8 +14,9 @@ import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/causeCodeListRequestDTO.model';
 @Component({
 	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html'
-  })
+	templateUrl: './causeCodeQuery.html',
+    standalone: false
+})
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;
     angularDataService: AngularDataService;

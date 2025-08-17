@@ -1,22 +1,23 @@
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtIntervalResultRequestDTO.model";
-import { SaveGtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveGtIntervalResultRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GtIntervalResultRequestDTO } from "../../../../common/dataservice/dto/gtIntervalResultRequestDTO.model";
+import { SaveGtIntervalResultRequestDTO } from "../../../../common/dataservice/dto/saveGtIntervalResultRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import $log from 'hlog';
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GtIntervalResult } from "src/sm_client/app/common/dataservice/domain/gtIntervalResult.model";
-import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { GtIntervalResult } from "../../../../common/dataservice/domain/gtIntervalResult.model";
+import { GtPreventMaintenance } from "../../../../common/dataservice/domain/gtPreventMaintenance.model";
 
 @Component({
     selector: 'tip-maintenance-details',
-    templateUrl: './maintenanceDetails.html'
-  })
+    templateUrl: './maintenanceDetails.html',
+    standalone: false
+})
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();
 

@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { passOrFailCodeRelationState } from "./passOrFailCodeRelation.state";
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
 import { PassOrFailCodeRelationComponent } from "./passOrFailCodeRelation.component";
 
 @NgModule({

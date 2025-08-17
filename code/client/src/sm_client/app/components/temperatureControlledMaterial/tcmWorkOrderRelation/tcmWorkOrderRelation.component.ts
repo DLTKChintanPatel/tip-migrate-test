@@ -2,13 +2,13 @@
 import lodash from 'lodash';
 import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TcmWorkOrderRelationCommonController } from './tcmWorkOrderRelationCommon.controller';
 import { TcmWorkOrderRelationService } from './tcmWorkOrderRelation.service';
 import { TcmWorkOrderRelationDomain } from './tcmWorkOrderRelation.domain';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -21,7 +21,8 @@ type currentMetaType = {
 }
 @Component({
     selector: 'tcm-work-order-relation',
-    templateUrl: './tcmWorkOrderRelation.html'
+    templateUrl: './tcmWorkOrderRelation.html',
+    standalone: false
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
     isCreatingNew: boolean;

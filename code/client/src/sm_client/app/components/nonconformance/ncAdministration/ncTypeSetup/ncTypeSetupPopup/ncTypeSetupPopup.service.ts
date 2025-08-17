@@ -3,11 +3,11 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
-import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
-import {TIP_POPUP_IDS} from "src/sm_client/app/components/common/enums-angular";
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GDllFormsRequestDTO } from '../../../../../common/dataservice/dto/gDllFormsRequestDTO.model';
+import { GDllFormsResponseDTO } from '../../../../../common/dataservice/dto/gDllFormsResponseDTO.model';
+import {TIP_POPUP_IDS} from '../../../../common/enums-angular';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',

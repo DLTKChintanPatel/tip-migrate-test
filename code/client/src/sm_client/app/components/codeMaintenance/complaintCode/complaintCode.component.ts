@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ComplaintCodeService} from "./complaintCode.service";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "./complaintCode.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -15,6 +15,7 @@ import { ComplaintCodeUpdateRequestDTO } from "../../../common/dataservice/dto/c
 @Component({
     selector: 'complaint-code',
     templateUrl: './complaintCode.html',
+    standalone: false
 })
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {

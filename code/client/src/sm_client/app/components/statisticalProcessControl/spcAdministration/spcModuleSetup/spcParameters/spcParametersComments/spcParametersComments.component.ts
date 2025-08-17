@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
@@ -14,7 +14,8 @@ import lodash from "lodash";
 
 @Component({
     selector: 'spc-parameters-comments',
-    templateUrl: './spcParametersComments.html'
+    templateUrl: './spcParametersComments.html',
+    standalone: false
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SpcParametersDomain;

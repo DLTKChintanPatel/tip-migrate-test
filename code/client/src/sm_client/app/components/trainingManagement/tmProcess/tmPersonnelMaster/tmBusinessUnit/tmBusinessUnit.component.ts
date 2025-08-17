@@ -6,34 +6,35 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
 import { TmBusinessUnitService } from './tmBusinessUnit.svc';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { TipGridColumn, TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { JobCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PersonnelIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TmpersonnelJobDTO } from 'src/sm_client/app/common/dataservice/dto/tmpersonnelJobDTO.model';
-import { WorkShiftListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workShiftListRequestDTO.model';
-import { TmPersonnelJobListDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelJobListDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from '../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { JobCodeFindFormComponent } from '../../../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
+import { LocationFindFormComponent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { SupplierFindFormComponent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { PersonnelIdFindFormComponent } from '../../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { TmpersonnelJobDTO } from '../../../../../common/dataservice/dto/tmpersonnelJobDTO.model';
+import { WorkShiftListRequestDTO } from '../../../../../common/dataservice/dto/workShiftListRequestDTO.model';
+import { TmPersonnelJobListDTO } from '../../../../../common/dataservice/dto/tmPersonnelJobListDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
-import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
-import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/findSupplierRecordDataDTO.model';
-import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TmJobCode } from '../../../../../common/dataservice/domain/tmJobCode.model';
+import { GLocationCodes } from '../../../../../common/dataservice/domain/gLocationCodes.model';
+import { FindSupplierRecordDataDTO } from '../../../../../common/dataservice/dto/findSupplierRecordDataDTO.model';
+import { PersonnelIdResponseDTO } from '../../../../../common/dataservice/dto/personnelIdResponseDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { CellClickEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'tm-business-Unit',
-    templateUrl: './tmBusinessUnit.html'
+    templateUrl: './tmBusinessUnit.html',
+    standalone: false
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();

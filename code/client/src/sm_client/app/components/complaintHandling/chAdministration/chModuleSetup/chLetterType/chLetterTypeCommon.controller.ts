@@ -1,11 +1,11 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { TabInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { triStateCheckBoxToggled } from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 export class ChLetterTypeCommonController extends BaseComponentController {
     domain: ChLetterTypeDomain;

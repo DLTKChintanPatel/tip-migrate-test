@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
@@ -23,8 +23,9 @@ import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservi
 
 @Component({
 	selector: 'dm-void-document-query',
-	templateUrl: './dmVoidDocumentQuery.html'
-  })
+	templateUrl: './dmVoidDocumentQuery.html',
+    standalone: false
+})
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;
     angularDataService: AngularDataService;

@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtToolClass } from '../../../../common/dataservice/domain/gtToolClass.model';
 
 @Component({
 	selector: 'asset-classification-list',
-	templateUrl: './assetClassificationList.html'
-  })
+	templateUrl: './assetClassificationList.html',
+    standalone: false
+})
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetClassificationListService: AssetClassificationListService;
     domain: AssetClassificationDomain;

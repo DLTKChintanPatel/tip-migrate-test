@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ConsumableItemListService } from './consumableItemList.service';
 import {ConsumableItemDomain, ConsumableItemDomainEventTypes} from '../consumableItem.domain';
@@ -17,8 +17,9 @@ import { GtConsumables } from '../../../../../common/dataservice/domain/gtConsum
 
 @Component({
 	selector: 'consumable-item-list',
-	templateUrl: './consumableItemList.html'
-  })
+	templateUrl: './consumableItemList.html',
+    standalone: false
+})
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemListService: ConsumableItemListService;
     domain: ConsumableItemDomain;

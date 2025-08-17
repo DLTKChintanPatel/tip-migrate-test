@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DmEscalationFormViewService } from './dmEscalationFormView.service';
@@ -9,16 +9,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
-import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'dm-escalation-form-view',
-    templateUrl: './dmEscalationFormView.html'
+    templateUrl: './dmEscalationFormView.html',
+    standalone: false
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationFormViewService: DmEscalationFormViewService;

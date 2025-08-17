@@ -4,18 +4,19 @@ import { CommonCalibrationQueryService } from './commonCalibrationQuery.svc';
 import { CommonCalibrationService } from '../commonCalibration.svc';
 import { CommonCalibrationDomain } from '../commonCalibration.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { GtCommCritRequestDTO } from '../../../../common/dataservice/dto/gtCommCritRequestDTO.model';
 import { InspectionSkillLevelFindFormComponent } from '../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { GInspSkillLevel } from '../../../../common/dataservice/domain/gInspSkillLevel.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'common-calibration-queryData',
-    templateUrl: './commonCalibrationQuery.html'
+    templateUrl: './commonCalibrationQuery.html',
+    standalone: false
 })
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
     inspSkillLevelFindForm = new LazyLoadedChildHelper<InspectionSkillLevelFindFormComponent>();

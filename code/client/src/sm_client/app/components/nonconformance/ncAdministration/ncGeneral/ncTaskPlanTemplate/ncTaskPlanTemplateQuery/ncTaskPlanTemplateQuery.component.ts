@@ -1,22 +1,23 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
 import {NcTaskPlanTemplateDomain} from '../ncTaskPlanTemplate.domain';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { dateToFrmtDate, frmtDateToDate } from '../../../../../../utils/dateUtils';
+import { TemplateNameListRequestDTO } from '../../../../../../common/dataservice/dto/templateNameListRequestDTO.model';
 
 @Component({
 	selector: 'nc-task-plan-template-query',
-	templateUrl: './ncTaskPlanTemplateQuery.html'
-  })
+	templateUrl: './ncTaskPlanTemplateQuery.html',
+    standalone: false
+})
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { IpCommonCriteriaListService } from "./ipCommonCriterialist.service";
@@ -16,8 +16,9 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 
 @Component({
 	selector: 'ip-common-criteria-list',
-    templateUrl: './ipCommonCriteriaList.html'
-  })
+    templateUrl: './ipCommonCriteriaList.html',
+    standalone: false
+})
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     gridListHelper: GridHelper;

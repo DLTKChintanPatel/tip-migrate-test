@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmEscalationFormViewService } from './tmEscalationFormView.service';
@@ -9,15 +9,16 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model';
+import { GSkillsToEmp } from '../../../../common/dataservice/domain/gSkillsToEmp.model';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import {  dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import {  dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'tm-escalation-form-view',
-    templateUrl: './tmEscalationFormView.html'
+    templateUrl: './tmEscalationFormView.html',
+    standalone: false
 })
 export class TmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationFormViewService: TmEscalationFormViewService;

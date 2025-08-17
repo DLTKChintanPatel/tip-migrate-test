@@ -1,7 +1,7 @@
 // LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -16,22 +16,23 @@ import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree
 import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
-import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
-import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
-import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
-import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
+import { Popup5WhyComponent } from '../../../../../5WhyPopup/5WhyPopup.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../../../../common/enums-angular';
+import { PopupAdditionalParamsType, TipPopupComponent } from '../../../../../tipBasicComponents/tip-popup/tip-popup.component';
+import { GDllFormsResponseDTO } from '../../../../../../common/dataservice/dto/gDllFormsResponseDTO.model';
+import { GDllFormsRequestDTO } from '../../../../../../common/dataservice/dto/gDllFormsRequestDTO.model';
+import { GDllForms } from '../../../../../../common/dataservice/domain/gDllForms.model';
+import { BaseRequestDTO } from '../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { PopupSetupResponseDTO } from '../../../../../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from '../../../../../../utils/objectUtils';
 
 
 @Component({
 	selector: 'ca-pop-up',
-	templateUrl: './capopup.html'
-  })
+	templateUrl: './capopup.html',
+    standalone: false
+})
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;
     caTypeService: CaTypeService;

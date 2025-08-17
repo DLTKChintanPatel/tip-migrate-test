@@ -3,7 +3,7 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from '../baseComponent.controller';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NcApprovalsService } from '../nonconformance/ncApprovals/ncApprovals.service';
@@ -25,7 +25,8 @@ import { INFO_DRILLDOWN_TYPE } from '../common/enums-angular';
 
 @Component({
     selector: 'transfer',
-    templateUrl: './transfer.html'
+    templateUrl: './transfer.html',
+    standalone: false
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
 	ncApprovalsDataCount: NcAppr[];

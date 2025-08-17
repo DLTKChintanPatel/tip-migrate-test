@@ -11,10 +11,7 @@ const stylesHandler = 'style-loader';
 
 const config = {
     context: __dirname + "/src/sm_client",
-    entry: {
-        polyfills: './polyfills.ts',
-        main: './bootstrap.ts'
-    },
+    entry: './main.ts',
     output: {
         path: path.resolve(__dirname, 'src/sm_client'),
         filename: '[name].js',
@@ -44,7 +41,20 @@ const config = {
         }),
         new ngtools.AngularWebpackPlugin({
             tsConfigPath: './tsconfig.json',
-            // jitMode: true
+            // Optimize for large codebases with 12k+ TypeScript files
+            directTemplateLoading: false,
+            compilerOptions: {
+                preserveSymlinks: false,
+                disableTypeScriptVersionCheck: true,
+            },
+            // Fix LinkerPlugin hanging issue - disable problematic linker options
+            inlineStyleFileExtension: 'scss',
+            substitutions: {},
+            fileReplacements: {},
+            // Disable experimental features that cause hanging
+            jitMode: false,
+            emitClassMetadata: false,
+            emitNgModuleScope: false
         })
         // Add your plugins here
         // Learn more about plugins from https://webpack.js.org/configuration/plugins/
@@ -106,9 +116,22 @@ const config = {
                   // Creates `style` nodes from JS strings
                   'style-loader',
                   // Translates CSS into CommonJS
-                  'css-loader',
+                  {
+                    loader: 'css-loader',
+                    options: {
+                      sourceMap: false
+                    }
+                  },
                   // Compiles Sass to CSS
-                  'sass-loader',
+                  {
+                    loader: 'sass-loader',
+                    options: {
+                      sourceMap: false,
+                      sassOptions: {
+                        quietDeps: true
+                      }
+                    }
+                  }
                 ],
             },
             // {
@@ -129,32 +152,70 @@ const config = {
         alias: {
             hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
             "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
-            "angular-ui-bootstrap": path.resolve(__dirname, "src/sm_client/scripts/ui-bootstrap-tpls.min.js")
         },
         fallback: {
             net: false
+        },
+        // Performance optimization for large codebases
+        symlinks: false,
+        cacheWithContext: false
+    },
+    // Disable caching to fix hanging issues
+    cache: {
+        type: 'memory'
+    },
+    // Improve build performance
+    snapshot: {
+        managedPaths: [path.resolve(__dirname, 'node_modules')],
+        immutablePaths: [],
+        buildDependencies: {
+            hash: true,
+            timestamp: true
         }
     }
 };
 
-module.exports = async () => {
+module.exports = () => {
     if (isProduction) {
         config.mode = 'production';
+        
+        // Add production-specific optimizations
+        config.optimization = {
+            splitChunks: {
+                chunks: 'all',
+                cacheGroups: {
+                    vendor: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                        maxSize: 1024 * 1024 * 2, // 2MB chunks
+                    },
+                    common: {
+                        minChunks: 2,
+                        chunks: 'all',
+                        name: 'common',
+                        enforce: true,
+                        maxSize: 1024 * 1024 * 1, // 1MB chunks
+                    }
+                }
+            },
+            usedExports: true,
+            sideEffects: false,
+        };
+        
+        // Memory optimization for large codebases
+        config.stats = {
+            assets: false,
+            modules: false,
+            children: false,
+        };
     } else {
         config.mode = 'development';
     }
-    const LinkerPlugin = await import('@angular/compiler-cli/linker/babel', module)
-    config.module.rules.push({
-        test: /\.m?js/,
-        exclude: /\.json/,
-        loader: 'babel-loader',
-        options: {
-            compact: false,
-            plugins: [LinkerPlugin.default]
-        },
-        resolve: {
-            fullySpecified: false
-        }
-    })
+    
+    // Simplified LinkerPlugin configuration - remove problematic async import
+    // Angular 20 with @ngtools/webpack should handle linker automatically
+    // No need for manual LinkerPlugin configuration which was causing hangs
+    
     return config;
 };

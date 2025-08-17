@@ -6,34 +6,35 @@ import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
+import { AcExportLicense } from '../../../../common/dataservice/domain/AcExportLicense.model';
 import { openTabFunction, showModal } from './../../../../utils/htmlComponentUtils';
 import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDateWithoutTime } from '../../../../utils/dateUtils';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetRequestDTO.model';
-import { AcExportLicenseAudit } from 'src/sm_client/app/common/dataservice/domain/acExportLicenseAudit.model';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
+import { ExportLicenseGetRequestDTO } from '../../../../common/dataservice/dto/exportLicenseGetRequestDTO.model';
+import { AcExportLicenseAudit } from '../../../../common/dataservice/domain/acExportLicenseAudit.model';
+import { AcExportLicenseDetailDTO } from '../../../../common/dataservice/dto/acExportLicenseDetailDTO.model';
+import { ExportLicenseUpdateRequestDTO } from '../../../../common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { AcExportClassificationFindFormEvent, ExportClassificationFindFormComponent } from '../../../common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'export-license-form-view',
-    templateUrl: './exportLicenseFormView.html'
+    templateUrl: './exportLicenseFormView.html',
+    standalone: false
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -4,21 +4,22 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
 import {CaEscalationDomain} from '../caEscalation.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import lodash from 'lodash';
 import { CaType } from './../../../../../../common/dataservice/domain/caType.model';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../../../../utils/dateUtils';
+import { CorrectiveActionFindFormComponent } from '../../../../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 
 @Component({
 	selector: 'ca-escalation-query',
-	templateUrl: './caEscalationQuery.html'
-  })
+	templateUrl: './caEscalationQuery.html',
+    standalone: false
+})
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];
     domain: CaEscalationDomain;

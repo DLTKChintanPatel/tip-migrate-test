@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
-import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { LocalizationService } from "../../../common/localizationService/localizationService";
+import { RelationTabDomainInterface } from "../../../interfaces/relationTabInterfaces/relationTabDomain.interface";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';
-import { GtTypeExt } from "src/sm_client/app/common/dataservice/domain/gtTypeExt.model";
-import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
-import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
+import { GtTypeExt } from "../../../common/dataservice/domain/gtTypeExt.model";
+import { GtType } from "../../../common/dataservice/domain/gtType.model";
+import { dateToFrmtDateYyyyMmDd } from "../../../utils/dateUtils";
 
 export type NcTypeDomainEventTypes = 
     'SELECTED_ROW_CHANGED' |

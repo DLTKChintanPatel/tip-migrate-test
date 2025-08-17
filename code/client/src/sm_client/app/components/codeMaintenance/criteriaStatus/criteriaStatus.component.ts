@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +14,9 @@ import { CriteriaStatusCommonController } from './criteriaStatusCommon.controlle
 import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 @Component({
 	selector: 'criteria-status',
-    templateUrl: './criteriaStatus.html'
-  })
+    templateUrl: './criteriaStatus.html',
+    standalone: false
+})
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
     angularDataService: AngularDataService;

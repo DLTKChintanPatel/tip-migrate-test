@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {ImSetupCommonController} from "../imSetupCommon.controller";
@@ -12,7 +12,8 @@ import {CommentsService} from "./comments.service";
 
 @Component({
     selector: 'imsetup-comments',
-    templateUrl: './comments.html'
+    templateUrl: './comments.html',
+    standalone: false
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;

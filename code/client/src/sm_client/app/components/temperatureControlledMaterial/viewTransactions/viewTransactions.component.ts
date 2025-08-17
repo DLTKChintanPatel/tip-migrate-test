@@ -2,15 +2,16 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { ViewTransactionsDomain } from './viewTransactions.domain';
 import { ViewTransactionsService } from './viewTransactions.service';
 import { ViewTransactionsCommonController } from './viewTransactionsCommon.controller';
 
 @Component({
     selector: 'view-transactions',
-    templateUrl: './viewTransactions.html'
+    templateUrl: './viewTransactions.html',
+    standalone: false
 })
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

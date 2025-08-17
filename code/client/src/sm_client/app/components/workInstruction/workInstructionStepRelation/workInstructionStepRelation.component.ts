@@ -3,17 +3,18 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import $log from 'hlog';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
 
 
 @Component({
     selector: 'work-instruction-step-relation',
-    templateUrl: './workInstructionStepRelation.html'
+    templateUrl: './workInstructionStepRelation.html',
+    standalone: false
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 

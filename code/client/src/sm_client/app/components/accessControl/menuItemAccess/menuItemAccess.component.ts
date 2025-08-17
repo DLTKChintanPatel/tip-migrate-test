@@ -3,17 +3,18 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
 import { UIRouter } from '@uirouter/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
+import { AcSecurityGroupDTO } from '../../../common/dataservice/dto/acSecurityGroupDTO.model';
 
 @Component({
 	selector: 'menu-item-access',
-    templateUrl: './menuItemAccess.html'
-  })
+    templateUrl: './menuItemAccess.html',
+    standalone: false
+})
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     uiRouter: UIRouter;
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 

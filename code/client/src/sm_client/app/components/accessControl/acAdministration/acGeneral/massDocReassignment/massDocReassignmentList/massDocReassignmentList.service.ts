@@ -2,8 +2,8 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocumentReassignmentUpdateRequestDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { MassDocumentReassignmentUpdateRequestDTO } from '../../../../../../common/dataservice/dto/massDocumentReassignmentUpdateRequestDTO.model';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

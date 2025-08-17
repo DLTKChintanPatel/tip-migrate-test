@@ -1,18 +1,19 @@
 // LINT_TAG 893F6136BEA8A74A2914586DFEC6A6856CCFD1088469CD183DAA6D490918ED6
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
 import { CmTypeCommonController } from '../cmTypeCommon.controller';
 import { CmTypeActivationService } from './cmTypeActivation.svc';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
     selector: 'cm-type-activation',
-	templateUrl: './cmTypeActivation.html'
+	templateUrl: './cmTypeActivation.html',
+    standalone: false
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];

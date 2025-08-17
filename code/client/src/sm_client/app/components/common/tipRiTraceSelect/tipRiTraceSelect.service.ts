@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { RiRecordRequestDTO } from '../../../common/dataservice/dto/riRecordRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { GetRiTransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model';
+import { GetRiTransactListRequestDTO } from '../../../common/dataservice/dto/getRiTransactListRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

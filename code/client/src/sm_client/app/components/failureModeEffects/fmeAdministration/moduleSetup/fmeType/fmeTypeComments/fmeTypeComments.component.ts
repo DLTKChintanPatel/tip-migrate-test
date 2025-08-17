@@ -1,19 +1,20 @@
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { FmeTypeCommentsService } from './fmeTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import { TipAttachmentSettings, TipAttachmentBarComponent } from './../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from './../../../../../../common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
     selector: 'fme-type-comments',
-    templateUrl: './fmeTypeComments.html' 
+    templateUrl: './fmeTypeComments.html',
+    standalone: false
 })
 export class FmeTypeCommentsComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     loading: boolean;

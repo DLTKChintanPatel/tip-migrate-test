@@ -10,18 +10,16 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { RiRecord } from '../../../../common/dataservice/domain/riRecord.model';
 import CustomStore from 'devextreme/data/custom_store';
-import { FindFormReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormReceiverRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { PaginatedGridQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-
-export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverRequestDTO , PaginatedGridQueryType {}
+import { FindFormReceiverRequestDTO } from '../../../../common/dataservice/dto/findFormReceiverRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-receiver-find-form',
-  templateUrl: './receiverFindForm.html'
+  templateUrl: './receiverFindForm.html',
+    standalone: false
 })
 
 export class ReceiverFindFormComponent implements AfterViewInit {

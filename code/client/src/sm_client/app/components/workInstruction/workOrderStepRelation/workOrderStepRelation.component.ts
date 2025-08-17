@@ -8,38 +8,39 @@ import { DepartmentFindFormComponent } from "../../common/findFormAngular/depart
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { GOperation } from "../../../common/dataservice/domain/gOperation.model";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { WoOpStepResultTextDTO } from "../../../common/dataservice/dto/woOpStepResultTextDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "../../../utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { map } from 'rxjs/operators';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { AssignedSerialNumberForWorkOrderDTO } from '../../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import NonconformanceService from '../../nonconformance/nonconformance.service';
-import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
+import { NonconformanceGetRequestDTO } from '../../../common/dataservice/dto/nonconformanceGetRequestDTO.model';
+import { positiveIntegerValidation } from '../../../utils/numberUtils';
 
 
 
 @Component({
     selector: 'work-order-step-relation',
-    templateUrl: './workOrderStepRelation.html'
+    templateUrl: './workOrderStepRelation.html',
+    standalone: false
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ChPersonOrApprovalGroupListService } from './chPersonOrApprovalGroupList.service';
 import {ChPersonOrApprovalGroupDomain, ChPersonOrApprovalGroupDomainEventTypes, RecordType} from '../chPersonOrApprovalGroup.domain';
@@ -17,8 +17,9 @@ import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component
 
 @Component({
 	selector: 'ch-person-or-approval-group-list',
-	templateUrl: './chPersonOrApprovalGroupList.html'
-  })
+	templateUrl: './chPersonOrApprovalGroupList.html',
+    standalone: false
+})
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
     domain: ChPersonOrApprovalGroupDomain;

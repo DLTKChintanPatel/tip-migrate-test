@@ -1,31 +1,31 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import $log from 'hlog';
 import { Subscription } from 'rxjs';
-import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
-import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { getVariMessage, viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { AuditTrailMemoAttachDTO } from '../../../common/dataservice/dto/auditTrailMemoAttachDTO.model';
+import { AuditTrailRecordDTO } from '../../../common/dataservice/dto/auditTrailRecordDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
+import { getVariMessage, viewMoreViewLessFeature } from '../../../utils/tipUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { AuditTrailColumnDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailColumnDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AuditTrailColumnDTO } from '../../../common/dataservice/dto/auditTrailColumnDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { frmtDateToDate } from '../../../utils/dateUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { Enums } from '../../common/enums-angular';
-import { GenericCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model';
+import { GenericCustomDataGetRequestDTO } from '../../../common/dataservice/dto/genericCustomDataGetRequestDTO.model';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -34,7 +34,8 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 @Component({
   selector: 'tip-audit-trail',
   templateUrl: './tip-audit-trail.component.html',
-  styleUrls: ['./tip-audit-trail.component.scss']
+  styleUrls: ['./tip-audit-trail.component.scss'],
+    standalone: false
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];

@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
@@ -13,13 +13,14 @@ import lodash from "lodash";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { PurchasingDetailAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
+import { PurchasingDetailAuditTrailDTO } from "../../../common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { isNullOrUndefined } from "../../../utils/objectUtils";
 
 @Component({
     selector: 'purchasing-detail',
     templateUrl: './purchasingDetail.html',
+    standalone: false
 })
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;

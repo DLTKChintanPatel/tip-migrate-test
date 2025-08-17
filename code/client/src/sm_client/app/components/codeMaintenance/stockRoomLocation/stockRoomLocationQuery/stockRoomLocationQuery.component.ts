@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
@@ -17,8 +17,9 @@ import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocat
  
 @Component({
 	selector: 'stock-room-location-query',
-	templateUrl: './stockRoomLocationQuery.html'
-  })
+	templateUrl: './stockRoomLocationQuery.html',
+    standalone: false
+})
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;
     angularDataService: AngularDataService;

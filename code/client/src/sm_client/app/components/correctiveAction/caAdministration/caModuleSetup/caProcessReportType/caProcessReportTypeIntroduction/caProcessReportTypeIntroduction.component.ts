@@ -2,7 +2,7 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CaProcessReportTypeIntroductionService } from './caProcessReportTypeIntroduction.service';
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
@@ -20,8 +20,9 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'ca-process-report-type-introduction',
-	templateUrl: './caProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './caProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

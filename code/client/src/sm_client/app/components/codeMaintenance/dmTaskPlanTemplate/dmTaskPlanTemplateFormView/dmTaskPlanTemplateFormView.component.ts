@@ -1,41 +1,42 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../../common/enums-angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DmTaskPlanTemplateDomain } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateFormViewService } from './dmTaskPlanTemplateFormView.service';
-import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { isNullOrEmptyString, objectIsEmpty } from '../../../../utils/objectUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
-import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
-import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
-import { GTaskPlanTemplateLowerListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
-import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
-import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
+import { GTaskPlanTemplateUpper } from '../../../../common/dataservice/domain/gTaskPlanTemplateUpper.model';
+import { GTaskPlanTemplateUpperRequestDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { GTaskPlanTemplateLowerListResponseDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
+import { GTaskPlanTemplateUpperResponseDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
+import { GTaskPlanTemplateLowerDetailsDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from '../../../../utils/dateUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'dm-task-plan-template-form-view',
-    templateUrl: './dmTaskPlanTemplateFormView.html'
+    templateUrl: './dmTaskPlanTemplateFormView.html',
+    standalone: false
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;

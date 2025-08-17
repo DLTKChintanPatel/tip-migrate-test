@@ -4,8 +4,8 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TmCourseTemplateListSerivce } from "./tmCourseTemplateList.service";
@@ -14,13 +14,14 @@ import DataSource from 'devextreme/data/data_source';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TmCourseTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateResponseDTO.model';
-import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
+import { TmCourseTemplateResponseDTO } from '../../../../common/dataservice/dto/tmCourseTemplateResponseDTO.model';
+import { TmCourseTemplates } from '../../../../common/dataservice/domain/tmCourseTemplates.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'tm-course-template-list',
-    templateUrl: './tmCourseTemplateList.html'
+    templateUrl: './tmCourseTemplateList.html',
+    standalone: false
 })
 
 export class TmCourseTemplateList extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {

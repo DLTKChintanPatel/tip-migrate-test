@@ -1,24 +1,24 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmStatusUpdateService } from "./smStatusUpdate.svc";
 import $log from 'hlog';
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
-import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
+import { BaseSupplierRequestDTO } from "../../../common/dataservice/dto/baseSupplierRequestDTO.model";
+import { CodeRequestDTO } from "../../../common/dataservice/dto/codeRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from "../../common/enums-angular";
-import { SrValidStatus } from "src/sm_client/app/common/dataservice/domain/srValidStatus.model";
-import { SupplierStatusUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
-import { SupplierStatusDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { SrValidStatus } from "../../../common/dataservice/domain/srValidStatus.model";
+import { SupplierStatusUpdateRequestDTO } from "../../../common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
+import { SupplierStatusDTO } from "../../../common/dataservice/dto/supplierStatusDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
 import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent } from 'devextreme/ui/data_grid';
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -27,7 +27,8 @@ import lodash from "lodash";
 
 @Component({
     templateUrl: './smStatusUpdate.html',
-    selector: 'sm-status-update'
+    selector: 'sm-status-update',
+    standalone: false
 })
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

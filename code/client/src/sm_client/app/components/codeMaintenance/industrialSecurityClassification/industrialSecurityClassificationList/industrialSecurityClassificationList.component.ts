@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtIndustrialSecClassResponseDTO } from '../../../../common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 
 @Component({
 	selector: 'industrial-security-classification-list',
-	templateUrl: './industrialSecurityClassificationList.html'
-  })
+	templateUrl: './industrialSecurityClassificationList.html',
+    standalone: false
+})
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;
     domain: IndustrialSecurityClassificationDomain;

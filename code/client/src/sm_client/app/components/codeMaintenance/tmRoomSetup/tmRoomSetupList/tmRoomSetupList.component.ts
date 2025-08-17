@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmRoomSetupListService } from './tmRoomSetupList.service';
 import {TmRoomSetupDomain, TmRoomSetupDomainEventTypes} from '../tmRoomSetup.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/TmRoomSetup.model';
+import { TmRoomSetup } from '../../../../common/dataservice/domain/TmRoomSetup.model';
 
 @Component({
 	selector: 'tm-room-setup-list',
-	templateUrl: './tmRoomSetupList.html'
-  })
+	templateUrl: './tmRoomSetupList.html',
+    standalone: false
+})
 export class TmRoomSetupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmRoomSetupListService: TmRoomSetupListService;
     domain: TmRoomSetupDomain;

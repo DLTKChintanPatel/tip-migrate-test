@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/DefectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateRequestDTO } from '../../../common/dataservice/dto/DefectCodeUpdateRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

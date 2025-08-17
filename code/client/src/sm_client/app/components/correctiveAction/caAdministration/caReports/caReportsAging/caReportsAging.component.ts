@@ -1,39 +1,40 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsAgingService} from './caReportsAging.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { CaReportsDomain } from '../caReports.domain';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { CaReportsService } from '../caReports.service';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { CaAgingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caAgingReportRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipDownloadFileComponent } from '../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import { CaAgingReportRequestDTO } from '../../../../../common/dataservice/dto/caAgingReportRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 import lodash from 'lodash';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { AssigneeRecordDataDTO } from '../../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
 
 
 @Component({
 	selector: 'ca-reports-aging',
-    templateUrl: './caReportsAging.html'
-  })
+    templateUrl: './caReportsAging.html',
+    standalone: false
+})
 export class CaReportsAging extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

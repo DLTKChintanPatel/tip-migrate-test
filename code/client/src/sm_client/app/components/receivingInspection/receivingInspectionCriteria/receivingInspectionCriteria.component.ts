@@ -25,47 +25,48 @@ import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
 } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
-import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
-import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
+import { GActionCodes } from '../../../common/dataservice/domain/gActionCodes.model';
+import { GFindingCodes } from '../../../common/dataservice/domain/gFindingCodes.model';
+import { QIFUploadDTO } from '../../../common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { ReceivingInspectionCriteriaService } from './receivingInspectionCriteria.service';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model';
-import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
-import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { RICriteriaAuxRequestDTO } from '../../../common/dataservice/dto/rICriteriaAuxRequestDTO.model';
+import { RICriteriaRequestDTO } from '../../../common/dataservice/dto/rICriteriaRequestDTO.model';
+import { RIIdentificationRequestDTO } from '../../../common/dataservice/dto/rIIdentificationRequestDTO.model';
+import { frmtDateToDate } from '../../../utils/dateUtils';
 import { EditorPreparingEvent, RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { RIInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIInspectSaveRequestDTO.model';
-import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { RICriteriaInsertRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaInsertRequestDTO.model';
-import { RIBlankCritInsertRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIBlankCritInsertRequestDTO.model';
-import { RIBlankCritModRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIBlankCritModRequestDTO.model';
-import { RIDeleteCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIDeleteCriteriaRequestDTO.model';
-import { GetCustomDataCalcRunTimeDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model';
-import { RiNumCustDataCalcHistDTO } from 'src/sm_client/app/common/dataservice/dto/riNumCustDataCalcHistDTO.model';
-import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
-import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
-import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
-import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
+import { RIInspectSaveRequestDTO } from '../../../common/dataservice/dto/rIInspectSaveRequestDTO.model';
+import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { RiCommCrit } from '../../../common/dataservice/domain/riCommCrit.model';
+import { RICriteriaInsertRequestDTO } from '../../../common/dataservice/dto/rICriteriaInsertRequestDTO.model';
+import { RIBlankCritInsertRequestDTO } from '../../../common/dataservice/dto/rIBlankCritInsertRequestDTO.model';
+import { RIBlankCritModRequestDTO } from '../../../common/dataservice/dto/rIBlankCritModRequestDTO.model';
+import { RIDeleteCriteriaRequestDTO } from '../../../common/dataservice/dto/rIDeleteCriteriaRequestDTO.model';
+import { GetCustomDataCalcRunTimeDataRequestDTO } from '../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model';
+import { RiNumCustDataCalcHistDTO } from '../../../common/dataservice/dto/riNumCustDataCalcHistDTO.model';
+import { SaveRiNumCustomDataCalcHistRequestDTO } from '../../../common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { RiFirstArticle } from '../../../common/dataservice/domain/riFirstArticle.model';
+import { RiFirstArticleTransact } from '../../../common/dataservice/domain/riFirstArticleTransact.model';
+import { FindingCodeListRequestDTO } from '../../../common/dataservice/dto/findingCodeListRequestDTO.model';
+import { ActionCodeListRequestDTO } from '../../../common/dataservice/dto/actionCodeListRequestDTO.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { DomSanitizer } from '@angular/platform-browser';
-import { areNonEmptyEqualStrings } from 'src/sm_client/app/utils/stringUtils';
-import { isValueInList } from 'src/sm_client/app/utils/listUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { areNonEmptyEqualStrings } from '../../../utils/stringUtils';
+import { isValueInList } from '../../../utils/listUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 let inputElem = null;
 
 @Component({
     selector: 'receiving-inspection-criteria',
-    templateUrl: './receivingInspectionCriteria.html'
+    templateUrl: './receivingInspectionCriteria.html',
+    standalone: false
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultAttachSettings: TipAttachmentSettings;

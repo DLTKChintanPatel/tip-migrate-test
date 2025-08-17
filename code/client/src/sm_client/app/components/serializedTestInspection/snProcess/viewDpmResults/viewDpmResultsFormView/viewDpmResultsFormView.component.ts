@@ -1,21 +1,22 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { UIRouter } from '@uirouter/angular';
 import { ViewDpmResultsFormViewService } from './viewDpmResultsFormView.service';
 import { ViewDpmResultsDomain } from '../viewDpmResults.domain';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 @Component({
     selector: 'view-dpm-results-form-view',
-    templateUrl: './viewDpmResultsFormView.html'
+    templateUrl: './viewDpmResultsFormView.html',
+    standalone: false
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;

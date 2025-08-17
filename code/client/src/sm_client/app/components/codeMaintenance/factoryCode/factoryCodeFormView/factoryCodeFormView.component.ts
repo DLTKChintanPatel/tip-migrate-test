@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
@@ -17,6 +17,7 @@ import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode
 @Component({
     selector: 'factory-code-form-view',
     templateUrl: './factoryCodeFormView.html',
+    standalone: false
 })
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {

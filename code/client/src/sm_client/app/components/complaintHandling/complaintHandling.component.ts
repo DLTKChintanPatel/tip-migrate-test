@@ -55,7 +55,8 @@ import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDT
 
 @Component({
     selector: 'complainthandling',
-    templateUrl: './complaintHandling.html'
+    templateUrl: './complaintHandling.html',
+    standalone: false
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

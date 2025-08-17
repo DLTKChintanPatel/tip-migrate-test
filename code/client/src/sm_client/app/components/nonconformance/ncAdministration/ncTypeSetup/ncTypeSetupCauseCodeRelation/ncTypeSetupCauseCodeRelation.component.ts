@@ -3,24 +3,25 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupCauseCodeRelationService } from './ncTypeSetupCauseCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
-import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { NcTypeCcCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTypeCcCdRel.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { CauseCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { NcTypeCcCdRel } from '../../../../../common/dataservice/domain/NcTypeCcCdRel.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { CauseCodeFindFormComponent } from '../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
 
 @Component({
     selector: 'nc-type-setup-cause-code-relation',
-    templateUrl: './ncTypeSetupCauseCodeRelation.html'
+    templateUrl: './ncTypeSetupCauseCodeRelation.html',
+    standalone: false
 })
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypeCcCdRel, NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService> {

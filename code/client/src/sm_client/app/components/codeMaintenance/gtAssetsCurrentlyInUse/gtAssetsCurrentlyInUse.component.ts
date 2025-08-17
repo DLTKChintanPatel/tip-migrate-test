@@ -1,12 +1,12 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -18,16 +18,17 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/f
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
-import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
+import { GtToolCurrentlyInUseReportRequestDTO } from '../../../common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
+import { SupplierSiteCodesRequestDTO } from '../../../common/dataservice/dto/supplierSiteCodesRequestDTO.model';
 import lodash from 'lodash';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from '../../../utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
-    templateUrl: './gtAssetsCurrentlyInUse.html'
-  })
+    templateUrl: './gtAssetsCurrentlyInUse.html',
+    standalone: false
+})
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

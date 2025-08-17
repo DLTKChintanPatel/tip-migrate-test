@@ -5,14 +5,15 @@ import { UIRouter } from "@uirouter/angular";
 import $log from 'hlog';
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 
 @Component({
     selector: 'design-authority-query',
-    templateUrl: './designAuthorityQuery.html'
+    templateUrl: './designAuthorityQuery.html',
+    standalone: false
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityQueryService: DesignAuthorityQueryService;

@@ -1,14 +1,15 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { DxChartComponent, DxPivotGridComponent } from 'devextreme-angular';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipPivotGridHelper } from './tip-pivot-grid-helper';
 import { TipPivotGridConfig } from './tip-pivot-grid.types';
 
 @Component({
   selector: 'tip-pivot-grid',
   templateUrl: './tip-pivot-grid.component.html',
-  styleUrls: ['./tip-pivot-grid.component.scss']
+  styleUrls: ['./tip-pivot-grid.component.scss'],
+    standalone: false
 })
 export class TipPivotGridComponent implements OnInit, AfterViewInit {
 

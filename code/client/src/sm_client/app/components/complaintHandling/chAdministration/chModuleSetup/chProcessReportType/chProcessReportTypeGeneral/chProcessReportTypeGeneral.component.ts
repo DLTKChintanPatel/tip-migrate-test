@@ -1,17 +1,18 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChProcessReportTypeGeneralService } from './chProcessReportTypeGeneral.service';
 import { ChProcessReportTypeDomain } from '../chProcessReportType.domain';
-import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import {isObjectNullOrEmpty} from '../../../../../../utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 
 @Component({
     selector: 'ch-process-report-type-general',
-    templateUrl: './chProcessReportTypeGeneral.html'
+    templateUrl: './chProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonController implements OnInit, OnDestroy {
     chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService;

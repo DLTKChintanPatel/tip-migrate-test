@@ -19,15 +19,15 @@ import {NcWorkflowHoldStatusRequestDTO} from "../../../common/dataservice/dto/nc
 import {IPInspectionTraceHistRequestDTO} from "../../../common/dataservice/dto/iPInspectionTraceHistRequestDTO.model";
 import {SpcSessionUpdateRequestDTO} from "../../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import {TcCreateRequestDTO} from "../../../common/dataservice/dto/tcCreateRequestDTO.model";
-import { SpcSetupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model';
+import { SpcSetupListRequestDTO } from '../../../common/dataservice/dto/spcSetupListRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { IPInstructionsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
-import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
-import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
+import { IPInstructionsListRequestDTO } from '../../../common/dataservice/dto/iPInstructionsListRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { UserSettingsRequestDTO } from '../../../common/dataservice/dto/userSettingsRequestDTO.model';
+import { WorkOrderRequestDTO } from '../../../common/dataservice/dto/workOrderRequestDTO.model';
+import { LoginIdQueryRequestDTO } from '../../../common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
+import { AllCombineAttachmentRequestDTO } from '../../../common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })

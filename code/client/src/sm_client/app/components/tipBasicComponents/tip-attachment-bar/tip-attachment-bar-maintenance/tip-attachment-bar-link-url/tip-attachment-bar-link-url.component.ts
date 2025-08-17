@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
-import { Enums } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AttachmentUpdateRequestDTO } from '../../../../../common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { Enums } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { removeNegativeTabIndexFromExistingModals } from '../../../../../utils/htmlComponentUtils';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
@@ -14,7 +14,8 @@ const FILE_URL_PREFIX = "file:///"
 @Component({
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
-  styleUrls: ['./tip-attachment-bar-link-url.component.scss']
+  styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;

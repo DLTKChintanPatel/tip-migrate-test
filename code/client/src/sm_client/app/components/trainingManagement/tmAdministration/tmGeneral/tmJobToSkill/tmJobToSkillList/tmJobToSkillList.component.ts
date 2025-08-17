@@ -2,22 +2,23 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { TmJobToSkillListService } from './tmJobToSkillList.service';
 import {TmJobToSkillDomain, TmJobToSkillDomainEventTypes} from '../tmJobToSkill.domain';
 import {UIRouter} from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { TmJobCode } from '../../../../../../common/dataservice/domain/tmJobCode.model';
 
 @Component({
 	selector: 'tm-job-to-skill-list',
-	templateUrl: './tmJobToSkillList.html'
-  })
+	templateUrl: './tmJobToSkillList.html',
+    standalone: false
+})
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;
     domain: TmJobToSkillDomain;

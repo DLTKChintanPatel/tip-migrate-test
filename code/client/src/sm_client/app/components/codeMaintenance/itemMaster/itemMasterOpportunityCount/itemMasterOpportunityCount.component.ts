@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import $log from "hlog";
@@ -31,7 +31,8 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 
 @Component({
     selector: 'item-master-opportunity-count',
-    templateUrl: './itemMasterOpportunityCount.html'
+    templateUrl: './itemMasterOpportunityCount.html',
+    standalone: false
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

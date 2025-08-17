@@ -6,8 +6,8 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.component';
 import { ncTypeSetupDefectCodeRelationState } from './ncTypeSetupDefectCodeRelation.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { DefectCodeFindFormModule } from '../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
 
 @NgModule({
   imports: [

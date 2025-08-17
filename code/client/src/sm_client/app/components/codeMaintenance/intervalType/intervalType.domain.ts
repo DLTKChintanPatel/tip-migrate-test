@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalResponseDTO.model';
+import { GtIntervalResponseDTO } from '../../../common/dataservice/dto/gtIntervalResponseDTO.model';
 
 export type IntervalTypeDomainEventTypes = DomainEventTypes;
 

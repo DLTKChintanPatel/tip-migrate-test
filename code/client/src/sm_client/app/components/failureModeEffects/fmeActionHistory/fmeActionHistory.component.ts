@@ -4,15 +4,15 @@ import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEff
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { FmeAging } from "src/sm_client/app/common/dataservice/domain/fmeAging.model";
-import { FmeActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeActionHistoryListRequestDTO.model";
-import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
-import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { FmeAging } from "../../../common/dataservice/domain/fmeAging.model";
+import { FmeActionHistoryListRequestDTO } from "../../../common/dataservice/dto/fmeActionHistoryListRequestDTO.model";
+import { FindFormDepartmentListRequestDTO } from "../../../common/dataservice/dto/findFormDepartmentListRequestDTO.model";
+import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -22,7 +22,8 @@ import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-b
 
 @Component({
     templateUrl: './fmeActionHistory.html',
-    selector: 'fme-action-history'
+    selector: 'fme-action-history',
+    standalone: false
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

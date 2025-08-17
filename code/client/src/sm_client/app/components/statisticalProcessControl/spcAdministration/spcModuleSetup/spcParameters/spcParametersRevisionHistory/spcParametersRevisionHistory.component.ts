@@ -2,7 +2,7 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../../../sharedTools/tipSharedService.service';
 import {SpcParametersRevisionHistoryService} from './spcParametersRevisionHistory.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
@@ -18,7 +18,8 @@ import {isNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
     selector: 'spc-parameters-revision-history',
-    templateUrl: './spcParametersRevisionHistory.html'
+    templateUrl: './spcParametersRevisionHistory.html',
+    standalone: false
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService;

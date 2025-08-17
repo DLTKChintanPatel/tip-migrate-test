@@ -4,20 +4,21 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GtMasterToolUsageService } from "./gtMasterToolUsage.service";
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GtMasterUsageResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterUsageResponseDTO.model';
-import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterUsageRequestDTO.model';
+import { GtMasterUsageResponseDTO } from '../../../../common/dataservice/dto/gtMasterUsageResponseDTO.model';
+import { GtMasterUsageRequestDTO } from '../../../../common/dataservice/dto/gtMasterUsageRequestDTO.model';
 
 @Component({
     selector: 'gt-master-tool-usage',
-    templateUrl: './gtMasterToolUsage.html'
+    templateUrl: './gtMasterToolUsage.html',
+    standalone: false
 })
 export class GtMasterToolUsageComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridToolUsageListContainer: string;

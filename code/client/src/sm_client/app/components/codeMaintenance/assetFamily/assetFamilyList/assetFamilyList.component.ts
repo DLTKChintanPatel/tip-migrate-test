@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetFamilyListService } from './assetFamilyList.service';
 import {AssetFamilyDomain, AssetFamilyDomainEventTypes} from '../assetFamily.domain';
@@ -17,8 +17,9 @@ import { GtToolFamilyResponseDTO } from '../../../../common/dataservice/dto/gtTo
 
 @Component({
 	selector: 'asset-family-list',
-	templateUrl: './assetFamilyList.html'
-  })
+	templateUrl: './assetFamilyList.html',
+    standalone: false
+})
 export class AssetFamilyList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetFamilyListService: AssetFamilyListService;
     domain: AssetFamilyDomain;

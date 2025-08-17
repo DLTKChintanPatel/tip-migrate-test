@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { BinLocationCommonController } from './binLocationCommon.controller'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -13,8 +13,9 @@ import lodash from "lodash"
 
 @Component({
 	selector: 'bin-location',
-    templateUrl: './binLocation.html'
-  })
+    templateUrl: './binLocation.html',
+    standalone: false
+})
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     

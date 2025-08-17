@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -8,7 +8,8 @@ import { AmTypeCriteriaService } from './amTypeCriteria.service';
 
 @Component({
     selector: 'am-type-criteria',
-    templateUrl: './amTypeCriteria.html' 
+    templateUrl: './amTypeCriteria.html',
+    standalone: false
 })
 export class AmTypeCriteriaComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     auditScoreList: { id: string; name: string; }[];

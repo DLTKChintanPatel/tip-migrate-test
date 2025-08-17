@@ -4,8 +4,8 @@ import $log from 'hlog';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -14,7 +14,8 @@ import {UIRouter} from '@uirouter/angular';
 
 @Component({
 	selector: 'criteria-classification-query',
-	templateUrl: './criteriaClassificationQuery.html'
+	templateUrl: './criteriaClassificationQuery.html',
+    standalone: false
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    

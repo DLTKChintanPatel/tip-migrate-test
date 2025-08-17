@@ -1,21 +1,22 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { SnParamsDomain } from "./snParams.domain";
 import { SnParamsService } from "./snParams.service";
 import lodash from "lodash";
 import { SnParamsCommonController } from "./snParamsCommon.controller";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { UpdateSnSetupRequestDTO } from "../../../../common/dataservice/dto/updateSnSetupRequestDTO.model";
+import { LocalizationServiceType } from "../../../../common/localizationService/localizationService.type";
+import { LocalizationService } from "../../../../common/localizationService/localizationService";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
 
 @Component({
 	selector: 'sn-params',
-    templateUrl: './snParams.html'
-  })
+    templateUrl: './snParams.html',
+    standalone: false
+})
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

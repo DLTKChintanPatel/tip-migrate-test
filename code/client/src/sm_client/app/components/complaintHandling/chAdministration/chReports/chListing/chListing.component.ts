@@ -1,26 +1,27 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChListingService } from "./chListing.service";
 import $log from 'hlog';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
-import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipDownloadFileComponent } from "../../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import lodash from "lodash";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { dateToFrmtDate } from "../../../../../utils/dateUtils";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { ChType } from "../../../../../common/dataservice/domain/ChType.model";
 import { ChReportsService } from "../chReports.service";
-import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
+import { ChListingReportRequestDTO } from "../../../../../common/dataservice/dto/chListingReportRequestDTO.model";
 
 @Component({
 	selector: 'ch-listing',
-	templateUrl: './chListing.html'
+	templateUrl: './chListing.html',
+    standalone: false
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 

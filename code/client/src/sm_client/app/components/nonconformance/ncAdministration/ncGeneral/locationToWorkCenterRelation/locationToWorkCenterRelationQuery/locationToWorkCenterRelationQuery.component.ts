@@ -1,19 +1,20 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component';
 import { LocationToWorkCenterRelationQueryService } from './locationToWorkCenterRelationQuery.service';
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { LocationCodeListRequestDTO } from "../../../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
 @Component({
     selector: 'location-to-work-center-relation-query',
-    templateUrl: './locationToWorkCenterRelationQuery.html'
+    templateUrl: './locationToWorkCenterRelationQuery.html',
+    standalone: false
 })
 export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy {
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();

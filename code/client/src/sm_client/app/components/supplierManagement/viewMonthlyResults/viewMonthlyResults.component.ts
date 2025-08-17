@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
@@ -12,6 +12,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 @Component({
     selector: 'view-monthly-results',
     templateUrl: './viewMonthlyResults.html',
+    standalone: false
 })
 
 export class ViewMonthlyResults extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{

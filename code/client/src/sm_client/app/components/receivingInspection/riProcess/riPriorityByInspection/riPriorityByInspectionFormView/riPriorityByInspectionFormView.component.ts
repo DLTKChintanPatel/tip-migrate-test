@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByInspectionFormViewService } from './riPriorityByInspectionFormView.service';
@@ -9,13 +9,14 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
-import { RiRecordPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordPriorityUpdateRequestDTO.model';
+import { RiRecordPriorityUpdateRequestDTO } from '../../../../../common/dataservice/dto/riRecordPriorityUpdateRequestDTO.model';
 
 @Component({
     selector: 'ri-priority-by-inspection-form-view',
-    templateUrl: './riPriorityByInspectionFormView.html'
+    templateUrl: './riPriorityByInspectionFormView.html',
+    standalone: false
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;

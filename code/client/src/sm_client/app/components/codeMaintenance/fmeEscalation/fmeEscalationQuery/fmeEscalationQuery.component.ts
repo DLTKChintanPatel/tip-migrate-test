@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FmeEscalationQueryService } from './fmeEscalationQuery.service';
@@ -11,16 +11,17 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import $log from 'hlog';
-import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import { FmeType } from '../../../../common/dataservice/domain/fmeType.model';
 import lodash from 'lodash';
 
 
 @Component({
 	selector: 'fme-escalation-query',
-	templateUrl: './fmeEscalationQuery.html'
-  })
+	templateUrl: './fmeEscalationQuery.html',
+    standalone: false
+})
 export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationQueryService: FmeEscalationQueryService;
     angularDataService: AngularDataService;

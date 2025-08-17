@@ -1,21 +1,21 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FmeTrackingReportService} from './fmeTrackingReport.service';
 import { FmeReportsDomain } from '../fmeReports.domain';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeReportsCommonController } from '../fmeReportsCommon.controller';
 import { FmeReportsService } from '../fmeReports.service';
 import lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { FmeTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTrackingReportRequestDTO.model';
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { FmeTrackingReportRequestDTO } from '../../../../common/dataservice/dto/fmeTrackingReportRequestDTO.model';
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from '../../../../utils/objectUtils';
+import { fillUpFromToDatesIfNull } from '../../../../utils/tipElementUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -28,15 +28,16 @@ import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../com
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
+import { AssigneeRecordDataDTO } from '../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../../common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
 	selector: 'fme-tracking-report',
-    templateUrl: './fmeTrackingReport.html'
-  })
+    templateUrl: './fmeTrackingReport.html',
+    standalone: false
+})
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
     record: QueryValues;

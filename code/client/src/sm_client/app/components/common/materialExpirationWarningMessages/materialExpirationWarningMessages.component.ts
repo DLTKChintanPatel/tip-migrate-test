@@ -1,15 +1,16 @@
 'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { makeModalResizableAndDraggable, showModal } from '../../../utils/htmlComponentUtils';
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 @Component({
     selector: 'tip-material-expiration-warning-messages',
-    templateUrl: './materialExpirationWarningMessages.html'
+    templateUrl: './materialExpirationWarningMessages.html',
+    standalone: false
 })
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ProcedureToCommonRelationListService } from './procedureToCommonRelationList.service';
 import {ProcedureToCommonRelationDomain, ProcedureToCommonRelationDomainEventTypes} from '../procedureToCommonRelation.domain';
 
@@ -12,12 +12,13 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
-import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { GtCommCodeReponseDTO } from '../../../../common/dataservice/dto/gtCommCodeReponseDTO.model';
 
 @Component({
 	selector: 'procedure-to-common-relation-list',
-	templateUrl: './procedureToCommonRelationList.html'
-  })
+	templateUrl: './procedureToCommonRelationList.html',
+    standalone: false
+})
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;
     domain: ProcedureToCommonRelationDomain;

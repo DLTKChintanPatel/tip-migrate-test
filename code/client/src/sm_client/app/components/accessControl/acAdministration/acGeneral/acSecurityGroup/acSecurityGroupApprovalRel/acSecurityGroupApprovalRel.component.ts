@@ -19,12 +19,13 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupApprovalRelService } from './acSecurityGroupApprovalRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { SecGrpToApprDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToApprDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { SecGrpToApprDTO } from '../../../../../../common/dataservice/dto/secGrpToApprDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'ac-security-group-approval-rel',
     templateUrl: './acSecurityGroupApprovalRel.html',
+    standalone: false
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

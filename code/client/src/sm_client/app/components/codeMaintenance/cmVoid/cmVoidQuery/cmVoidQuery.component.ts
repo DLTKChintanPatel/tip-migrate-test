@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CmVoidQueryService } from './cmVoidQuery.service';
@@ -10,7 +10,7 @@ import {CmVoidDomain} from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import lodash from 'lodash';
 import $log from 'hlog';
@@ -20,8 +20,9 @@ import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNum
 
 @Component({
 	selector: 'cm-void-query',
-	templateUrl: './cmVoidQuery.html'
-  })
+	templateUrl: './cmVoidQuery.html',
+    standalone: false
+})
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;
     angularDataService: AngularDataService;

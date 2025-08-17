@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +14,8 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 
 @Component({
     selector: 'ip-lot-certification-letter',
-    templateUrl: './ipLotCertificationLetter.html'
+    templateUrl: './ipLotCertificationLetter.html',
+    standalone: false
 })
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {

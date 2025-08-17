@@ -27,13 +27,14 @@ import { CustomerRequestDTO } from '../../common/dataservice/dto/customerRequest
 import { AssignedSerialNumberForWorkOrderDTO } from '../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
+import { getSerialsFromFile } from "../../utils/fileReadUtils";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
 
 @Component({
     selector: 'serial-assign',
     templateUrl: './serialAssign.html',
+    standalone: false
 })
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

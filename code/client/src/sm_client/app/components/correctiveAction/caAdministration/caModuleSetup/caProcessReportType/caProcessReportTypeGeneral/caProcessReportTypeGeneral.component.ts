@@ -1,17 +1,18 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaProcessReportTypeGeneralService } from './caProcessReportTypeGeneral.service';
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
-import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
+import {isObjectNullOrEmpty} from '../../../../../../utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 
 @Component({
     selector: 'ca-process-report-type-general',
-    templateUrl: './caProcessReportTypeGeneral.html'
+    templateUrl: './caProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;

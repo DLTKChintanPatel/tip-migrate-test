@@ -6,7 +6,7 @@ import { AssetRepairListService } from './assetRepairList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -16,7 +16,8 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 
 @Component({
 	selector: 'asset-repair-list',
-	templateUrl: './assetRepairList.html'
+	templateUrl: './assetRepairList.html',
+    standalone: false
 })
 
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

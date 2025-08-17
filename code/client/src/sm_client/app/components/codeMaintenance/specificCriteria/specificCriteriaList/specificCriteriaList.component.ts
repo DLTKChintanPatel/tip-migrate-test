@@ -4,21 +4,22 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { SpecificCriteriaListService } from './specificCriteriaList.service';
 import {SpecificCriteriaDomain, SpecificCriteriaDomainEventTypes} from '../specificCriteria.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriteria.model';
+import { IpCriteria } from '../../../../common/dataservice/domain/IpCriteria.model';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { IpSpecificCriteriaRequestDTO } from '../../../../common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 import lodash from 'lodash';
 
 @Component({
 	selector: 'specific-criteria-list',
-	templateUrl: './specificCriteriaList.html'
-  })
+	templateUrl: './specificCriteriaList.html',
+    standalone: false
+})
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;
     domain: SpecificCriteriaDomain;

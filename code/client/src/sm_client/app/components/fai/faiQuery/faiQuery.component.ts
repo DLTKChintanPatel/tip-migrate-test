@@ -4,22 +4,23 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { FaiQueryService } from './faiQuery.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 
 @Component({
     selector: 'fai-query',
-	templateUrl: './faiQuery.html'
+	templateUrl: './faiQuery.html',
+    standalone: false
 })
 
 export class FaiQueryComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {    

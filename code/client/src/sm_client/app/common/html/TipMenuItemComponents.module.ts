@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { BrowserModule } from '@angular/platform-browser';
+import { TipTrimSpaceModule } from '../tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 import { ChangeLanguageComponent } from "./admin/userpref/changeLanguage.component";
 import { EnableLanguageComponent } from "./admin/userpref/enableLanguage.component";
 import { BusinessUnitComponent } from './admin/businessUnit.component';
@@ -19,9 +19,7 @@ import { GridModule } from "../../components/tipBasicComponents/grid/grid.module
 import { EnabledModulesComponent } from "./admin/userpref/enabledModules.component";
 
 @NgModule({
-    imports: [
-        BrowserModule,
-        FormsModule,
+    imports: [FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,

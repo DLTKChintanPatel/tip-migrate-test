@@ -1,18 +1,18 @@
 import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { RiWarningDomain } from '../riWarning.domain';
-import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
-import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TRIWarningOptions } from '../../../../../common/dataservice/domain/tRIWarningOptions.model';
+import { AgentInfoDTO } from '../../../../../common/dataservice/dto/agentInfoDTO.model';
+import { FindFormLoginIdDTO } from '../../../../../common/dataservice/dto/findFormLoginIdDTO.model';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import lodash from 'lodash';
@@ -20,8 +20,9 @@ import { RiWarningRecipientService } from './riWarningRecipient.service';
 
 @Component({
     selector: 'ri-warning-recipient',
-    templateUrl: './riwarningrecipient.html'
-  })
+    templateUrl: './riwarningrecipient.html',
+    standalone: false
+})
 export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiWarningDomain;
     riWarningRecipientService: RiWarningRecipientService;

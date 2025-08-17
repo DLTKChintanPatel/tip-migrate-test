@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
-import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AmType } from "../../../common/dataservice/domain/amType.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AuditScheduleReportDomain } from "./auditScheduleReport.domain";
 import { AuditScheduleReportService } from "./auditScheduleReport.service";
@@ -18,15 +18,16 @@ import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNu
 import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import { ProcessFindFormComponent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { AmTypeToCommCritAuditListRequestDTO } from "../../../common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import moment from "moment";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-schedule-report',
     templateUrl: './auditScheduleReport.html',
+    standalone: false
 })
 
 export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{

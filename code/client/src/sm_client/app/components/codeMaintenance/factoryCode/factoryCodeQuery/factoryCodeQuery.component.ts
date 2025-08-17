@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
@@ -15,7 +15,8 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 @Component({
     selector: 'factory-code-query',
-    templateUrl: './factoryCodeQuery.html'
+    templateUrl: './factoryCodeQuery.html',
+    standalone: false
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {

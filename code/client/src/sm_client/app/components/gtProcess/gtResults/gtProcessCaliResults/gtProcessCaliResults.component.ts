@@ -4,13 +4,13 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { GtMaster } from "src/sm_client/app/common/dataservice/domain/gtMaster.model";
-import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model";
-import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
-import { StandardToolUsedObj } from "src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { GtMaster } from "../../../../common/dataservice/domain/gtMaster.model";
+import { GtCalResultRequestDTO } from "../../../../common/dataservice/dto/gtCalResultRequestDTO.model";
+import { GtProcCalibPmResultsRequestDTO } from "../../../../common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
+import { StandardToolUsedObj } from "../../../../common/dataservice/dto/standardToolUsedObj.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from "../../../../utils/dateUtils";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -20,47 +20,48 @@ import { GtProcessService } from "../../gtProcess.service";
 import { GtResultsService } from "../gtResults.service";
 import { GtResultsCommonController } from "../gtResultsCommon.controller";
 import { GtProcessCaliResultsService } from "./gtProcessCaliResults.service";
-import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
-import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
+import { GtUpdateCaliResultsRequestDTO } from '../../../../common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
+import { GtUpdateCaliResultsRequestObj } from '../../../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { StandardToolUsedHistoryObj } from '../../../../common/dataservice/dto/standardToolUsedHistoryObj.model';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
+import { GtCalibStdToolSaveUpdateRequestDTO } from '../../../../common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCalRecordRequestDTO.model';
-import { GtCertificationLetterDTO } from 'src/sm_client/app/common/dataservice/dto/gtCertificationLetterDTO.model';
-import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model';
-import { LabelGtCal } from 'src/sm_client/app/common/dataservice/domain/labelGtCal.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { GetCalRecordRequestDTO } from '../../../../common/dataservice/dto/getCalRecordRequestDTO.model';
+import { GtCertificationLetterDTO } from '../../../../common/dataservice/dto/gtCertificationLetterDTO.model';
+import { SaveLabelDataRequestDTO } from '../../../../common/dataservice/dto/saveLabelDataRequestDTO.model';
+import { LabelGtCal } from '../../../../common/dataservice/domain/labelGtCal.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { GtProcCalibResultsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
-import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
-import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
+import { Nonconform } from '../../../../common/dataservice/domain/nonconform.model';
+import { GtProcCalibResultsResponseDTO } from '../../../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
+import { GtResultToolUsage } from '../../../../common/dataservice/domain/gtResultToolUsage.model';
+import { gtToolCriteriaDTO } from '../../../../common/dataservice/dto/gtToolCriteriaDTO.model';
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
+    standalone: false
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {

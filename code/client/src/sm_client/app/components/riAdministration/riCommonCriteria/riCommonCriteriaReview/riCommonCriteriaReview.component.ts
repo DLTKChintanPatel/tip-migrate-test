@@ -1,14 +1,15 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaUsageService } from '../riCommonCriteriaUsage/riCommonCriteriaUsage.service';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-review',
-	templateUrl: './riCommonCriteriaReview.html'
-  })
+	templateUrl: './riCommonCriteriaReview.html',
+    standalone: false
+})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	isDataModified: boolean;
 	dataLoading: boolean;

@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
+import { GStandardText } from '../../../common/dataservice/domain/gStandardText.model';
 
 export type StandardTextDomainEventTypes = DomainEventTypes;
 

@@ -1,31 +1,31 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 import $log from 'hlog';
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupRequestDTO.model";
-import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { VendorReportSetupRequestDTO } from "../../../common/dataservice/dto/vendorReportSetupRequestDTO.model";
+import { VendorReportSetupSaveRequestDTO } from "../../../common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
+import { showModal } from '../../../utils/htmlComponentUtils';
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { VendorReportSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupResponseDTO.model";
-import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
+import { VendorReportSetupResponseDTO } from "../../../common/dataservice/dto/vendorReportSetupResponseDTO.model";
+import { SrPwadmin } from "../../../common/dataservice/domain/srPwadmin.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { RawParams } from "@uirouter/core";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
@@ -41,7 +41,8 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
 
 @Component({
     templateUrl: './smReportSetup.html',
-    selector: 'sm-report-setup'
+    selector: 'sm-report-setup',
+    standalone: false
 })
 export class SmReportSetupComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smRecord: VendorReportSetupResponseDTOExtended;

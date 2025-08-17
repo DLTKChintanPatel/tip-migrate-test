@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { QualitativeIndicatorQueryService } from './qualitativeIndicatorQuery.service';
@@ -15,8 +15,9 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
 
 @Component({
 	selector: 'qualitative-indicator-query',
-	templateUrl: './qualitativeIndicatorQuery.html'
-  })
+	templateUrl: './qualitativeIndicatorQuery.html',
+    standalone: false
+})
 export class QualitativeIndicatorQuery extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
     angularDataService: AngularDataService;

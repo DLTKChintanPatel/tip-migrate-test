@@ -2,7 +2,7 @@
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsCodeUsageService } from './ipTypeParamsCodeUsage.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
@@ -10,8 +10,9 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 
 @Component({
 	selector: 'ip-type-params-code-usage',
-	templateUrl: './ipTypeParamsCodeUsage.html'
-  })
+	templateUrl: './ipTypeParamsCodeUsage.html',
+    standalone: false
+})
 export class IpTypeParamsCodeUsage extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 
     constructor(ipTypeParamsCodeUsageService: IpTypeParamsCodeUsageService, ipTypeParamsDomain: IpTypeParamsDomain, 

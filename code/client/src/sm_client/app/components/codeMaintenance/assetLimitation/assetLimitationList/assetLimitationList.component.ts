@@ -12,13 +12,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'asset-limitation-list',
-	templateUrl: './assetLimitationList.html'
-  })
+	templateUrl: './assetLimitationList.html',
+    standalone: false
+})
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetLimitationListService: AssetLimitationListService;
     domain: AssetLimitationDomain;

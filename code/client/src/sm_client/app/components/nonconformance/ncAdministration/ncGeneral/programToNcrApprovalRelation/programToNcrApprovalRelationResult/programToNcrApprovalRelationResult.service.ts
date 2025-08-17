@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ProgramNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
-import { ProgramNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { ProgramNcrApprovalRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
+import { ProgramNcrApprovalRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -50,7 +50,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid2',
             "alignment":    'center',
-            "dataField":    'firstname' ? 'firstname' : null,
+            "dataField":    'firstname',
             "caption":      lang["FIRST_NAME"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -58,7 +58,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid3',
             "alignment":    'center',
-            "dataField":    'lastname' ? 'lastname' : null,
+            "dataField":    'lastname',
             "caption":      lang["LAST_NAME"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -66,7 +66,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid4',
             "alignment":    'center',
-            "dataField":    'whoModified' ? 'whoModified' : null,
+            "dataField":    'whoModified',
             "caption":      lang["REVISED_BY"],
             "allowEditing": false,
             "cssClass":     'readonly'
@@ -74,7 +74,7 @@ export class ProgramToNcrApprovalRelationResultService {
         {
 				"id":	'programToNcrApprovalRelationResultGrid5',
             "alignment":    'center',
-            "dataField":    'dateModified' ? 'dateModified' : null,
+            "dataField":    'dateModified',
             "caption":      lang["DATE_REVISED"],
             "allowEditing": false,
             "cssClass":     'readonly'

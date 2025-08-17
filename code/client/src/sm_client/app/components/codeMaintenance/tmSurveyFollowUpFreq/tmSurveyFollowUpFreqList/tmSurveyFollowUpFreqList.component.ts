@@ -12,14 +12,15 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { TmSurveyFreq } from 'src/sm_client/app/common/dataservice/domain/tmSurveyFreq.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
+import { TmSurveyFreq } from '../../../../common/dataservice/domain/tmSurveyFreq.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'tm-survey-follow-up-freq-list',
-	templateUrl: './tmSurveyFollowUpFreqList.html'
-  })
+	templateUrl: './tmSurveyFollowUpFreqList.html',
+    standalone: false
+})
 export class TmSurveyFollowUpFreqList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService;
     domain: TmSurveyFollowUpFreqDomain;

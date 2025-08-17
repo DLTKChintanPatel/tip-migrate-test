@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiMaintainLocByInspectionFormViewService } from './riMaintainLocByInspectionFormView.service';
@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
@@ -17,7 +17,8 @@ import {RiRecordLocationUpdateRequestDTO} from "../../../../../common/dataservic
 
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
-    templateUrl: './riMaintainLocByInspectionFormView.html'
+    templateUrl: './riMaintainLocByInspectionFormView.html',
+    standalone: false
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;

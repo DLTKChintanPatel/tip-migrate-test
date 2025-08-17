@@ -10,6 +10,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { SmAddressComponent } from "./smAddress.component";
 import { smAddressState } from "./smAddress.state";
@@ -21,6 +22,7 @@ import { smAddressState } from "./smAddress.state";
         GridModule,
         TipAttachmentBarModule,
         TipUiSortableModule,
+        DragDropModule,
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAdminUiDrawerModule,

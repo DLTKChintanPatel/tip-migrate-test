@@ -1,23 +1,24 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SerialNumAssignmentsListService } from "./serialNumAssignmentsList.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { SerialNumberAssignmentsQueryResultObj } from 'src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { SerialNumberAssignmentsQueryResultObj } from '../../../../../common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 
 @Component({
     selector: 'serial-num-assignments-list',
-    templateUrl: './serialNumAssignmentsList.html'
-    })
+    templateUrl: './serialNumAssignmentsList.html',
+    standalone: false
+})
 export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

@@ -5,18 +5,19 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { DefectLocationService } from './defectLocation.service';
 import { DefectLocationDomain } from './defectLocation.domain';
 import { DefectLocationCommonController } from './defectLocationCommon.controller';
-import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationUpdateRequestDTO.model';
+import { DefectLocationUpdateRequestDTO } from '../../../common/dataservice/dto/defectLocationUpdateRequestDTO.model';
 
 @Component({
 	selector: 'defect-location',
-    templateUrl: './defectLocation.html'
-  })
+    templateUrl: './defectLocation.html',
+    standalone: false
+})
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
     angularDataService: AngularDataService;

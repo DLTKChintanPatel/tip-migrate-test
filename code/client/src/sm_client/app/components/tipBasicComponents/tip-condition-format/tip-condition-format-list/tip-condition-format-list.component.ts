@@ -1,17 +1,18 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit} from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
-import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
+import { ConditionalFormat } from '../../../../common/dataservice/domain/conditionalFormat.model';
+import { ConditionalFormatEmailRecipientDTO } from '../../../../common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType, ConditionFormatEvent } from '../tip-condition-format.types';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
   selector: 'tip-condition-format-list',
-  templateUrl: './tip-condition-format-list.html'
+  templateUrl: './tip-condition-format-list.html',
+    standalone: false
 })
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;

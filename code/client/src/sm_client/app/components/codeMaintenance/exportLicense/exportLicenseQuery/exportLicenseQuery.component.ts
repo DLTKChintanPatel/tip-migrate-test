@@ -7,16 +7,17 @@ import { ExportLicenseQueryService } from './exportLicenseQuery.service';
 import {ExportLicenseDomain} from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseQueryRequestDTO.model';
+import { ExportLicenseQueryRequestDTO } from '../../../../common/dataservice/dto/exportLicenseQueryRequestDTO.model';
 import lodash from 'lodash';
 
 @Component({
 	selector: 'export-license-query',
-	templateUrl: './exportLicenseQuery.html'
-  })
+	templateUrl: './exportLicenseQuery.html',
+    standalone: false
+})
 export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

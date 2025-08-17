@@ -9,13 +9,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GDispCodes } from '../../../../common/dataservice/domain/gDispCodes.model';
 
 @Component({
 	selector: 'disposition-code-list',
-	templateUrl: './dispositionCodeList.html'
-  })
+	templateUrl: './dispositionCodeList.html',
+    standalone: false
+})
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;

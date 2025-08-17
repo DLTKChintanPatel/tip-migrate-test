@@ -3,20 +3,21 @@
 
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupCodeUsageForceService } from './ncTypeSetupCodeUsageForce.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
-import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
-import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { GCauseCodes } from '../../../../../../common/dataservice/domain/gCauseCodes.model';
+import { GDispCodes } from '../../../../../../common/dataservice/domain/gDispCodes.model';
+import { GProcessCode } from '../../../../../../common/dataservice/domain/gProcessCode.model';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-force',
-	templateUrl: './ncTypeSetupCodeUsageForce.html'
-  })
+	templateUrl: './ncTypeSetupCodeUsageForce.html',
+    standalone: false
+})
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;

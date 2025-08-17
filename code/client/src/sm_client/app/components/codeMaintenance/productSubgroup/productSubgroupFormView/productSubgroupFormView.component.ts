@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -14,6 +14,7 @@ import lodash from "lodash";
 @Component({
     selector: 'product-subgroup-form-view',
     templateUrl: './productSubgroupFormView.html',
+    standalone: false
 })
 
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{

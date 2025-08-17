@@ -3,17 +3,18 @@ import { DxGanttComponent } from 'devextreme-angular';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GanttChartDataDTO } from 'src/sm_client/app/common/dataservice/dto/ganttChartDataDTO.model';
-import { GanttChartExportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ganttChartExportRequestDTO.model';
-import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GanttChartDataDTO } from '../../../common/dataservice/dto/ganttChartDataDTO.model';
+import { GanttChartExportRequestDTO } from '../../../common/dataservice/dto/ganttChartExportRequestDTO.model';
+import { LabelValuePairDTO } from '../../../common/dataservice/dto/labelValuePairDTO.model';
 import { TipGanttConfig, TipGanttDefaultConfigOptions, TipGanttDependency, TipGanttExportConfig, TipGanttId, TipGanttTask } from './tip-gantt.types';
 
 
 @Component({
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
-  styleUrls: ['./tip-gantt.component.scss']
+  styleUrls: ['./tip-gantt.component.scss'],
+    standalone: false
 })
 export class TipGanttComponent implements OnInit {
   static APPEND_SPACE = " ";

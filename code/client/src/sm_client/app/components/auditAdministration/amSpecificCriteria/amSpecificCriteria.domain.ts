@@ -5,7 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
+import { AmCriteria } from '../../../common/dataservice/domain/amCriteria.model';
 import lodash from 'lodash';
 
 export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;

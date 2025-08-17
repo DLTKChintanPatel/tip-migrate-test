@@ -1,31 +1,32 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig,TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
 import $log from 'hlog';
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
+import { SfePriority } from "../../../../common/dataservice/domain/sfePriority.model";
 import lodash from "lodash";
-import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
+import { MassUpdateOrSaveSfePriorityRequsetDTO } from "../../../../common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import CustomStore from "devextreme/data/custom_store";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import { WOQueryService } from "../woQuery/woQuery.service";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
-import { WorkOrderQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResponseDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { WorkOrderQueryRequestDTO } from "../../../../common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { WorkOrderQueryResponseDTO } from "../../../../common/dataservice/dto/workOrderQueryResponseDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 
 
 @Component({
     selector: 'work-order-list',
-    templateUrl: './woList.html'
+    templateUrl: './woList.html',
+    standalone: false
 })
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    

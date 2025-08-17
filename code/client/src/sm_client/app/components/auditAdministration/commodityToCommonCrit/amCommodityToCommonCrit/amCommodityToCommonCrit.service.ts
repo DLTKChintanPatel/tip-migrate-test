@@ -2,9 +2,9 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AmCommToCritSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model";
-import { GetAmCommodityCodeToCommonCritListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAmCommodityCodeToCommonCritListRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AmCommToCritSaveOrUpdateRequestDTO } from "../../../../common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model";
+import { GetAmCommodityCodeToCommonCritListRequestDTO } from "../../../../common/dataservice/dto/getAmCommodityCodeToCommonCritListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

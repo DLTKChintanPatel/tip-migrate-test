@@ -14,24 +14,23 @@ import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { AssetFamilyFindFormComponent } from '../assetFamilyFindForm/assetFamilyFindForm.component';
 import { StockRoomLocFindFormComponent } from '../stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListColumn, TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
-import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
-import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
-import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
-import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { GtMaster } from '../../../../common/dataservice/domain/gtMaster.model';
+import { GtTransUseInfoObj } from '../../../../common/dataservice/domain/gtTransUseInfoObj.model';
+import { GtStatus } from '../../../../common/dataservice/domain/gtStatus.model';
+import { GetAssetStatusListRequestDTO } from '../../../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { FindFormAssetNumberRequestDTO } from '../../../../common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import dxTreeList, { Row } from 'devextreme/ui/tree_list';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
-  templateUrl: './assetNumberFindForm.html'
+  templateUrl: './assetNumberFindForm.html',
+    standalone: false
 })
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {

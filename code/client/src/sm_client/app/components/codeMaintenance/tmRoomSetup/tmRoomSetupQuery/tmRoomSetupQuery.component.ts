@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmRoomSetupQueryService } from './tmRoomSetupQuery.service';
@@ -16,8 +16,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-room-setup-query',
-	templateUrl: './tmRoomSetupQuery.html'
-  })
+	templateUrl: './tmRoomSetupQuery.html',
+    standalone: false
+})
 export class TmRoomSetupQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupQueryService: TmRoomSetupQueryService;
     angularDataService: AngularDataService;

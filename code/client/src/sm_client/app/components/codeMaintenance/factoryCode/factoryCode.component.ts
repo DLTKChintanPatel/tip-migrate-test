@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { StateParams, UIRouter } from '@uirouter/angular';
@@ -16,6 +16,7 @@ import { FactoryCodeUpdateRequestDTO } from '../../../common/dataservice/dto/fac
 @Component({
     selector: 'factory-code',
     templateUrl: './factoryCode.html',
+    standalone: false
 })
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {

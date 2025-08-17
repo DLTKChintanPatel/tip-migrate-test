@@ -3,8 +3,8 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SelectSiRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/selectSiRecordRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { SelectSiRecordRequestDTO } from "../../../../common/dataservice/dto/selectSiRecordRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

@@ -10,7 +10,7 @@ import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.do
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
 import { NotificationService } from "../../../common/notification/notification.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
-import { CaAging } from "src/sm_client/app/common/dataservice/domain/caAging.model";
+import { CaAging } from "../../../common/dataservice/domain/caAging.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { listNullOrEmpty } from "../../../utils/listUtils";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -22,6 +22,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 @Component({
 	selector: 'ca-action-history',
 	templateUrl: './caActionHistory.html',
+    standalone: false
 })
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

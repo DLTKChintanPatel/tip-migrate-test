@@ -4,7 +4,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
@@ -15,7 +15,8 @@ import lodash from 'lodash';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
-    templateUrl: './workInstructionSpecificInstructionsList.html'
+    templateUrl: './workInstructionSpecificInstructionsList.html',
+    standalone: false
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 

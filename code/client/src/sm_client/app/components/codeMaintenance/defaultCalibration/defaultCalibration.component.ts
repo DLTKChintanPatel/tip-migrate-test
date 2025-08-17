@@ -3,18 +3,19 @@ import lodash from 'lodash';
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DefaultCalibrationDomain } from './defaultCalibration.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { DefaultCalibrationService } from './defaultCalibration.service';
 import { DefaultCalibrationCommonController } from './defaultCalibrationCommon.controller';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from '../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteria } from '../../../common/dataservice/domain/gtCalCriteria.model';
+import { isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'default-calibration',
-    templateUrl: './defaultCalibration.html'
-  })
+    templateUrl: './defaultCalibration.html',
+    standalone: false
+})
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
     validData: boolean;
     lookupObj: any;

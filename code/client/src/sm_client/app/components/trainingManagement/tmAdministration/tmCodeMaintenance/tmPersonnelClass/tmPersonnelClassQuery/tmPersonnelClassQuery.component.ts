@@ -3,7 +3,7 @@
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
@@ -12,8 +12,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'tm-personnel-class-query',
-	templateUrl: './tmPersonnelClassQuery.html'
-  })
+	templateUrl: './tmPersonnelClassQuery.html',
+    standalone: false
+})
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassQueryService: TmPersonnelClassQueryService;

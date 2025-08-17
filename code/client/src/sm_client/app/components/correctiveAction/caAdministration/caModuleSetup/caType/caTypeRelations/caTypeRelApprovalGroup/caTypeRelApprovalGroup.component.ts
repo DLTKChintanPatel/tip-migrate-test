@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeRelApprovalGroupService } from './caTypeRelApprovalGroup.service';
 import { CaTypeDomain } from '../../caType.domain';
@@ -18,11 +18,12 @@ import { LocationFindFormComponent } from '../../../../../../common/findFormAngu
 import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-approval-group',
-	templateUrl: './catypeRelApprovalGroup.html'
+	templateUrl: './catypeRelApprovalGroup.html',
+    standalone: false
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {

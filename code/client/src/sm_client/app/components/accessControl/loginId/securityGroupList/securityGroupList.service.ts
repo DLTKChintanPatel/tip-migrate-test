@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
-import { SaveLoginIdSecurityGroupRequest } from "src/sm_client/app/common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
-import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { LoginIdSecurityGroupListRequestDTO } from "../../../../common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
+import { SaveLoginIdSecurityGroupRequest } from "../../../../common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
+import { SecurityGroupAllBusinessUnitsRequestDTO } from "../../../../common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 

@@ -1,7 +1,7 @@
 // LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
 'use strict';
 
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -14,6 +14,7 @@ import {SaveCodeMaintenanceDepartmentListRequestDTO} from "../../../common/datas
 @Component({
     selector: 'department',
     templateUrl: './department.html',
+    standalone: false
 })
 
 export class Department extends DepartmentCommonController implements OnInit, OnDestroy {

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiCommodityToCommonCritService } from './riCommodityToCommonCrit.service';
@@ -9,27 +9,28 @@ import { CommodityToCommonCritDomain } from '../commodityToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, objectIsEmpty } from '../../../../utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import lodash from 'lodash';
 import { WarehouseFindFormComponent } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import DataSource from 'devextreme/data/data_source';
-import { RiCommodityToCommonDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCommonDTO.model';
+import { RiCommodityToCommonDTO } from '../../../../common/dataservice/dto/riCommodityToCommonDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../../common/dataservice/domain/gCommCode.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { RiCommodityToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
-import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
+import { RiCommodityToCritSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
+import { GetRiCommodityToCommonCritListRequestDTO } from '../../../../common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
 
 @Component({
     selector: 'commodity-to-common-crit-form-view',
-    templateUrl: './riCommodityToCommonCrit.html'
+    templateUrl: './riCommodityToCommonCrit.html',
+    standalone: false
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;

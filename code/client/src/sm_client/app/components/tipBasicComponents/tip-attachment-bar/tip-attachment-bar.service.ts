@@ -2,23 +2,23 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import lodash from 'lodash'
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
-import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
-import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
-import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
-import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ApplyDMTemplateRequestDTO } from '../../../common/dataservice/dto/applyDMTemplateRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { AttachmentResponseDTO } from '../../../common/dataservice/dto/attachmentResponseDTO.model';
+import { AttachmentUpdateRequestDTO } from '../../../common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { DMDocumentDTO } from '../../../common/dataservice/dto/dmDocumentDTO.model';
+import { DMDocumentQueryRequestDTO } from '../../../common/dataservice/dto/dmDocumentQueryRequestDTO.model';
+import { DmDocumentResultDTO } from '../../../common/dataservice/dto/dmDocumentResultDTO.model';
 import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TipCameraAttachmentRef } from './tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { ExtendedTipAttachment } from './tip-attachment-bar-core.component';
 import { TipAttachmentFileRef } from './tip-attachment-bar-maintenance/tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
 import { TipAttachmentSettings } from './tip-attachment-bar.component';
-import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { DmWhereUsedRequestDTO } from '../../../common/dataservice/dto/dmWhereUsedRequestDTO.model';
 import { Observable } from 'rxjs';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { BaseDTO } from '../../../common/dataservice/dto/baseDTO.model';
 
 type SaveEachAttachmentResponse = (attachment: ExtendedTipAttachment) => any
 const ONE_MEGABYTE = 1048576;

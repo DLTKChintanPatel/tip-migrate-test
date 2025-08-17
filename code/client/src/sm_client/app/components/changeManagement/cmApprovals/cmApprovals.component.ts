@@ -1,38 +1,38 @@
 'use strict';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ChangeManagementDomain, CmData, ExtendedCmRecord } from '../changeManagement.domain';
 import { ChangeManagementService } from '../changeManagement.svc';
 import { ChangemanagementCommonController } from '../changeManagementCommon.controller';
 import { CmApprovalsService } from './cmApprovals.svc';
-import { CmAppr } from 'src/sm_client/app/common/dataservice/domain/cmAppr.model';
-import { CmPwadmin } from 'src/sm_client/app/common/dataservice/domain/cmPwadmin.model';
+import { CmAppr } from '../../../common/dataservice/domain/cmAppr.model';
+import { CmPwadmin } from '../../../common/dataservice/domain/cmPwadmin.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { CmTypeHist } from 'src/sm_client/app/common/dataservice/domain/cmTypeHist.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { CmTypeHist } from '../../../common/dataservice/domain/cmTypeHist.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { CmApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalCommentsAttachRequestDTO.model';
-import { CmApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsCreateOrUpdateRequestDTO.model';
-import { CmApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListRequestDTO.model';
-import { CmApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListSaveRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CmApprovalCommentsAttachRequestDTO } from '../../../common/dataservice/dto/cmApprovalCommentsAttachRequestDTO.model';
+import { CmApprovalsCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/cmApprovalsCreateOrUpdateRequestDTO.model';
+import { CmApprovalsListRequestDTO } from '../../../common/dataservice/dto/cmApprovalsListRequestDTO.model';
+import { CmApprovalsListSaveRequestDTO } from '../../../common/dataservice/dto/cmApprovalsListSaveRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from '../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { generateRecordLockInfoMessage } from '../../../utils/recordLockUtils';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { CmRecord } from '../../../common/dataservice/domain/cmRecord.model';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 interface CmApprovalsData extends CmData {
     descriptionText?: string;
@@ -40,7 +40,8 @@ interface CmApprovalsData extends CmData {
 
 @Component({
     selector: 'cm-approvals',
-    templateUrl: './cmApprovals.html'
+    templateUrl: './cmApprovals.html',
+    standalone: false
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmData: CmApprovalsData;

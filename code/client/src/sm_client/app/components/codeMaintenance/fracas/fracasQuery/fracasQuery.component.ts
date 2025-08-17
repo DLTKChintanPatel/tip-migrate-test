@@ -1,7 +1,7 @@
 // LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
@@ -15,6 +15,7 @@ import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 @Component({
     selector: 'fracas-query',
     templateUrl: './fracasQuery.html',
+    standalone: false
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
     fracasQueryService: FracasQueryService;

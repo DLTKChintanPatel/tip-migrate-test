@@ -3,33 +3,34 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelCauseCodeService } from './ChTypeRelCauseCode.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
 // Module Specific common controler that extends BaseComponentController can be used
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ChTypeToCauseDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeToCauseDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ChTypeToCauseDTO } from '../../../../../../../common/dataservice/dto/ChTypeToCauseDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ChTypeToCauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCauseCodeListRequestDTO.model';
-import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { ChTypeToCauseCodeListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCauseCodeListRequestDTO.model';
+import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
-import { ChTypeToCauseCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCauseCodeSaveRequestDTO.model';
-import { ChTypeToCauseCodeDeleteDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCauseCodeDeleteDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCauseCodes } from '../../../../../../../common/dataservice/domain/gCauseCodes.model';
+import { ChTypeToCauseCodeSaveRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCauseCodeSaveRequestDTO.model';
+import { ChTypeToCauseCodeDeleteDTO } from '../../../../../../../common/dataservice/dto/chTypeToCauseCodeDeleteDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty } from '../../../../../../../utils/objectUtils';
 
 @Component({
     selector: 'ch-type-rel-cause-code',
-    templateUrl: './ChTypeRelCauseCode.html'
+    templateUrl: './ChTypeRelCauseCode.html',
+    standalone: false
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {

@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import lodash from "lodash";
-import { NcAging } from "src/sm_client/app/common/dataservice/domain/ncAging.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { NcAging } from "../../../common/dataservice/domain/ncAging.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
@@ -13,11 +13,12 @@ import { ExtendedNonconform, NonconformanceCommonController } from "../nonconfor
 import { NcActionHistoryService } from "./ncActionHistory.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     selector: 'nc-action-history',
     templateUrl: './ncActionHistory.html',
+    standalone: false
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

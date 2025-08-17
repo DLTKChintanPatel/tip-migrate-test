@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { PersonnelMasterService } from './personnelMaster.svc';
 import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PersonnelClassFindFormComponent } from '../../../../common/findFormAngular/personnelClassFindForm/personnelClassFindForm.component';
@@ -13,21 +13,22 @@ import { PersonnelTypeFindFormComponent } from '../../../../common/findFormAngul
 import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from '../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
-import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
-import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FindFormLoginIdDTO } from '../../../../../common/dataservice/dto/findFormLoginIdDTO.model';
+import { GWorkCenter } from '../../../../../common/dataservice/domain/gWorkCenter.model';
+import { TmPersonnelType } from '../../../../../common/dataservice/domain/tmPersonnelType.model';
+import { TmPersonnelClass } from '../../../../../common/dataservice/domain/tmPersonnelClass.model';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'personnel-master',
-    templateUrl: './personnelMaster.html'
+    templateUrl: './personnelMaster.html',
+    standalone: false
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

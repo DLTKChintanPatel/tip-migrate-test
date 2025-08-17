@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
@@ -7,7 +7,8 @@ import { IpGlobalParamsDefaultService } from "./ipGlobalParamsDefault.service";
 
 @Component({
     selector: 'ip-global-params-default',
-    templateUrl: './ipGlobalParamsDefault.html'
+    templateUrl: './ipGlobalParamsDefault.html',
+    standalone: false
 })
 export class IpGlobalParamsDefault extends IpGlobalParamsController implements OnInit, OnDestroy {
 

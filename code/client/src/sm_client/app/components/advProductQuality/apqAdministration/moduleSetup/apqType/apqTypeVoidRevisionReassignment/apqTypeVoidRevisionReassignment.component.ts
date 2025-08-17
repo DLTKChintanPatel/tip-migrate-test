@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeVoidRevisionReassignmentService } from './apqTypeVoidRevisionReassignment.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -11,8 +11,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-void-revision-reassignment',
-	templateUrl: './apqTypeVoidRevisionReassignment.html'
-  })
+	templateUrl: './apqTypeVoidRevisionReassignment.html',
+    standalone: false
+})
 export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService;
     apqTypeService: ApqTypeService;

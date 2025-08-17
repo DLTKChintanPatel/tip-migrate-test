@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { tmCourseTemplateCourseState } from "./tmCourseTemplateCourse.state";
 import { TmCourseTemplateCourse } from "./tmCourseTemplateCourse.component";
@@ -9,15 +9,14 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { PersonnelIdFindFormModule } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,
@@ -27,7 +26,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
             states: [
                 tmCourseTemplateCourseState
             ]
-        }),
+        })
     ],
     declarations: [TmCourseTemplateCourse],
     

@@ -1,8 +1,8 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 

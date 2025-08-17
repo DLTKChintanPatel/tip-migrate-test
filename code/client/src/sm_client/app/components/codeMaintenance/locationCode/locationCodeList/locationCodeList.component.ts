@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { LocationCodeListService } from './locationCodeList.service';
 import {LocationCodeDomain, LocationCodeDomainEventTypes} from '../locationCode.domain';
@@ -13,12 +13,13 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/GBinLocationCodes.model';
+import { GBinLocationCodes } from '../../../../common/dataservice/domain/GBinLocationCodes.model';
 
 @Component({
 	selector: 'location-code-list',
-	templateUrl: './locationCodeList.html'
-  })
+	templateUrl: './locationCodeList.html',
+    standalone: false
+})
 export class LocationCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     locationCodeListService: LocationCodeListService;
     domain: LocationCodeDomain;

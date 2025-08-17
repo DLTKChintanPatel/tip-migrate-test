@@ -3,19 +3,19 @@
 import { ChActivationService } from './chActivation.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import lodash from 'lodash';
-import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
+import { ChBaseDTO } from '../../../../../../common/dataservice/dto/chBaseDTO.model';
+import { AssigneeRecordDataDTO } from '../../../../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { ChTypeExt } from '../../../../../../common/dataservice/domain/chTypeExt.model';
 
 interface ReassigneeFindFormSettings  {
     fromModuleScreen?: string;
@@ -27,7 +27,8 @@ interface ReassigneeFindFormSettings  {
 }
 @Component({
     selector: 'ch-activation',
-    templateUrl: './chActivation.html'
+    templateUrl: './chActivation.html',
+    standalone: false
 })
 
 

@@ -4,18 +4,19 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
-import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskCodeUpdateRequestDTO.model';
+import { TaskCodeUpdateRequestDTO } from '../../../common/dataservice/dto/taskCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'task-code',
-    templateUrl: './taskCode.html'
-  })
+    templateUrl: './taskCode.html',
+    standalone: false
+})
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;

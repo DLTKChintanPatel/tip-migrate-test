@@ -4,8 +4,8 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from './findingCode.domain';
 import {FindingCodeService} from './findingCode.service';
@@ -13,8 +13,9 @@ import { FindingCodeCommonController } from './findingCodeCommon.controller';
 
 @Component({
 	selector: 'finding-code',
-    templateUrl: './findingCode.html'
-  })
+    templateUrl: './findingCode.html',
+    standalone: false
+})
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;
     angularDataService: AngularDataService;

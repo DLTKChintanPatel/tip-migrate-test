@@ -3,12 +3,13 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../../../environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
   selector: 'tip-help-modal',
-  templateUrl: './tipHelpModal.html'
+  templateUrl: './tipHelpModal.html',
+    standalone: false
 })
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;

@@ -9,11 +9,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { CaCodeListRequestDTO } from '../../../../common/dataservice/dto/caCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
+import { GCaCode } from '../../../../common/dataservice/domain/gCaCode.model';
 
 @Component({
   selector: 'tip-ca-code-find-form',
-  templateUrl: './caCodefindForm.html'
+  templateUrl: './caCodefindForm.html',
+    standalone: false
 })
 
 export class CaCodeFindFormComponent implements OnInit {

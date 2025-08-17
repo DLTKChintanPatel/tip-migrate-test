@@ -2,12 +2,13 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 
 
 @Component({
     selector: 'am-notification-template',
-	templateUrl: './amNotificationTemplate.html'
+	templateUrl: './amNotificationTemplate.html',
+    standalone: false
 })
 export class AmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

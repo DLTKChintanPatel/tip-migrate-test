@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
+import { TipTrimSpaceModule } from '../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 import { ClauseToCommonCritModule } from "./clauseToCommonCrit/clauseToCommonCrit.module";
 import { CommodityToCommonCritModule } from "./commodityToCommonCrit/commodityToCommonCrit.module";
 import { RiProcessModule } from "./riProcess/riProcess.module";
@@ -45,9 +46,7 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
 import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+  imports: [FormsModule,
 		TipTrimSpaceModule,
     RiProcessModule,
     RiFaiReportModule,

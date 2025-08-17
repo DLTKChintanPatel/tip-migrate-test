@@ -1,7 +1,7 @@
 // LINT_TAG F2C5CEE489BCF77FA65AEB2484F4860C64EFF99EF9147371CC4033B0C23C48B9
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FindingCodeFormViewService } from './findingCodeFormView.service';
@@ -10,11 +10,12 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import lodash from 'lodash';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import $log from 'hlog';
-import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 @Component({
 	selector: 'finding-code-form-view',
-	templateUrl: './findingCodeFormView.html'
-  })
+	templateUrl: './findingCodeFormView.html',
+    standalone: false
+})
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;
     angularDataService: AngularDataService;

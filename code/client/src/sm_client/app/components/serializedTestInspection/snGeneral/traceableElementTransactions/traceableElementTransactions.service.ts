@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { SnTransHistUpdateDelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransHistUpdateDelRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { pwAdminRequestDTO } from '../../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { SnTransHistUpdateDelRequestDTO } from '../../../../common/dataservice/dto/snTransHistUpdateDelRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

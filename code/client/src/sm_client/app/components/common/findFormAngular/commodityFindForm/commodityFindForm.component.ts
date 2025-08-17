@@ -8,11 +8,12 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../../common/dataservice/domain/gCommCode.model';
 
 @Component({
   selector: 'tip-commodity-find-form',
-  templateUrl: './commodityFindForm.html'
+  templateUrl: './commodityFindForm.html',
+    standalone: false
 })
 
 export class CommodityFindFormComponent implements OnInit {

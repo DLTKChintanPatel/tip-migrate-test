@@ -1,10 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CommodityToCommonCriteriaService } from './commodityToCommonRelationFormView.service';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -13,19 +13,20 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GOperation } from '../../../common/dataservice/domain/gOperation.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
-import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
-import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
+import { IpCommodityToCommonCritResponseDTO } from '../../../common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
+import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
+import { IpCommCrit } from '../../../common/dataservice/domain/ipCommCrit.model';
 import { CommodityToCommonRelationService } from '../commodityToCommonRelation.service';
 
 @Component({
     selector: 'commodity-to-common-relation-form-view',
-    templateUrl: './commodityToCommonRelationFormView.html'
+    templateUrl: './commodityToCommonRelationFormView.html',
+    standalone: false
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;

@@ -2,11 +2,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { IpFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { IpFaiReportRequestDTO } from '../../../../common/dataservice/dto/ipFaiReportRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { fillUpFromToDatesIfNull } from '../../../../utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -15,7 +15,8 @@ import { IpFaiService } from './ipFai.service';
 
 @Component({
   selector: 'ip-fai',
-  templateUrl: './ipFai.html'
+  templateUrl: './ipFai.html',
+    standalone: false
 })
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

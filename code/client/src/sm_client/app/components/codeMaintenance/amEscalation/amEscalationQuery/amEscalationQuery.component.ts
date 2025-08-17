@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmEscalationQueryService } from './amEscalationQuery.service';
@@ -13,13 +13,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 import $log from 'hlog';
-import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
+import { AmEscalationListRequestDTO } from '../../../../common/dataservice/dto/amEscalationListRequestDTO.model';
 
 
 @Component({
 	selector: 'am-escalation-query',
-	templateUrl: './amEscalationQuery.html'
-  })
+	templateUrl: './amEscalationQuery.html',
+    standalone: false
+})
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationQueryService: AmEscalationQueryService;
     angularDataService: AngularDataService;

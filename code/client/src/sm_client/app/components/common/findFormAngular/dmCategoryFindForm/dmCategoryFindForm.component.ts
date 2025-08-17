@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
+import { DmCategory } from '../../../../common/dataservice/domain/dmCategory.model';
 
 @Component({
   selector: 'tip-dm-category-find-form',
-  templateUrl: './dmCategoryFindForm.html'
+  templateUrl: './dmCategoryFindForm.html',
+    standalone: false
 })
 
 export class DmCategoryFindFormComponent implements OnInit {

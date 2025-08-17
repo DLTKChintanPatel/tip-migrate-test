@@ -2,12 +2,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
-import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GtCalCriteria } from '../../../common/dataservice/domain/gtCalCriteria.model';
+import { IpCriteria } from '../../../common/dataservice/domain/ipCriteria.model';
+import { OpCritRequiredTools } from '../../../common/dataservice/domain/opCritRequiredTools.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from '../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 

@@ -5,39 +5,40 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, QueryList, View
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { TmClassService } from './tmClass.service';
-import { DOMAIN_EVENT_TYPES, Enums, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { CourseTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.component';
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { DOMAIN_EVENT_TYPES, Enums, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { CourseTemplateFindFormComponent } from '../../../../common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.component';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { InfoDrilldownRequestDTO } from '../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
-import { FindFormInspectionSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormInspectionSkillLevelRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TmCourseTemplateListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/TmCourseTemplateListResponseDTO.model';
-import { TmCourseTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/TmCourseTemplateListRequestDTO.model';
-import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
-import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AttachmentCopyRequestDTO } from '../../../../../common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { TmCourseTemplates } from '../../../../../common/dataservice/domain/tmCourseTemplates.model';
+import { FindFormInspectionSkillLevelRequestDTO } from '../../../../../common/dataservice/dto/findFormInspectionSkillLevelRequestDTO.model';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { TmCourseTemplateListResponseDTO } from '../../../../../common/dataservice/dto/TmCourseTemplateListResponseDTO.model';
+import { TmCourseTemplateListRequestDTO } from '../../../../../common/dataservice/dto/TmCourseTemplateListRequestDTO.model';
+import { FindFormSkillLevelRequestDTO } from '../../../../../common/dataservice/dto/findFormSkillLevelRequestDTO.model';
+import { UpdatePersonnelToSkillRecordsRequestDTO } from '../../../../../common/dataservice/dto/updatePersonnelToSkillRecordsRequestDTO.model';
+import { GInspSkillLevel } from '../../../../../common/dataservice/domain/gInspSkillLevel.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { TmClassScheduleDTO } from '../../../../../common/dataservice/dto/tmClassScheduleDTO.model';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
     selector: 'tm-class',
-    templateUrl: './tmClass.html'
+    templateUrl: './tmClass.html',
+    standalone: false
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     record: TmTrainingClassRecord;

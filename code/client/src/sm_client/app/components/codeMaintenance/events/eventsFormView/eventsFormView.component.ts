@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {EventsFormViewService} from './eventsFormView.service';
 import {EventsDomain} from '../events.domain';
 import {
@@ -18,11 +18,12 @@ import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListR
 import {SnEventHist} from "../../../../common/dataservice/domain/snEventHist.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import lodash from "lodash";
-import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUtils';
+import {dateToFrmtDateDetailedWithoutAmPm} from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'events-form-view',
-    templateUrl: './eventsFormView.html'
+    templateUrl: './eventsFormView.html',
+    standalone: false
 })
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;

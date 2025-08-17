@@ -1,7 +1,7 @@
 // LINT_TAG 4563001D9A1687B6A01626AD334C3AD24447A6D791D8FEBF426B80BC5A70D01E
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
 import { LetterDistributionDomain, LetterDistributionDomainEventTypes, LetterDistributionGridDataType } from '../letterDistribution.domain';
 import { LetterDistributionService } from '../letterDistribution.svc';
@@ -14,7 +14,8 @@ import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMai
 
 @Component({
     selector: 'letter-distribution-list',
-    templateUrl: './letterDistributionList.html'
+    templateUrl: './letterDistributionList.html',
+    standalone: false
 })
 export class LetterDistributionListComponent extends LetterDistributionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;

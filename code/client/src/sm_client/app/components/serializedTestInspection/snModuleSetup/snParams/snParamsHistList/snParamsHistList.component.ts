@@ -1,24 +1,25 @@
 
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ExtendedSnSetupDTO, SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { StateParams } from '@uirouter/core';
 import lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
 import { SnParamsHistListService } from './snParamsHistList.service';
 import { SnParamsService } from '../snParams.service';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-hist-list',
-    templateUrl: './snParamsHistList.html'
-  })
+    templateUrl: './snParamsHistList.html',
+    standalone: false
+})
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
 	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

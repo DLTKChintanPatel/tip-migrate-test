@@ -1,6 +1,6 @@
 'use strict';
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from '../rskTypeCommon.controller';
@@ -8,7 +8,8 @@ import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionRea
 
 @Component({
     selector: 'rsk-type-void-revision-reassignment',
-	templateUrl: './rskTypeVoidRevisionReassignment.html'
+	templateUrl: './rskTypeVoidRevisionReassignment.html',
+    standalone: false
 })
 export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     

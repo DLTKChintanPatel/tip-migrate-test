@@ -2,30 +2,31 @@
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DocumentViewerQueryService } from './tcList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from '../../../utils/objectUtils';
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal } from '../../../utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
-import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
+import { SnUpperLevelDTO } from '../../../common/dataservice/dto/snUpperLevelDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'tc-list',
-    templateUrl: './tcList.html'
+    templateUrl: './tcList.html',
+    standalone: false
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;

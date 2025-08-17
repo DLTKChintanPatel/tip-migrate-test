@@ -7,13 +7,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtToolClass } from '../../../../common/dataservice/domain/gtToolClass.model';
 
 @Component({
     selector: 'asset-classification-form-view',
-    templateUrl: './assetClassificationFormView.html'
+    templateUrl: './assetClassificationFormView.html',
+    standalone: false
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

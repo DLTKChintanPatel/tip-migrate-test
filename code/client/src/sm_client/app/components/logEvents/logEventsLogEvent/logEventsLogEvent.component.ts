@@ -1,7 +1,7 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
@@ -21,8 +21,9 @@ import {Column} from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'log-events-log-event',
-	templateUrl: './logEventsLogEvent.html'
-  })
+	templateUrl: './logEventsLogEvent.html',
+    standalone: false
+})
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService : LogEventsLogEventService;

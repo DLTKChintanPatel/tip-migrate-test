@@ -7,7 +7,7 @@ import { SpecificCriteriaQueryService } from './specificCriteriaQuery.service';
 import {SpecificCriteriaDomain} from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -17,16 +17,17 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../common/
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from '../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import lodash from 'lodash';
-import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { booleanToTf } from '../../../../utils/tipUtils';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { IpSpecificCriteriaRequestDTO } from '../../../../common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 
 @Component({
 	selector: 'specific-criteria-query',
-	templateUrl: './specificCriteriaQuery.html'
-  })
+	templateUrl: './specificCriteriaQuery.html',
+    standalone: false
+})
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

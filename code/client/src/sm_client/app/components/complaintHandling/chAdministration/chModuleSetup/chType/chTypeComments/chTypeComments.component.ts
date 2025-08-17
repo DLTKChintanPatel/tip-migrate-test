@@ -3,13 +3,13 @@
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipAttachmentSettings, TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { MemoRequestDTO } from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { TipAttachmentSettings, TipAttachmentBarComponent } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import { isNullOrEmpty } from '../../../../../../utils/objectUtils';
 import { ChTypeDomain } from "../chType.domain";
 import { ChTypeService } from "../chType.service";
 import { ChTypeCommonController } from "../chTypeCommon.controller";
@@ -18,7 +18,8 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
 
 @Component({
     selector: 'ch-type-comments',
-    templateUrl: './chTypeComments.html'
+    templateUrl: './chTypeComments.html',
+    standalone: false
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     commentsForType: string;

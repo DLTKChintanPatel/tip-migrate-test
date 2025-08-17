@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
-import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CmPwadmin } from "../../../common/dataservice/domain/cmPwadmin.model";
+import { CmRecord } from "../../../common/dataservice/domain/cmRecord.model";
 import  { Enums } from "../../common/enums-angular";;
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
@@ -10,7 +10,8 @@ import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscri
 
 @Component({
     templateUrl: './cm-subscription.component.html',
-    selector: "tip-cm-subscription"
+    selector: "tip-cm-subscription",
+    standalone: false
 })
 export class CmSubscriptionComponent {
     enums = new Enums();

@@ -1,19 +1,20 @@
 // LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { ModuleSetupRequestDTO } from "../../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { Enums } from "../../enums-angular";
 import { TemperatureControlledInventoryModuleService } from "./temperatureControlledInventoryModule.service";
-import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
-import { TcmPwAdminResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcmPwAdminResponseDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TcmPwadmin } from "../../../../common/dataservice/domain/tcmPwadmin.model";
+import { TcmPwAdminResponseDTO } from "../../../../common/dataservice/dto/tcmPwAdminResponseDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'temperature-controlled-inventory-module',
-    templateUrl: './temperatureControlledInventoryModule.html'
+    templateUrl: './temperatureControlledInventoryModule.html',
+    standalone: false
 })
 export class TemperatureControlledInventoryModuleComponent {
     @Input() lang: any;

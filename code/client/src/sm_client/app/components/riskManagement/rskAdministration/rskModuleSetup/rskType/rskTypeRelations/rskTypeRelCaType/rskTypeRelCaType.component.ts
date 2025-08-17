@@ -1,23 +1,23 @@
 'use strict';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeRelCaTypeService } from './rskTypeRelCaType.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/RskTypeCaTypeRel.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RskTypeCaTypeRel } from '../../../../../../../common/dataservice/domain/RskTypeCaTypeRel.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { RskCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelSaveUpdateRequestDTO.model';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { RskCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelListRequestDTO.model';
+import { CaType } from '../../../../../../../common/dataservice/domain/caType.model';
+import { RskCaTypeRelSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelSaveUpdateRequestDTO.model';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { RskCaTypeRelListRequestDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelListRequestDTO.model';
 
 interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
     description?: string;
@@ -25,7 +25,8 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
 
 @Component({
     selector: 'rsk-type-rel-ca-type',
-    templateUrl: './rskTypeRelCaType.html'
+    templateUrl: './rskTypeRelCaType.html',
+    standalone: false
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ExtendedRskTypeCaTypeRel, RskTypeDomain, RskTypeRelCaTypeService> {

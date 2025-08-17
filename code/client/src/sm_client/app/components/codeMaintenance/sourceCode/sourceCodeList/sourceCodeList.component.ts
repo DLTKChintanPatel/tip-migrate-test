@@ -12,13 +12,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 
 @Component({
 	selector: 'source-code-list',
-	templateUrl: './sourceCodeList.html'
-  })
+	templateUrl: './sourceCodeList.html',
+    standalone: false
+})
 export class SourceCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sourceCodeListService: SourceCodeListService;
     domain: SourceCodeDomain;

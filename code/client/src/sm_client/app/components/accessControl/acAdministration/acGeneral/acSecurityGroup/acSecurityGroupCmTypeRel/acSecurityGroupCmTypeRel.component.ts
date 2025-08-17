@@ -15,12 +15,13 @@ import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupCmTypeRelService } from "./acSecurityGroupCmTypeRel.service";
-import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
-import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getActiveTypeListRequestDTO.model";
+import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { GetActiveTypeListRequestDTO } from "../../../../../../common/dataservice/dto/getActiveTypeListRequestDTO.model";
 
 @Component({
     selector: 'ac-security-group-cm-type-rel',
     templateUrl: './acSecurityGroupCmTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService;

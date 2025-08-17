@@ -2,10 +2,10 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -19,17 +19,17 @@ import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domia
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import { RskProcessingService } from "./rskProcessing.svc";
-import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
-import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
-import { RskCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model';
-import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
-import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { LoadLayoutResponseDTO } from '../../../common/dataservice/dto/loadLayoutResponseDTO.model';
+import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { RskCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model';
+import { RskRecord } from '../../../common/dataservice/domain/rskRecord.model';
+import { AssigneeRecordDataDTO } from '../../../common/dataservice/dto/assigneeRecordDataDTO.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { NcBaseDTO } from '../../../common/dataservice/dto/ncBaseDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from '../../../common/dataservice/dto/saveLayoutRequestDTO.model';
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
@@ -38,7 +38,8 @@ interface RskProcessingRecord extends ExtendedRskRecord {
 
 @Component({
     selector: 'rsk-processing',
-    templateUrl: './rskProcessing.html'
+    templateUrl: './rskProcessing.html',
+    standalone: false
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;

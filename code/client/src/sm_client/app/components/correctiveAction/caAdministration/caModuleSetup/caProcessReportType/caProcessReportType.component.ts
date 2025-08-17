@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CaProcessReportTypeService} from './caProcessReportType.service';
 import {CaProcessReportTypeDomain} from './caProcessReportType.domain';
@@ -15,8 +15,9 @@ import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/c
 
 @Component({
 	selector: 'ca-process-report-type',
-    templateUrl: './caProcessReportType.html'
-  })
+    templateUrl: './caProcessReportType.html',
+    standalone: false
+})
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
     caProcessReportTypeService: CaProcessReportTypeService;
     angularDataService: AngularDataService;

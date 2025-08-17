@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelationDefectCode.service';
@@ -14,16 +14,17 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
-import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
-import { GFctryDfctRel } from 'src/sm_client/app/common/dataservice/domain/gFctryDfctRel.model';
-import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
-import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
-import { DefectFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDTO.model';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
+import { DefectCodeFindFormComponent } from '../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { GFctryDfctRel } from '../../../../../../common/dataservice/domain/gFctryDfctRel.model';
+import { DefectFactoryRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
+import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
+import { DefectFactoryRelDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDTO.model';
+import { GDefectCodes } from '../../../../../../common/dataservice/domain/gDefectCodes.model';
 
 @Component({
     selector: 'factory-to-defect-relation-defect-code',
-    templateUrl: './factoryToDefectRelationDefectCode.html'
+    templateUrl: './factoryToDefectRelationDefectCode.html',
+    standalone: false
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;

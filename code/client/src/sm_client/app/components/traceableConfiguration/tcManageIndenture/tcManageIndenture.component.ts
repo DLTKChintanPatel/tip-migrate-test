@@ -2,7 +2,7 @@
 'use strict';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
 import { TcManageIndentureCommmonController } from './tcManageIndentureCommmon.controller';
 import { TipTreeListHelper } from '../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
@@ -16,25 +16,25 @@ import { ExtendedTcIndentureGrid, TraceableConfigurationDomain } from '../tracea
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import dxTreeList, { Column, ContentReadyEvent, RowClickEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
-import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { TraceableIndenturedListsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
+import { SnSetupDTO } from '../../../common/dataservice/dto/snSetupDTO.model';
+import { TraceableIndenturedListsRequestDTO } from '../../../common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
 import { IconClickEvent, NodeClickEvent, TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 import { ToolbarItemComponent } from 'devextreme/common';
-import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
-import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model';
-import { TraceableIndenturedChartView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedChartView.model';
-import { GUiElementsDTO } from 'src/sm_client/app/common/dataservice/dto/gUiElementsDTO.model';
-import { ItemMasterRelSegmentDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRelSegmentDTO.model';
-import { SnCustomData } from 'src/sm_client/app/common/dataservice/domain/snCustomData.model';
-import { IpRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/ipRecMinimalInfoObj.model';
-import { RiRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/riRecMinimalInfoObj.model';
-import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { TraceableConfigurationReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
+import { TraceableIndenturedViewRequestDTO } from '../../../common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
+import { TraceableIndenturedTreeView } from '../../../common/dataservice/dto/traceableIndenturedTreeView.model';
+import { TraceableIndenturedChartView } from '../../../common/dataservice/dto/traceableIndenturedChartView.model';
+import { GUiElementsDTO } from '../../../common/dataservice/dto/gUiElementsDTO.model';
+import { ItemMasterRelSegmentDTO } from '../../../common/dataservice/dto/itemMasterRelSegmentDTO.model';
+import { SnCustomData } from '../../../common/dataservice/domain/snCustomData.model';
+import { IpRecMinimalInfoObj } from '../../../common/dataservice/dto/ipRecMinimalInfoObj.model';
+import { RiRecMinimalInfoObj } from '../../../common/dataservice/dto/riRecMinimalInfoObj.model';
+import { Nonconform } from '../../../common/dataservice/domain/nonconform.model';
+import { TraceableConfigurationReportRequestDTO } from '../../../common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
 
 export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     segmentName?: string;
@@ -43,7 +43,8 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
 
 @Component({
     selector: 'tc-manage-indenture',
-    templateUrl: './tcManageIndenture.html'
+    templateUrl: './tcManageIndenture.html',
+    standalone: false
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
@@ -14,6 +14,7 @@ import lodash from "lodash";
 @Component({
     selector: 'export-classification-form-view',
     templateUrl: './exportClassificationFormView.html',
+    standalone: false
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{

@@ -1,12 +1,13 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain"; 
 import { LocationToWorkCenterRelationService } from "./locationToWorkCenterRelation.service"; 
 import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCenterRelationCommon.component"; 
 
 @Component({
     selector: 'location-to-work-center-relation',
-    templateUrl: './locationToWorkCenterRelation.html'
+    templateUrl: './locationToWorkCenterRelation.html',
+    standalone: false
 })
 export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterRelationCommonController  implements OnInit, OnDestroy {
     

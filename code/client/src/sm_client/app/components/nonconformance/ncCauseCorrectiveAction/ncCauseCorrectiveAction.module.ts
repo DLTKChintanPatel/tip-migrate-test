@@ -9,6 +9,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.component";
 import { NcCauseCorrectiveActionState } from "./ncCauseCorrectiveAction.state";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -21,6 +22,7 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipAttachmentBarModule,
         TipZoomMemoFormModule,
         ReassigneeFindFormModule,

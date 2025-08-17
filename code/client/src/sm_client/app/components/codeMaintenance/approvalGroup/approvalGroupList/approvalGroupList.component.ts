@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -11,14 +11,15 @@ import { ApprovalGroupListService } from "./approvalGroupList.service";
 import $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import lodash from "lodash";
-import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
+import { GApprGroups } from "../../../../common/dataservice/domain/gApprGroup.model";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 
 
 @Component({
     selector: 'approval-group-list',
-	templateUrl: './approvalGroupList.html'
+	templateUrl: './approvalGroupList.html',
+    standalone: false
 })
 export class ApprovalGroupListComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {ProcedureToCommonRelationService} from './procedureToCommonRelation.service';
@@ -12,8 +12,9 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
 
 @Component({
 	selector: 'procedure-to-common-relation',
-    templateUrl: './procedureToCommonRelation.html'
-  })
+    templateUrl: './procedureToCommonRelation.html',
+    standalone: false
+})
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     angularDataService: AngularDataService;

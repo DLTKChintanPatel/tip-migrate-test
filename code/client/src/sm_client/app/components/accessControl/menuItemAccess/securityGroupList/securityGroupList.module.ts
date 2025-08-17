@@ -5,7 +5,7 @@ import { FormsModule } from "@angular/forms";
 
 import { SecurityGroupList }  from './securityGroupList.component';
 import { securityGroupListState } from './securityGroupList.state';
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({

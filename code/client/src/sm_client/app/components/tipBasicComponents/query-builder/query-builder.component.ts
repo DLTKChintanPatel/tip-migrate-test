@@ -9,21 +9,21 @@ import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
-import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
-import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
+import { showModal, showTab, hideTab} from '../../../utils/htmlComponentUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
+import { QuerySetupResponseDTO } from '../../../common/dataservice/dto/querySetupResponseDTO.model';
+import { QueryChoiceDTO } from '../../../common/dataservice/dto/queryChoiceDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
-import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
-import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
-import { QueryUserSavedResponseDTO } from 'src/sm_client/app/common/dataservice/dto/queryUserSavedResponseDTO.model';
-import { QuerySetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupRequestDTO.model';
-import { QSavedQueryDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model';
-import { QueryUserSavedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryUserSavedRequestDTO.model';
-import { QueryDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryDeleteRequestDTO.model';
+import { QuerySaveRequestDTO } from '../../../common/dataservice/dto/querySaveRequestDTO.model';
+import { QFieldDTO } from '../../../common/dataservice/dto/qFieldDTO.model';
+import { QueryOperationDTO } from '../../../common/dataservice/dto/queryOperationDTO.model';
+import { QueryUserSavedResponseDTO } from '../../../common/dataservice/dto/queryUserSavedResponseDTO.model';
+import { QuerySetupRequestDTO } from '../../../common/dataservice/dto/querySetupRequestDTO.model';
+import { QSavedQueryDTO } from '../../../common/dataservice/dto/qSavedQueryDTO.model';
+import { QueryUserSavedRequestDTO } from '../../../common/dataservice/dto/queryUserSavedRequestDTO.model';
+import { QueryDeleteRequestDTO } from '../../../common/dataservice/dto/queryDeleteRequestDTO.model';
 import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
 import { CaCodeFindFormComponent, CaCodeFindFormEvent } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component";
 import { CategoryCodeFindFormComponent, CategoryCodeFindFormEvent } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component";
@@ -56,16 +56,17 @@ import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/f
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
+import { isTraceableElement } from '../../../utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 
 
 @Component({
   selector: 'tip-query-builder',
-  templateUrl: './query-builder.html'
+  templateUrl: './query-builder.html',
+    standalone: false
 })
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {

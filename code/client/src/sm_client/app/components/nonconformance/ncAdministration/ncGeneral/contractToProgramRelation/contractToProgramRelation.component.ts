@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, resolveForwardRef, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ContractToProgramRelationService} from './contractToProgramRelation.service';
 import {ContractToProgramRelationDomain} from './contractToProgramRelation.domain';
@@ -14,8 +14,9 @@ import { ContractToProgramRelationCommonController } from './contractToProgramRe
 
 @Component({
 	selector: 'contract-to-program-relation',
-    templateUrl: './contractToProgramRelation.html'
-  })
+    templateUrl: './contractToProgramRelation.html',
+    standalone: false
+})
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
     contractToProgramRelationService: ContractToProgramRelationService;
     angularDataService: AngularDataService;

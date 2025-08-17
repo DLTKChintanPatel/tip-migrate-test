@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import lodash from 'lodash';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 
 @Component({
 	selector: 'tip-nav-bar',
-	templateUrl: './tip-nav-bar.html'
+	templateUrl: './tip-nav-bar.html',
+    standalone: false
 })
 
 export class TipNavigationBarComponent implements OnInit, AfterViewInit {

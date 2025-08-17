@@ -7,11 +7,12 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { GtCommCodeReponseDTO } from '../../../../common/dataservice/dto/gtCommCodeReponseDTO.model';
 
 @Component({
   selector: 'tip-procedure-code-find-form',
-  templateUrl: './procedureCodeFindForm.html'
+  templateUrl: './procedureCodeFindForm.html',
+    standalone: false
 })
 
 export class ProcedureCodeFindFormComponent implements OnInit {

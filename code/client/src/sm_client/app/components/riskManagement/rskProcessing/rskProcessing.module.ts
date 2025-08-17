@@ -11,6 +11,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RskProcessingComponent } from "./rskProcessing.component";
 import { rskProcessingState } from "./rskProcessing.state";
@@ -23,6 +24,7 @@ import { rskProcessingState } from "./rskProcessing.state";
         TipAttachmentBarModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiModule,
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,

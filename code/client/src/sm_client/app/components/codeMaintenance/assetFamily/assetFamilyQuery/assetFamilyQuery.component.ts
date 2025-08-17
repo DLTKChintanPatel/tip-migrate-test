@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetFamilyQueryService } from './assetFamilyQuery.service';
@@ -16,8 +16,9 @@ import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToo
 
 @Component({
 	selector: 'asset-family-query',
-	templateUrl: './assetFamilyQuery.html'
-  })
+	templateUrl: './assetFamilyQuery.html',
+    standalone: false
+})
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
     angularDataService: AngularDataService;

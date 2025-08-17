@@ -2,20 +2,21 @@ import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild }
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GItemMasterHold } from 'src/sm_client/app/common/dataservice/domain/gItemMasterHold.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { GItemMasterHold } from '../../../../common/dataservice/domain/gItemMasterHold.model';
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
 import log from 'hlog';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 @Component({
   selector: 'tip-item-master-control-find-form',
   templateUrl: './itemMasterControlForm.html',
+    standalone: false
 })
 
 export class ItemMasterControlFindFormComponent implements OnInit {

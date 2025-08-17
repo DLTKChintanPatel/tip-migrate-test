@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -10,7 +10,8 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 
 @Component({
     selector: 'am-type-escalation',
-    templateUrl: './amTypeEscalation.html' 
+    templateUrl: './amTypeEscalation.html',
+    standalone: false
 })
 export class AmTypeEscalationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;

@@ -1,11 +1,12 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from "../../../../baseComponent.controller";
 
 
 @Component({
     selector: 'fme-notification-template',
-    templateUrl: './fmeNotificationTemplate.html'
+    templateUrl: './fmeNotificationTemplate.html',
+    standalone: false
 })
 export class FmeNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

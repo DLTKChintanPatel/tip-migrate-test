@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SfeWorkOrderPriorityQueryService } from './sfeWorkOrderPriorityQuery.service';
@@ -16,8 +16,9 @@ import $log from 'hlog';
 
 @Component({
 	selector: 'sfe-work-order-priority-query',
-	templateUrl: './sfeWorkOrderPriorityQuery.html'
-  })
+	templateUrl: './sfeWorkOrderPriorityQuery.html',
+    standalone: false
+})
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
     angularDataService: AngularDataService;

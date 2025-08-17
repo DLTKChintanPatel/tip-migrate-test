@@ -10,16 +10,17 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { StandardRemarkDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkDTO.model';
-import { UserData } from 'src/sm_client/app/common/user/user';
-import { StandardRemarkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { StandardRemarkDTO } from '../../../../common/dataservice/dto/standardRemarkDTO.model';
+import { UserData } from '../../../../common/user/user';
+import { StandardRemarkRequestDTO } from '../../../../common/dataservice/dto/standardRemarkRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { AttachmentCopyRequestDTO } from '../../../../common/dataservice/dto/attachmentCopyRequestDTO.model';
 
 @Component({
   selector: 'tip-standard-text-find-form',
-  templateUrl: './standardTextFindForm.html'
+  templateUrl: './standardTextFindForm.html',
+    standalone: false
 })
 
 export class StandardTextFindFormComponent implements OnInit {

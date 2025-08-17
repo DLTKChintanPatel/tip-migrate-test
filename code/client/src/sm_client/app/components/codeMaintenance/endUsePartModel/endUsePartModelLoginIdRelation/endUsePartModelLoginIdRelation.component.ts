@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,15 +14,16 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { EndUsePartModelLoginRelationDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginRelationDTO.model';
+import { EndUsePartModelLoginRelationDTO } from '../../../../common/dataservice/dto/endUsePartModelLoginRelationDTO.model';
 import { isNullOrEmpty } from '../../../../utils/objectUtils'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
-	templateUrl: './endUsePartModelLoginIdRelation.html'
+	templateUrl: './endUsePartModelLoginIdRelation.html',
+    standalone: false
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;

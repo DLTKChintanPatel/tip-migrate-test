@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RepairQueryService } from './repairQuery.service';
@@ -15,8 +15,9 @@ import $log from 'hlog'
 
 @Component({
 	selector: 'repair-query',
-	templateUrl: './repairQuery.html'
-  })
+	templateUrl: './repairQuery.html',
+    standalone: false
+})
 export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     repairQueryService: RepairQueryService;
     angularDataService: AngularDataService;

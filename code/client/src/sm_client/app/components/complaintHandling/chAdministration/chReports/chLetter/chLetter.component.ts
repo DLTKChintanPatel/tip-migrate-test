@@ -1,22 +1,23 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChLetterService } from "./chLetter.service";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
-import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
+import { TipDownloadFileComponent } from "../../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { BaseRequestDTO } from "../../../../../common/dataservice/dto/baseRequestDTO.model";
+import { ChStandardLetter } from "../../../../../common/dataservice/domain/chStandardLetter.model";
 import { ChReportsService } from "../chReports.service";
-import { ChLetterReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterReportRequestDTO.model";
+import { ChLetterReportRequestDTO } from "../../../../../common/dataservice/dto/chLetterReportRequestDTO.model";
 
 
 @Component({
 	selector: 'ch-letter',
-	templateUrl: './chLetter.html'
+	templateUrl: './chLetter.html',
+    standalone: false
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 

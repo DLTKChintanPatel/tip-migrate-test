@@ -4,9 +4,9 @@
 import { Component, Input } from '@angular/core';
 import $log from 'hlog';
 import lodash from "lodash";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { NcPwadmin } from '../../../../common/dataservice/domain/ncPwAdmin.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
 import { NonConformanceModuleService } from './nonConformanceModule.service';
@@ -128,7 +128,8 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
 
 @Component({
     selector: 'non-conformance-module',
-    templateUrl: './nonConformanceModule.html'
+    templateUrl: './nonConformanceModule.html',
+    standalone: false
 })
 export class NonConformanceModuleComponent {
     @Input() lang: any;

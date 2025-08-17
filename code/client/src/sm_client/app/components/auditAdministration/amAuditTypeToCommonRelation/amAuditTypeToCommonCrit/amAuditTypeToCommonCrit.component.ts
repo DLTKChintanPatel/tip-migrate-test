@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.service';
@@ -14,17 +14,18 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { AuditTypeCommCritSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeCommCritSaveRequestDTO.model';
-import { AuditTypeCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeCommonCritRequestDTO.model';
+import { AuditTypeCommCritSaveRequestDTO } from '../../../../common/dataservice/dto/auditTypeCommCritSaveRequestDTO.model';
+import { AuditTypeCommonCritRequestDTO } from '../../../../common/dataservice/dto/auditTypeCommonCritRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmCommCrit } from '../../../../common/dataservice/domain/amCommCrit.model';
-import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
+import { AmAuditToCrit } from '../../../../common/dataservice/domain/amAuditToCrit.model';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'am-audit-type-to-common-crit',
-    templateUrl: './amAuditTypeToCommonCrit.html'
+    templateUrl: './amAuditTypeToCommonCrit.html',
+    standalone: false
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;

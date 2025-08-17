@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {StateParams, UIRouter} from '@uirouter/angular';
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -17,13 +17,13 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-approvals',
-    templateUrl: './operationCodeApprovals.html'
-  })
+    templateUrl: './operationCodeApprovals.html',
+    standalone: false
+})
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;
     domain: OperationCodeDomain;

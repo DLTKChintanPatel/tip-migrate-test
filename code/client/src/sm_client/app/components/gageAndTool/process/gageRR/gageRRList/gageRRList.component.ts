@@ -1,20 +1,21 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain, GageRRDomainEventTypes } from "../gageRR.domain";
 import { GageRRListService } from "./gageRRList.service";
-import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
-import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { CodeMaintenanceGridInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceUtils } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { GageRRAnalysisObjDTO } from "../../../../../common/dataservice/dto/gageRRAnalysisObjDTO.model";
+import { GenericCodeMaintenanceListComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 
 @Component({
     selector: 'gage-rr-list',
     templateUrl: './gageRRList.html',
+    standalone: false
 })
 
 export class GageRRList extends GageRRCommonController implements OnInit, OnDestroy, AfterViewInit{

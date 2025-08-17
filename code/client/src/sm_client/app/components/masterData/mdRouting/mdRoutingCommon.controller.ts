@@ -1,6 +1,6 @@
 'use strict';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 
@@ -8,7 +8,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { MdRoutingDomain } from './mdRouting.domain';
-import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { RoutingDataRequestDTO } from '../../../common/dataservice/dto/routingDataRequestDTO.model';
 
 export class MdRoutingCommonController extends  BaseComponentController  {
     domain: MdRoutingDomain;

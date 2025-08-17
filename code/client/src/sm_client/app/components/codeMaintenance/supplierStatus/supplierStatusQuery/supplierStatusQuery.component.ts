@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SupplierStatusQueryService } from './supplierStatusQuery.service';
@@ -16,8 +16,9 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
 
 @Component({
 	selector: 'supplier-status-query',
-	templateUrl: './supplierStatusQuery.html'
-  })
+	templateUrl: './supplierStatusQuery.html',
+    standalone: false
+})
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;
     angularDataService: AngularDataService;

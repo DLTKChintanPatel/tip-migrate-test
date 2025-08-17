@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ChProcessReportTypeListService } from './chProcessReportTypeList.service';
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -21,8 +21,9 @@ import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservic
 
 @Component({
 	selector: 'ch-process-report-type-list',
-	templateUrl: './chProcessReportTypeList.html'
-  })
+	templateUrl: './chProcessReportTypeList.html',
+    standalone: false
+})
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeListService: ChProcessReportTypeListService;
     domain: ChProcessReportTypeDomain;

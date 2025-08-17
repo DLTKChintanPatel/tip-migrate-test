@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { cloneDeep } from "lodash";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AgentInfoDTO } from "../../../common/dataservice/dto/agentInfoDTO.model";
+import { UpdateHostOrganizationRequestDTO } from "../../../common/dataservice/dto/updateHostOrganizationRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -10,14 +10,15 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { HostMappingService } from "./hostMapping.service";
-import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain/warehouseFilterItem.model";
-import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { WarehouseFilterItem } from "../../../common/dataservice/domain/warehouseFilterItem.model";
+import { OrganizationFilterItem } from "../../../common/dataservice/domain/organizationFilterItem.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 
 @Component({
     selector: 'host-mapping',
-    templateUrl: './hostMapping.html'
+    templateUrl: './hostMapping.html',
+    standalone: false
 })
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

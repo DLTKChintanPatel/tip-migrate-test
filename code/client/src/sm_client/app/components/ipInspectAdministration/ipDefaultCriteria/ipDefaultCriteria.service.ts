@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
-import { GetDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model";
-import { IpUpdateDefaultCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipUpdateDefaultCritRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GetAQLListRequestDTO } from "../../../common/dataservice/dto/getAQLListRequestDTO.model";
+import { GetDefaultCritRequestDTO } from "../../../common/dataservice/dto/getDefaultCritRequestDTO.model";
+import { IpUpdateDefaultCritRequestDTO } from "../../../common/dataservice/dto/ipUpdateDefaultCritRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 
 
 

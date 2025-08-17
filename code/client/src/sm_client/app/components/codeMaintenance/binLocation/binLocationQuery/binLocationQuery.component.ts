@@ -4,15 +4,16 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationQueryService } from './binLocationQuery.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 
 @Component({
 	selector: 'bin-location-query',
-	templateUrl: './binLocationQuery.html'
+	templateUrl: './binLocationQuery.html',
+    standalone: false
 })
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {

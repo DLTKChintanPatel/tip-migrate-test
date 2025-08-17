@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IntervalTypeListService } from './intervalTypeList.service';
 import {IntervalTypeDomain, IntervalTypeDomainEventTypes} from '../intervalType.domain';
@@ -13,13 +13,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalResponseDTO.model';
+import { GtIntervalResponseDTO } from '../../../../common/dataservice/dto/gtIntervalResponseDTO.model';
 
 
 @Component({
 	selector: 'interval-type-list',
-	templateUrl: './intervalTypeList.html'
-  })
+	templateUrl: './intervalTypeList.html',
+    standalone: false
+})
 export class IntervalTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     intervalTypeListService: IntervalTypeListService;
     domain: IntervalTypeDomain;

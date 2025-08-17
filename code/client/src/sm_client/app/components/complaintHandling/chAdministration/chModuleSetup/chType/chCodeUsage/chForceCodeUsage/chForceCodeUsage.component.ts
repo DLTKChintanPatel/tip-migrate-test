@@ -1,8 +1,8 @@
 // LINT_TAG B52B7CFFF7DD06FBAF3553A0CC9022C3E29FBCD6A1BE9D0A12F22414D8DAE364
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../../chType.domain';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
@@ -11,7 +11,8 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
 
 @Component({
     selector: 'ch-force-code-usage',
-    templateUrl: './chForceCodeUsage.html'
+    templateUrl: './chForceCodeUsage.html',
+    standalone: false
 })
 export class ChForceCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

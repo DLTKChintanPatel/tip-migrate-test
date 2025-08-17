@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RskVoidQueryService } from './rskVoidQuery.service';
@@ -12,15 +12,16 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { hideModal } from '../../../../utils/htmlComponentUtils';
 import $log from 'hlog'
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 @Component({
 	selector: 'rsk-void-query',
-	templateUrl: './rskVoidQuery.html'
-  })
+	templateUrl: './rskVoidQuery.html',
+    standalone: false
+})
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;
     angularDataService: AngularDataService;

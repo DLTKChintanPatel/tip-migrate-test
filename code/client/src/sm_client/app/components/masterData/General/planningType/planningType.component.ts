@@ -3,7 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
@@ -14,8 +14,9 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dt
 
 @Component({
 	selector: 'planning-type',
-    templateUrl: './planningType.html'
-  })
+    templateUrl: './planningType.html',
+    standalone: false
+})
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;

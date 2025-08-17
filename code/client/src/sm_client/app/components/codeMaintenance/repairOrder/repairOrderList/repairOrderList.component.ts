@@ -5,17 +5,18 @@ import { RepairOrderListService } from './repairOrderList.service';
 import {RepairOrderDomain, RepairOrderDomainEventTypes} from '../repairOrder.domain';
 import {UIRouter} from '@uirouter/angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
-import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
+import { GRepairOrders } from '../../../../common/dataservice/domain/gRepairOrders.model';
 
 @Component({
 	selector: 'repair-order-list',
-	templateUrl: './repairOrderList.html'
-  })
+	templateUrl: './repairOrderList.html',
+    standalone: false
+})
 export class RepairOrderList extends RepairOrderCommonController implements OnInit, OnDestroy, AfterViewInit {
     repairOrderListService: RepairOrderListService;
     domain: RepairOrderDomain;

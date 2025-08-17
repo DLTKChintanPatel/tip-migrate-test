@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../../appEvent/event.queue.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
+import { FindFormLoginIdDTO } from "../../../../common/dataservice/dto/findFormLoginIdDTO.model";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 

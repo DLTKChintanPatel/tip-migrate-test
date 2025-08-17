@@ -1,13 +1,14 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 
 
 @Component({
     selector: 'gt-notification-template',
-	templateUrl: './gtNotificationTemplate.html'
+	templateUrl: './gtNotificationTemplate.html',
+    standalone: false
 })
 export class GtNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

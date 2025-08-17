@@ -1,17 +1,18 @@
 import lodash from 'lodash';
 import { Component, Input, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { ApqRiskStatusGanttChartComponent } from './apq-risk-status-gantt-chart/apq-risk-status-gantt-chart.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { ApqTaskPlan } from '../../../../common/dataservice/domain/apqTaskPlan.model';
 import { ApqProcessHeaderInfo } from '../../advProductQuality.domain';
 import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     templateUrl: './apq-status-presentation-modal.component.html',
-    selector: 'apq-status-presentation-modal'
+    selector: 'apq-status-presentation-modal',
+    standalone: false
 })
 export class ApqStatusPresentationModalComponent {
     @Input() lang: any;

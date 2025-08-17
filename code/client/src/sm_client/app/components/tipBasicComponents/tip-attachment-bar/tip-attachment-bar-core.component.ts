@@ -1,8 +1,8 @@
 import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { AttachmentResponseDTO } from '../../../common/dataservice/dto/attachmentResponseDTO.model';
 import { TipDownloadFileComponent } from '../tip-download-file/tip-download-file.component';
 import { TipAttachmentBarMaintenanceComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component';
 import { TipAttachmentCoreSetting, TipAttachmentModuleType, TipAttachmentSettings } from './tip-attachment-bar.component';
@@ -25,7 +25,8 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
 @Component({
   selector: 'tip-attachment-bar-core',
   templateUrl: './tip-attachment-bar-core.component.html',
-  styleUrls: ['./tip-attachment-bar-core.component.scss']
+  styleUrls: ['./tip-attachment-bar-core.component.scss'],
+    standalone: false
 })
 export class TipAttachmentBarCoreComponent implements OnChanges {
   static numberOfAttachmentBar = 1;

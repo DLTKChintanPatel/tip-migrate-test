@@ -5,8 +5,8 @@ import lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GCommCode } from '../../../../common/dataservice/domain/gCommCode.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -16,7 +16,8 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
 
 @Component({
     selector: 'am-commodity-code-list',
-    templateUrl: './amCommodityCodeList.html'
+    templateUrl: './amCommodityCodeList.html',
+    standalone: false
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
     amCommodityCodeListGenericName: string;

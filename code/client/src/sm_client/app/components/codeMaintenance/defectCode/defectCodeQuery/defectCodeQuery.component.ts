@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
@@ -14,8 +14,9 @@ import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
 @Component({
 	selector: 'defect-code-query',
-	templateUrl: './defectCodeQuery.html'
-  })
+	templateUrl: './defectCodeQuery.html',
+    standalone: false
+})
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
     angularDataService: AngularDataService;

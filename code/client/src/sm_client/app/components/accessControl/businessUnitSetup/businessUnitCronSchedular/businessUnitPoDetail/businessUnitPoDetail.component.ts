@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitPoDetailDomain } from "./businessUnitPoDetail.domain";
 import { BusinessUnitPoDetailService } from "./businessUnitPoDetail.service";
@@ -10,6 +10,7 @@ import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailComm
 @Component({
     selector: 'business-unit-po-detail',
     templateUrl: './businessUnitPoDetail.html',
+    standalone: false
 })
 export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 

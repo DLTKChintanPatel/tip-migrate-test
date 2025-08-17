@@ -3,18 +3,19 @@
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { SfePwadmin } from "../../../../common/dataservice/domain/sfePwadmin.model";
+import { ModuleSetupRequestDTO } from "../../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { MESSAGE_DIALOG_BOX } from "../../enums-angular";
 import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.service";
 
 @Component({
     selector: 'shop-floor-execution-module',
-    templateUrl: './shopFloorExecutionModule.html'
+    templateUrl: './shopFloorExecutionModule.html',
+    standalone: false
 })
 export class ShopFloorExecutionModuleComponent {
 

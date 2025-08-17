@@ -1,17 +1,18 @@
 // LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { IpTypeParamsDefaultService } from './ipTypeParamsDefault.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { BasicDropdownElement } from '../../../../types/tipBasicTypes';
 
 @Component({
 	selector: 'ip-type-params-default',
-	templateUrl: './ipTypeParamsDefault.html'
-  })
+	templateUrl: './ipTypeParamsDefault.html',
+    standalone: false
+})
 export class IpTypeParamsDefault extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
     defaultInspTypeArray: BasicDropdownElement[];

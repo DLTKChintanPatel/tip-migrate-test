@@ -9,7 +9,7 @@ import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmp
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 
 export type DefectToFactoryRelationDomainEventTypes = DomainEventTypes | "DEFECT_CODE_CHANGED";
 

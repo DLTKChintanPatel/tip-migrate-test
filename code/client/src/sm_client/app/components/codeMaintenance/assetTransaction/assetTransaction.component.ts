@@ -16,7 +16,8 @@ import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav
 
 @Component({
 	selector: 'asset-transaction',
-    templateUrl: './assetTransaction.html'
+    templateUrl: './assetTransaction.html',
+    standalone: false
 })
 export class AssetTransactionComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;

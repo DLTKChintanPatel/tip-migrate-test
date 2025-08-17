@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmTrainingTypeFormViewService } from './tmTrainingTypeFormView.service';
@@ -9,14 +9,15 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { TmTrainingType } from '../../../../common/dataservice/domain/tmTrainingType.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'tm-training-type-form-view',
-    templateUrl: './tmTrainingTypeFormView.html'
+    templateUrl: './tmTrainingTypeFormView.html',
+    standalone: false
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;

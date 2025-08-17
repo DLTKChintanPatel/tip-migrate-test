@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 
 export type TipUiSortableEvent = {
   model?: any,
@@ -11,8 +12,12 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false,
-  received: boolean
+  _isCanceled: boolean,
+  received: boolean,
+  previousIndex?: number,
+  currentIndex?: number,
+  previousContainer?: any,
+  container?: any
 }
 
 type CommonCallback = (event: TipUiSortableEvent) => void
@@ -79,6 +84,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
   @ViewChild('sortable') sortable: ElementRef;
 
   itemSelector = '.tip-ui-sortable-item';
+  private _cancelled = false;
 
   constructor() { }
 
@@ -92,125 +98,78 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       }, 100)
     }
     if(changes['options'] && this.sortable) {
-      this.initializeSortable();
+      // Angular CDK drag-drop doesn't need initialization like jQuery sortable
+      this.refresh();
     }
   }
 
   ngAfterViewInit(): void {
-    this.initializeSortable();
+    // Angular CDK drag-drop doesn't require initialization like jQuery sortable
   }
 
-  initializeSortable() {
-    const jqSortable = $(this.sortable.nativeElement) as any;
-    jqSortable.sortable({
-      helper: 'clone',
-      connectWith: this.connectWith,
-      items: this.itemSelector,
-      stop: this.stopCallback.bind(this),
-      start: this.startCallback.bind(this),
-      update: this.updateCallback.bind(this),
-      remove: this.removeCallback.bind(this),
-      receive: this.receiveCallback.bind(this),
-      disabled: this.options ? this.options.disabled: false
-    });
-  }
-
-  receiveCallback(e, ui) {
-    if(this.options && this.options.receive) {
-      this.options.receive(ui.item.sortable);
-    }
-    ui.item.sortable.received = true;
-  }
-
-  startCallback(e, ui) {
-    const index = this.getItemIndex(ui.item);
-    ui.item.sortable = {
-      model: this.list[index],
-      index: index,
-      source: this.sortable.nativeElement,
-      sourceList: ui.item.parent(),
-      sourceModel: this.list,
-      cancel: function () {
-        ui.item.sortable._isCanceled = true;
-      },
-      isCanceled: function () {
-        return ui.item.sortable._isCanceled;
-      },
-      _isCanceled: false
-    }
-    if(this.options && this.options.start) {
-      this.options.start(ui.item.sortable);
-    }
-  }
-
-  updateCallback(e, ui) {
-    if(this.options && this.options.update) {
-      this.options.update(ui.item.sortable);
-    }
-    if (!ui.item.sortable.received) {
-      ui.item.sortable.dropindex = this.getItemIndex(ui.item);
-      ui.item.sortable.droptarget = ui.item.parent().closest('.tip-ui-sortable-container');
-      this.cancelSorting();
-    } else if (!ui.item.sortable.isCanceled()) {
-      this.list.splice(
-        ui.item.sortable.dropindex,
-        0,
-        ui.item.sortable.moved
-      );
-      this.listChange.emit(this.list);
-    }
-  }
-
-  stopCallback(e, ui) {
-    if(this.options && this.options.stop) {
-      this.options.stop(ui.item.sortable);
-    }
-    const wasMoved =
-      'dropindex' in ui.item.sortable &&
-      !ui.item.sortable.isCanceled();
-
-    if (wasMoved && !ui.item.sortable.received) {
-      this.list.splice(
-        ui.item.sortable.dropindex,
-        0,
-        this.list.splice(ui.item.sortable.index, 1)[0]
-      );
-      this.listChange.emit(this.list);
-    }
-  }
-
-  removeCallback(e, ui) {
-    if(this.options && this.options.remove) {
-      this.options.remove(ui.item.sortable);
-    }
-    if (!('dropindex' in ui.item.sortable)) {
-      this.cancelSorting();
-      ui.item.sortable.cancel();
+  onDrop(event: CdkDragDrop<any[]>) {
+    this._cancelled = false;
+    const sortableEvent = this.createSortableEvent(event);
+    
+    if (this.options?.start) {
+      this.options.start(sortableEvent);
     }
     
-    if (!ui.item.sortable.isCanceled()) {
-      ui.item.sortable.moved = this.list.splice(
-        ui.item.sortable.index,
-        1
-      )[0];
-      this.listChange.emit(this.list);
+    if (event.previousContainer === event.container) {
+      // Internal reordering
+      if (this.options?.update) {
+        this.options.update(sortableEvent);
+      }
+      
+      if (!this._cancelled) {
+        moveItemInArray(this.list, event.previousIndex, event.currentIndex);
+        this.listChange.emit(this.list);
+      }
+    } else {
+      // Transfer between containers
+      if (this.options?.receive) {
+        this.options.receive(sortableEvent);
+      }
+      
+      if (!this._cancelled) {
+        transferArrayItem(
+          event.previousContainer.data,
+          event.container.data,
+          event.previousIndex,
+          event.currentIndex
+        );
+        this.listChange.emit(this.list);
+      }
+    }
+    
+    if (this.options?.stop) {
+      this.options.stop(sortableEvent);
     }
   }
 
-  cancelSorting() {
-    ($(this.sortable.nativeElement) as any).sortable('cancel');
+  createSortableEvent(event: CdkDragDrop<any[]>): TipUiSortableEvent {
+    const isTransfer = event.previousContainer !== event.container;
+    return {
+      model: isTransfer ? event.previousContainer.data[event.previousIndex] : this.list[event.previousIndex],
+      index: event.previousIndex,
+      source: event.previousContainer.element.nativeElement,
+      sourceList: event.previousContainer.element.nativeElement,
+      sourceModel: isTransfer ? event.previousContainer.data : this.list,
+      dropindex: event.currentIndex,
+      droptarget: event.container.element.nativeElement,
+      moved: isTransfer ? event.previousContainer.data[event.previousIndex] : undefined,
+      cancel: () => { this._cancelled = true; },
+      isCanceled: () => { return this._cancelled; },
+      _isCanceled: this._cancelled,
+      received: isTransfer,
+      previousIndex: event.previousIndex,
+      currentIndex: event.currentIndex,
+      previousContainer: event.previousContainer,
+      container: event.container
+    };
   }
 
   refresh() {
-    if(this.sortable) {
-      ($(this.sortable.nativeElement) as any).sortable('refresh');
-    }
-  }
-
-  getItemIndex(item) {
-    return item
-      .parent()
-      .find(this.itemSelector)
-      .index(item);
+    // No refresh needed for Angular CDK drag-drop
   }
 }

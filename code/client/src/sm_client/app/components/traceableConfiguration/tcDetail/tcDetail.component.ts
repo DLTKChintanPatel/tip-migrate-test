@@ -3,20 +3,20 @@ import lodash from 'lodash';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../../utils/dateUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { copyProperties, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { SerialAssignFindFormComponent } from '../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component';
@@ -34,32 +34,33 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { SnParamsDomain } from '../../serializedTestInspection/snModuleSetup/snParams/snParams.domain';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { LowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/lowerLevelResponseDTO.model';
-import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
-import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
-import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { LowerLevelResponseDTO } from '../../../common/dataservice/dto/lowerLevelResponseDTO.model';
+import { SnUpperLevelDTO } from '../../../common/dataservice/dto/snUpperLevelDTO.model';
+import { SnPwadmin } from '../../../common/dataservice/domain/snPwadmin.model';
+import { SnSetupDTO } from '../../../common/dataservice/dto/snSetupDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { ElementSpecificDataDTO } from '../../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { CellClickEvent, ColumnEditCellTemplateData, EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
-import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
-import { WorkOrderQueryResult } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model';
-import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
-import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
-import { isValueInList } from 'src/sm_client/app/utils/listUtils';
+import { SfeWorkOrderDTO } from '../../../common/dataservice/dto/sfeWorkOrderDTO.model';
+import { WorkOrderQueryResult } from '../../../common/dataservice/dto/workOrderQueryResult.model';
+import { WorkOrderQueryRequestDTO } from '../../../common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { stringifyWithCircularReference } from '../../../utils/stringUtils';
+import { isValueInList } from '../../../utils/listUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
+import { priorStepOrdersIncomplete } from '../../../utils/priorStepOrdersIncompleteUtils';
 import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
-import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
+import { SfeFindWorkOrderListRequestDTO } from '../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
+import { TcGetResponseDTO } from '../../../common/dataservice/dto/tcGetResponseDTO.model';
 
 @Component({
 	selector: 'tc-detail',
-    templateUrl: './tcDetail.html'
+    templateUrl: './tcDetail.html',
+    standalone: false
 })
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
     stateParams: any;

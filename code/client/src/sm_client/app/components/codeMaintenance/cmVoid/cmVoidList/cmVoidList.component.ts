@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CmVoidListService } from './cmVoidList.service';
 import {CmVoidDomain, CmVoidDomainEventTypes} from '../cmVoid.domain';
@@ -13,13 +13,14 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CmVoidDTO } from 'src/sm_client/app/common/dataservice/dto/cmVoidDTO.model';
+import { CmVoidDTO } from '../../../../common/dataservice/dto/cmVoidDTO.model';
 
 
 @Component({
 	selector: 'cm-void-list',
-	templateUrl: './cmVoidList.html'
-  })
+	templateUrl: './cmVoidList.html',
+    standalone: false
+})
 export class CmVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmVoidListService: CmVoidListService;
     domain: CmVoidDomain;

@@ -8,11 +8,12 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/workShiftFindFormRequestDTO.model';
-import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkShift.model';
+import { TmWorkShift } from '../../../../common/dataservice/domain/tmWorkShift.model';
 
 @Component({
   selector: 'tip-work-shift-find-form',
-  templateUrl: './workShiftFindForm.html'
+  templateUrl: './workShiftFindForm.html',
+    standalone: false
 })
 
 export class WorkShiftFindFormComponent implements OnInit {

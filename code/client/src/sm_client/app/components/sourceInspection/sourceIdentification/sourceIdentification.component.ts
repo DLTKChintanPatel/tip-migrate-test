@@ -1,28 +1,29 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../utils/htmlComponentUtils';
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import $log from 'hlog';
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { SourceIdentificationService } from "./sourceIdentification.service";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
-import { SiInitiateResponseDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateResponseDTO.model";
-import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { InfoDrillDownType, InfoDrilldownRequestDTO } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { getSerialsFromFile } from "../../../utils/fileReadUtils";
+import { SiInitiateResponseDTO } from "../../../common/dataservice/dto/siInitiateResponseDTO.model";
+import { RiRecord } from "../../../common/dataservice/domain/riRecord.model";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 
 
 
 @Component({
     selector: 'source-identification',
-	templateUrl: './sourceIdentification.html'
+	templateUrl: './sourceIdentification.html',
+    standalone: false
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     fromState: string;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ContractToLocationRelationQueryService } from './contractToLocationRelationQuery.service';
@@ -18,8 +18,9 @@ import { ContractToLocationRelationService } from '../contractToLocationRelation
 
 @Component({
 	selector: 'contract-to-location-relation-query',
-	templateUrl: './contractToLocationRelationQuery.html'
-  })
+	templateUrl: './contractToLocationRelationQuery.html',
+    standalone: false
+})
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
     angularDataService: AngularDataService;

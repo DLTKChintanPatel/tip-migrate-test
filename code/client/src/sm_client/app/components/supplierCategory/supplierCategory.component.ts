@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { SupplierCategoryService } from './supplierCategory.service';
 import { SupplierCategoryDomain } from './supplierCategory.domain';
 import { SupplierCategoryCommonController } from './supplierCategoryCommon.controller';
@@ -11,10 +11,10 @@ import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
+import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { LocalizationServiceType } from '../../common/localizationService/localizationService.type';
 import { LocalizationService } from '../../common/localizationService/localizationService';
@@ -47,7 +47,8 @@ import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 
 @Component({
     selector: 'supplier-category',
-    templateUrl: './supplierCategory.html'
+    templateUrl: './supplierCategory.html',
+    standalone: false
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
     goingToState: string;

@@ -2,29 +2,29 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DmDocumentResultDTO } from '../../../common/dataservice/dto/dmDocumentResultDTO.model';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
+import { DmTypeRequestDTO } from '../../../common/dataservice/dto/dmTypeRequestDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
+import { DmType } from '../../../common/dataservice/domain/dmType.model';
 import { frmtDateToDate } from '../../../utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
-import { DocumentFamilyTreeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model";
+import { DocumentFamilyViewRequestDTO } from '../../../common/dataservice/dto/documentFamilyViewRequestDTO.model';
+import { DocumentFamilyTreeView } from "../../../common/dataservice/dto/documentFamilyTreeView.model";
 import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
+import { DocumentFamilyNodeView } from '../../../common/dataservice/dto/documentFamilyNodeView.model';
 import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from '../../../utils/htmlComponentUtils';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
 type DmDocumentDownloadRequestDTO = {
@@ -35,8 +35,9 @@ type DmDocumentDownloadRequestDTO = {
 }
 @Component({
 	selector: 'document-viewer-list',
-	templateUrl: './documentViewerList.html'
-  })
+	templateUrl: './documentViewerList.html',
+    standalone: false
+})
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;

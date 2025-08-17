@@ -3,34 +3,35 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GDmVendorRelRequestDTO } from '../../../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GDmVendorRel } from '../../../../../common/dataservice/domain/gDmVendorRel.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmAssociatedCustomerService } from './dmAssociatedCustomers.service';
-import { DmCustomersDTO } from 'src/sm_client/app/common/dataservice/dto/dmCustomersDTO.model';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { FindFormCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/FindFormCustomerRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservice/dto/FindFormCustomerResponseDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
-import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DmCustomersDTO } from '../../../../../common/dataservice/dto/dmCustomersDTO.model';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FindFormCustomerRequestDTO } from '../../../../../common/dataservice/dto/FindFormCustomerRequestDTO.model';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { FindFormCustomerResponseDTO } from '../../../../../common/dataservice/dto/FindFormCustomerResponseDTO.model';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
+import { GDmCustomerRelRequestDTO } from '../../../../../common/dataservice/domain/gDmCustomerRelRequestDTO.model';
+import { GDmCustomerRel } from '../../../../../common/dataservice/domain/gDmCustomerRel.model';
+import { NotificationService } from '../../../../../common/notification/notification.service';
 
 @Component({
     selector: 'dm-associated-customers',
-    templateUrl: './dmAssociatedCustomers.html'
+    templateUrl: './dmAssociatedCustomers.html',
+    standalone: false
 })
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {

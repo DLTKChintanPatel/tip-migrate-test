@@ -7,17 +7,18 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.component';
 import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
 import lodash from 'lodash';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
 
 
 @Component({
   selector: 'tip-operation-find-form',
-  templateUrl: './operationFindForm.html'
+  templateUrl: './operationFindForm.html',
+    standalone: false
 })
 
 export class OperationFindFormComponent implements OnInit {

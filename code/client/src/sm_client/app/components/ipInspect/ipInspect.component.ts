@@ -13,10 +13,10 @@ import { StateInfoService } from '../../common/stateInfoService/stateInfoService
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { GridComponent, getGridInstance } from '../tipBasicComponents/grid/grid.component';
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { showModal, hideModal } from '../../utils/htmlComponentUtils';
+import { dateToFrmtDateDetailed, frmtDateToDate } from '../../utils/dateUtils';
 import { prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
@@ -72,8 +72,9 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { map } from 'rxjs/operators';
 @Component({
 	selector: 'ip-inspect',
-	templateUrl: './ipInspect.html'
-  })
+	templateUrl: './ipInspect.html',
+    standalone: false
+})
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
@@ -14,7 +14,8 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
 
 @Component({
     selector: 'defect-location-form-view',
-    templateUrl: './defectLocationFormView.html'
+    templateUrl: './defectLocationFormView.html',
+    standalone: false
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationFormViewService: DefectLocationFormViewService;

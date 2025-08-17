@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { UIRouter } from "@uirouter/core";
 import { CmTrackingReportService } from "./cmTrackingReport.service";
 import { CmReportsDomain } from "../cmReports.domain";
@@ -8,9 +8,9 @@ import {CmReportsService} from "../cmReports.service";
 import lodash from "lodash";
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
-import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
-import { CmTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTrackingReportRequestDTO.model';
-import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {dateToFrmtDate} from "../../../../utils/dateUtils";
+import { CmTrackingReportRequestDTO } from '../../../../common/dataservice/dto/cmTrackingReportRequestDTO.model';
+import {isNullOrEmpty} from '../../../../utils/objectUtils';
 
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
@@ -59,11 +59,12 @@ import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assignee
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Component({
     selector: 'cm-tracking-report',
     templateUrl: './cmTrackingReport.html',
+    standalone: false
 })
 
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{

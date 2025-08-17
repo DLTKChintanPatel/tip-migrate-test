@@ -8,13 +8,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'cost-work-type-form-view',
-    templateUrl: './costWorkTypeFormView.html'
+    templateUrl: './costWorkTypeFormView.html',
+    standalone: false
 })
 export class CostWorkTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeFormViewService: CostWorkTypeFormViewService;

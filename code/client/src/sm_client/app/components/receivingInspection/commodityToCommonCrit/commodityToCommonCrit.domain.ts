@@ -6,9 +6,9 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { RiCommodityToCommonDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCommonDTO.model';
+import { RiCommodityToCommonDTO } from '../../../common/dataservice/dto/riCommodityToCommonDTO.model';
 
 export type CommodityToCommonCritDomainEventTypes = DomainEventTypes;
 

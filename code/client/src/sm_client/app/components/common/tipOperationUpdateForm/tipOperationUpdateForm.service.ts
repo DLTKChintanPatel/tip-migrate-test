@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
-import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
-import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from '../../../common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from '../../../common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
+import { RouteCodeTemplateListUpdateDTO } from '../../../common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 
 @Injectable({
   providedIn: 'root'

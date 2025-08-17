@@ -2,7 +2,7 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RskProcessReportTypeIntroductionService } from './rskProcessReportTypeIntroduction.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
@@ -19,8 +19,9 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'rsk-process-report-type-introduction',
-	templateUrl: './rskProcessReportTypeIntroduction.html'
-  })
+	templateUrl: './rskProcessReportTypeIntroduction.html',
+    standalone: false
+})
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

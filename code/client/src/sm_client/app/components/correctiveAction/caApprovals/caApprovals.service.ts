@@ -1,14 +1,14 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApprRejectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprRejectListRequestDTO.model";
-import { CAApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/cAApprovalCommentsRequestDTO.model";
-import { CaApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/caApprovalsListRequestDTO.model";
-import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
-import { CASortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/cASortApprovalRequestDTO.model";
-import { CorrectHistListRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctHistListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApprRejectListRequestDTO } from "../../../common/dataservice/dto/apprRejectListRequestDTO.model";
+import { CAApprovalCommentsRequestDTO } from "../../../common/dataservice/dto/cAApprovalCommentsRequestDTO.model";
+import { CaApprovalsListRequestDTO } from "../../../common/dataservice/dto/caApprovalsListRequestDTO.model";
+import { CaProcessRequestDTO } from "../../../common/dataservice/dto/caProcessRequestDTO.model";
+import { CASortApprovalRequestDTO } from "../../../common/dataservice/dto/cASortApprovalRequestDTO.model";
+import { CorrectHistListRequestDTO } from "../../../common/dataservice/dto/correctHistListRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

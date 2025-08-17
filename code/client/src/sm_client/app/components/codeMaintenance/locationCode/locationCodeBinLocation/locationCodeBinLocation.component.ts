@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { LocationCodeBinLocationService } from './locationCodeBinLocation.service';
@@ -15,15 +15,16 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { BinLocationFindFormComponent, BinLocationFindFormEvent } from '../../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component';
-import { LocCodeBinRelDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelDTO.model';
+import { LocCodeBinRelDTO } from '../../../../common/dataservice/dto/locCodeBinRelDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { LocCodeBinRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { LocCodeBinRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelListRequestDTO.model';
+import { LocCodeBinRelSaveRequestDTO } from '../../../../common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';
+import { isObjectNullOrEmpty } from '../../../../utils/objectUtils';
+import { LocCodeBinRelListRequestDTO } from '../../../../common/dataservice/dto/locCodeBinRelListRequestDTO.model';
 
 @Component({
     selector: 'location-code-bin-location',
-    templateUrl: './locationCodeBinLocation.html'
+    templateUrl: './locationCodeBinLocation.html',
+    standalone: false
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;

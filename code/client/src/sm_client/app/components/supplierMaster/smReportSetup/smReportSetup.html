@@ -29,7 +29,7 @@
                         [options]="sortableOptionsCriticalView"
                         *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
                         <div *ngFor="let element of criticalView"
-                            class="tip-ui-sortable-item"
+                            class="tip-ui-sortable-item" cdkDrag>
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
@@ -49,7 +49,7 @@
                         [options]="sortableOptionTargetView"
                         *ngIf="isFromSupplierCategoryUIConfig || (targetView && targetView.length > 0)">
                         <div *ngFor="let element of targetView"
-                            class="tip-ui-sortable-item"
+                            class="tip-ui-sortable-item" cdkDrag>
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
@@ -65,7 +65,7 @@
                     className="row tipitem"
                     *ngIf="isFromSupplierCategoryUIConfig || (printView && printView.length > 0)">
                     <div *ngFor="let element of printView"
-                        class="tip-ui-sortable-item"
+                        class="tip-ui-sortable-item" cdkDrag>
                         [ngClass]="{'form-group col-xs-12 col-sm-12 col-md-12 col-lg-6': element.isVisible}" >
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
@@ -82,7 +82,7 @@
                         className="row tipitem"
                         *ngIf="isFromSupplierCategoryUIConfig || (destinationView && destinationView.length > 0)">
                         <div *ngFor="let element of destinationView"
-                            class="tip-ui-sortable-item"
+                            class="tip-ui-sortable-item" cdkDrag>
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
@@ -102,7 +102,7 @@
                         className="row tipitem"
                         *ngIf="isFromSupplierCategoryUIConfig || (ratingAlertView && ratingAlertView.length > 0)">
                         <div *ngFor="let element of ratingAlertView"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>

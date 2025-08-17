@@ -1,6 +1,6 @@
 'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ItemMasterDomain} from './itemMaster.domain';
@@ -45,13 +45,14 @@ import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDr
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { ImCustomData } from '../../../common/dataservice/domain/imCustomData.model';
 import { Subscription } from 'rxjs';
 
 
 @Component({
     selector: 'item-master',
-    templateUrl: './itemMaster.html'
+    templateUrl: './itemMaster.html',
+    standalone: false
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterService: ItemMasterService;

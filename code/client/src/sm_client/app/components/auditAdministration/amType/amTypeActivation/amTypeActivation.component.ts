@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
@@ -7,11 +7,12 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { FindFormLoginIdDTO } from '../../../../common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
     selector: 'am-type-activation',
-    templateUrl: './amTypeActivation.html' 
+    templateUrl: './amTypeActivation.html',
+    standalone: false
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];

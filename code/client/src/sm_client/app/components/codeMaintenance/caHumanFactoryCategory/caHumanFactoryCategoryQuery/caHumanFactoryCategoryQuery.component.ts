@@ -11,12 +11,13 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'ca-human-factory-category-query',
-	templateUrl: './caHumanFactoryCategoryQuery.html'
-  })
+	templateUrl: './caHumanFactoryCategoryQuery.html',
+    standalone: false
+})
 export class CaHumanFactoryCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;
     angularDataService: AngularDataService;

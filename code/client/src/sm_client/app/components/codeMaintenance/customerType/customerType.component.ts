@@ -4,7 +4,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeCommonController } from './customerTypeCommon.controller';
@@ -15,7 +15,8 @@ import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/cu
 
 @Component({
     selector: 'customer-type',
-    templateUrl: './customerType.html'
+    templateUrl: './customerType.html',
+    standalone: false
 })
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {

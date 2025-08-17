@@ -2,7 +2,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
@@ -13,12 +13,13 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { IpSetup } from "../../../../common/dataservice/domain/ipSetup.model";
+import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDTO.model";
 
 @Component({
     selector: 'ip-global-params-history',
-    templateUrl: './ipGlobalParamsHistory.html'
+    templateUrl: './ipGlobalParamsHistory.html',
+    standalone: false
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 

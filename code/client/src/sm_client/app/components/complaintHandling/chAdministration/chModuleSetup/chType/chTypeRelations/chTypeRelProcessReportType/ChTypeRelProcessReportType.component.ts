@@ -3,29 +3,30 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelProcessReportTypeService } from './ChTypeRelProcessReportType.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { ChTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/chTypeRptTypeRel.model';
-import { ChProcessReportListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportListRequestDTO.model';
-import { ChProcessReportFullDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportFullDTO.model';
-import { ChTypeToProcessReportTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeListRequestDTO.model';
-import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
-import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProcessReportTypeDeleteRequestDTO.model';
+import { ChTypeRptTypeRel } from '../../../../../../../common/dataservice/domain/chTypeRptTypeRel.model';
+import { ChProcessReportListRequestDTO } from '../../../../../../../common/dataservice/dto/chProcessReportListRequestDTO.model';
+import { ChProcessReportFullDTO } from '../../../../../../../common/dataservice/dto/chProcessReportFullDTO.model';
+import { ChTypeToProcessReportTypeListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeListRequestDTO.model';
+import { ChTypeToProcessReportTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeSaveUpdateRequestDTO.model';
+import { ChTypeToProcessReportTypeDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProcessReportTypeDeleteRequestDTO.model';
 
 @Component({
     selector: 'ch-type-rel-process-report-type',
-    templateUrl: './ChTypeRelProcessReportType.html'
+    templateUrl: './ChTypeRelProcessReportType.html',
+    standalone: false
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeRptTypeRel, ChTypeDomain, ChTypeRelProcessReportTypeService> {

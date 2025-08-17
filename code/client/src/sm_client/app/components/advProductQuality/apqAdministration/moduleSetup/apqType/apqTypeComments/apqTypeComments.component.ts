@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ApqTypeCommentsService } from './apqTypeComments.service';
 import { ApqTypeService } from '../apqType.service';
@@ -15,8 +15,9 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../..
 
 @Component({
 	selector: 'apq-type-comments',
-	templateUrl: './apqTypeComments.html'
-  })
+	templateUrl: './apqTypeComments.html',
+    standalone: false
+})
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeCommentsService: ApqTypeCommentsService;
     apqTypeService: ApqTypeService;

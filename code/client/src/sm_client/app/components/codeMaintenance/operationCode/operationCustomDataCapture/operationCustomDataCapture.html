@@ -69,7 +69,7 @@
         <hr style="margin-top: 0px;"/>
         
         <tip-ui-sortable  className="row tipitem margin-betn-divs" [options]="sortableOptionsCustomDataCaptureView" [(list)]="customDataCaptureView" *ngIf="customDataCaptureView?.length > 0">
-            <div  *ngFor="let element of customDataCaptureView" [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || screenIsViewOnly}" [hidden]="!element.isVisible" class="tip-ui-sortable-item">
+            <div  *ngFor="let element of customDataCaptureView" [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || screenIsViewOnly}" [hidden]="!element.isVisible" class="tip-ui-sortable-item" cdkDrag>
                 <div class="row">
                     <div class="col-sm-12">
                         <div *ngIf="element.elementType != 'recordAsset'">

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefaultService } from './default.service';
@@ -10,13 +10,14 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import lodash from 'lodash';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
+import { GetAQLListRequestDTO } from '../../../../common/dataservice/dto/getAQLListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-default',
-    templateUrl: './default.html'
+    templateUrl: './default.html',
+    standalone: false
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
     defaultService: DefaultService;

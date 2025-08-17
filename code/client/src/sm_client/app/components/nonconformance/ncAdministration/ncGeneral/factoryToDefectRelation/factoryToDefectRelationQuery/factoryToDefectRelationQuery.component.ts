@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FactoryToDefectRelationQueryService } from './factoryToDefectRelationQuery.service';
@@ -11,13 +11,14 @@ import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelat
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import lodash from 'lodash';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { FactoryListRequestDTO } from '../../../../../../common/dataservice/dto/factoryListRequestDTO.model';
 
 @Component({
 	selector: 'factory-to-defect-relation-query',
-	templateUrl: './factoryToDefectRelationQuery.html'
-  })
+	templateUrl: './factoryToDefectRelationQuery.html',
+    standalone: false
+})
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;
     angularDataService: AngularDataService;

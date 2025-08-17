@@ -1,12 +1,13 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { DmSubscriptionDataSource, DmSubscriptionParentInfo } from "./dm-subscription-data-source";
-import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
-import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
+import { DmDocument } from "../../../../common/dataservice/domain/dmDocument.model";
+import { DmPwadmin } from "../../../../common/dataservice/domain/dmPwadmin.model";
 import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 @Component({
     templateUrl: './dm-subscription.component.html',
-    selector: "tip-dm-subscription"
+    selector: "tip-dm-subscription",
+    standalone: false
 })
 export class DmSubscriptionComponent {
     dmSubscriptionGridContainer: string;

@@ -8,11 +8,12 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { GCauseCodes } from '../../../../common/dataservice/domain/gCauseCodes.model';
 
 @Component({
   selector: 'tip-cause-code-find-form',
-  templateUrl: './causeCodeFindForm.html'
+  templateUrl: './causeCodeFindForm.html',
+    standalone: false
 })
 
 export class CauseCodeFindFormComponent implements OnInit {

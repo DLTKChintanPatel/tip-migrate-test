@@ -1,10 +1,10 @@
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import lodash from "lodash";
-import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { AgentServersResponseDTO } from "../../../../common/dataservice/dto/agentServersResponseDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
@@ -13,7 +13,7 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
 import $log from 'hlog';
 import { DomSanitizer } from "@angular/platform-browser";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 var inputElem = null;
@@ -21,6 +21,7 @@ var inputElem = null;
 @Component({
     selector: 'business-unit-setup-details',
     templateUrl: './businessUnitSetupDetails.html',
+    standalone: false
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

@@ -2,11 +2,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { IpFirstPassYieldReportRequestDTO } from '../../../../common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
+import { fillUpFromToDatesIfNull } from '../../../../utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -27,7 +27,8 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
 
 @Component({
   selector: 'first-pass-yield',
-  templateUrl: './firstPassYield.html'
+  templateUrl: './firstPassYield.html',
+    standalone: false
 })
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

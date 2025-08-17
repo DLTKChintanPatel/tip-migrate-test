@@ -4,8 +4,8 @@ import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ApprRejectFormViewService } from './apprRejectFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
@@ -16,7 +16,8 @@ import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.m
 
 @Component({
 	selector: 'appr-reject-form-view',
-	templateUrl: './apprRejectFormView.html'
+	templateUrl: './apprRejectFormView.html',
+    standalone: false
 })
 
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {
