@@ -58,9 +58,11 @@
     "fullTemplateTypeCheck": false,
     "preserveWhitespaces": true,
     "enableI18nLegacyMessageIdFormat": false,
-    "skipMetadataEmit": false,
-    "skipTemplateCodegen": false,
-    "enableResourceInlining": false
+    "skipMetadataEmit": true,
+    "skipTemplateCodegen": true,
+    "enableResourceInlining": false,
+    "disableExpressionLowering": true,
+    "disableTypeScriptVersionCheck": true
   },
   "include": [
     "./src/**/*.ts",

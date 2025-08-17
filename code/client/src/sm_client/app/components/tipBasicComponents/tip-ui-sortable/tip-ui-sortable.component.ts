@@ -12,7 +12,7 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false,
+  _isCanceled: boolean,
   received: boolean,
   previousIndex?: number,
   currentIndex?: number,
@@ -60,8 +60,7 @@ export type TipUiSortableOptions = {
 @Component({
   selector: 'tip-ui-sortable',
   templateUrl: './tip-ui-sortable.component.html',
-  styleUrls: ['./tip-ui-sortable.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-ui-sortable.component.scss']
 })
 export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges {
   /**
@@ -98,7 +97,10 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
         this.refresh();
       }, 100)
     }
-    // Options changes handled by Angular CDK automatically
+    if(changes['options'] && this.sortable) {
+      // Angular CDK drag-drop doesn't need initialization like jQuery sortable
+      this.refresh();
+    }
   }
 
   ngAfterViewInit(): void {
@@ -158,7 +160,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       moved: isTransfer ? event.previousContainer.data[event.previousIndex] : undefined,
       cancel: () => { this._cancelled = true; },
       isCanceled: () => { return this._cancelled; },
-      _isCanceled: false,
+      _isCanceled: this._cancelled,
       received: isTransfer,
       previousIndex: event.previousIndex,
       currentIndex: event.currentIndex,

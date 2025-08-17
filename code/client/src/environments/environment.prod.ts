@@ -1,5 +1,5 @@
 export const environment = {
-    production: true,
-    nonProductionHelpDocRoot: "",
-    helpDocAppPathExt: "/mchelp.html?docId="
-}
+  production: true,
+  nonProductionHelpDocRoot: "",
+  helpDocAppPathExt: "/helpDoc/WHP/Default.htm#cshid="
+};

@@ -402,9 +402,9 @@ export class CharManagementCommonController extends BaseComponentController {
             }
         } else {
             lodash.remove(lodash.get(this, "domain.originalGridData", []) as any[],
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
             lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as any[],
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
             lodash.forEach(partNumberRelList, rec => {
                 let clonedRecord = lodash.cloneDeep(charManagementRecord);
                 clonedRecord.partNumber = rec.partNumber;
