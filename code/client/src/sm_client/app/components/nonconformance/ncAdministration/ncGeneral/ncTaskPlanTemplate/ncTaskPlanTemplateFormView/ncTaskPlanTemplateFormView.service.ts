@@ -62,7 +62,7 @@ export class NcTaskPlanTemplateFormViewService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[], ncPwAdmin?: NcPwadmin) {
+    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[]) {
         let columns : Array<TipGridColumn> = [
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid1',
@@ -78,9 +78,8 @@ export class NcTaskPlanTemplateFormViewService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang['DESCRIPTION'],
-                "allowEditing": ncPwAdmin?.allowEditDescTaskPlanTemp == 'T',
-                "editCellTemplate": ncPwAdmin?.allowEditDescTaskPlanTemp ? "taskDescEditTemplate" : undefined,
-                "cssClass": ncPwAdmin?.allowEditDescTaskPlanTemp ? '' : 'readonly'
+                "allowEditing": true,
+                "editCellTemplate": "taskDescEditTemplate"
             },
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid3',

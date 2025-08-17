@@ -559,8 +559,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
 				this.caData.caResults = data.caRecord;
+				this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
-				this.setCurrentRecord( this.caData.caResults, true).then(response => {
+				this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
 							this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
@@ -1144,9 +1146,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	getHistory() {
-		if (this.domain.caData?.caResults) {
+		if (this.domain.selectedListRow) {
 			let params = {
-				"casn": this.domain.caData.caResults.casn,
+				"casn": this.domain.selectedListRow.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caApprovalsService.getCorrectHistList(params).subscribe(data => {

@@ -6,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +14,6 @@ import java.util.List;
  * @author Dhaivat
  */
 public class OperationCodeQueryRequestDTO {
-    @JsonProperty("gOperationPk")
     private long GOperationPk;
     private String operationCode;
     private String operationDesc;

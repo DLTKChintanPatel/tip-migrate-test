@@ -22,7 +22,6 @@ import { GtStdUsedResponeDTO } from "../../../common/dataservice/dto/gtStdUsedRe
 import { GtPreventMaintenance } from "../../../common/dataservice/domain/gtPreventMaintenance.model";
 import { GtMasterHistResponseDTO } from "../../../common/dataservice/dto/gtMasterHistResponseDTO.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED" | "RECORD_REFRESHED";
 
@@ -80,22 +79,20 @@ export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProp
     isToolLimitationCommentUpdated?: boolean;
     isToolLimitationAttachmentUpdated?: boolean;
     warehouse?: string;
-    revisedByName?: string;
-    statusRevisedByName?: string;
-
 }
 
 @Injectable({
     providedIn: 'root'
 })
-export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMasterDomainEventType> implements DomainInterface {
-    private readonly KEY_NAME = 'toolNum';
+export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, any> implements DomainInterface {
     userData: any;
     mapSource: DataSource;
     active: boolean;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
+    originalGridData: ExtendedGtMaster[];
+    currentGridResults: ExtendedGtMaster[];
     currentSelectedRecord: ExtendedGtMaster;
     activeRecords: boolean;
     isGtMasterRecReadOnly: boolean;
@@ -144,15 +141,11 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
     wasRecordLockedbyOther?: boolean = false;
-    initiateQuery: boolean = false;
+    gridSettings: any;
 
     constructor() {
         super();   
         this.initialize(); 
-    }
-
-    getKeyName(): string {
-        return this.KEY_NAME;
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -170,12 +163,13 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     clear() {}
 
     initialize() {
-        this.initGridStateInfo();
         this.mapSource = null;
         this.active = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentGridResults = [];
         this.currentSelectedRecord = {};
         this.activeRecords = true;
         this.isGtMasterRecReadOnly = false;
@@ -188,10 +182,6 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
         };
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
-    }
-
-    initGridStateInfo() {
-        this.resetGridStateInfo(this.getKeyName());
     }
 
     createRecord() {
@@ -242,4 +232,11 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
         return this.gtType;
     }
 
+    getGridSettings() {
+        return this.gridSettings;
+    }
+
+    setGridSettings(gridSettings) {
+        this.gridSettings = gridSettings;
+    }
 }

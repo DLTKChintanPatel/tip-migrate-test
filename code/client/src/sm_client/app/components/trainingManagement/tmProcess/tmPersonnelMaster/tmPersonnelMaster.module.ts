@@ -10,7 +10,6 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 import { PersonnelToSkillRelPromptModule } from "../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipNavigationBarModule } from "../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -22,7 +21,6 @@ import { TipNavigationBarModule } from "../../../tipBasicComponents/tip-nav-bar/
         PersonnelToSkillRelPromptModule,
         GridModule,
         DxHtmlEditorModule,
-        TipNavigationBarModule,
         UIRouterModule.forChild({
           states: [
             tmPersonnelMasterState

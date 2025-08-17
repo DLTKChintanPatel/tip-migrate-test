@@ -8,5 +8,4 @@ export interface PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
     poLine?: number;
     poNumber?: string;
     shipmentNum?: number;
-    releaseNumber?: number;
 }

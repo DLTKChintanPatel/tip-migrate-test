@@ -98,11 +98,11 @@ public class StgPersonnelBumDAO extends BaseDAO{
         stgPersonnelBum.validateAllStringColumns(validationDto);
     }
 
-    public List<StgPersonnelBum> getStgPersonnelBumList(String businessUnit, String personnelId) {
+    public List<StgPersonnelBum> getStgPersonnelBumList(String businessUnit) {
         Session session = sessionFactory.openSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         List<StgPersonnelBum> stgPersonnelBumList = queryList(StgPersonnelBum.class, conditions, session);

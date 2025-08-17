@@ -9,7 +9,7 @@ import { GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, gtCalibrationChoice, gtPmChoice, gtPmType, gtProcessChoice } from "../../common/enums-angular";
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -51,6 +51,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     queryArg: QueryBuilderConfig;
     gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
     gtProcessGridHelper: GridHelper;
+    gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
     gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
@@ -58,10 +59,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     pivotDataSource: PivotGridDataSource;
     clickTimer: any;
     lastRowCLickedId: number;
-    gtProcessListGridCustomStore: CustomStore;
-    needRefreshForFormatting: boolean;
-    warningMessage: string;
-    isGridContentReadyExecuted: boolean;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -70,10 +67,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     ngOnInit(): void {
         super.onInit();
-        
-        // Initialize pagination
-        this.domain.gridStateInfo.listQueryInitiated = false;
-        
         this.gtProcessGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER;
         this.gtProcessGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GENERIC_NAME;
 
@@ -97,17 +90,23 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.addCol.scheduledAssetsOnly = {
             "display": true,
             "label":   'SCHEDULED_ASSETS_ONLY',
-            "val":     this.domain.previousQueryScheduleAssetOnly
+            "val":     true
         };
 
         this.queryArg = {
             "queryType":    'GT_PR',
             "accessName":   '',
             "useDefault":   true,
+            // "loadFunction": this.loadGTProcessGrid,
             "autoLoad":     (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
-            "addCol":       this.addCol,
-            "disableQuickFind": false
+            // "ctx":          this,
+            "addCol":       this.addCol
         };
+
+        this.domain.gtMapSource = new DataSource( {
+            "store":    this.domain.gtProcessListGridData,
+            "paginate": false
+        } );
 
         var self = this;
 
@@ -134,38 +133,15 @@ export class GtProcessListComponent extends GtProcessCommonController implements
              this.refreshData();
          }
     }
-    
-     ngOnDestroy(): void {
-		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
-			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-		}
-
+    ngOnDestroy(): void {
         super.onDestroy();
     }
     ngAfterViewInit(): void {
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
         this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
-        this.gtProcessGridConfig = this.getGridConfig();
-        
-        // Setup grid based on previous navigation state 
-        this.setupGrid();
-        
+        this.gtProcessGridConfig = this.getGridConfig(this);
         if(!isNullOrUndefined(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex])) {
             this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
-        }
-    }
-
-    setupGrid(): void {
-        // Handle grid loading when coming back from different tabs 
-        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtProcessDataGrid);
-            this.loadGTProcessGrid({}, 'QF');
-        } else if (this.domain.isRecordRefreshing) {
-            this.refreshData();
-            this.domain.isRecordRefreshing = false;
-        } else if (this.domain.lastQuery && !this.domain.isRecordRefreshing) {
-            this.queryArg.autoLoad = false;
-            this.loadGTProcessGrid(this.domain.lastQuery, 'QF');
         }
     }
 
@@ -353,185 +329,81 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
     }
 
-    getGridConfig(): TipGridConfig<GtProcessItemDTO> {
+    getGridConfig(self): TipGridConfig<GtProcessItemDTO> {
         $log.info("getGridConfig");
-        let gridConfig = this.gtProcessDataGrid.getDefaultGridConfigWithPagination<GtProcessItemDTO>(this.prepareGetGridConfigParams());
-        
-        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.vari[0]);
-        
-        const superOnIninitialized = gridConfig.onInitialized;
-		gridConfig.onInitialized = (e) => {
-			superOnIninitialized(e);
-		}
-
-        const superOnContentReady = gridConfig.onContentReady;
+        let gridConfig: TipGridConfig<GtProcessItemDTO> = GridComponent.getGridDefaultConfig(this.gtProcessGridContainer); //Load default config from Grid Component
+        gridConfig.columns = self.gtProcessListService.getGtProcessListColumns( self.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        // gridConfig.paginate = false;
+        gridConfig.paging /* TODO: insted of paginate */ = {
+            "enabled": false,
+        }
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info('GT Process List: onContentReady called');
-            $log.info('GT Process List: domain.gridStateInfo before superOnContentReady:', this.domain.gridStateInfo);
-            superOnContentReady(e);
-            $log.info('GT Process List: domain.gridStateInfo after superOnContentReady:', this.domain.gridStateInfo);
-        };
+            $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
+            superOnContentReady( e );
+            let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
+            let self = this;
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-        const superOnSelectionChanged = gridConfig.onSelectionChanged;
-        gridConfig.onSelectionChanged = ( e ) => {
-            superOnSelectionChanged(e);
-           
-        };
-      
-
-        gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        return gridConfig;
-    }
-
-   
-    performGtProcessListQuery(paginationParams?: any, isPivotGridQuery = false): Promise<any> {
-        // Use the pagination parameters or existing query parameters from the domain
-        let params = paginationParams || this.domain.lastQuery || {};
-        
-        // Add required businessUnit parameter
-        params.businessUnit = this.userData.businessUnit;
-        
-        // Set up the same parameters as the original loadGTProcessGrid method
-        if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
-            params.radioChoice = null;
-        } else {
-            params.radioChoice = this.domain.processChoice;
-        } 
-        if (this.domain.processChoice == 'C') {
-            params.status = this.domain.calStatus;
-        }
-        if (this.domain.processChoice == 'P') {
-            params.status = this.domain.pmStatus;
-            params.strList = this.domain.pmTypes;
-        }
-        
-        params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
-        if(this.domain.isRecordRefreshing) {
-            params.scheduledAssetsOnly = this.domain.previousQueryScheduleAssetOnly;
-        }
-        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly;
-        
-        // Step 1: Change to firstValueFrom pattern
-        return firstValueFrom(this.gtProcessListService.queryGtProcessList(params)).then(data => {
-            $log.info("queryGtProcess", data);
-            
-            // Step 3: Fix error message handling following GT pattern
-            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.warningMessage = this.getVariMessage(data.message);
-                showModal('#warningMessGtList');
-                return Promise.resolve({ data: [], totalCount: 0 });
-            } else {
-                // Use data.records (actual server response property)
-                const gtProcessList = data.records ?? [];
-                this.domain.isPivotGridUpdated = isPivotGridQuery;
-                
-                if (!isPivotGridQuery && !params.exportingData) {
-                    // Process date formatting
-                    for (let item of gtProcessList) {
-                        item.pmDueDate = frmtDateToDate(item.pmDueDate);
-                        item.nextPmDate = frmtDateToDate(item.nextPmDate);
-                    }
-                    
-                    // Simplified domain updates for CustomStore compatibility
-                    this.domain.setCurrentGtGridResults(gtProcessList);
-                    this.domain.gtProcessListGridData = gtProcessList;
-                    this.domain.currentProcessChoice = this.domain.processChoice;
-                } else {
-                    // For pivot grid or export queries, only format dates
-                    for (let item of gtProcessList) {
-                        item.pmDueDate = frmtDateToDate(item.pmDueDate);
-                        item.nextPmDate = frmtDateToDate(item.nextPmDate);
-                    }
-                }
-                
-                // RECONCILIATION: Only run reconciliation if user is returning from detail tabs, not on normal pagination
-                if (!isPivotGridQuery && !params.exportingData) {
-                    // GT Process detail tab states - all tabs except list
-                    const gtProcessDetailStates = [
-                        "app.gtprocess.gtprocessident",           // Identification tab
-                        "app.gtprocess.gtprocesstoolcriteria",    // Tool Criteria tab  
-                        "app.gtprocess.gtprocesscaliresults",     // Calibration Results tab
-                        "app.gtprocess.gtprocesspmresults",       // PM Results tab
-                        "app.gtprocess.gtprocesspmresult"         // PM Result tab (legacy?)
-                    ];
-
-                    // Check if user is returning from any GT Process detail tab
-                    const previousState = this.tipSharedService.stateInfoService.getPreviousState();
-                    const isReturningFromDetailTab = gtProcessDetailStates.some(state => previousState.includes(state));
-                    
-                    if (isReturningFromDetailTab) {
-                        console.log('CLIENT-SIDE RECONCILIATION: User returned from detail tab, filtering selections');
-                        setTimeout(() => {
-                            this.clientSideReconciliation();
-                        }, 100); // Small delay to ensure data is fully processed
-                    } else {
-                        console.log('CLIENT-SIDE RECONCILIATION: Skipping reconciliation - normal pagination or export, previousState:', previousState);
-                    }
-                } else {
-                    console.log('RECONCILIATION: Skipping reconciliation - isPivot:', isPivotGridQuery, 'isExport:', params.exportingData);
-                }
-                
-                // Simplified return structure
-                $log.info('performGtProcessListQuery returning:', gtProcessList.length, 'rows, first row:', gtProcessList[0]);
-                $log.info('First row toolNum (rowKey):', gtProcessList[0]?.toolNum);
-                return Promise.resolve({
-                    data: gtProcessList,
-                    totalCount: data.totalCount || gtProcessList.length
-                });
+            var lastSelectedRow = this.domain.gtSelectRow;
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && lastSelectedRow == null ) {
+                e.component.selectRowsByIndexes( [0] );
+                this.domain.gtSelectRow = e.component.getSelectedRowsData()[0];
             }
-        }).catch(error => {
-            // Simple error handling
-            $log.error("GT Process query error:", error);
-            return Promise.resolve({ data: [], totalCount: 0 });
-        });
-    }
 
-    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
-        return {
-            "isListGrid": true,
-            "dataSource": this.gtProcessListGridCustomStore,
-            "gridContainer": this.gtProcessGridContainer,
-            "gridHelper": this.gtProcessGridHelper,
-            "performTaskAfterQueryFunc": () => {
-                $log.info('performTaskAfterQueryFunc: Called after query completion');
-                return this.buildAdditionalGridColumns();
-            },
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => {
-                $log.info('onHeaderSelectionChangedFunc: Called with data:', data, 'navigateToRecord:', navigateToRecord);
-                this.listGridSelect(data, navigateToRecord);
-            },
-            "isMultiSelect": true
-        } as TipGridConfigPreparationParams;
-    }
+            this.domain.gtMapSource.filter( filter ? filter : null );
+            this.domain.gtMapSource.sort( sortOptions ? sortOptions : null );
 
-    getQueryParams(): QueryBuilderQueryType {
-        // Return current query parameters or default ones
-        if (this.domain.qfQuery) {
-            return this.domain.qfQuery;
-        }
-        
-        // Default query parameters
-        let params: QueryBuilderQueryType = {};
-        if (this.domain.processChoices && this.domain.processChoices.length > 0) {
-            params.radioChoice = this.domain.processChoice;
-        }
-        if (this.domain.processChoice == 'C') {
-            params.status = this.domain.calStatus;
-        }
-        if (this.domain.processChoice == 'P') {
-            params.status = this.domain.pmStatus;
-        }
-        return params;
-    }
+            this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array.slice();
 
+            if ( filter || sortOptions ) {
+                this.domain.gtMapSource.load()
+                    .done( function ( items ) {
+                        $log.info( 'My filtered datasource', items );
+                        self.domain.currentGtGridResults = items;
+                        self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
+                    } );
+            } else {
+                this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
+            }
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            this.domain.allSelectedListRows = e.selectedRowsData;
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
+                    this.lastRowCLickedId = e.rowIndex;
+                    this.listGridSelect(e.data, true);
+                } else {
+                    this.clickTimer = setTimeout(() => {
+                        this.listGridSelect(e.data, false);
+                    }, 350);
+                }
+                this.lastRowCLickedId = e.rowIndex;
+            }
+        };
+        gridConfig.stateStoring = this.gtProcessGridHelper.initGridStateStoring( this.domain.getGtProcessListGridState() );
+        gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
 
-    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.gtProcessListGridCustomStore = this.gtProcessDataGrid.setupCustomStoreForQuery(
-            "toolNum", 
-            params, 
-            (params) => this.performGtProcessListQuery(params)
-        );
+        return gridConfig;
     }
 
     clearGtQuery(): void {
@@ -539,12 +411,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     queryData($event: QueryParamsType): void {
-        // Initialize grid state for new query  (set listQueryInitiated BEFORE initGridStateInfo)
-        $log.info('queryData: START - Setting listQueryInitiated to true');
-        this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.initGridStateInfo();
-        $log.info('queryData: After initGridStateInfo - listQueryInitiated:', this.domain.gridStateInfo.listQueryInitiated);
-        $log.info('queryData: Grid state info:', this.domain.gridStateInfo);
         this.loadGTProcessGrid($event.params, $event.querySource);
     }
 
@@ -552,10 +418,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        
-        // Add required businessUnit parameter
-        params.businessUnit = this.userData.businessUnit;
-        
         if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
             params.radioChoice = null;
         } else {
@@ -573,116 +435,85 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.stockRoom = this.domain.gtData.stockroom;
             params.toolType = this.domain.gtData.gtype;
         }
-        
         params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
         if(this.domain.isRecordRefreshing) {
             params.scheduledAssetsOnly = this.domain.previousQueryScheduleAssetOnly;
         }
-        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly;
-        
-        // Extract grid filters and sorting 
-        if (this.gtProcessDataGrid && this.gtProcessDataGrid.getGridInstance() && !listNullOrEmpty(this.gtProcessDataGrid.getGridInstance().getCombinedFilter())) {
-            let loadOption = {filter: this.gtProcessDataGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.gtProcessDataGrid.extractValidLoadOptionsAsPlainObject(loadOption);
-        }
-        
-        // Set up CustomStore for pagination 
-        if (params) {
-            this.setupCustomStoreForQuery(params);
-        }
-        
-        // Note: Data loading is now handled by CustomStore through performGtProcessListQuery
-       
+        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly ;
+        this.gtProcessListService.queryGtProcessList(params).subscribe( data => {
+            $log.info("queryGtProcess", data);
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal('#warningMessGtList');
+            } else {
+                this.domain.gtProcessListGridData = data.records;
+                for (let item of this.domain.gtProcessListGridData) {
+                    item.pmDueDate = frmtDateToDate(item.pmDueDate);
+                    item.nextPmDate = frmtDateToDate(item.nextPmDate);
+                }
+                this.domain.currentProcessChoice = this.domain.processChoice;
+                this.domain.gtMapSource = new DataSource( {
+                    "store":    this.domain.gtProcessListGridData,
+                    "paginate": false
+                } );
+                if ( lodash.size(this.domain.gtProcessListGridData) > 0 ) {
+                    this.domain.gtSelectRow = null;
+                    this.domain.currentGtRecordIndex = 0;
+                    this.listGridSelect(this.domain.gtProcessListGridData[0], false);
+                }
+                setTimeout(() => {
+                    this.buildAdditionalGridColumns();
+                }, 100);
+            }
+        });
     }
 
-    
-
-    // defers data loading until identification tab
     listGridSelect(rowData: any, navigateToPage: boolean): void {
-        $log.info('listGridSelect: START - rowData:', rowData, 'navigateToPage:', navigateToPage);
+        $log.info('listGridSelect', rowData);
         if (!lodash.isEmpty(rowData)) {
-            // Use grid state info for index tracking instead of searching local array
-            this.domain.currentGtRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-            $log.info('listGridSelect: GT selected row index:', this.domain.currentGtRecordIndex);
-            $log.info('listGridSelect: Grid state info:', this.domain.gridStateInfo);
-            
-            // Store the selected row data directly from grid
+            if (lodash.size(this.domain.currentGtGridResults) > 0) {
+                this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
+            }
             this.domain.gtSelectRow = rowData;
-            this.domain.setGtSelectRow({ ...rowData });
-            $log.info('listGridSelect: Set gtSelectRow to:', this.domain.gtSelectRow);
-            
-            // Load detailed GT process data now that we have a selected row
-            this.loadGtProcessData();
-            
             this.changeSelectedRow();
-           // this.loadSelectedListRow({ ...rowData }, navigateToPage);
 
-            // Navigate immediately using row data - defer detailed data loading until identification tab
-            if (navigateToPage && !this.domain.isRecordRefreshing) {
-                $log.info('listGridSelect: Navigating to identification tab');
-                this.navigateToState('app.gtprocess.gtprocessident');
-            }
-            this.domain.isRecordRefreshing = false;
-            $log.info('listGridSelect: COMPLETE - Row selection finished');
-        } else {
-            $log.warn('listGridSelect: No row data provided or empty rowData');
+            let request: GtProcessRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "gtsn":         rowData.gtsn,
+            };
+            this.gtProcessListService.getgtProcessData(request)
+                .subscribe(data => {
+                    $log.info("getgtProcessData: ", data);
+                    if ( data.message ) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        showModal('#warningMessGtList');
+                    } else {
+                        this.domain.selectedGtProcessData = data;
+                        if (!lodash.isEmpty(data.gtCalRecord)) {
+                            this.domain.gtCalRecord = data.gtCalRecord;
+                            this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
+                        }
+                        // this.domain.gtCalRecord = !lodash.isEmpty(data.gtCalRecord) ? data.gtCalRecord : {};
+                        // this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        this.domain.setOperationStatusList(data.operationStatusList);
+                        this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
+                        this.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
+                            this.navigateToState('app.gtprocess.gtprocessident');
+                        }
+                        this.domain.isRecordRefreshing = false;
+                    }
+                });
         }
     }
 
-    changeSelectedRow(shouldUpdateDatagrid: boolean = false): void {
-        // Add GT-specific business logic based on selected row status
-        let selectedRow = this.domain.getGtSelectRow();
-        $log.info('changeSelectedRow - selectedRow:', selectedRow, 'shouldUpdateDatagrid:', shouldUpdateDatagrid);
-        if (selectedRow) {
-            // Example: Disable certain operations based on GT status or process choice
-            this.updateGtProcessRestrictions(selectedRow);
-        }
-
+    changeSelectedRow (): void {
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-        if (dataGrid && shouldUpdateDatagrid) {
-            // Support multi-selection like NC - GT inherits getAllSelectedListRows from PaginatedGridDomain
-            let allSelectedListRows: any[] = this.domain.getAllSelectedListRows();
-            if (allSelectedListRows && allSelectedListRows.length > 1) {
-                // Multi-selection case
-                dataGrid.selectRows(allSelectedListRows, false);
-            } else if (selectedRow) {
-                // Single selection case
-                dataGrid.selectRows([selectedRow], false);
-            }
-            
-            // Use proper pagination-aware scrolling instead of old index approach
-            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.selectedHeaderRowIndex);
-        }
-
-        // Update header information for selected GT record 
-        this.updateGtProcessHeaderInfo(selectedRow);   
+        dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentGtRecordIndex, this.domain.gtSelectRow);
+                
     }
-
-    private updateGtProcessRestrictions(rowData: any): void {
-        // GT-specific business logic for enabling/disabling operations based on row data
-        // Example: Check if certain operations should be restricted based on status
-        if (rowData && this.domain.listOfPreventStatusCode?.includes(rowData.gtStatusCode)) {
-            // Handle restricted status logic
-            $log.info('GT Process has restricted status:', rowData.gtStatusCode);
-        }
-    }
-
-    private updateGtProcessHeaderInfo(rowData: any): void {
-        // Update GT-specific header information when row is selected
-        if (rowData) {
-            // Update the domain's selected row with the current row data
-            this.domain.setGtSelectRow(rowData);
-            
-            // Set the current record index for navigation
-            this.domain.setCurrentGtIndex(this.domain.currentGtRecordIndex);
-            
-            // Update any calculated fields or derived properties
-            this.updateGtProcessRestrictions(rowData);
-            
-            $log.info('GT Process header updated for tool:', rowData.toolNum);
-        }
-    }
-
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
@@ -747,415 +578,5 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             return null;
         });
-    }
-
-    // Helper methods for GT-specific error message handling
-    isMessageTypeInfo(message: string, messageType: string): boolean {
-        return messageType === "INFO";
-    }
-
-    getVariMessage(message: string): string {
-        // Return the message as-is or apply any GT-specific formatting
-        return message;
-    }
-
-    // Get current module name for state tracking 
-    getCurrentModule(currentState: string): string {
-        // Extract module name from state (e.g., "app.gtprocess.gtprocesslist" -> "gtprocess")
-        if (currentState && currentState.includes('gtprocess')) {
-            return 'gtprocess';
-        }
-        return 'unknown';
-    }
-
-    // RECONCILIATION: Core method to reconcile selections after query data loads
-    private async reconcileSelectionsAfterQuery(newQueryResults: any[]): Promise<void> {
-        console.log('RECONCILIATION: Starting selection reconciliation check');
-        console.log('RECONCILIATION: newQueryResults length:', newQueryResults?.length);
-        console.log('RECONCILIATION: domain.gridStateInfo:', this.domain.gridStateInfo);
-        
-        // Only reconcile if we have existing selections
-        if (!this.domain.gridStateInfo.allSelectedRows || this.domain.gridStateInfo.allSelectedRows.length === 0) {
-            console.log('RECONCILIATION: No selections to reconcile, skipping - allSelectedRows:', this.domain.gridStateInfo.allSelectedRows);
-            return;
-        }
-
-        // Check if we have a header record to validate
-        const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-        if (!currentHeader) {
-            console.log('RECONCILIATION: No header record to validate, skipping - selectedHeaderRow:', currentHeader);
-            return;
-        }
-
-        console.log('RECONCILIATION: Validating header record:', currentHeader.rowKey);
-        console.log('RECONCILIATION: allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
-        
-        try {
-            // Build validation request with current query parameters
-            const validationRequest = {
-                businessUnit: this.userData.businessUnit,
-                toolNums: this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey),
-                radioChoice: this.domain.processChoice,
-                status: this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus,
-                strList: this.domain.processChoice === 'P' ? this.domain.pmTypes : undefined,
-                scheduledAssetsOnly: this.domain.previousQueryScheduleAssetOnly,
-                stockRoom: this.domain.gtData?.stockroom,
-                toolType: this.domain.gtData?.gtype
-            };
-            
-            console.log('RECONCILIATION: Validation request parameters:', validationRequest);
-
-            // Call server validation
-            const validationResponse = await this.gtProcessService.validateGtProcessSelections(validationRequest).toPromise();
-            
-            if (validationResponse.invalidToolNums && validationResponse.invalidToolNums.length > 0) {
-                $log.info('RECONCILIATION: Found invalid selections:', validationResponse.invalidToolNums);
-                await this.handleInvalidSelections(validationResponse.invalidToolNums, validationResponse.validToolNums);
-            } else {
-                $log.info('RECONCILIATION: All selections are valid, no reconciliation needed');
-            }
-            
-        } catch (error) {
-            $log.error('RECONCILIATION: Error during selection validation:', error);
-            // Don't fail the entire process if validation fails
-        }
-    }
-
-    // RECONCILIATION: Handle invalid selections based on business rules from flowchart
-    private async handleInvalidSelections(invalidToolNums: string[], validToolNums: string[]): Promise<void> {
-        console.log('RECONCILIATION: Processing invalid selections - Invalid:', invalidToolNums, 'Valid:', validToolNums);
-        
-        const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-        const isHeaderInvalid = invalidToolNums.includes(currentHeader.rowKey);
-        
-        // IMPORTANT: Check selection mode BEFORE filtering - use tip-nav-bar logic
-        const wasMultiSelection = this.domain.gridStateInfo.allSelectedRows.length > 1;
-        console.log('RECONCILIATION: Original selection mode - wasMultiSelection:', wasMultiSelection, 'originalCount:', this.domain.gridStateInfo.allSelectedRows.length);
-        
-        // Remove invalid selections from allSelectedRows
-        this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(
-            row => !invalidToolNums.includes(row.rowKey)
-        );
-        
-        if (isHeaderInvalid) {
-            console.log('RECONCILIATION: Header record is invalid, applying business rules');
-            await this.updateHeaderAfterInvalidation(currentHeader, validToolNums, wasMultiSelection);
-        }
-        
-        console.log('RECONCILIATION: Updated allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
-        
-        // Update footer display to reflect new selection count
-        const dataGrid = this.gtProcessDataGrid?.getGridInstance();
-        if (dataGrid) {
-            const newCount = this.domain.gridStateInfo.allSelectedRows.length;
-            dataGrid.option('pager.infoText', this.gtProcessDataGrid.getGridFooterInfoText(newCount));
-            console.log('RECONCILIATION: Updated footer to show Selected Rows:', newCount);
-        }
-    }
-
-    // RECONCILIATION: Update header record based on business rules when current header becomes invalid
-    private async updateHeaderAfterInvalidation(invalidHeader: any, validToolNums: string[], wasMultiSelection: boolean): Promise<void> {
-        const remainingSelections = this.domain.gridStateInfo.allSelectedRows;
-        
-        console.log('RECONCILIATION: updateHeaderAfterInvalidation - wasMultiSelection:', wasMultiSelection, 'remainingCount:', remainingSelections.length);
-        
-        if (remainingSelections.length === 0) {
-            // No valid selections remain - handle based on original selection mode
-            if (wasMultiSelection) {
-                console.log('RECONCILIATION: Was multi-selection mode - clearing header, no valid selections remain');
-                this.clearHeaderRecord();
-            } else {
-                console.log('RECONCILIATION: Was single selection mode - finding previous record');
-                await this.findAndSetPreviousRecord(invalidHeader);
-            }
-            return;
-        }
-
-        // We have valid selections - apply business rules based on original selection mode
-        if (wasMultiSelection) {
-            console.log('RECONCILIATION: Was multi-selection mode - applying multi-selection header update rules');
-            await this.handleMultiSelectionHeaderUpdate(invalidHeader, remainingSelections);
-        } else {
-            // Single selection shouldn't have multiple remaining, but handle gracefully
-            console.log('RECONCILIATION: Was single selection mode with remaining selections - setting to first valid');
-            this.setHeaderRecord(remainingSelections[0]);
-        }
-    }
-
-    // RECONCILIATION: Handle header update for multi-selection mode based on flowchart business rules
-    private async handleMultiSelectionHeaderUpdate(invalidHeader: any, remainingSelections: any[]): Promise<void> {
-        const invalidHeaderPageIndex = invalidHeader.pageIndex;
-        
-        // Priority 1: Same page alternative (last selection on same page)
-        const samePageSelections = remainingSelections.filter(sel => sel.pageIndex === invalidHeaderPageIndex);
-        
-        if (samePageSelections.length > 0) {
-            // Select LAST same-page selection per business rules (e.g., [2,5,7] -> 7 gone -> 5)
-            const newHeader = samePageSelections[samePageSelections.length - 1];
-            $log.info('RECONCILIATION: Using last same-page selection as new header:', newHeader.rowKey);
-            this.setHeaderRecord(newHeader);
-            return;
-        }
-        
-        // Priority 2: Last valid record overall
-        if (remainingSelections.length > 0) {
-            const newHeader = remainingSelections[remainingSelections.length - 1];
-            $log.info('RECONCILIATION: Using last overall selection as new header:', newHeader.rowKey);
-            this.setHeaderRecord(newHeader);
-        }
-    }
-
-    // RECONCILIATION: Find and set previous record for single selection mode
-    private async findAndSetPreviousRecord(invalidHeader: any): Promise<void> {
-        console.log('RECONCILIATION: Single selection - finding previous record for invalid header:', invalidHeader);
-        
-        // Get current page data from the grid
-        const currentPageData = this.domain.gridStateInfo?.pageData?.get(this.domain.gridStateInfo.currentPageIndex);
-        if (!currentPageData || currentPageData.length === 0) {
-            console.log('RECONCILIATION: No current page data available, clearing selection');
-            this.clearHeaderRecord();
-            return;
-        }
-        
-        const invalidRowIndex = invalidHeader.rowIndex;
-        console.log('RECONCILIATION: Invalid header was at rowIndex:', invalidRowIndex);
-        
-        // If the invalid record was NOT the first record (rowIndex > 0), select previous record
-        if (invalidRowIndex > 0) {
-            const previousRowIndex = invalidRowIndex - 1;
-            const previousRecord = currentPageData[previousRowIndex];
-            
-            if (previousRecord) {
-                console.log('RECONCILIATION: Selecting previous record at rowIndex:', previousRowIndex, 'toolNum:', previousRecord.toolNum);
-                
-                // Create new header record pointing to previous record
-                const newHeaderRecord = {
-                    rowKey: previousRecord.toolNum,
-                    pageIndex: this.domain.gridStateInfo.currentPageIndex,
-                    rowIndex: previousRowIndex,
-                    rowData: previousRecord
-                };
-                
-                this.setHeaderRecord(newHeaderRecord);
-                
-                // Update allSelectedRows to contain the new record with proper structure
-                this.domain.gridStateInfo.allSelectedRows = [];
-                this.domain.gridStateInfo.allSelectedRows.push({
-                    rowKey: previousRecord.toolNum,
-                    pageIndex: this.domain.gridStateInfo.currentPageIndex,
-                    rowIndex: previousRowIndex,
-                    rowData: previousRecord
-                });
-                
-                // Update visual selection highlighting and footer
-                this.updateGridSelectionAndFooter([previousRecord]);
-                return;
-            }
-        }
-        
-        // If invalid record was the first record (rowIndex 0) OR previous record not found,
-        // select the new first record in the current page
-        const newFirstRecord = currentPageData[0];
-        if (newFirstRecord) {
-            console.log('RECONCILIATION: Selecting new first record at rowIndex 0, toolNum:', newFirstRecord.toolNum);
-            
-            const newHeaderRecord = {
-                rowKey: newFirstRecord.toolNum,
-                pageIndex: this.domain.gridStateInfo.currentPageIndex,
-                rowIndex: 0,
-                rowData: newFirstRecord
-            };
-            
-            this.setHeaderRecord(newHeaderRecord);
-            
-            // Update allSelectedRows to contain the new record with proper structure
-            this.domain.gridStateInfo.allSelectedRows = [];
-            this.domain.gridStateInfo.allSelectedRows.push({
-                rowKey: newFirstRecord.toolNum,
-                pageIndex: this.domain.gridStateInfo.currentPageIndex,
-                rowIndex: 0,
-                rowData: newFirstRecord
-            });
-            
-            // Update visual selection highlighting and footer
-            this.updateGridSelectionAndFooter([newFirstRecord]);
-        } else {
-            console.log('RECONCILIATION: No records available on current page, clearing selection');
-            this.clearHeaderRecord();
-        }
-    }
-
-    // Helper method to update grid visual selection and footer count
-    private updateGridSelectionAndFooter(selectedRecords: any[]): void {
-        console.log('RECONCILIATION: Updating grid selection and footer for records:', selectedRecords.map(r => r.toolNum));
-        
-        const dataGrid = this.gtProcessDataGrid?.getGridInstance();
-        if (!dataGrid) {
-            console.log('RECONCILIATION: No dataGrid instance available');
-            return;
-        }
-        
-        if (selectedRecords.length > 0) {
-            const selectedKeys = selectedRecords.map(record => record.toolNum);
-            console.log('RECONCILIATION: Setting selected row keys:', selectedKeys);
-            
-            // Try multiple approaches to ensure selection is properly updated
-            try {
-                // Method 1: Set selectedRowKeys
-                dataGrid.option('selectedRowKeys', selectedKeys);
-                
-                // Method 2: Clear and reselect to force refresh
-                dataGrid.clearSelection();
-                selectedKeys.forEach(key => {
-                    dataGrid.selectRowsByIndexes([this.findRowIndexByKey(key, dataGrid)]);
-                });
-                
-                // Method 3: Force grid refresh
-                dataGrid.refresh();
-                
-                console.log('RECONCILIATION: After selection update - selectedRowKeys:', dataGrid.option('selectedRowKeys'));
-            } catch (error) {
-                console.error('RECONCILIATION: Error updating grid selection:', error);
-            }
-        } else {
-            // Clear selection
-            dataGrid.clearSelection();
-        }
-        
-        // Update footer count - try different approaches
-        try {
-            const footerText = this.gtProcessDataGrid.getGridFooterInfoText(selectedRecords.length);
-            console.log('RECONCILIATION: Setting footer text:', footerText);
-            dataGrid.option('pager.infoText', footerText);
-            
-            // Alternative: Force footer update through pager
-            const pager = dataGrid.option('pager');
-            if (pager) {
-                pager.infoText = footerText;
-                dataGrid.option('pager', pager);
-            }
-        } catch (error) {
-            console.error('RECONCILIATION: Error updating footer:', error);
-        }
-    }
-    
-    // Helper to find row index by key
-    private findRowIndexByKey(key: string, dataGrid: any): number {
-        const dataSource = dataGrid.getDataSource();
-        if (dataSource && dataSource.items) {
-            for (let i = 0; i < dataSource.items.length; i++) {
-                if (dataSource.items[i].toolNum === key) {
-                    return i;
-                }
-            }
-        }
-        return -1;
-    }
-
-    // CLIENT-SIDE RECONCILIATION: Simple filtering for both single and multi-selection
-    private clientSideReconciliation(): void {
-        console.log('CLIENT-SIDE RECONCILIATION: Starting simple filtering');
-        
-        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
-        const processChoice = this.domain.processChoice;
-        
-        // Handle multi-selection case
-        if (this.domain.gridStateInfo.allSelectedRows && this.domain.gridStateInfo.allSelectedRows.length > 1) {
-            const originalCount = this.domain.gridStateInfo.allSelectedRows.length;
-            
-            // Filter out records that don't match current query status
-            this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(row => {
-                const recordStatus = this.getRecordStatus(row.rowData, processChoice);
-                const isValid = recordStatus === currentStatus;
-                if (!isValid) {
-                    console.log('CLIENT-SIDE RECONCILIATION: Removing invalid selection:', row.rowKey);
-                }
-                return isValid;
-            });
-            
-            const newCount = this.domain.gridStateInfo.allSelectedRows.length;
-            console.log('CLIENT-SIDE RECONCILIATION: Multi-selection filtered from', originalCount, 'to', newCount);
-            
-            // Update footer count
-            const dataGrid = this.gtProcessDataGrid?.getGridInstance();
-            if (dataGrid) {
-                dataGrid.option('pager.infoText', this.gtProcessDataGrid.getGridFooterInfoText(newCount));
-            }
-            
-            // Check if current header is still valid after filtering
-            const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-            if (currentHeader) {
-                const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => 
-                    row.rowKey === currentHeader.rowKey
-                );
-                
-                if (!headerStillValid) {
-                    console.log('CLIENT-SIDE RECONCILIATION: Header is invalid after filtering, updating');
-                    this.handleMultiSelectionHeaderUpdate(currentHeader, this.domain.gridStateInfo.allSelectedRows);
-                }
-            }
-        }else {
-              this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(row => {
-                const recordStatus = this.getRecordStatus(row.rowData, processChoice);
-                const isValid = recordStatus === currentStatus;
-                if (!isValid) {
-                    console.log('CLIENT-SIDE RECONCILIATION: Removing invalid selection:', row.rowKey);
-                }
-                return isValid;
-            });
-            // Handle single selection case - check if header is still valid
-            const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-            if (currentHeader) {
-               const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => 
-                    row.rowKey === currentHeader.rowKey
-                );
-                if (!headerStillValid) {
-                    console.log('CLIENT-SIDE RECONCILIATION: Single selection header is invalid, finding previous record');
-                    this.findAndSetPreviousRecord(currentHeader);
-                }
-            }
-        }
-        
-        
-        
-    }
-
-    // Helper method to get record status
-    private getRecordStatus(rowData: any, processChoice: string): string {
-        if (processChoice === 'C') {
-            if (rowData.calComplete === 'T') return 'C';
-            if (rowData.gtsn != null) return 'S';
-            return 'W';
-        } else {
-            if (rowData.pmComplete === 'T') return 'C';
-            if (rowData.pmStatus === 'S') return 'S';
-            return 'W';
-        }
-    }
-
-    // RECONCILIATION: Helper methods for header management
-    private isMultiSelectionMode(): boolean {
-        // Check if we're in multi-selection mode based on grid configuration
-        return this.domain.gridStateInfo.allSelectedRows && this.domain.gridStateInfo.allSelectedRows.length > 1;
-    }
-
-    private setHeaderRecord(rowMetaData: any): void {
-        $log.info('RECONCILIATION: Setting new header record:', rowMetaData.rowKey);
-        this.domain.gridStateInfo.selectedHeaderRow = rowMetaData;
-        this.domain.gtSelectRow = rowMetaData.rowData;
-        this.domain.currentGtRecordIndex = this.calculateGlobalIndex(rowMetaData);
-    }
-
-    private clearHeaderRecord(): void {
-        $log.info('RECONCILIATION: Clearing header record');
-        this.domain.gridStateInfo.selectedHeaderRow = null;
-        this.domain.gtSelectRow = null;
-        this.domain.currentGtRecordIndex = -1;
-    }
-
-    private calculateGlobalIndex(rowMetaData: any): number {
-        // Calculate global index based on page and row index
-        // This is a simplified calculation - may need refinement based on actual pagination logic
-        return (rowMetaData.pageIndex * 20) + rowMetaData.rowIndex; // Assuming 20 items per page
     }
 }

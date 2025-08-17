@@ -13,5 +13,4 @@ export interface SpcPointListRequestDTO extends BaseRequestDTO {
     stepOrder?: number;
     stepOrderSub?: number;
     critCode?: string;
-    showSessionUptoDate?: string;
 }

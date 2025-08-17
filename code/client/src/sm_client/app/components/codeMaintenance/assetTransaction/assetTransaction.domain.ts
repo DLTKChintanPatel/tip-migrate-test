@@ -3,10 +3,9 @@
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GtTransRecordDTO } from '../../../common/dataservice/dto/gtTransRecordDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
-import { QueryBuilderConfig, QueryBuilderQueryType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { GtTransRecordDTO } from '../../../common/dataservice/dto/gtTransRecordDTO.model';
+import { DomainInterface } from '../../../interfaces/domain.interface';
 
 export type AssetInstructionEventTypes = 'UPDATE_LANG' | 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA'  | 'CREATE_DATA' | 'DELETE_DATA' | 'SEND_QB_PREP' | 'PREP_QUERYBUILDER';
 
@@ -15,6 +14,7 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO, AssetInstructionEventTypes> implements DomainInterface{
+    mapSource: DataSource;
     active: boolean;
     queryData: any;
     recordEdited: boolean;
@@ -25,20 +25,22 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
     currentGridResults: any[];
     viewOnly: boolean;
     currentRecordIndex: any;
-    qfQuery: QueryBuilderQueryType;
+    qfQuery: any;
     screenIsViewOnly: any;
     userData: any;
-    private readonly KEY_NAME = 'compositeKey';
     
     constructor () {
         super();
         AP.set( this, {} );
+        this.mapSource = new DataSource({});
         this.active = true;
         this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.originalGridData = [];
         this.currentSelectedRecord = {};
+        this.currentGridResults = [];
     }
 
     createRecord() {
@@ -60,7 +62,6 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
 
     clear () {
         AP.set( this, {} );
-        this.initGridStateInfo();
     }
 
     dumpToLog () {
@@ -79,11 +80,4 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    initGridStateInfo() {
-        this.resetGridStateInfo(this.getKeyName());
-    }
-
-    getKeyName(): string {
-        return this.KEY_NAME;
-    } 
 }

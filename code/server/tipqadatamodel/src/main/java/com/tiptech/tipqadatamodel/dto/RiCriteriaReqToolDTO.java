@@ -3,7 +3,6 @@ public class RiCriteriaReqToolDTO {
     private Long critSn;
     private String critCode;
     private Long critRev;
-    private String critType;
 
     public Long getCritSn() {
         return critSn;
@@ -27,13 +26,5 @@ public class RiCriteriaReqToolDTO {
 
     public void setCritRev(Long critRev) {
         this.critRev = critRev;
-    }
-
-    public String getCritType() {
-        return critType;
-    }
-
-    public void setCritType(String critType) {
-        this.critType = critType;
     }
 }

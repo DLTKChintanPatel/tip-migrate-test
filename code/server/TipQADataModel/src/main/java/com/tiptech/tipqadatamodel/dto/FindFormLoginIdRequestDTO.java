@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class FindFormLoginIdRequestDTO extends PaginationRequestDTO {
+public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     private String loginId;
     private String departmentNumber;
     private String firstName;

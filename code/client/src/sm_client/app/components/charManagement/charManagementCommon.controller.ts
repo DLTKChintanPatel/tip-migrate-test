@@ -71,8 +71,8 @@ export class CharManagementCommonController extends BaseComponentController {
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', function (evt: Event) {
                 self.domain.fileRef = (evt.target as HTMLInputElement).files[0];
-               if (!self.domain.fileRef.name.endsWith("pdf")) {
-                    self.showWarningMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF");
+                if (!self.domain.fileRef.name.endsWith("pdf") && !self.domain.fileRef.name.endsWith("png")) {
+                    self.showWarningMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG");
                     self.cancelChanges();
                     return;
                 }

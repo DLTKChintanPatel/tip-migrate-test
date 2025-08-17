@@ -132,9 +132,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	loadData(): void {
-		if (this.domain.caData?.caResults) {
+		if (this.domain.selectedListRow) {
 			let params = {
-				"casn": this.domain.caData.caResults.casn,
+				"casn": this.domain.selectedListRow.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caActionHistoryService.getActionHistoryList(params).subscribe(data => {
@@ -251,8 +251,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	setCanEditActionHistory(): void {
 		this.canEditActionHistory = (this.domain.userHasEditAccess
 			&& this.selectedActionHistory
+			&& this.domain.selectedListRow
 			&& this.latestActionHistoryRecord
-			&& this.domain.caData?.caResults?.caStatus != 'CLS'
+			&& this.domain.selectedListRow.caStatus != 'CLS'
 			&& this.latestActionHistoryRecord.afterResp == this.userData.loginId
 			&& this.latestActionHistoryRecord.caAgingPk == this.selectedActionHistory.caAgingPk);
 	}
@@ -286,10 +287,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				super.cleanup();
 				$log.info("goingtostate=", transitionInfo.goingToState);
 				// this.saveData();
-				if ((!transitionInfo.goingToState.includes("app.correctiveaction") 
-					|| transitionInfo.goingToState.includes("app.correctiveaction.calist")) 
-					&& this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn);
+				if ((!transitionInfo.goingToState.includes("app.correctiveaction") || transitionInfo.goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+					super.unlockCa(this.domain.selectedListRow.casn);
 					this.domain.setCaReturnState(null);
 				}
 				break;
@@ -298,8 +297,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				break;
 			case "tip:logout":
 				super.cleanup();
-				if (this.domain.caData?.caResults?.casn) {
-					super.unlockCa(this.domain.caData.caResults.casn, true);
+				if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+					super.unlockCa(this.domain.selectedListRow.casn, true);
 				}
 				break;
 		}

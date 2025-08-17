@@ -511,6 +511,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.scrolling = {
             "mode": 'standard'
         };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
         gridConfig.sorting = {
             "mode": 'none'
         };

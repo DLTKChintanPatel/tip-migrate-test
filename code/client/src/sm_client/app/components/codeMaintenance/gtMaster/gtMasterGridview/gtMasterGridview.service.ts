@@ -41,6 +41,7 @@ export class GtMasterGridViewService {
         );
     }
 
+
     getListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -65,7 +66,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revisedByName',
+                "dataField": 'whoModified',
                 "caption":   lang.REVISED_BY_NAME
             },
             {
@@ -174,7 +175,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'statusRevisedByName',
+                "dataField": 'statusCodeLogin',
                 "caption":   lang.STATUS_REVISED_BY_NAME
             },
             {
@@ -287,7 +288,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'natoStockroomNumber',
+                "dataField": '"natoStockroomNumber": ',
                 "caption":   lang.N_STOCK_NUMBER
             },
             {
@@ -407,7 +408,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'accountForDuringLastInv',
+                "dataField": 'invPostDate',
                 "caption":   lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
             },
             {
@@ -434,7 +435,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'assetNumDesc',
+                "dataField": 'toolNumDesc',
                 "caption":   lang.ASSET_NUMBER_DESC
             },
             {

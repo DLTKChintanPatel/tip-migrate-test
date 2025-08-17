@@ -171,6 +171,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.reassignFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsSubAssyView: TipUiSortableOptions;
@@ -1340,7 +1344,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (element) {
                         element.localizationService = this.ncTypeSetupDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
-						element.dataSource = {};
                     }
                 });
         }
@@ -2520,8 +2523,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal() {
-        this.domain.ncTypeListModalOkClick = (selectedRows) => this.createChildNc(selectedRows);
-        this.domain.ncTypeListModal.loadComponent().then((element) => {
+        this.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",

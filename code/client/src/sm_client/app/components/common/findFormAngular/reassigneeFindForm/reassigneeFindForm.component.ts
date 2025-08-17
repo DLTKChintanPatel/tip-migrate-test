@@ -327,8 +327,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         "RSK_APPROVALS",
         "CM_APPROVAL",
         "DM_DEPT_TO_APPROVAL",
-        "DM_ESC",
-        "DM_APPROVALS"];
+        "DM_ESC"];
         if (fromModuleScreens.includes(this.fromModuleScreen)) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.fromModuleScreen == "CA_APPROVALS") {
@@ -343,8 +342,6 @@ export class ReassigneeFindFormComponent implements OnInit {
             } else if (this.fromModuleScreen == "CM_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
             } else if(this.fromModuleScreen == "RSK_APPROVAL") {
-                this.parentScope.approvalGroupFindFormGridClickCancel();
-            } else if(this.fromModuleScreen == "DM_APPROVALS") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {

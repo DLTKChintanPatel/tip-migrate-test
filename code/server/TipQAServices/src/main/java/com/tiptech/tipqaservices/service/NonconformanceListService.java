@@ -891,7 +891,14 @@ public class NonconformanceListService {
                     break;
                 case "SHAND_NC_MEMO":
                     sql.append("(");
-                    queryService.buildOptimizedMemoTextQuery("NC_MEMO_TEXT.MEMO_TEXT", sql, curr);
+                    queryService.buildCriteriaString("NC_MEMO_TEXT.MEMO_TEXT", curr.getOp(), curr.getValues(), curr.getOp().getTemplate(), sql);
+//                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+//                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+//                        sql.append("CONTAINS(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else {
+//                        sql.append("1 = 1");
+//                    }
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;
@@ -1144,5 +1151,4 @@ public class NonconformanceListService {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryListPagination(qOptions, false, false, false, null, null, null, null, false);
     }
-
 }

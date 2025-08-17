@@ -6,10 +6,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
-import { Observable } from 'rxjs';
-import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
-import { AssetInventoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -22,13 +20,19 @@ export class AssetInventoryListService {
       this.angularDataService = angularDataService;
     }
 
-    getGTMasterRecord(params: GtMasterRequestDTO): Observable<GtMasterResponseDTO> {
+    getGTMasterRecord(params: GtMasterRequestDTO) {
         return this.angularDataService.getGTMasterRecord(params).pipe(
           map(response => response.body)
         );
     }
 
-    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO): Observable<AssetInventoryResponseDTO> {
+    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
+        return this.angularDataService.deleteReactiveGtMaster(params).pipe(
+          map(response => response.body)
+        );
+    }
+
+    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
         return this.angularDataService.saveUpdateAssetinventory(params).pipe(
           map(response => response.body)
         );

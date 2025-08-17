@@ -87,8 +87,4 @@ export class InventoryService {
         return this.angularDataService.getLocationList(params)
             .pipe(map(response => response));
     }
-
-    validatePO(params: PartNumberRequestDTO) {
-        return this.angularDataService.validatePO(params).pipe(map(result => result.body));
-    }
 }

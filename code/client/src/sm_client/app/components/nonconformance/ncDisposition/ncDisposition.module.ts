@@ -16,6 +16,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NcDispositionComponent } from "./ncDisposition.component";
 import { NcDispositionState } from "./ncDisposition.state";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
+        NcTypeListModalModule,
         UIRouterModule.forChild({
           states: [
             NcDispositionState

@@ -112,7 +112,6 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan();
             this.getSpecificInstructionForPlan("Query",this);
-            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
 

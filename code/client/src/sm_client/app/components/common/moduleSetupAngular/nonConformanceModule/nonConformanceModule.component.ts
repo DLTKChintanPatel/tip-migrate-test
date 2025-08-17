@@ -215,12 +215,12 @@ export class NonConformanceModuleComponent {
         data.ncPwAdmin.allowEditDispTaskInstructions = data.ncPwAdmin.allowEditDispTaskInstructions == 'T' ? true : false;
         if (!data.ncPwAdmin.allowEditInvestigation) data.ncPwAdmin.allowEditInvestigation = 0;
         if (!data.ncPwAdmin.allowTaskPlanWoSkill) data.ncPwAdmin.allowTaskPlanWoSkill = 2;
-        if (data.ncPwAdmin.ncPwadminExt) {
-            data.ncPwAdmin.allowModifyNcWorkflow = data.ncPwAdmin.ncPwadminExt.allowModifyNcWorkflow === 'T' ? true : false;
-            data.ncPwAdmin.ncPwadminExtPk = data.ncPwAdmin.ncPwadminExt.ncPwadminPk;
+        if (data.ncPwAdmin.ncPwAdminExt) {
+            data.ncPwAdmin.allowModifyNcWorkflow = data.ncPwAdmin.ncPwAdminExt.allowModifyNcWorkflow === 'T' ? true : false;
+            data.ncPwAdmin.ncPwAdminExtPk = data.ncPwAdmin.ncPwAdminExt.ncPwAdminPk;
         } else {
             data.ncPwAdmin.allowModifyNcWorkflow = 'T';
-            data.ncPwAdmin.ncPwadminExtPk = 0;
+            data.ncPwAdmin.ncPwAdminExtPk = 0;
         }
         return data;
     }
@@ -283,11 +283,11 @@ export class NonConformanceModuleComponent {
         nonConformance.allowEditInvestigation = nonConformance.allowEditInvestigation;
         if (!nonConformance.securityGroup) nonConformance.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!nonConformance.businessUnit) nonConformance.businessUnit = this.userData.businessUnit;
-        nonConformance.ncPwadminExt = {
+        nonConformance.ncPwAdminExt = {
             'businessUnit': nonConformance.businessUnit,
             'securityGroup': nonConformance.securityGroup,
             'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F',
-            'ncPwadminPk': nonConformance.ncPwadminExtPk
+            'ncPwAdminPk': nonConformance.ncPwAdminExtPk
         };
         return nonConformance;
     }

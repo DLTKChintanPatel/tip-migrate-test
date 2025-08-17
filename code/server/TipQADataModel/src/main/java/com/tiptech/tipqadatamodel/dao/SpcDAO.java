@@ -645,9 +645,6 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
             }
         }
-        if (!isNull(request.getShowSessionUptoDate())) {
-            sb.append("      AND S.SESSION_DATE <= :showSessionUptoDate\n");
-        }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
                 sb.append("      AND S.EMPLOYEE LIKE :employee\n");
@@ -712,9 +709,6 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getCritCode())) {
             query.setParameter("critCode", request.getCritCode());
-        }
-        if (!isNull(request.getShowSessionUptoDate())) {
-            query.setParameter("showSessionUptoDate", request.getShowSessionUptoDate());
         }
         List<Object[]> results = query.list();
         List<SpcPointDTO> response = new ArrayList<>();
@@ -940,9 +934,6 @@ public class SpcDAO extends BaseDAO {
                 sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
             }
         }
-        if (!isNull(request.getShowSessionUptoDate())) {
-            sb.append("      AND S.SESSION_DATE <= :showSessionUptoDate\n");
-        }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
                 sb.append("      AND S.EMPLOYEE LIKE :employee\n");
@@ -1007,9 +998,6 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNullorEmpty(request.getWorkCenter())) {
             query.setParameter("workCenter", request.getWorkCenter());
-        }
-        if (!isNull(request.getShowSessionUptoDate())) {
-            query.setParameter("showSessionUptoDate", request.getShowSessionUptoDate());
         }
         if (limit > 0) {
             query.setMaxResults(limit);

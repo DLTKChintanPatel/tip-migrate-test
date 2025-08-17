@@ -26,7 +26,6 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    findFormLoaded: boolean = true;
     multiSelect: boolean = false;
     findFormData: ReceiverFindFormDataType;
     angularDataService: AngularDataService;
@@ -230,7 +229,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
-        let params: FindFormReceiverReqDTOForPagination = {
+        let params = {
             receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,
@@ -277,11 +276,6 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             }
         }
 
-        if (this.findFormGridComponent.dataGrid && this.findFormGridComponent.dataGrid.getGridInstance() && !listNullOrEmpty(this.findFormGridComponent.dataGrid.getGridInstance().getCombinedFilter())) {
-            let loadoption = {filter: this.findFormGridComponent.dataGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.findFormGridComponent.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
-        }
-
         this.gridInfo.gridData = this.getCustomStoreForReceiverNumberQuery(params);
         this.findFormComponent.navigateToListTab();
 
@@ -289,12 +283,12 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 
     receiverGridClickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-        this.hideFindForm();
+        this.findFormComponent.hideFindForm();
     }
 
     receiverGridClickCancel() {
         this.onCancelClicked.emit();
-        this.hideFindForm();
+        this.findFormComponent.hideFindForm();
     }
 
     clearFields() {
@@ -349,10 +343,6 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 
     showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean, supplier?: string, siteCode?: string) {
         this.clearFields();
-        this.findFormLoaded = true;
-        setTimeout(() => {
-            this.prepareGridInfo();
-        });
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
@@ -437,11 +427,6 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 			});
 		});
 	}
-
-    hideFindForm(): void {
-        this.findFormComponent.hideFindForm();
-        this.findFormLoaded = false;
-    }
 }
 
 type SupplierDetailsDataType = {

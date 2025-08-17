@@ -19,7 +19,6 @@ export type PartGroupToCommonRelationDomainEventTypes = 'PART_GROUP_RECORD_CHANG
 export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroupToCommonRelationDomainEventTypes, any> implements DomainInterface {
 
     usingChildren: boolean;
-    active: boolean;
     isPartGroupRelationActive: boolean;
     currentRecordIndex: number;
     currentPartGroupRecordIndex: number;
@@ -45,7 +44,6 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     constructor() {
         super();
         this.usingChildren = false;
-        this.active = true;
         this.clear();
     }
 

@@ -1,3 +1,4 @@
+import lodash from 'lodash';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../appEvent/event.queue.service";
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
@@ -17,17 +18,25 @@ export interface ExtendedPersonnelToSkillRelationObject extends PersonnelToSkill
 @Injectable({
     providedIn: 'root'
 })
-export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomainEventType> implements DomainInterface {
+export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPersonnelToSkillRelationDomainEventType, any> implements DomainInterface {
     userData: any;
     createNewDisable: boolean;
     deleteDisable: boolean;
     recordCreationInProcess: boolean;
+    newQueryExecuted: boolean;
     saveDataDisable: boolean;
     dataChanged: boolean;
+    queryObject: {};
+    tmPersonnelToSkillRelGridData: ExtendedPersonnelToSkillRelationObject[];
     selectedListRow: ExtendedPersonnelToSkillRelationObject;
+    originalRecord: ExtendedPersonnelToSkillRelationObject;
+    currentTmPersonalToSkillRelationRecordIndex: number;
+    currentRecordIndex: number;
+    currentGridResults: ExtendedPersonnelToSkillRelationObject[];
     tmPwadmin: TmPwadmin;
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    gridSettings: any;
     startMs: number;
     accessType: string;
     addCol: {[key: string]: QueryBuilderField;};
@@ -35,18 +44,24 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     modifiedCritRecord: ExtendedPersonnelToSkillRelationObject;
     tmSkillRelationListData: SkillRelationRecord[];
 
-    private readonly ROW_KEY_PROPERTY_NAME = 'pisn';
-
     constructor() {
         super();
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.recordCreationInProcess = false;
+        this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
+        this.queryObject = {};
+        this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = {};
+        this.originalRecord = null;
+        this.currentTmPersonalToSkillRelationRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
         this.tmPwadmin = null;
         this.allAttachmentBarSettings = [];
+        this.gridSettings = {};
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -62,12 +77,13 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     }
 
     clear() {
-		this.initGridStateInfo();
+        this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = {};
-    }
-
-	initGridStateInfo() {
-        this.resetGridStateInfo(this.getRowKeyPropertyName());
+        this.originalRecord = null;
+        this.currentTmPersonalToSkillRelationRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.gridSettings = {};
     }
 
     getSelectedListRow() {
@@ -75,10 +91,15 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     }
 
     setSelectedListRow(selectedListRow: ExtendedPersonnelToSkillRelationObject) {
+        this.originalRecord = lodash.cloneDeep(selectedListRow);
         this.selectedListRow = selectedListRow;
     }
 
-    getRowKeyPropertyName(): string {
-        return this.ROW_KEY_PROPERTY_NAME;
+    getCurrentGridResults() {
+        return this.currentGridResults;
+    }
+
+    setCurrentGridResults(data: ExtendedPersonnelToSkillRelationObject[]) {
+        this.currentGridResults = data;
     }
 }

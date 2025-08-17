@@ -147,8 +147,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     currentNumber: number;
     stateToReturn: string;
     thisContext: any;
-    lastQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
+    query: QueryBuilderQueryType;
     sumDelRadioValue: QueryBuilderField = {
         "model":  "SUM",
         "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
@@ -178,7 +177,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
         this.standartTextAppliesToModule = "";
         this.reassignFindFormSettings = {};
         this.allAttachmentBarComponents = [];
-        this.lastQuery = {};
+        this.query = {};
         this.clearRecordSpecificDomainData();
     }
 

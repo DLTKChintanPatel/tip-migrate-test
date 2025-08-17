@@ -22,5 +22,4 @@ export interface FindFormReceiverRequestDTO extends BaseRequestDTO {
     isSerialized?: boolean;
     isLotControlled?: boolean;
     dateCompletedCheck?: boolean;
-    exportingData?: boolean;
 }

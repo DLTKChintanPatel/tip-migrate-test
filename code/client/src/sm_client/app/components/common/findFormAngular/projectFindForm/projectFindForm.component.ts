@@ -187,10 +187,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickOK() {
-        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
-        if(!listNullOrEmpty(selectedRows)) {
-            this.onOkClicked.emit(selectedRows);
-        }
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
     }
 

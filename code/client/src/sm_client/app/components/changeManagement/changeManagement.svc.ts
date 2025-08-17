@@ -21,8 +21,6 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { CmCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
 import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
-import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
-import { PartNumberResponseDTO } from "../../common/dataservice/dto/partNumberResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -144,13 +142,6 @@ s
 
     checkApprForceLoginId(request: ApprovalGroupRequestDTO) {
         return this.angularDataService.checkApprForceLoginId(request).pipe(map(response => response.body));
-    }
-
-    validatePO(params: PartNumberRequestDTO) : Observable<PartNumberResponseDTO> {
-
-        return this.angularDataService.validatePO(params).pipe(
-            map(res => res.body)
-        );
     }
 
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {

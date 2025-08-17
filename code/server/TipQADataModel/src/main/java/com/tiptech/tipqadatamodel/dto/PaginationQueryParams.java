@@ -24,7 +24,6 @@ public class PaginationQueryParams {
     private ExportRestrictionConfig exportRestrictionConfig;
     private BinaryOperator<String> additionalFilterApplier;
     private Consumer<NativeQuery<Object[]>> queryParametersSetter;
-    boolean skipQoptionsCriteria;
 
     /**
      * Configuration class for export restriction parameters
@@ -127,10 +126,6 @@ public class PaginationQueryParams {
             params.queryParametersSetter = queryParametersSetter;
             return this;
         }
-        public Builder skipQoptionsCriteria(boolean skipQoptionsCriteria) {
-            params.skipQoptionsCriteria = skipQoptionsCriteria;
-            return this;
-        }
 
         public PaginationQueryParams build() {
             return params;
@@ -224,13 +219,5 @@ public class PaginationQueryParams {
 
     public void setQueryParametersSetter(Consumer<NativeQuery<Object[]>> queryParametersSetter) {
         this.queryParametersSetter = queryParametersSetter;
-    }
-
-    public boolean isSkipQoptionsCriteria() {
-        return skipQoptionsCriteria;
-    }
-
-    public void setSkipQoptionsCriteria(boolean skipQoptionsCriteria) {
-        this.skipQoptionsCriteria = skipQoptionsCriteria;
     }
 }

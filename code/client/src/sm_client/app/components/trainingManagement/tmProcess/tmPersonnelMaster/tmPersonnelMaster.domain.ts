@@ -27,7 +27,7 @@ export type RevisionInfo = {
 @Injectable({
     providedIn: 'root',
 })
-export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO, TmPersonnelMasterDomainEventTypes>implements DomainInterface {
+export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMasterDomainEventTypes, any> implements DomainInterface {
     businessUnit: string;
     originalGridData: (TmPersonnelDTO) [];
     currentGridResults: (TmPersonnelDTO) [];
@@ -69,7 +69,6 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
     }
 
     clear () {
-        this.initGridStateInfo();
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
@@ -168,7 +167,6 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
 
     createRecord() {
         this.newRecord = true;
-        this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
@@ -193,14 +191,5 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
         })
 
         return allowedTransition;
-    }
-
-    getKeyName(): string {
-        return "pisn";
-    }
-
-
-    initGridStateInfo() {
-        this.resetGridStateInfo(this.getKeyName());
     }
 }

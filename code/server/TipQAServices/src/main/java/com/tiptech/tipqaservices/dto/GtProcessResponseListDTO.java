@@ -17,7 +17,6 @@ import java.util.List;
 public class GtProcessResponseListDTO extends BaseDTO {
 
     private List<GtProcessItemDTO> records;
-    private Integer totalCount;
 
     public GtProcessResponseListDTO() {
     }
@@ -28,14 +27,6 @@ public class GtProcessResponseListDTO extends BaseDTO {
 
     public void setRecords(List<GtProcessItemDTO> records) {
         this.records = records;
-    }
-
-    public Integer getTotalCount() {
-        return totalCount;
-    }
-
-    public void setTotalCount(Integer totalCount) {
-        this.totalCount = totalCount;
     }
 
 }

@@ -85,7 +85,6 @@ export interface RICriteriaRecordDTO {
     accountability?: string;
     standardDeviation?: number;
 	mean?: number;
-    percentQty?: number;
 
     // UI related fields
     isNewCriteriaRow?: boolean;

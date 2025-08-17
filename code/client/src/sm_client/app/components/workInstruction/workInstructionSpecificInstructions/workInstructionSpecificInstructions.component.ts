@@ -469,15 +469,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(shouldRemoveSpanElementIfRedundant(elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
-                    saveHtml = removeSpanElementIfRedundant(saveHtml, elements[i].id);
+                if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
+                    redundantElementIds.push(elements[i].id);
                     continue;
                 }
                 let wrapped = $("<div>" + saveHtml + "</div>");
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
-                redundantElementIds.push(elements[i].id);
                 saveHtml  = wrapped.html();
             }
         }

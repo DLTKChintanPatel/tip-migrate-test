@@ -20,11 +20,6 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { TmPersonnelDTO } from '../../../../../common/dataservice/dto/tmPersonnelDTO.model';
 import { QueryRequestDTO } from '../../../../../common/dataservice/dto/queryRequestDTO.model';
 import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
-import { firstValueFrom } from 'rxjs';
-import CustomStore from 'devextreme/data/custom_store';
-import { LoadResultObject } from 'devextreme/common/data';
-import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'tm-personnel-master-list',
@@ -42,14 +37,12 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     gridListHelper: GridHelper;
     gridListDataSource: TipGridDataSource<TmPersonnelDTO>;
     tmPersonnelMasterListGridData: TmPersonnelDTO[];
-    tmPersonnelMasterListGridCustomStore: CustomStore;
     pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridConfig: TipPivotGridConfig = {};
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     loadPivotGrid: boolean;
-    shouldNavigateToFormViewTab: boolean;
 
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmPersonnelMasterListService: TmPersonnelMasterListService, tipSharedService: TipSharedService) {
         super('tmPersonnelMasterList', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
@@ -71,113 +64,161 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.isPivotGridUpdated = false;
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.updateGridRow();
+        });
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.refreshList();
-        });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-        if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
-            this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-        }
     }
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, 
-            this.gridListGenericName, this.dataGrid.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
-            this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        this.gridListConfig = this.getListGridConfigs();
-        this.pivotGridConfig = this.getPivotGridConfig();
+        this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.loadData();
     }
-    
+
     loadData() {
+        this.gridListConfig = this.getListGridConfigs();
+        this.pivotGridConfig = this.getPivotGridConfig();
         this.tmPersonnelMasterListGridData = [];
-        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
-            this.queryData();
-        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
+        if (this.domain.originalGridData) {
+            this.tmPersonnelMasterListGridData = this.domain.originalGridData;
             this.queryArg.autoLoad = false;
+            setTimeout(() => {
+                this.updateDataSource();
+            }, 100);
+        } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);
+        } else {
+            this.refreshList();
         }
     }
 
+    updateGridRow() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
+            setTimeout(()=> {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentRecordIndex);
+            }, 300);
+        });
+    }
+
     getListGridConfigs() {
-        let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination<TmPersonnelDTO>(this.prepareGetGridConfigParams());
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
         gridConfig.columns = this.tmPersonnelMasterListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            $log.info('onContentReady', e);
+            if (this.gridListDataSource) {
+                this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
+                    forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
+                });
+                this.gridListDataSource.applyFilterAndSortingChanges(e.component, {
+                    changeRecordSelection: this.updateGridRow.bind(this)
+                });
+            }
+            this.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData.length > 0) {
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+            } else {
+                this.gridListDataSource.clearGridSelection(e.component);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToFormViewTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.updateGridRow();
+                }
+            }
+        };
+        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring(this.domain.gridSettings);
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push({
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    this.getVariMessage('REFRESH'),
+                "icon":    "refresh",
+                "onClick": () => {
+                    this.refreshList();
+                },
+            }
+        });
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
         return gridConfig;
     }
 
     queryFomQueryBuilder($event: QueryParamsType) {
-        this.domain.gridStateInfo.listQueryInitiated = true;	
-		this.domain.initGridStateInfo();
         this.queryData($event.params, $event.querySource);
     }
 
-    queryData(params?: QueryBuilderQueryType, qsource?: QuerySourceType): void {
+    queryData(params: QueryRequestDTO, qsource?: string): void {
         $log.info('queryData');
-        if (isObjectNullOrEmpty(params)) {
-            params = { queryType: "TM_PM", conditions: '{}' };
-        }
-        if (!isNullOrEmpty(qsource) && qsource == 'QF') {
+        if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
-        }
-        if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
-            let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
         }
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         this.domain.lastQuery = params;
-        this.setupCustomStoreForQuery(params);
-    }
-
-    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.tmPersonnelMasterListGridCustomStore = this.dataGrid.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
-            (params) => this.performTmPersonnelMasterQuery(params)
-        );
-    }
-
-    async performTmPersonnelMasterQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
-        try {
-            const data = await firstValueFrom(this.tmPersonnelMasterListService.listPersonnelMaster(params));
-            let tmPersonnelMasterGridData: TmPersonnelDTO[] = data.tmPersonnelDTO ?? [];
-            
+        $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
+        this.tmPersonnelMasterListService.listPersonnelMaster(params).subscribe(data => {
+            $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
+            $log.info('listPersonnelMaster: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.pivotGridConfig = {};
+                this.loadPivotGrid = false;
+                if (lodash.size(data.tmPersonnelDTO)) {
+                    this.domain.originalGridData = data.tmPersonnelDTO;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                    this.domain.originalGridData.forEach(record => this.convertDate(record));
+                } else {
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.originalGridData = [];
+                }
+                this.tmPersonnelMasterListGridData = this.domain.originalGridData;
+                this.domain.currentGridResults = this.domain.originalGridData;
+                setTimeout(() => {
+                    this.loadPivotGrid = true;
+                    this.updateDataSource();
+                }, 100);
             }
-            this.domain.isPivotGridUpdated = isPivotGridQuery;
-            tmPersonnelMasterGridData.forEach(record => this.convertDate(record));
-            this.domain.originalGridData = lodash.cloneDeep(tmPersonnelMasterGridData);
-            this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalGridData);
-            return {
-                "data": tmPersonnelMasterGridData,
-                "totalCount": data.totalCount ?? 0
-            };
-        } catch (err) {
-            this.messageDialogBoxService.show(err, MESSAGE_DIALOG_BOX.OK);
-            return {
-                "data": [],
-                "totalCount": 0
-            };
-        }
+        });
     }
 
     clearQuery(): void {
@@ -186,31 +227,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     refreshList() {
         if (this.domain.lastQuery) {
-            this.queryArg.autoLoad = false;
             this.queryData(this.domain.lastQuery);
-        }
-    }
-
-
-    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
-        return {
-            "isListGrid": true,
-            "dataSource": this.tmPersonnelMasterListGridCustomStore,
-            "gridContainer": this.gridListContainer,
-            "gridHelper": this.gridListHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
-            "isMultiSelect": true
-        };
-    }
-
-    listGridSelect(rowData: TmPersonnelDTO, navigateToPage: boolean): void {
-        this.setRecord(rowData)
-        navigateToPage ||= this.shouldNavigateToFormViewTab;
-        this.shouldNavigateToFormViewTab = false;
-        GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);
-        if (navigateToPage) {
-            this.navToFormViewTab();
         }
     }
 
@@ -220,30 +237,25 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         return pivotGridConfig;
     }
 
+    updateDataSource() {
+        this.gridListDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getCurrentGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setCurrentGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+       );
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.tmPersonnelMasterListGridData,
+            this.buildAdditionalGridColumns());
+    }
+
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
         let columns = this.tmPersonnelMasterListService.getListGridColumns(this.vari[0]);
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
-    }
-
-    
-    openPivotGrid(): void {		
-        if(!this.domain.isPivotGridUpdated) {
-            this.setPivotGridConfig();
-            this.updatePivotDataSource();
-        }
-    }
-
-    setPivotGridConfig(): void {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
-    }
-
-    updatePivotDataSource(): void {
-        this.performTmPersonnelMasterQuery(this.domain.lastQuery, true).then((response) => {
-            this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
-        });
     }
 }

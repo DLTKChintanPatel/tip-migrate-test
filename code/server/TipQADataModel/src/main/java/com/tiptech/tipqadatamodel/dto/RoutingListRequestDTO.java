@@ -50,9 +50,6 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String mrpRouteRev;
     private String partNumber;
     private String partRevision;
-    private Boolean requireTotalCount;
-    private java.util.Map<String, String> loadOptions;
-    private Boolean exportingData;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -276,30 +273,5 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
-    }
-
-
-    public Boolean getRequireTotalCount() {
-        return requireTotalCount;
-    }
-
-    public void setRequireTotalCount(Boolean requireTotalCount) {
-        this.requireTotalCount = requireTotalCount;
-    }
-
-    public java.util.Map<String, String> getLoadOptions() {
-        return loadOptions;
-    }
-
-    public void setLoadOptions(java.util.Map<String, String> loadOptions) {
-        this.loadOptions = loadOptions;
-    }
-
-    public Boolean getExportingData() {
-        return exportingData;
-    }
-
-    public void setExportingData(Boolean exportingData) {
-        this.exportingData = exportingData;
     }
 }

@@ -10,9 +10,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
-import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
-
 import java.util.Date;
 import java.util.List;
 
@@ -26,16 +23,13 @@ public class SpcPointListRequestDTO extends BaseRequestDTO {
     private String partRevision;
     private String operationCode;
     private String machine;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date sessionDate;
     private String employee;
     private Long stepOrder;
     private Long stepOrderSub;
     private String critCode;
-    @JsonSerialize(using= UTCDateSerializer.class)
-    @JsonDeserialize(using= UTCDateDeserializer.class)
-    private Date showSessionUptoDate;
 
     public Long getSessionSn() {
         return sessionSn;
@@ -141,10 +135,5 @@ public class SpcPointListRequestDTO extends BaseRequestDTO {
         this.critCode = critCode;
     }
 
-    public Date getShowSessionUptoDate() {
-        return showSessionUptoDate;
-    }
-    public void setShowSessionUptoDate(Date showSessionUptoDate) {
-        this.showSessionUptoDate = showSessionUptoDate;
-    }
+
 }

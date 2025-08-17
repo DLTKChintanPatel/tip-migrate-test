@@ -2,7 +2,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
@@ -20,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -93,13 +91,5 @@ public class StgSerialAssignDAO extends BaseDAO {
         }
 
         return isSuccess;
-    }
-
-    public List<StgSerialAssign> getStgSerialAssign(String businessUnit, String workOrder){
-        Session session = sessionFactory.getCurrentSession();
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        return queryList(StgSerialAssign.class, conditions, session);
     }
 }

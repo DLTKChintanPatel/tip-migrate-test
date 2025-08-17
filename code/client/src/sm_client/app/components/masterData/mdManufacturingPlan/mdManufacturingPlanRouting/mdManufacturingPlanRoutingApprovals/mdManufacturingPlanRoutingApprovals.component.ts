@@ -46,9 +46,9 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
         }
-        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
             this.domain.routeScreenReadOnly = true;
         }

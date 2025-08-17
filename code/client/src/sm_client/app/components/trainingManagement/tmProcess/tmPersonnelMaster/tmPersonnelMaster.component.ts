@@ -24,7 +24,6 @@ import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDT
 import { TmPersonnelMasterAuditRequestDTO } from '../../../../common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from '../../../../common/dataservice/dto/tmPersonnelDTO.model';
 import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
-import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'tm-personnel-master',
@@ -115,7 +114,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     createNewSegment() {
         this.domain.createRecord();
-		this.domain.currentRecord = this.getNewRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
@@ -155,7 +153,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                         this.domain.originalGridData.splice(index, 1);
                     }
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                    this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.pisn);
                     if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
@@ -164,12 +161,12 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
+                        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     } else {
                         this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
-                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                 }
             });
     }
@@ -211,20 +208,57 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                                         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
+                                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                                 } else {
                                     this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
                                     this.navToQueryTab();
                                 }
-                                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                             }
                         });
                 }
             });
     }
 
-    isEditingRecord(): boolean {
-        return this.domain.recordEdited || this.domain.newRecord;
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record: TmPersonnelDTO) {
+        this.domain.currentSelectedRecord = record;
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+    }
+
+    allowPrev () {
+        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+    }
+
+    allowNext () {
+        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     loadTmPmHistoryData() {
@@ -362,13 +396,5 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                 this.domain.tmSetup = data.setup;
             }
         });
-    }
-
-    areNavigationButtonsHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist";
-    }
-
-    setDataOnNavigation(data: TipNavigationEvent): void {
-        this.setRecord(data.record);
     }
 }

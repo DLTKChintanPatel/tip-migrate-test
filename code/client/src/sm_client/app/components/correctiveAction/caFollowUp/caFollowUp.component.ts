@@ -119,7 +119,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.thisContext = this;
 		this.caFlwUpPrevStatus = [ "NEW", "WCA", "WA" ];
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-        this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -132,7 +131,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clearDomainData();
+			this.domain.clear();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -996,8 +995,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
+                this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
-                this.setCurrentRecord( this.caData.caResults, true).then(response => {
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                     if(response) {
                         if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
                             this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );

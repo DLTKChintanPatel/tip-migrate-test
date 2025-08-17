@@ -454,33 +454,6 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.selectAllOpenStatus();
     }
 
-    onListTabOpen() {
-        /* 
-        * This method will be called when the List tab is opened and will clear the previous selection
-        * then will select the first record if data exists.
-        */
-        // Clear previous selections and select first record
-        if (this.treeListComponent && this.treeListComponent.getTreeListInstance) {
-            const treeInstance: dxTreeList<any, any> = this.treeListComponent.getTreeListInstance();
-            if (treeInstance) {
-                // Clear all previous selections
-                treeInstance.clearSelection();
-                
-                // Select the first record if data exists
-                const visibleRows: Row<any, any>[] = treeInstance.getVisibleRows();
-                if (visibleRows && visibleRows.length > 0) {
-                    // Get the key of the first row
-                    const firstRowKey = visibleRows[0].key;
-                    if (!isNullOrUndefined(firstRowKey)) {
-                        treeInstance.selectRows([firstRowKey], false);
-                        // Update the selectedRows property for consistency
-                        this.selectedRows = [visibleRows[0].data];
-                    }
-                }
-            }
-        }
-    }
-
     showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;

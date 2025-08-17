@@ -93,10 +93,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SET_SCREEN_VIEW_ONLY', () => {
-            this.domain.setScreenViewOnly(true)
-        });
-
 		config({
 			forceIsoDateParsing: false,
 		})
@@ -124,9 +120,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 if (data.message) {
                     this.messageDialogBoxService.show( this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && this.domain.lockedByOther ) {
-                    this.domain.setScreenViewOnly(false);
+                    this.domain.setScreenViewOnly(true);
                     if (data.lockedBy != this.userData.loginId) {
-                        this.domain.setScreenViewOnly(true);
                         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -260,7 +255,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     addRequirement(): void {
-        this.lockDmRecord(this.selectedRowData?.dmsn);
         this.addApprovalGrp = true;
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_APPROVALS",
@@ -348,24 +342,21 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 if (data.message === "SELECT_LOGINID_OR_APPROVAL_GRP") {
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message === "DUPLICATE_LOGINID_APPROVAL_GRP") {
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
                     params.byPassPntControl = true;
 					this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 					.then((response: string) => {
 						if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 							this.saveOrUpdateDmAppr(params);
-						} else {
-							this.unlockDocument();
 						}
 					});
                 } else if (data.message === "PROCESS_TO_NEXT_STATE") {
                     this.domain.dmData.approvals = data.dmApprGroup;
                     //reset domain copy
                     this.domain.makeDmCopy();
-                    this.unlockDocument();
                     this.domain.dispatchEvent("PROCESS_DM")
 
                 } else if (data.message === "ASSIGN_LOGIN") {
@@ -374,7 +365,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         this.saveOrUpdateDmAppr(params);
                     });
                 } else {
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.dmData.approvals = data.dmApprGroup;
@@ -390,18 +381,13 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     gridInstance.selectRowsByIndexes([this.selectedRowIndex]);
                     this.selectedRowData = this.domain.dmData.approvals[this.selectedRowIndex];
                 }
-                this.unlockDocument();
             }
-        },
-        error => {
-            $log.error('Error in saveOrUpdateDmAppr:', error);
-            this.unlockDocument();
         });
     }
 
     allowAddReq(): boolean {
         let disable = false;
-        if (this.isStatusViewOnly || this.domain.getScreenViewOnly()) {
+        if (this.isStatusViewOnly) {
             disable = true;
         }
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
@@ -416,7 +402,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     allowNotApplicable(): boolean {
         let disable = false;
-        if (this.isStatusViewOnly || this.domain.getScreenViewOnly()) {
+        if (this.isStatusViewOnly) {
             disable = true;
         }
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
@@ -439,7 +425,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     allowApproved(): boolean {
         let disable = false;
-        if (this.isStatusViewOnly || this.domain.getScreenViewOnly()) {
+        if (this.isStatusViewOnly) {
             disable = true;
         }
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
@@ -458,7 +444,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     allowReject(): boolean {
         let disable = false;
-        if (this.isStatusViewOnly || this.domain.getScreenViewOnly()) {
+        if (this.isStatusViewOnly) {
             disable = true;
         }
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
@@ -477,7 +463,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     allowComments(): boolean {
         let disable = false;
-        if (this.isStatusViewOnly || this.domain.getScreenViewOnly()) {
+        if (this.isStatusViewOnly) {
             disable = true;
         }
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
@@ -488,21 +474,17 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     markNotAppli(): void {
-        this.lockDmRecord(this.selectedRowData?.dmsn);
         this.warningMessage = this.vari[0].MARK_NOT_APPLICABLE_WARN;
         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
 		this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 		.then((response: string) => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.yesMarkNotAppli();
-			} else {
-                this.unlockDocument();
-            }
+			}
 		});
     }
 
     markAsApprovedToggle(): void {
-        this.lockDmRecord(this.selectedRowData?.dmsn);
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -514,15 +496,21 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.isValid == true ) {
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                        this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.APPROVE);
+						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						.then((response: string) => {
+							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+								this.markAsApproved(this.userData.loginId);
+							} else {
+								this.clearChangeAppr();
+							}
+						});
                     } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-                            this.unlockDocument();
                             this.setItemInLocalStorageAndShowModal('ACC')
                     } else {
                         this.clearChangeAppr();
@@ -530,15 +518,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         showModal('#changeApprovalModel');
                     }
                 }
-            },
-            error => {
-                $log.error('Error in validateApprovedGrp:', error);
-                this.unlockDocument();
             } );
     }
 
     markAsRejectToggle(): void {
-        this.lockDmRecord(this.selectedRowData?.dmsn);
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -550,15 +533,21 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.isValid == true ) {
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                        this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.REJECT);
+						this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						.then((response: string) => {
+							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+								this.markAsReject(this.userData.loginId);
+							} else {
+								this.clearChangeAppr();
+							}
+						});
                     } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-                        this.unlockDocument();
                         this.setItemInLocalStorageAndShowModal('REJ');
                     } else {
                         this.clearChangeAppr();
@@ -566,10 +555,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         showModal('#changeApprovalModel');
                     }
                 }
-            },
-            error => {
-                $log.error('Error in validateApprovedGrp:', error);
-                this.unlockDocument();
             } );
     }
 
@@ -605,29 +590,39 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.isValid == true ) {
                         if (this.changeAppr.from == "APP") {
                             //current user is allowed to approve
                             this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                            this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.APPROVE, true);
+							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+							.then((response: string) => {
+								if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+									this.markAsApproved(this.changeAppr.userId);
+								} else {
+									this.clearChangeAppr();
+								}
+							});
                         } else if (this.changeAppr.from == "REJ") {
                             //current user is allowed to reject
                             this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                            this.showMarkAsApprovalRejectedMessage(this.warningMessage, ApprovalAction.REJECT, true);
+							this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+							.then((response: string) => {
+								if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+									this.markAsReject(this.changeAppr.userId);
+								} else {
+									this.clearChangeAppr();
+								}
+							});
                         }
                     } else {
                         this.showInvalidLogin = true;
 						showModal('#changeApprovalModel');
                     }
                 }
-            },
-            error => {
-                $log.error('Error in validateAppr:', error);
-                this.unlockDocument();
             } );
     }
 
@@ -665,7 +660,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     addMemoText(): void {
-        this.lockDmRecord(this.selectedRowData?.dmsn);
         this.memoChanged = false;
         this.updatecommentsAttachSettings.attachmentGrp = lodash.cloneDeep(this.domain.dmData.dmRecord.attachGrpAppr);
         this.previousMemoAttachement = this.domain.dmData.dmRecord.attachGrpAppr;
@@ -690,13 +684,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             this.dmApprovalsService.saveOrUpdateDmDocument(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.showDmApprovalsWarning();
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.dmDocument) {
                     this.domain.dmData.dmRecord = data.dmDocument;
                     this.domain.makeDmCopy();
                     this.setApprovalData();
                     this.updateDmWhereUsedList();
-                    this.unlockDocument();
                 }
             });
         });
@@ -704,7 +697,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     cancelComments (): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents);
-        this.unlockDocument();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -819,38 +811,5 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.approvalCommentsModalAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             null, "Approval Comments", this.domain.dmData.dmRecord.dmsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.approvalCommentsModalAttachmentComponent]);
-    }
-
-    showDmApprovalsWarning(message?: string): void {
-        this.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.unlockDocument();
-        });
-    }
-
-    showMarkAsApprovalRejectedMessage(message: string, action: ApprovalAction, useChangeApprUserId: boolean = false): void {
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then((response: string) => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    const userId = useChangeApprUserId ? this.changeAppr.userId : this.userData.loginId;
-                    if (action === ApprovalAction.APPROVE) {
-                        this.markAsApproved(userId);
-                    } else if (action === ApprovalAction.REJECT) {
-                        this.markAsReject(userId);
-                    }
-                    this.unlockDocument();
-                } else {
-                    this.clearChangeAppr();
-                    this.unlockDocument();
-                }
-            });
-    }
-    
-    cancelChangeAppr(): void {
-        this.clearChangeAppr();
-        this.unlockDocument();
-    }
-
-    approvalGroupFindFormGridClickCancel(): void {
-        this.unlockDocument();
     }
 }

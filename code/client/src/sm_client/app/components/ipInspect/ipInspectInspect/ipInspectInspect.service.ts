@@ -919,13 +919,6 @@ export  class IpInspectInspectService {
                     }
                 },
 			},
-            {
-                "alignment":    'center',
-                "dataField":    'percentQty',
-                "cssClass":     'readonly',
-                "allowEditing": false,
-                "caption":      lang['QUANTITY_OR_PERCENTAGE']
-            }
         ];
 
         return columns;

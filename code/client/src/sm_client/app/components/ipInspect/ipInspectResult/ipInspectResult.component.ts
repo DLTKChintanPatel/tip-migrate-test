@@ -1287,10 +1287,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (("M" == this.inspectionData.ipTypeObj.reqPassFail)) {
             let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
             let failedCritCodes = this.requirePassFailValidation(specificCriteriaList);
-            if (failedCritCodes.size > 0) {
+            if (failedCritCodes.length > 0) {
                 isValid = false;
-                const failedCodesString = Array.from(failedCritCodes).join(', ');
-                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCodesString);
+                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1307,19 +1306,18 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     performMilStd1916Validation() {
         let isValid = true;
         let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
-        const failedcriteriaCodes = new Set<string>();
+        let failedcriteriaCodes: string[] = [];
 
         for (var i = 0; i < specificCriteriaList.length; i++) {
             if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V"
             && specificCriteriaList[i].critIs100PctRequired == "T"
             && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
-                failedcriteriaCodes.add(specificCriteriaList[i].critCode);
+                failedcriteriaCodes.push(specificCriteriaList[i].critCode);
             }
         }
-        if (failedcriteriaCodes.size > 0) {
+        if (failedcriteriaCodes.length > 0) {
             isValid = false;
-            const failedCodesString = Array.from(failedcriteriaCodes).join(', ');
-            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedCodesString);
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
@@ -1506,9 +1504,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //Check for Req Pass Fail Validation
         if ( !fromCreateNc && "P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
-            if (failedCritCodes.size > 0) {
-                const failedCodesString = Array.from(failedCritCodes).join(', ');
-                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCodesString) + "\n\n" + this.warningMessage;
+            if (failedCritCodes.length > 0) {
+                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
                 ok = false;
             }
         }
@@ -1750,12 +1747,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             if (!spcCritSnMap.has(result.spcCritSn)) {
                                 promises.push(this.initializeSpcSession(result));
-                                spcCritSnMap.set(result.spcCritSn, {
-                                    "critType": result.critType,
-                                    "measures": [result.measure]
-                                });
+                                spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
                             } else {
-                                spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
+                                spcCritSnMap.get(result.spcCritSn).push(result.measure);
                             }
                         }
                     }
@@ -1766,13 +1760,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             sessionMap.set(session.spcCritSn, session.sessionSn);
                         }
                         let promises1 = [];
-                        spcCritSnMap.forEach((data, spcCritSn) => {
-                            promises1.push(this.actuallySubmitSpcData(
-                                spcCritSn,
-                                sessionMap.get(spcCritSn),
-                                data.measures,
-                                data.critType
-                            ));
+                        spcCritSnMap.forEach((measures, spcCritSn) => {
+                            promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
                         });
                         Promise.all(promises1).then(() => {
                             resolve(true);
@@ -1816,13 +1805,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         });
     }
 
-    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[]) {
         return new Promise((resolve, reject) => {
-            let params: SpcNumResultsRegisterRequestDTO = {
+            let params = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
-                "critType":     critType,
                 "businessUnit": this.inspectionData.ipRec.businessUnit,
             };
             this.ipInspectResultService.registerSpcNumResults(params).subscribe(data => {
@@ -4037,14 +4025,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let spcCritSn =  this.getCritSnForSpc();
 
         let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":            this.inspectionData.ipRec.partNumber,
-            "machine":               'FROMIP',
-            "businessUnit":          this.inspectionData.ipRec.businessUnit,
-            "workCenter":            this.inspectionData.ipRec.workCenter,
-            "operationCode":         this.inspectionData.ipRec.operationCode,
-            "critSn":                spcCritSn,
-            "workOrder":             this.inspectionData.ipRec.workOrder,
-            "showSessionUptoDate":   this.inspectionData.ipRec.dateCompleted
+            "partNumber":    this.inspectionData.ipRec.partNumber,
+            "machine":       'FROMIP',
+            "businessUnit":  this.inspectionData.ipRec.businessUnit,
+            "workCenter":    this.inspectionData.ipRec.workCenter,
+            "operationCode": this.inspectionData.ipRec.operationCode,
+            "critSn":        spcCritSn,
+            "workOrder":    this.inspectionData.ipRec.workOrder
         };
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
@@ -4268,11 +4255,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     requirePassFailValidation(rows: InspectionCriteriaDTO[]) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-        let failedcriteriaCodes = new Set<string>();
+        let failedcriteriaCodes: string[] = [];
 
         for (var i = 0; i < rows.length; i++) {
             if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
-                failedcriteriaCodes.add(rows[i].critCode);
+                failedcriteriaCodes.push(rows[i].critCode);
             }
         }
         return failedcriteriaCodes;

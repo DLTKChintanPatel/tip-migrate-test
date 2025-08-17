@@ -128,7 +128,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.loginIdListGridCanEdit = false; //This grid cannot be edited now since there is no save code.
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME;
-        this.domain.isPivotGridUpdated = false;
 
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
@@ -141,7 +140,11 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     loadData() {
         let params: LoginIdQueryRequestDTO = {};
-        
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            params = { rStatus: 'A', accesToBusinessUnit: this.userData.businessUnit };
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+        }
+        else {
             params = this.prepareParamsForQuery();
             if (!params.loadOptions) {
                 params.loadOptions = {};
@@ -154,8 +157,9 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                 let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
                 params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
             }
-        
+        }
         this.loginIdGridData = [];
+        this.domain.isPivotGridUpdated = false;
         if (params) {
             this.setupCustomStoreForQuery(params);
         }
@@ -197,6 +201,12 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.columns = this.loginIdListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.height = 500;
 
         const superOnIninitialized = gridConfig.onInitialized;
@@ -279,12 +289,13 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
+			this.domain.isPivotGridUpdated = true;
 		}
 	}
     updatePivotDataSource() {
         const params = this.prepareParamsForQuery();
         params.loadOptions.requireTotalCount = true;
-		this.performQuery(params, true).then((data) => {
+		this.performQuery(params).then((data) => {
 			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
 		});
     }

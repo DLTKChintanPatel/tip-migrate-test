@@ -41,8 +41,7 @@ public enum DmDocumentColumns {
     productSubgroup(Map.of("dbName", "DM_DOCUMENT", "columnName1", "PRODUCT_SUBGROUP")),
     fracasIdentifier(Map.of("dbName", "DM_DOCUMENT", "columnName1", "FRACAS_IDENTIFIER")),
     programCode(Map.of("dbName", "DM_DOCUMENT", "columnName1", "PROGRAM_CODE")),
-    detailTaskPlanReq(Map.of("dbName", "DM_DOCUMENT", "columnName1", "DETAIL_TASK_PLAN_REQ")),
-    dmDocumentPk(Map.of("dbName", "DM_DOCUMENT", "columnName1", "DM_DOCUMENT_PK"));
+    detailTaskPlanReq(Map.of("dbName", "DM_DOCUMENT", "columnName1", "DETAIL_TASK_PLAN_REQ"));
 
 
     private Map<String, String> dmDocListColumnIndicator;

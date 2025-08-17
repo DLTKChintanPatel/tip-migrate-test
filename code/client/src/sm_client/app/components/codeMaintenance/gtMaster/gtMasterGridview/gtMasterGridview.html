@@ -19,13 +19,12 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid #gtMasterListGrid
+            <tip-grid
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig" 
-                [results]="gtMasterListGridCustomStore" 
+                [results]="domain.originalGridData"
                 [stateGenericName]="gridListGenericName"
                 [gridHelper]="gtMasterListGridHelper"
-                [currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>

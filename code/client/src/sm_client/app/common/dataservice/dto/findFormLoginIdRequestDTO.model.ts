@@ -13,5 +13,4 @@ export interface FindFormLoginIdRequestDTO extends BaseRequestDTO{
     supplier?: string;
     siteCode?: string;
     includeInternalContact?: boolean;
-    exportingData?: boolean;
 }

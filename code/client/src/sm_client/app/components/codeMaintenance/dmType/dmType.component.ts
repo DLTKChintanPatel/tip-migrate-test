@@ -246,12 +246,12 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     cancelData(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
             this.domain.resetDMType();
-            this.domain.localizationService?.cancelChanges();
+            this.domain.localizationService.cancelChanges();
             this.useHistory = "";
             this.domain.validNotificationTemplate = true;
             this.domain.autoAssignDocOwnerChanged = false;
             this.domain.dispatchEvent('CANCEL_DATA');
-            this.domain.dispatchEvent('RECORD_CHANGED');
+            this.domain.dispatchEvent('SELECTED_ROW_CHANGED');
         });
     }
 

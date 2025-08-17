@@ -22,8 +22,9 @@ export class GtProcessListService {
         $log.info("gtProcessListService");
     }
 
-    queryGtProcessList(params: QueryRequestDTO) {
-        return this.angularDataService.queryGtProcessList(params).pipe(map(result => result.body));
+    queryGtProcessList(params: QueryRequestDTO): Observable<GtProcessResponseListDTO> {
+        return this.angularDataService.queryGtProcessList(params)
+            .pipe(map(response => response.body));
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO): Observable<GtStockRoomListResponse> {

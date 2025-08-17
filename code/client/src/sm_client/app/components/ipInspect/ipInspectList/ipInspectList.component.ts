@@ -33,7 +33,6 @@ import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO
 import CustomStore from 'devextreme/data/custom_store';
 import { IPInspectRecord } from '../../../common/dataservice/dto/iPInspectRecord.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './ipInspectList.html',
@@ -249,6 +248,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
     queryIp($event: QueryParamsType): void {
         this.domain.gridStateInfo.listQueryInitiated = true;
+		this.domain.isPivotGridUpdated = false;		
 		this.domain.initGridStateInfo();
         this.loadIPListGrid($event.params, $event.querySource);
     }
@@ -414,9 +414,13 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     resetCurrentSelectedRecordAndIndex() {
-        if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
+        let index = this.domain.currentIpGridResults.findIndex( item => {
+            return item.ipsn == this.domain.ipSelectRow.ipsn;});
+        if (!this.domain.ipSelectRow || index< 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
+        } else {
+            this.domain.currentIpRecordIndex = index;
         }
     }
 
@@ -427,6 +431,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (!isNullOrEmpty(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
+        this.domain.isPivotGridUpdated = false;
         // 871 is the inspection status field
         if (params.conditions && params.conditions.includes(':871,')) {
             this.domain.queryCheckBoxData.waitingInspection = false;
@@ -466,15 +471,18 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.ipListGridCustomStore = this.domain.dataGrid.setupCustomStoreForQuery("ipsn", params, (params) => this.performIpListQuery(params));
     }
 
-    performIpListQuery (params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
+    performIpListQuery (params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
         return firstValueFrom(this.ipListService.queryIpList(params as QueryRequestDTO)).then(data => {
-            this.domain.isPivotGridUpdated = isPivotGridQuery;
             if (data.message && data.messageType != "INFO") {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery && !params.exportingData) {
+            } else if (!isPivotGridQuery) {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+                const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
+				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.records ? data.records : []);
+                this.dataGrid.updateSelectedRowIndex(currentPageIndex);
+
                 this.domain.ipInspectListGridData = data.records;
                 this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
                 this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
@@ -508,12 +516,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
         let inspectionRecord = this.domain.getSelectedListRow();
         if (!isNullOrUndefined(inspectionRecord)) {
+            this.domain.ipSelectRow = inspectionRecord;
             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-                return item.ipsn == inspectionRecord.ipsn;
+                return item.ipsn == this.domain.ipSelectRow.ipsn;
             });
-            if(this.domain.currentIpRecordIndex >= 0) {
-                this.domain.ipSelectRow =  lodash.cloneDeep(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]);
-            }
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();
             }
@@ -534,6 +540,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     refreshList() {
         if (this.domain.lastQuery) {
             this.loadIPListGrid(this.domain.lastQuery);
+            this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -543,9 +550,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     updatePivotDataSource() {
-        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
-            return;
-        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performIpListQuery(params, true).then((data) => {
@@ -557,6 +561,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
+
+			this.domain.isPivotGridUpdated = true;
 		}
 	}
 

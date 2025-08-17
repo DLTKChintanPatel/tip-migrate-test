@@ -202,9 +202,9 @@ public class ProductGroupDAO extends BaseDAO{
         }
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                conditions.add(new QueryCondition(ConditionType.ILIKE, "productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "productSubgroupDesc", description));
             }else{
-                conditions.add(new QueryCondition(ConditionType.IEQ, "productSubgroupDesc", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "productSubgroupDesc", description));
             }
         }
         if(!StringHelper.isNullorEmpty(RStatus)) {

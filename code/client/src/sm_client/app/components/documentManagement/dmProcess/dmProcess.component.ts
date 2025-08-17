@@ -1758,11 +1758,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.documentmanagement.dmprocess.dmlist';
 	}
 
-    navigateDmRecord(data): void {
-        this.selectDmGridRow(data)
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
     }
 
-    selectDmGridRow(data): void {
+    selectNcGridRow(data): void {
         if (data.index > -1) {
             this.unlockDm();
             this.domain.currentDmRecordIndex = data.index;

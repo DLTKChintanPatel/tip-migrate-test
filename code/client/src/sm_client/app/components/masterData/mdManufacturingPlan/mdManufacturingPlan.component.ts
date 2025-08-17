@@ -218,8 +218,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
-        this.getLatestManufacturingPlan(false, true);
         this.domain.isScreenReadOnly = this.checkScreenReadOnly();
+        this.getLatestManufacturingPlan();
+        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
     allowPrev() {
@@ -375,8 +376,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
         || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
-        || this.planAccessType != 'E'
-        || (this.domain.lockedSn != 0 || this.domain.lockedByOther);
+        || this.planAccessType != 'E';
     }
 
     disabledPriorReleasedPlan() {
@@ -449,7 +449,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                     this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                    this.domain.setDisableUpdatedPlanStatus(false);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
                         this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -467,7 +466,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         const response = await this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO);
 
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-            let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.domain.currentSelectedRecord.planNumber, this.domain.currentSelectedRecord.planRevision, this.domain.currentSelectedRecord.businessUnit, "CANCEL_PLAN_REVISION");
+            let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.domain.currentSelectedRecord.planNumber, this.domain.currentSelectedRecord.planRevision, this.domain.currentSelectedRecord.businessUnit);
             if (isPlanAssociatedRecordLocked) {
                 return;
             }
@@ -496,7 +495,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                         this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                         this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                        this.domain.setDisableUpdatedPlanStatus(false);
                         let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                         if (previousPlanIndex != -1) {
                             this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -812,10 +810,10 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     })
 }
 
-    cancelTravelerReport() {
-        hideModal("#travelerReportModal");
-    // angular.element('#travelerReportModal').modal('hide');
-    }
+cancelTravelerReport() {
+    hideModal("#travelerReportModal");
+   // angular.element('#travelerReportModal').modal('hide');
+}
 
     attachmentValueChanged() {
         window.localStorage.setItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS, this.domain.includeAttachments);

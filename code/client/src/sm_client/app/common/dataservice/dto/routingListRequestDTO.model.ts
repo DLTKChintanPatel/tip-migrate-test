@@ -28,6 +28,4 @@ export interface RoutingListRequestDTO extends BaseRequestDTO {
     mrpRouteRev?: string;
     partNumber?: string;
     partRevision?: string;
-    loadOptions?: any;
-    exportingData?: boolean; 
 }

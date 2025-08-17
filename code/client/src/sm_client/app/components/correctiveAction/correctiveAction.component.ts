@@ -2,18 +2,21 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.service";
 import { CorrectiveActionCommonController } from "./correctiveActionCommon.controller";
 import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
+import { CaType } from "../../common/dataservice/domain/caType.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
@@ -36,16 +39,14 @@ import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/o
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipEmailReportComponent } from "../tipBasicComponents/tip-email-report/tip-email-report.component";
+import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { map } from "rxjs/operators";
-import { firstValueFrom } from "rxjs";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
-import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
-import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -77,6 +78,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	documentReversalCommentModel: string;
 	documentReversalAskComments: boolean;
 	caStatus: string | null;
+	casn: number;
 	canumber: string;
 	caWhoResp: string;
 	whoModified: string;
@@ -102,8 +104,6 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     isCreateApprovalGroup: boolean;
     caTaskPlanGridData: CaTaskPlanDTO[];
     moduleName: string;
-    allCaListForReport: CAListResultDTO[];
-    selectedCaListForReport: CAListResultDTO[];
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -243,8 +243,60 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         && this.domain.relatedCaTypeAllowsEdit;
     }
 
+    //navigation
+    navigateCaRecord ( indexMove ) {
+        if ( this.domain.currentGridResults ) {
+            if ( indexMove == 0 ) {
+                this.selectCaGridRow( 0 );
+            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
+                this.selectCaGridRow( this.domain.currentGridResults.length - 1 );
+            } else {
+                this.selectCaGridRow( this.domain.currentCaRecordIndex + indexMove );
+            }
+        }
+    }
+
+    selectCaGridRow ( index ) {
+        if ((this.domain.currentCaRecordIndex != index) && this.domain.getIsCaUpdating()) {
+            this.showMessageBox(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        if ( index > -1 ) {
+            if ( this.domain.getCaRecord() && this.domain.getCaRecord()?.casn > 0 ) {
+                this.unlockCa( this.domain.getCaRecord()?.casn );
+            }
+
+            this.domain.currentCaRecordIndex = index;
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
+        }
+    }
+
+    prevRecord () {
+        this.navigateCaRecord ( -1 );
+    }
+
+    nextRecord () {
+        this.navigateCaRecord ( 1 );
+    }
+
+    firstRecord () {
+        this.navigateCaRecord ( 0 );
+    }
+
+    lastRecord () {
+        this.navigateCaRecord( this.domain.currentGridResults.length );
+    }
+
 	isEditingRecord () {
-        return this.domain.getIsCaUpdating() || this.domain.getIsCaCreating();
+        return ( this.domain.currentGridResults && ( this.domain.getIsCaUpdating() || this.domain.getIsCaCreating() ) );
+    }
+
+    allowPrev () {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCaRecordIndex > 0 );
+    }
+
+    allowNext () {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCaRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
     }
 
 	checkCurrentPage(pageName) {
@@ -257,7 +309,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	}
 
     allowReverse () {
-        let row = this.domain.caData?.caResults;
+        let row = this.domain.getSelectedListRow();
         if ( !row ) {
             return false;
         }
@@ -357,7 +409,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         let documentReversalCaStatus = this.targetCaStatusForPage();
         let caType = this.domain.getCaType();
         if ( documentReversalCaStatus ) {
-            let selectedListRow = this.domain.caData?.caResults;
+            let selectedListRow = this.domain.getSelectedListRow();
             let internalUser = (this.userData.restrictSupplier == null ? true : false);
             let params: CaReverseRequestDTO = {
                 "casn":         selectedListRow.casn,
@@ -461,7 +513,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             if (this.domain.getIsCaCreating()) {
                 this.showMessageBox(this.getVariMessage('WARN_ON_NAVIGATION'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.domain.clearDomainData();
+                        this.domain.clear();
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
@@ -469,11 +521,11 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     }
                 });
             } else {
-                if (this.domain.caData?.caResults) {
-                    if (this.domain.caData.caResults?.casn) {
+                if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
+                    if (this.domain.getCaRecord() && this.domain.getCaRecord()?.casn) {
                         this.unlockCa(this.domain.getCaRecord()?.casn);
                     }
-                    this.setCurrentRecord(this.domain.caData.caResults);
+                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
                     this.domain.setIsCaCreating( false );
                     this.domain.setIsCaUpdating( false );
 					this.domain.dispatchEvent("CANCEL_DATA_ACTION_HISTORY");
@@ -511,23 +563,25 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
                 } else {
                     this.caTypeListGridData = data.caTypes;
+                    // this.domain.setCAList(this.caListGridData);
                 }
             } );
 			showModal('#CaTypeSelect');
+        // this.domain.setDomainData([]);
         // this.navigateToIdentificationTab();
     }
 
     cancelReassignModal(): void {
         this.reassignFindForm.unloadComponent();
-        this.unlockCa(this.domain.caData?.caResults?.casn);
+        this.unlockCa(this.domain.selectedListRow.casn);
     }
 
     reassignCaPrompt (): void {
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
-        if (this.domain.caData?.caResults?.casn) {
-            this.lockCaRecord(this.domain.caData.caResults.casn).then(data => {
-                if (this.domain.lockedSn == this.domain.caData.caResults.casn) {
+        if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
+            this.lockCaRecord(this.domain.selectedListRow.casn).then(data => {
+                if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
                     this.reassignmentSupplier = this.caRecord.caSupplier;
                     this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.reassignFindFormSettings = {
@@ -610,92 +664,73 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     downloadReport () {
-        if ( this.isReportRequestValid() ) {
-            const reportParams = this.prepParamsForReport();
+        if ( this.validateRequestData() ) {
             this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: reportParams});
+            .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: this.prepParamsForReport()});
         }
     }
 
     emailReport() {
-        if ( this.isReportRequestValid() ) {
+        if ( this.validateRequestData() ) {
             if (this.processReport.useEmail) {
-               this.getVendorContactAndSend();
+                this.getVendorContactAndSend();
             } else {
-                const reportParams = this.prepParamsForReport();
-                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams});
+                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()});
             }
         }
     }
-    
-    isReportRequestValid(): boolean {
-        const reportOption = this.processReport.reportOption;
-        const isPrintCurrentRecord = reportOption == "selectedCurCa";
-        const isPrintSelectedRecords = reportOption == "selectedCa";
-        const isPrintAllRecords =
-            reportOption == "allCaInCq" ||
-            reportOption == "listOfAllCa";
-        const noCurrentRecord = !this.domain.caData?.caResults?.casn;
-        const noSelectedRows = !this.selectedCaListForReport?.length;
-        const noGridData = !this.domain.gridStateInfo?.totalCount;
 
-        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
-            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
-        } else if (noGridData && isPrintAllRecords) {
-            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
-            return false;
+    validateRequestData () {
+        let isValid = true;
+        if ( !this.domain.getCaRecord()?.canumber || !this.userData.businessUnit ) {
+            $log.info( "Select Corrective Action before continue." );
+            isValid = false;
+            // this.warningMessage = "Select Corrective Action before continue.";
+            // angular.element('#warningMessCa').modal('show');
         }
-        return true;
+        //Todo
+        return isValid;
     }
 
-    prepParamsForReport (): CaReportRequestDTO {
-        let params: CaReportRequestDTO = {...this.processReport};
+    prepParamsForReport () {
+        let params: CaReportRequestDTO = {};
+        params.casn = this.casn;
         params.caNumber = "";
         params.caBusinessUnit =  this.userData.businessUnit;
-        params.reportBusinessUnit = this.caProcessReport?.businessUnit ?? this.userData.businessUnit;
+        params.reportBusinessUnit = ((this.caProcessReport && this.caProcessReport.businessUnit) ?  this.caProcessReport.businessUnit : this.userData.businessUnit);
+        params.casnList = [];
         params.reportType = this.processReport.reportTypeObj.caRptType;
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;
         params.headerImage = this.processReport.headerImage;
         if (this.processReport.reportOption == "selectedCurCa") {
-            params.casnList = [this.domain.caData.caResults.casn];
+            params.casnList = [];
+            if (this.domain.selectedListRow && this.domain.selectedListRow.casn) {
+                params.casnList.push(this.domain.selectedListRow.casn);
+            }
         } else if (this.processReport.reportOption == "selectedCa") {
-            params.casnList =[...new Set(this.selectedCaListForReport.map(ca => ca.casn))];
+            let selectedRows = this.domain.allSelectedListRows;
+            params.casnList = selectedRows.map(item => item.casn);
+        } else if (!this.processReport || !this.processReport.reportOption) {
+            params.casn = this.domain.selectedListRow.casn;
         } else {
-            params.casnList =[...new Set(this.allCaListForReport.map(ca => ca.casn))];
+            params.casnList = this.domain.gridList.map(item => item.casn);
         }
-        params.casn = this.domain.caData.caResults.casn;
+        params.casn = this.domain.selectedListRow.casn;
         params.includePopUpInformation = this.processReport.includePopUpInformation;
         return params;
     }
-        
-    async loadListForReportDownload(): Promise<CAListResultDTO[]> {
-        if (!this.domain.caData?.caResults?.casn) {
-            return [];
+
+    toggleReport() {
+        if (this.domain.caData) {
+            this.setCaTypeToCaProcessReportType();
+            showModal('#processReport');
         }
-        
-        const params = {...this.domain.lastQuery, exportingData: true};
-        const data = await firstValueFrom(this.angularDataService.queryCAList(params).pipe(map(res => res.body)));
-        if (data.message) {
-            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
-        return data.caresponseDTO ?? [];
     }
 
-   toggleReport(): void {
-        this.allCaListForReport = null;
-        this.processReport.reportOption = "selectedCurCa";
-        this.setCaTypeToCaProcessReportType();
-        showModal('#processReport');
-    }
-
-    setCaTypeToCaProcessReportType(): void {
-        if (!this.domain.caData?.caResults?.casn) {
-            return;
-        }
-
+    setCaTypeToCaProcessReportType() {
+        $log.info("setCaTypeToCaProcessReportType");
         let params: any = {
             "businessUnit": this.userData.businessUnit
         };
@@ -736,9 +771,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (this.processReport.reportOption == "selectedCurCa") {
             selectedCaType.push(this.domain.caData.caTypes.type);
         } else if (this.processReport.reportOption == "selectedCa") {
-            selectedCaType = this.selectedCaListForReport.map(item => item.caType);
+            selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
         } else {
-            selectedCaType = this.allCaListForReport.map(item => item.caType);
+            selectedCaType = this.domain.gridList.map(item => item.caType);
         }
 
         let reportTypeRelList = this.domain.caTypeToCaProcessReportList
@@ -767,28 +802,22 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 
-    async caReportOptionChanged(): Promise<void> {
+    caReportOptionChanged() {
+        console.log("caReportOptionChanged");
         this.reportTypeList = [];
         this.processReport.reportType = '';
-        if (this.processReport.reportOption == "selectedCurCa") {
+        if (this.processReport.reportOption == "listOfAllCa") {
+            this.setCaTypeToCaProcessReportType();
+            this.reportTypeDisable = true;
+        } else if (this.processReport.reportOption == "selectedCurCa") {
             this.reportTypeDisable = false;
             this.setCaTypeToCaProcessReportType();
-        } else {
-            if (!this.allCaListForReport) {
-                this.allCaListForReport = await this.loadListForReportDownload();
-            }
-            if (this.processReport.reportOption == "listOfAllCa") {
-                this.setCaTypeToCaProcessReportType();
-                this.reportTypeDisable = true;
-            } else if (this.processReport.reportOption == "allCaInCq") {
-                this.reportTypeDisable = false;
-                this.setCaTypeToCaProcessReportType();
-            } else if (this.processReport.reportOption == "selectedCa") {
-                this.selectedCaListForReport = this.domain.getAllSelectedListRows().filter(row => 
-                    this.allCaListForReport.some(ca => ca[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
-                this.reportTypeDisable = false;
-                this.setCaTypeToCaProcessReportType();
-            }
+        } else if (this.processReport.reportOption == "allCaInCq") {
+            this.reportTypeDisable = false;
+            this.setCaTypeToCaProcessReportType();
+        } else if (this.processReport.reportOption == "selectedCa") {
+            this.reportTypeDisable = false;
+            this.setCaTypeToCaProcessReportType();
         }
     }
 
@@ -818,9 +847,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     checkMultipleRecordsWithSameSupplierSelected() {
-        return !this.domain.getAllSelectedListRows().some(record =>
-                record.caSupplier != this.domain.getAllSelectedListRows()[0].caSupplier
-                || record.siteCode != this.domain.getAllSelectedListRows()[0].siteCode);
+        return !this.domain.allSelectedListRows.some(record =>
+                record.caSupplier != this.domain.allSelectedListRows[0].caSupplier
+                || record.siteCode != this.domain.allSelectedListRows[0].siteCode);
     }
 
     getSubscriptionIdentifiers () {
@@ -1516,14 +1545,14 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     getVendorContactAndSend() {
-        if (isNullOrEmptyString(this.domain.getAllSelectedListRows()[0].caSupplier)) {
+        if (isNullOrEmptyString(this.domain.allSelectedListRows[0].caSupplier)) {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SELECTED_ROWS_DO_NOT_CONTAIN_SUPPLIER"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
         let params = {
-            "supplier":     this.domain.getAllSelectedListRows()[0].caSupplier,
-            "siteCode":     this.domain.getAllSelectedListRows()[0].siteCode,
+            "supplier":     this.domain.allSelectedListRows[0].caSupplier,
+            "siteCode":     this.domain.allSelectedListRows[0].siteCode,
             "contactType":  this.caProcessReport.massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
@@ -1539,8 +1568,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         "bodyHeader":   this.caProcessReport.caHeaderMessage,
                         "emailFrom":    this.caProcessReport.caHeaderFrom
                     };
-                    const reportParams = this.prepParamsForReport();
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams}, emailData);
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: this.prepParamsForReport()}, emailData);
                 }
             } );
     }
@@ -1627,14 +1655,5 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     tipPopupOkClicked(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
         this.domain.dispatchEvent("TIP_POPUP_OK_CLICKED");
-    }
-
-     hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.correctiveaction.calist';
-    }
-
-    navigationClicked(data: TipNavigationEvent): void {
-        this.setCurrentRecord(data.record);
-        this.domain.dispatchEvent("CA_RECORD_CHANGED");
     }
 }

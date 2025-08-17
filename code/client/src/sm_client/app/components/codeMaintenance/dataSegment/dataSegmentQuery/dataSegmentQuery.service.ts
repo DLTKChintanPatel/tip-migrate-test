@@ -16,6 +16,10 @@ export class DataSegmentQueryService {
         this.angularDataService = angularDataService;
     }
 
+    findCustomElement(params: FindCustomElementsRequestDTO) {
+        return this.angularDataService.findCustomElement(params); // pipe has already been used in the dataservice
+    }
+
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
         return this.angularDataService.getCustomElementByPk(params).pipe(
             map(result => result.body)

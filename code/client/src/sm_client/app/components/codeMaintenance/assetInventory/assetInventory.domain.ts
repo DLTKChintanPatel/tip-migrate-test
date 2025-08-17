@@ -3,7 +3,6 @@
 import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { Injectable } from '@angular/core';
-import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
 
 export type AssetInventoryEventType = "TOOL_ENTERED" | "CREATE_DATA"
     | "DELETE_DATA"
@@ -22,10 +21,10 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     active: Boolean;
     viewOnly: Boolean;
     toolNum: string;
-    assetListGridData: AssetInventoryDTO[];
-    originalGridData: AssetInventoryDTO[];
-    currentGridResults: AssetInventoryDTO[];
-    currentSelectedRecord: AssetInventoryDTO;
+    assetListGridData: any[]; //add a type to this if possible
+    originalGridData: any[]; //add a type to this if possible
+    currentGridResults: any[]; //add a type to this if possible
+    currentSelectedRecord: any; //add a type to this if possible
     currentRecordIndex: number;
     defaultAll: string;
     businessUnit: string;

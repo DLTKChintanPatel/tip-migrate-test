@@ -6,7 +6,6 @@ import java.util.List;
 public class DataSegmentForReportDTO extends LabelValuePairDTO {
     private boolean attachmentType;
     private List<String> attachmentNames;
-    private List<MemoTextForReportDTO> memoTextContent;
 
     public DataSegmentForReportDTO(String fieldLabel, String fieldValue, boolean attachmentType) {
         super(fieldLabel, fieldValue);
@@ -35,13 +34,5 @@ public class DataSegmentForReportDTO extends LabelValuePairDTO {
 
     public void setAttachmentNames(List<String> attachmentNames) {
         this.attachmentNames = attachmentNames;
-    }
-
-    public List<MemoTextForReportDTO> getMemoTextContent() {
-        return memoTextContent;
-    }
-
-    public void setMemoTextContent(List<MemoTextForReportDTO> memoTextContent) {
-        this.memoTextContent = memoTextContent;
     }
 }

@@ -8,6 +8,7 @@ import { NotificationService } from "../../../../common/notification/notificatio
 import { GtMasterService } from "../gtMaster.service";
 import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";
+import DataSource from 'devextreme/data/data_source';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
@@ -72,7 +73,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     pivotGridConfig: TipPivotGridConfig = {};
     pivotDataSource: PivotGridDataSource;
     pivotGridHelper: TipPivotGridHelper;
-    gtMasterListGridCustomStore: CustomStore;
 
     @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
@@ -129,19 +129,34 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         };
         this.domain.addCol.active = {
             "display": 'ACTIVE',
-            "val":     this.domain.lastQuery?.rStatus != "I"
+            "val":     true
         };
 
         this.domain.queryArg = {
             "queryType":    'GT_MS',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
+            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
             "addCol":       this.domain.addCol
         };
 
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.routingListGridData = [];
+        if (this.domain.originalGridData) {
+            this.routingListGridData = this.domain.originalGridData;
+        }
+
+        this.domain.mapSource = new DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
+
+        let shouldReloadData = this.domain.lastQuery && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.gtmaster");
+        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (stateParams.refreshData || shouldReloadData) {
+            this.domain.queryArg.autoLoad = false;
+            this.loadGTMasterData(this.domain.lastQuery);
+        }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.updateGridRow();
@@ -161,34 +176,16 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     ngOnDestroy(): void {
         super.onDestroy();
-        if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
-            this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-        }
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, 
-                                                                    this.gridListGenericName, this.getGridInstance());
+        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
-            this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-
-        this.loadListGridBasedOnPreviousActions();
-        this.checkRecordLockStatusForRefreshingList(this.domain.currentSelectedRecord.toolNum);
-    }
-
-    getGridInstance(): dxDataGrid {
-        return this.gtMasterListGridComponent?.getGridInstance();
-    }
-
-    loadListGridBasedOnPreviousActions(): void {
-        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtMasterListGridComponent);
-            this.loadGTMasterData();
-        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
-            this.domain.queryArg.autoLoad = false;
-            this.loadGTMasterData(this.domain.lastQuery);
-        }
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        setTimeout(() => {
+            this.setPivotGridConfig();
+        }, 100);
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentGridResults[this.domain.currentRecordIndex].toolNum);
     }
 
     getStockRoomLocation () {
@@ -232,7 +229,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     queryGtMaster(params: QueryBuilderQueryType) {
-        return firstValueFrom(this.getGtMasterListData( params )).then( result => result );
+        return firstValueFrom(this.gtMasterGridViewService.queryGtMaster( params )).then( result => result );
     }
 
     updateGridRow() {
@@ -242,140 +239,153 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         });
     }
 
-    getListGridConfigs(): TipGridConfig<ExtendedGtMaster> {
-        let gridConfig = this.gtMasterListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+    getListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer, true); //Load default config from Grid Component
         gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
-        return gridConfig;
-    }
-    
-    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
-        return {
-            "isListGrid": true,
-            "dataSource": this.gtMasterListGridCustomStore,
-            "gridContainer": this.gridListContainer,
-            "gridHelper": this.gtMasterListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
-            "isMultiSelect": true
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
         };
-    }
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e );
+            let keys = e.component.getSelectedRowKeys();
+            this.domain.multipleSelectedRecords = null;
+            if (this.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info( 'filter', filter );
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let isCurrentValueNotInGrid = (!isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.originalGridData.findIndex((data)=>
+                    data.businessUnit == this.domain.currentSelectedRecord.businessUnit && data.toolNum == this.domain.currentSelectedRecord.toolNum) == -1);
+                if ((keys.length == 0 && isObjectNullOrEmpty(this.domain.currentSelectedRecord)) || isCurrentValueNotInGrid) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
+                    this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                } else if(!isObjectNullOrEmpty(this.domain.currentSelectedRecord)){
+                    setTimeout(( )=> {
+                        e.component.selectRows([this.domain.currentSelectedRecord], false);
+                    },250);
+                    
+                }
 
-    listGridSelect(rowData: ExtendedGtMaster, navigateToPage: boolean): void {
-        this.domain.recordEdited = false;
-        this.domain.currentSelectedRecord = rowData;
-        this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
-        if (navigateToPage || this.domain.initiateQuery) {
-            this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-            this.domain.initiateQuery = false;
-        }
-        GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(), rowData[this.domain.getKeyName()]);
-        if (navigateToPage) {
-            this.navToIdentificationTab();
-        }
+                this.domain.mapSource.filter(filter ? filter : null);
+                this.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                this.domain.currentGridResults = (this.domain.mapSource.store() as any)._array.slice();
+
+                if (filter || sortOptions) {
+                    this.domain.mapSource.load().then((items) => {
+                        this.domain.currentGridResults = items;
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
+                    });
+                } else {
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
+                }
+            }
+            storeState(e.component, this.domain.setGridSettings.bind(this.domain));
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.domain.multipleSelectedRecords = e.selectedRowsData;
+            this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
+            this.selectedGtMasters = e.selectedRowsData;
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                    this.navToListTab();
+                } else {
+                    this.domain.currentSelectedRecord = e.data;
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.updateGridRow();
+                }
+            }
+        };
+        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring(this.domain.getGridSettings());
+        gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+
+        return gridConfig;
     }
 
     getgtMasterRevisiomHistory(req: GtMasterHistRequestDTO) {
         return firstValueFrom(this.gtMasterGridViewService.getgtMasterRevisiomHistory(req)).then(result => result);
     }
 
-    navToIdentificationTab() {
+    navToListTab() {
         this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmasteridentification');
     }
 
-    queryData(queryParams: QueryParamsType): void {
-        this.domain.initGridStateInfo();
-        this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.isPivotGridUpdated = false;
-        this.domain.initiateQuery = true;
+    queryData(queryParams: QueryParamsType) {
         this.loadGTMasterData(queryParams.params, queryParams.querySource);
     }
 
-    loadGTMasterData(params?: QueryBuilderQueryType, qsource?: QuerySourceType): void {  
-        if (isObjectNullOrEmpty(params)) {
-            params = { queryType: "GT_MS", conditions: '{}' };
-        }
-
+    loadGTMasterData(params: QueryBuilderQueryType, qsource?: QuerySourceType) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-
         if (params && this.userData && this.userData.gtData) {
             if (qsource == 'QB') {
                 params.stockRoom = this.userData.gtData.stockRoom;
                 params.toolType = this.userData.gtData.gtype;
             }
-        }
-
-        if (!listNullOrEmpty(this.getGridInstance()?.getCombinedFilter())) {
-            let loadoption = {filter: this.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.gtMasterListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
-        }
-        params.rStatus = this.domain.addCol.active.val ? 'A' : 'I';
-        this.domain.lastQuery = params;
-        this.setupCustomStoreForQuery(params);
-    }
-    
-    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.gtMasterListGridCustomStore = this.gtMasterListGridComponent.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
-            (params) => this.performGtMasterListQuery(params)
-        );
-    }
-    
-    formateDateProperty(gtMasterListGridData: ExtendedGtMaster[]) {
-        gtMasterListGridData.forEach(rowData => {
-            rowData.dateModified = dateToFrmtDate(rowData.dateModified);
-            rowData.lastActivityDate = dateToFrmtDate(rowData.lastActivityDate);
-            rowData.lastCalDate = dateToFrmtDate(rowData.lastCalDate);
-            rowData.calDueDate = dateToFrmtDate(rowData.calDueDate);
-            rowData.purchaseDate = dateToFrmtDate(rowData.purchaseDate);
-            rowData.contractAuthDate = dateToFrmtDate(rowData.contractAuthDate);
-            rowData.contractPostDate = dateToFrmtDate(rowData.contractPostDate);
-            rowData.invDate = frmtDateToDate(rowData.invDate);
-            rowData.invRefDocDate = frmtDateToDate(rowData.invRefDocDate);
-            rowData.invPostDate = dateToFrmtDate(rowData.invPostDate);
-            rowData.dateService = dateToFrmtDate(rowData.dateService);
-            rowData.dueDate = dateToFrmtDate(rowData.dueDate);
-            rowData.freqChangeDate = dateToFrmtDate(rowData.freqChangeDate);
-            rowData.recalcCalStatusDate = dateToFrmtDate(rowData.recalcCalStatusDate);
-            rowData.pmDueDate = dateToFrmtDate(rowData.pmDueDate);
-        });
-        return gtMasterListGridData;
-    }
-    performGtMasterListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
-        return firstValueFrom(this.getGtMasterListData(params as QueryRequestDTO))
-        .then((data) => {
-            let gtMasterListGridData: ExtendedGtMaster[] = data.gtMasterResponseList ?? [];
-            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery && !params.exportingData) {
-               this.loadGTAssetTransData(params);
-               gtMasterListGridData = this.formateDateProperty(gtMasterListGridData);
-               this.populateGtMasterDescList();
-            }
-            this.domain.isPivotGridUpdated = isPivotGridQuery;
-            this.routingListGridData = gtMasterListGridData;
-            return Promise.resolve({
-                "data": gtMasterListGridData ?? [],
-                "totalCount": data.totalCount ?? 0
-            })
-        }).catch(err => {
-                console.error(err);
-                return Promise.resolve({
-                    "data": [],
-                    "totalCount": 0
-                });
+            this.domain.lastQuery = params;
+            this.queryGtMaster(params).then(data => {
+                $log.info("results: ", data);
+                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    showModal('#warningMessGTMasterQuery');
+                } else {
+                    this.pivotGridConfig = {};
+                    this.loadPivotGrid = false;
+                    this.loadGTAssetTransData(params);
+                    this.domain.originalGridData = data.gtMasterResponseList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateModified = dateToFrmtDate(item.dateModified);
+                        item.lastActivityDate = dateToFrmtDate(item.lastActivityDate);
+                        item.lastCalDate = dateToFrmtDate(item.lastCalDate);
+                        item.calDueDate = dateToFrmtDate(item.calDueDate);
+                        item.purchaseDate  = dateToFrmtDate(item.purchaseDate);
+                        item.contractAuthDate = dateToFrmtDate(item.contractAuthDate);
+                        item.contractPostDate = dateToFrmtDate(item.contractPostDate);
+                        item.invDate = frmtDateToDate(item.invDate);
+                        item.invRefDocDate = frmtDateToDate(item.invRefDocDate);
+                        item.invPostDate = dateToFrmtDate(item.invPostDate);
+                        item.dateService = dateToFrmtDate(item.dateService);
+                        item.dueDate = dateToFrmtDate(item.dueDate);
+                        item.freqChangeDate = dateToFrmtDate(item.freqChangeDate);
+                        item.recalcCalStatusDate = dateToFrmtDate(item.recalcCalStatusDate);
+                        item.pmDueDate = dateToFrmtDate(item.pmDueDate);
+                    }
+                    this.updatePivotDataSource();
+                    this.routingListGridData = this.domain.originalGridData;
+                    this.domain.mapSource = new DataSource({
+                        "store":    this.domain.originalGridData,
+                        "paginate": false
+                    });
+                    let dataGrid = this.gtMasterListGridComponent.getGridInstance();
+                    dataGrid.refresh();
+                    this.populateGtMasterDescList();
+                    setTimeout(() => {
+                        this.loadPivotGrid = true;
+                        this.setPivotGridConfig();
+                    }, 100);
+                }
             });
-    }
-
-    refreshData(): void {
-        if (this.domain.lastQuery) {
-            this.domain.queryArg.autoLoad = false;
-            this.loadGTMasterData(this.domain.lastQuery);
         }
     }
 
@@ -394,7 +404,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     openGtMassUpdateModal() {
-        this.selectedGtMasters = this.domain.getAllSelectedListRows();
         if (this.selectedGtMasters && this.selectedGtMasters.length) {
             showModal("#gtMasterMassUpdateModal");
         }
@@ -524,7 +533,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     refreshList() {
         if (this.domain.lastQuery) {
             this.loadGTMasterData(this.domain.lastQuery);
-        }    
+        }
     }
 
     setPivotGridConfig() {
@@ -532,32 +541,16 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
     }
 
-    buildAdditionalGridColumns(): TipGridColumn[] {
-        let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
-        const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
-            this.domain.getListGridCurrentPageResults(), columns, []);
-        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
-        if (!listNullOrEmpty(additionalColumns)) {
-            setTimeout(()=> {
-                this.getGridInstance().selectRows(allSelectedRowsKey, true);
-            }, 5000);
-        }
+    buildAdditionalGridColumns() {
+        let dataGrid = this.gtMasterListGridComponent.getGridInstance();
+        let columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
+        additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;
     }
-    
-    openPivotGrid(): void {		
-        if(!this.domain.isPivotGridUpdated) {
-            this.setPivotGridConfig();
-            this.updatePivotDataSource();
-        }
-    }
 
-    updatePivotDataSource(): void {
-        const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
-        this.performGtMasterListQuery(params, true).then((response) => {
-            this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
-        });
+    updatePivotDataSource() {
+        this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.originalGridData, this.buildAdditionalGridColumns());
     }
 
     checkBoxToggled(event: any) {

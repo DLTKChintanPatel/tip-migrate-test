@@ -53,9 +53,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
         }
-        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
             this.domain.routeScreenReadOnly = true;
         }
@@ -98,11 +98,6 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     startedEditing () {
-        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.setGRouteCode();
-            this.domain.routeScreenReadOnly = true;
-            return;
-        }
         this.domain.routeRecordEdited = true;
         this.domain.isNew = false;
 

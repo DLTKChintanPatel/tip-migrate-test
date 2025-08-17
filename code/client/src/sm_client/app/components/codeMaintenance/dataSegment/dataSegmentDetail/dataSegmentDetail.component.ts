@@ -1092,7 +1092,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.segmentRecord.defaultSelectedOption) {
             customAttributes.defaultSelectedOption = this.segmentRecord.defaultSelectedOption;
         }
-        if (this.segmentRecord.radioGroupOptions && typeof this.segmentRecord.radioGroupOptions === 'string') {
+        if (this.segmentRecord.radioGroupOptions) {
             customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split(',');
         }
         if (this.segmentRecord.dropDownOptions) {
@@ -1207,7 +1207,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                     this.domain.label = this.segmentRecord.label;
                     if (this.newRecord) {
-                        this.domain.isGridUninitializedAfterRecordCreation = true;
+                        this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
+                        this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                     }

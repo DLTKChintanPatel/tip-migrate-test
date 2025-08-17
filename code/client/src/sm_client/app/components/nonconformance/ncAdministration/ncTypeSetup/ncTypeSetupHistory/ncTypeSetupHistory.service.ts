@@ -152,9 +152,7 @@ export class NcTypeSetupHistoryService {
           {
               "alignment": 'center',
               "dataField": 'revDate',
-              "caption":   lang.DATE_REVISED,
-              "dataType": 'date',
-              "format": 'MM/dd/yyyy'
+              "caption":   lang.DATE_REVISED
           },
           {
               "alignment": 'center',

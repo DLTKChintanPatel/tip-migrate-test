@@ -70,7 +70,6 @@ import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -141,7 +140,6 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
-import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -3839,12 +3837,12 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(MfgPlanforDashboardRequestDTO request) {
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(BaseRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> allowedApprovalGroupsList = getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(userInfo.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(request.getRespForAppr(), userInfo.getBusinessUnit(), businessUnitList));
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
 
@@ -6072,14 +6070,9 @@ public class ManufacturingPlanService {
             hasLockedRecords |= appendLockedRecords(lockMessage, "Specific Instruction", snList, "SN", businessUnitList);
         }
         if (hasLockedRecords) {
-            String message = "";
-            if(request.getActionItem().equals("CANCEL_PLAN_REVISION")) {
-                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_REVISION_UPDATE");
-            } else if(request.getActionItem().equals("READY_FOR_APPROVAL")){
-                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE");
-            }
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            responseDTO.setMessage( message + lockMessage);
+            responseDTO.setMessage("One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n"
+                    + lockMessage);
         }
         return responseDTO;
     }
@@ -6251,17 +6244,6 @@ public class ManufacturingPlanService {
             }
         }
         return new ArrayList<>(followingInspectionSteps);
-    }
-
-    public RecordLockStatusDTO getRecordLockStatusForPlanUpdate(long planNumber, String businessUnit) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        ManufacturingPlanDTO manufacturingPlanDTO = manufacturingPlanDAO.getLatestManufacturingPlan(planNumber, businessUnit, businessUnitList);
-        RecordLockStatusDTO recordLockStatus = new RecordLockStatusDTO();
-        recordLockStatus.setLockedBy(this.userInfo.getLoginId());
-        recordLockStatus.setLockSn(planNumber);
-        recordLockStatus.setModuleCode("PLAN-UPDATE");
-        recordLockStatus.setAdditionalInfo(manufacturingPlanDTO);
-        return recordLockStatus;
     }
 }
 

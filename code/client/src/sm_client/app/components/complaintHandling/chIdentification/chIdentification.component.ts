@@ -78,7 +78,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     traceBySerialGridHelper: GridHelper;
     continueWithoutSaving: boolean;
     isSerialRemoved: boolean;
-    originalChQtyCh: number;
     isTraceBySerialDisabled: boolean;
     isTraceByLotDateHeatDisabled: boolean;
     isTraceByNoneDisabled: boolean;
@@ -160,8 +159,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     ngOnInit(): void {
         super.onInit();
         this.domain.updateChType = this.updateChType.bind(this);
-        // Initialize original quantity tracking
-        this.originalChQtyCh = 0;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.stateName =  this.tipSharedService.stateInfoService.getCurrentState();
         //if redirected from a ca-link
@@ -397,10 +394,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.getSerialCreate(false);
             }
         }
-        // Set initial quantity for new records
-        if (this.domain.isChCreating) {
-            this.chRecord.chQtyCh = this.chRecord.chLotQty || 0;
-        }
+        this.chRecord.chQtyCh = this.domain.isChCreating ? this.chRecord.chLotQty || 0 : this.chRecord.chQtyCh;
     }
 
     isSfeLinkedSerializedCh(): boolean {
@@ -641,9 +635,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
-                            if (this.domain.isChCreating) {
-                                this.domain.isGridUninitializedAfterRecordCreation = true;
-                            }
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
                                 this.saveCustomElementsData();
@@ -1028,23 +1019,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     processNextFromSerialModel(): void {
-        // Ensure original quantity is stored before processing
-        this.storeOriginalQuantityIfNeeded();
-        
-        // ROBUST APPROACH: Always preserve original quantity if user manually entered one
-        // and serial count is 0 (i.e., all serials were removed)
-        if (this.originalChQtyCh > 0 && this.traceBySerialGridData.length === 0) {
-            // User had originally entered a quantity and now all serials are removed
-            // Preserve the original quantity regardless of serialization status
-            this.chRecord.chQtyCh = this.originalChQtyCh;
-        } else if (this.chRecord.chSerials === 'F' && this.originalChQtyCh > 0) {
-            // For explicitly non-serialized items, always preserve original quantity
-            this.chRecord.chQtyCh = this.originalChQtyCh;
-        } else {
-            // For truly serialized items or when no original quantity exists, use serial count
-            this.chRecord.chQtyCh = this.traceBySerialGridData.length;
-        }
-        
+        this.chRecord.chQtyCh = this.traceBySerialGridData.length;
         // if (this.isTraceByLotDateHeat) {
         //     angular.element('#traceBySerial').modal('hide');
         //     angular.element('#traceByLot').modal('show');
@@ -1052,9 +1027,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         // } else {
         this.populateChSerialMaster(this.traceBySerialGridData);
         this.saveChDataToDb();
-        
-        // Dispatch event to notify other components
-        this.domain.dispatchEvent("CH_MODIFY_KEY_DATA_UPDATED");
         // }
     }
 
@@ -1474,8 +1446,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //Lock the record
             super.lockChRecord(this.chRecord.chsn);
         }
-        // Store original quantity when user modifies data
-        this.storeOriginalQuantityIfNeeded();
     }
 
     checkChQuantity(): void {
@@ -1513,16 +1483,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     positiveValue(): void {
         this.chRecord.chLotQty = this.nullIfNotPos(this.chRecord.chQtyCh);
         this.chRecord.chQtyCh = this.nullIfNotPos(this.chRecord.chQtyCh);
-        // Store original quantity when user enters it
-        this.storeOriginalQuantityIfNeeded();
         // this.checkChQuantity();
-    }
-
-    storeOriginalQuantityIfNeeded(): void {
-        // Store the original quantity if not already stored and if it's a valid positive number
-        if (!this.originalChQtyCh && this.chRecord.chQtyCh > 0) {
-            this.originalChQtyCh = this.chRecord.chQtyCh;
-        }
     }
 
     
@@ -2808,24 +2769,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     addLinkedSerials(serialNumbers: string[]): void {
         let qty: number = serialNumbers.length;
-        
-        // Store original quantity before modifying
-        this.storeOriginalQuantityIfNeeded();
-        
-        // ROBUST APPROACH: Always preserve original quantity if user manually entered one
-        // and serial count is 0 (i.e., all serials were removed)
-        if (this.originalChQtyCh > 0 && qty === 0) {
-            // User had originally entered a quantity and now all serials are removed
-            // Preserve the original quantity regardless of serialization status
-            this.chRecord.chQtyCh = this.originalChQtyCh;
-        } else if (this.chRecord.chSerials === 'F' && this.originalChQtyCh > 0) {
-            // For explicitly non-serialized items, always preserve original quantity
-            this.chRecord.chQtyCh = this.originalChQtyCh;
-        } else {
-            // For truly serialized items or when no original quantity exists, use serial count
-            this.chRecord.chQtyCh = qty;
-        }
-        
+        this.chRecord.chQtyCh = qty;
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {

@@ -38,5 +38,4 @@ export interface RICriteriaRequestDTO extends RequestDTO {
     partCriticalityCode?: string;
     overwriteRiData?: boolean;
     autoChangeStatusToStarted?: boolean;
-    validationStep?: string;
 }

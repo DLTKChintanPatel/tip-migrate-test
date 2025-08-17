@@ -144,10 +144,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         } else {
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
-                            this.domain.isRecordSaving = true;
                             this.initializeRiRecordWithData( data );
-                            // Emit event to trigger custom element saving
-                            this.domain.dispatchEvent("RI_MAINTENANCE_RECORD_SAVED");
                         }
                     });
                 } else {
@@ -159,13 +156,10 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                         } else {
                             this.domain.recordNew = false;
                             this.domain.clearTabs();
-                            this.domain.isRecordSaving = true;
                             this.initializeRiRecordWithData( data );
                             if (this.objectIsEmpty(this.domain.currentSelectedRI)) {
                                 this.domain.currentSelectedRI = data.riRecord;
                             }
-                            // Emit event to trigger custom element saving
-                            this.domain.dispatchEvent("RI_MAINTENANCE_RECORD_SAVED");
                         }
                     });
                 }
@@ -589,6 +583,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     this.showNextWarningMessage();
                 }
             }
+            this.domain.dispatchEvent('RI_MAINTENANCE_INITIALIZE_LAYOUT');
         }
     }
 

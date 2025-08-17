@@ -899,17 +899,6 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.domain.recordEdited = false;
                 if (isComplete) {
                     this.domain.gtSelectRow.inspStatus = "C";
-                    
-                    // Update gridStateInfo.pageData to keep it synchronized with the updated record
-                    if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
-                        const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
-                        if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
-                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
-                        }
-                    }
-                    
-                    // Update allSelectedRows to keep cross-page selection data synchronized
-                    this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, this.domain.gtSelectRow);
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
@@ -1643,7 +1632,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     //     });
     // }
 
-    prepParamsForReportLable(): GtCalResultRequestDTO {
+    prepParamsForReport(): GtCalResultRequestDTO {
         return {
             "gtsn": this.domain.gtSelectRow.gtsn,
             "businessUnit": this.userData.businessUnit,
@@ -1727,7 +1716,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/getLabel',
             method: 'POST',
-            fields: this.prepParamsForReportLable()
+            fields: this.prepParamsForReport()
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

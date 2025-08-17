@@ -27,6 +27,4 @@ export interface FindCustomElementsRequestDTO extends BaseRequestDTO{
     machineCapable?: string;
     RStatus?: string;
     queryLbu?: boolean;
-    loadOptions?: { [key: string]: string };
-    exportingData?: boolean;
 }

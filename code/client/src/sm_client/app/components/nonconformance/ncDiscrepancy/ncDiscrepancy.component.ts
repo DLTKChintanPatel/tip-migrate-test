@@ -147,6 +147,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.loginIdFindForm.componentSetter(element);
     }
 
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
+        this.ncTypeListModal.componentSetter(element);
+    }
 
     stateName: string;
     stateParams: StateParams;
@@ -473,7 +477,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
-        this.ncRecord = this.ncData.ncRecord ?? {};
+        this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
         this.oldCaValues.clear();
@@ -497,7 +501,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        this.activate();
+        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
+            this.activate();
+        }
         setTimeout(() => {
             this.dataLoading = false;
             if(isFromChildNc) {
@@ -2304,8 +2310,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal(): void {
-        this.domain.ncTypeListModalOkClick = (selectedRows) => this.createChildNc(selectedRows);
-        this.domain.ncTypeListModal.loadComponent().then((element) => {
+        this.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",

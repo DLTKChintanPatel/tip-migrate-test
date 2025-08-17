@@ -14,8 +14,7 @@ import java.util.List;
  * @author rs
  */
 public class RoutingListResponseDTO extends BaseDTO{
-    private List<RoutingListDTO> routeList;
-    private Long totalCount; 
+    private List<RoutingListDTO> routeList; 
 
     public List<RoutingListDTO> getRouteList() {
         return routeList;
@@ -23,13 +22,5 @@ public class RoutingListResponseDTO extends BaseDTO{
 
     public void setRouteList(List<RoutingListDTO> routeList) {
         this.routeList = routeList;
-    }
-
-    public Long getTotalCount() {
-        return totalCount;
-    }
-
-    public void setTotalCount(Long totalCount) {
-        this.totalCount = totalCount;
     }
 }

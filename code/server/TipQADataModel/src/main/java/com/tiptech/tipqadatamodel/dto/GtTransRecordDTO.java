@@ -92,7 +92,6 @@ public class GtTransRecordDTO {
     private Date contractDate;
 
     private List<CustomDataDTO> additionalFields;
-    private String compositeKey;
     
 
     public GtTransRecordDTO() {
@@ -600,13 +599,5 @@ public class GtTransRecordDTO {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
-    }
-
-    public String getCompositeKey() {
-        return compositeKey;
-    }
-
-    public void setCompositeKey(String compositeKey) {
-        this.compositeKey = compositeKey;
     }
 }

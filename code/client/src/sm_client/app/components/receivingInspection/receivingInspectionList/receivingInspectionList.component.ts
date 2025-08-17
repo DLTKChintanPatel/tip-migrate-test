@@ -97,8 +97,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngOnInit(): void {
-        super.onInit();
-        
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -246,49 +244,18 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         return true;
     }
 
-    addListItem(item) {
+    addListItem (item) {
         this.mapSource = new DataSource({
-            "store": this.domain.receivingInspectionListData,
+            "store":    this.domain.receivingInspectionListData,
             "paginate": false
         });
-
-        // Check conditions for performing open query
-        const hasNoFilters = !this.dataGrid?.getGridInstance()?.getCombinedFilter() ||
-            listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter());
-
-        const shouldPerformOpenQuery = (!this.domain.lastQuery || this.isEmptyObject(this.domain.lastQuery)) && hasNoFilters;
-
-        if (shouldPerformOpenQuery) {
-            // Set up open query for "Waiting Source Inspection"
-            this.domain.queryCheckBoxData.waitingSourceInspection = true;
-            this.domain.queryCheckBoxData.waitingInspection = false;
-            this.domain.queryCheckBoxData.startedInspection = false;
-            this.domain.queryCheckBoxData.completedInspection = false;
-            this.domain.queryCheckBoxData.startedSourceInspection = false;
-            this.domain.queryCheckBoxData.completedSourceInspection = false;
-
-            // Create query parameters for "Waiting Source Inspection"
-            const openQueryParams = {
-                waitingSourceInspection: true,
-                waitingInspection: false,
-                startedInspection: false,
-                completedInspection: false,
-                startedSourceInspection: false,
-                completedSourceInspection: false,
-                queryType: 'RI',
-                conditions: "{}",
-                businessUnit: this.userData.businessUnit
-            };
-
-            this.handleQuery({ "params": openQueryParams, "querySource": null });
-
-        } else {
-            // Don't query and don't populate header with created SI record
-            // Just update the current selection and refresh the grid
-            this.dataGrid.getGridInstance().refresh();
+        this.domain.currentSelectedRI = item.payload ?? {};
+        this.dataGrid.getGridInstance().refresh();
+        setTimeout(() => {
+            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
-        }
+        }, 0);
     }
 
     refreshList() {
@@ -301,7 +268,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     handleQuery($event: QueryParamsType): void {
-        this.domain.gridStateInfo.listQueryInitiated = true;	
+        this.domain.gridStateInfo.listQueryInitiated = true;
+		this.domain.isPivotGridUpdated = false;		
 		this.domain.initGridStateInfo();
         let params: QueryBuilderQueryType = $event.params;
         let qsource = $event.querySource;
@@ -381,21 +349,23 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
 
-    performRiListQuery (params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
+    performRiListQuery (params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
         let self = this;
         return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then( data => {
             $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
-            this.domain.isPivotGridUpdated = isPivotGridQuery;
             if ( data.message && data.messageType != "INFO") {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery && !params.exportingData) {
+            } else if (!isPivotGridQuery) {
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (this.passedQuery) {
                     this.passedQuery = null;
                 }
+                const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
+				this.domain.gridStateInfo.pageData.set(currentPageIndex, data.riRecords ? data.riRecords : []);
+                this.dataGrid.updateSelectedRowIndex(currentPageIndex);
                 self.getPwAdmin();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DataSource({
@@ -405,11 +375,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._array.slice();
                 self.filter = null;
                 self.sortOptions = null;
-            
-                if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {
+                if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
+                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
+                    self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
-                        this.domain.currentRIIndex = this.domain.gridStateInfo.selectedHeaderRowIndex = 0;
                         self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
                     } else {
                         self.changeSelectedRow();
@@ -421,12 +391,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (!data.riRecords || data.riRecords.length === 0) {
                     this.domain.clear();
                 }
-            }
 
-            return Promise.resolve({
-                "data": data.riRecords ?? [],
-                "totalCount": data.totalCount ?? 0
-            });
+                return Promise.resolve({
+                    "data": data.riRecords ?? [],
+                    "totalCount": data.totalCount ?? 0
+                });
+                
+            }
         }).catch(err => {
 			this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
@@ -573,17 +544,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.initializeRiIdentificationFields();
     }
 
-    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
-            if (rowIndex >= 0) {
-                let pgSize = dataGrid.pageSize();
-                let pageIndex = Math.floor(rowIndex / pgSize);
-                let gridPageIndex = dataGrid.pageIndex();
-                if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
-                    dataGrid.pageIndex(pageIndex);
-                }
-            }
-        }
-
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
@@ -605,9 +565,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     getListGridConfig(self) {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
             "enabled": true
         };
+        gridConfig.height = 500;
 
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
@@ -647,21 +610,18 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             }
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
+            storeState(e.component, this.domain.setGridSetting.bind(this.domain));
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
-
+        gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
             if(this.isGridContentReadyExecuted) {
                 superOnSelectionChanged(e);
             }
         };
-
-        gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
-        
-        
 
         return gridConfig;
     }
@@ -670,6 +630,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
+
+			this.domain.isPivotGridUpdated = true;
 		}
 	}
 
@@ -937,9 +899,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     updatePivotDataSource() {
-        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
-            return;
-        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performRiListQuery(params, true).then((data) => {

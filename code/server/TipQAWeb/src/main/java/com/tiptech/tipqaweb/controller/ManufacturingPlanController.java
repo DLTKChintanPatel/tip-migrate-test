@@ -6,7 +6,6 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
-import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
@@ -51,8 +50,6 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
-import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
@@ -461,11 +458,6 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.updateManufacturingPlan(request);
-                    RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
-                    ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
-                    if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                        pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
-                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -555,11 +547,6 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.cancelManufacturingPlanRevision(request);
-                    RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getManufacturingPlan().getPlanNumber(), request.getBusinessUnit());
-                    ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
-                    if(manufacturingPlanDTO.getPlanApprovalStatus().equals("APPROVED")) {
-                        pushNotificationService.publish("PLAN-UPDATE" + request.getManufacturingPlan().getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
-                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -784,11 +771,6 @@ public class ManufacturingPlanController {
                 if (request != null && request.validate()) {
                     if ("PLAN HEADER".equals(request.getPlanItem())) {
                         response = manufacturingPlanService.updateReadyForApprovalStatusForPlanHeader(request);
-                        RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
-                        ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
-                        if(!manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
-                        }
                     } else {
                         response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                     }
@@ -822,13 +804,6 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.cancelPlanApproval(request);
-                    if ("PLAN HEADER".equals(request.getPlanItem())) {
-                        RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
-                        ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
-                        if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
-                        }
-                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -901,7 +876,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value ="gd/getManufacturingPlanForDashBoard", method = RequestMethod.PUT)
-    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody MfgPlanforDashboardRequestDTO request) {
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody BaseRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};

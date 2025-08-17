@@ -1,0 +1,285 @@
+// Generated using webpack-cli https://github.com/webpack/webpack-cli
+
+const path = require('path');
+const webpack = require('webpack');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
+const ngtools = require('@ngtools/webpack');
+
+const isProduction = process.env.NODE_ENV == 'production';
+const stylesHandler = 'style-loader';
+
+const config = {
+    context: __dirname + "/src/sm_client",
+    entry: './main.ts',
+    output: {
+        path: path.resolve(__dirname, 'src/sm_client'),
+        filename: '[name].js',
+    },
+    devtool: "source-map",
+    devServer: {
+        open: ["http://localhost:3000/login.html"],
+        host: 'localhost',
+        port: 3000,
+        historyApiFallback: true
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            template: "index.spa.html",
+            filename: "index.spa.html",
+        }),
+        new CopyPlugin({
+            patterns: [
+                {from: "login.html", to: "login.html"},
+                {from: "home.html", to: "home.html"},
+                {from: "manifest.json", to: "manifest.json"},
+                {from: "favicon.ico", to: "favicon.ico"},
+                {from: "assets", to: "assets", noErrorOnMissing: true},
+                {from: "fonts", to: "fonts"},
+                {from: "images", to: "images"},
+                {from: "scripts", to: "scripts"},
+                {from: "styles", to: "styles"},
+                {from: "clock_assets", to: "clock_assets", noErrorOnMissing: true},
+                {from: "sfe", to: "sfe", noErrorOnMissing: true}
+            ]
+        }),
+        new ngtools.AngularWebpackPlugin({
+            tsConfigPath: './tsconfig.json',
+            // Optimize for large codebases with 12k+ TypeScript files
+            directTemplateLoading: true,
+            compilerOptions: {
+                preserveSymlinks: false,
+                disableTypeScriptVersionCheck: true,
+            },
+            // Fix LinkerPlugin hanging issue - disable problematic linker options
+            inlineStyleFileExtension: 'scss',
+            substitutions: {},
+            fileReplacements: {},
+            // Disable experimental features that cause hanging
+            jitMode: false,
+            emitClassMetadata: false,
+            emitNgModuleScope: false
+        })
+        // Add your plugins here
+        // Learn more about plugins from https://webpack.js.org/configuration/plugins/
+    ],
+    module: {
+        rules: [
+            {
+                test: /\.html$/i,
+                loader: "html-loader",
+                options: {
+                    sources: {
+                        // Don't process img src attributes as webpack modules
+                        list: [
+                            {
+                                tag: "img",
+                                attribute: "src",
+                                type: "src",
+                                filter: (tag, attribute, attributes, resourcePath) => {
+                                    // Don't process relative paths starting with ../images/ as modules
+                                    const src = attributes.src;
+                                    return !src || !(src.startsWith('../images/') || src.startsWith('images/') || src.startsWith('./images/') || src.startsWith('assets/'));
+                                }
+                            }
+                        ]
+                    },
+                    minimize: false,
+                    esModule: false
+                }
+            },
+            // {
+            //     test: /\.(ts|tsx)$/i,
+            //     exclude: /(node_modules)|(\.json)/,
+            //     use: [{
+            //         loader: 'ts-loader',
+            //         options: {
+            //             configFile: "tsconfig.json"
+            //         }
+            //     }]
+            // },
+            {
+                test: /\.ts$/,
+                loader: '@ngtools/webpack'
+            },
+            {
+                test: /\.css$/i,
+                use: [
+                    stylesHandler,
+                    { 
+                        loader: 'css-loader'
+                    }
+                ],
+            },
+            {
+                test: /\.js$/,
+                exclude: /(node_modules)|(\.json)/,
+                use: [{
+                    loader: 'babel-loader',
+                    // options: {
+                    //     plugins: [
+                    //         // "babel-plugin-transform-typescript-metadata",
+                    //         [
+                    //             "@babel/plugin-proposal-decorators",
+                    //             {
+                    //               "legacy": true
+                    //             }
+                    //         ],
+                    //         "@babel/plugin-proposal-class-properties"
+                    //     ],
+                    //     presets: [  
+                    //         ['@babel/preset-typescript', { allowNamespaces: true}]
+                    //     ]
+                    // }
+                }]
+            },
+            {
+                test: /\.s[ac]ss$/i,
+                use: [
+                  // Creates `style` nodes from JS strings
+                  {
+                    loader: 'style-loader',
+                    options: {
+                      esModule: false
+                    }
+                  },
+                  // Translates CSS into CommonJS
+                  {
+                    loader: 'css-loader',
+                    options: {
+                      sourceMap: false,
+                      esModule: false,
+                      // Handle url() in CSS properly
+                      url: {
+                        filter: (url) => {
+                          // Don't process relative font/image URLs as webpack modules
+                          return !url.startsWith('../fonts/') && !url.startsWith('../images/') && !url.startsWith('./fonts/') && !url.startsWith('./images/');
+                        }
+                      }
+                    }
+                  },
+                  // Compiles Sass to CSS
+                  {
+                    loader: 'sass-loader',
+                    options: {
+                      sourceMap: false,
+                      sassOptions: {
+                        quietDeps: true,
+                        includePaths: ['src/sm_client']
+                      }
+                    }
+                  }
+                ],
+            },
+            // {
+            //     test: /\.s[ac]ss$/i,
+            //     use: [stylesHandler, 'css-loader', 'sass-loader'],
+            // },
+            {
+                test: /\.(eot|svg|ttf|woff|woff2)$/i,
+                type: 'asset/resource',
+                generator: {
+                    filename: 'fonts/[name].[hash][ext]'
+                }
+            },
+            {
+                test: /\.(png|jpg|jpeg|gif|ico)$/i,
+                type: 'asset/resource',
+                generator: {
+                    filename: 'images/[name].[hash][ext]'
+                }
+            },
+
+            // Add your rules for custom modules here
+            // Learn more about loaders from https://webpack.js.org/loaders/
+        ],
+    },
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js', '.json', '.scss', '.mjs'],
+        alias: {
+            hlog: path.resolve(__dirname, "src/sm_client/scripts/hiram-logger.js"),
+            "jquery/globalize": path.resolve(__dirname, "src/sm_client/scripts/globalize.js"),
+        },
+        fallback: {
+            net: false
+        },
+        // Performance optimization for large codebases
+        symlinks: false,
+        cacheWithContext: false
+    },
+    // Disable caching to fix hanging issues but enable filesystem cache for performance
+    cache: {
+        type: 'filesystem',
+        buildDependencies: {
+            config: [__filename]
+        }
+    },
+    
+    // Add performance optimizations for large codebase
+    experiments: {
+        lazyCompilation: true
+    },
+    // Improve build performance
+    snapshot: {
+        managedPaths: [path.resolve(__dirname, 'node_modules')],
+        immutablePaths: [],
+        buildDependencies: {
+            hash: true,
+            timestamp: true
+        }
+    }
+};
+
+module.exports = () => {
+    if (isProduction) {
+        config.mode = 'production';
+        
+        // Add production-specific optimizations
+        config.optimization = {
+            splitChunks: {
+                chunks: 'all',
+                cacheGroups: {
+                    vendor: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                        maxSize: 1024 * 1024 * 2, // 2MB chunks
+                    },
+                    common: {
+                        minChunks: 2,
+                        chunks: 'all',
+                        name: 'common',
+                        enforce: true,
+                        maxSize: 1024 * 1024 * 1, // 1MB chunks
+                    }
+                }
+            },
+            usedExports: true,
+            sideEffects: false,
+        };
+        
+        // Memory optimization for large codebases
+        config.stats = {
+            assets: false,
+            modules: false,
+            children: false,
+            chunks: false,
+            chunkModules: false,
+            entrypoints: false,
+            warnings: false,
+        };
+        
+        // Disable lazy compilation for production
+        config.experiments = {
+            lazyCompilation: false
+        };
+    } else {
+        config.mode = 'development';
+    }
+    
+    // Simplified LinkerPlugin configuration - remove problematic async import
+    // Angular 20 with @ngtools/webpack should handle linker automatically
+    // No need for manual LinkerPlugin configuration which was causing hangs
+    
+    return config;
+};

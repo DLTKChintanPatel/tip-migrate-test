@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { StateParams } from "@uirouter/core";
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -38,6 +38,7 @@ import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDri
 import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { firstValueFrom } from '../../../utils/observableUtils';
@@ -148,12 +149,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
-        this.domain.updateRiSetup = this.updateRiSetup.bind(this);
     }
 
     ngOnInit(): void {
-        super.onInit();
-        
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
@@ -412,6 +410,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             self.domain.lookUpUIElementById.get("contract").isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.get("partCriticalityCode").isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.get("partGroup").isLocked = self.domain.riSetup.lockPartGroupFld == 'T' ? true : false;
+
             self.domain.lookUpUIElementById.get("supplier").validationType = self.domain.riSetup.supplierValidate;
             self.domain.lookUpUIElementById.get("poNumber").validationType = self.domain.riSetup.poNumberValidate;
             self.domain.lookUpUIElementById.get("commRefNum").validationType = self.domain.riSetup.commCodeValidate;
@@ -2544,19 +2543,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.riTraceabilityModal.unloadComponent();
     }
 
-    /**
-     * Determines if user can add or remove traceability data.
-     * FIXED: Previous implementation had catch-22 logic requiring existing transaction data
-     * to add transaction data, and incorrectly checked 'isSerialized' instead of traceability.
-     * Simplified to match canAddOrRemoveSerial() - allows adding first traceability entry
-     * when "Traceable Source Inspection" checkbox is checked.
-     */
     canAddOrRemoveTraceability() {
-      return (!this.domain.isScreenReadOnly &&
-              !this.domain.lockedByOther &&
-              this.domain.modifiedRiIdentRec.riRecord &&
-              this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" &&
-              this.domain.currentSelectedRI.inspStatus != "C");
+        //nontraceable button should always be avaliable
+        return (!this.domain.isScreenReadOnly && !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') && this.domain.currentSelectedRI.inspStatus != "C" ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
     }
 
     canAddOrRemoveSerial() {

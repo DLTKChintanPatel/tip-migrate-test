@@ -7,7 +7,6 @@ import { CustomElementDeleteReactivateRequestDTO } from '../../../common/dataser
 import { CustomElementDTO } from '../../../common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetByPkDTO } from '../../../common/dataservice/dto/customElementGetByPkDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -92,13 +91,5 @@ export class DataSegmentService {
                 element.elementType = 'datetimewithstamp';
             }
         });
-    }
-
-    findCustomElement(params: FindCustomElementsRequestDTO) {
-        return this.angularDataService.findCustomElement(params); // pipe has already been used in the dataservice
-    }
-
-    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
-        return this.angularDataService.findCustomElementsPagination(params); // pipe has already been used in the dataservice
     }
 }

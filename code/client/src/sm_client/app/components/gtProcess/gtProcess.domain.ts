@@ -23,11 +23,10 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { GtCalResult } from '../../common/dataservice/domain/gtCalResult.model';
 import { GtProcCalibResultsResponseDTO } from '../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
 import { GtUpdateCaliResultsRequestObj } from '../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
-import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 
 
-export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED' | 'GT_ROW_SELECTED'
+export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'RECORD_CHANGED'
 | 'SEND_QB_PREP'
 | 'PREP_QUERYBUILDER'
@@ -43,7 +42,7 @@ export type GtCalResultExt = GtCalResult & {
 @Injectable({
   providedIn: 'root',
 })
-export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
+export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
     gtSelectRow: any;
@@ -97,7 +96,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
-    gtListForReportDownload: any[];
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
     topicSubscribers: any[] = [];
@@ -105,8 +103,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;
-    isPivotGridUpdated: boolean = false;
-    listGridLoadModule: string;
 
     constructor () {
         super();
@@ -137,12 +133,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         this.allAttachmentBarSettings = [];
         this.validationMap = new Map();
         this.accessType = null;
-        this.gtListForReportDownload = [];
-        this.initGridStateInfo();
-    }
-
-    initGridStateInfo() {
-        this.resetGridStateInfo("toolNum");
     }
 
     createRecord() {
@@ -196,7 +186,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
 
     setGtSelectRow(selectRow: any): void {
         this.gtSelectRow = selectRow;
-        this.setSelectedHeaderRowIndex(this.currentGtRecordIndex);
     }
 
     getCurrentGtIndex(): number {

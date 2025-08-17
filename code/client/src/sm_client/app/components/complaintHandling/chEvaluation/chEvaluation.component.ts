@@ -2049,12 +2049,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     updateQuantityBasedOnGrid (): void {
-        if (this.chRecord.chQtyCh > 0 && (!this.serialAssignGridData || this.serialAssignGridData.length === 0)) {
-            this.chEvaluation.lineQty = this.chRecord.chQtyCh;
-        } else if (this.serialAssignGridData && this.serialAssignGridData.length > 0) {
-            this.chEvaluation.lineQty = this.serialAssignGridData.length;
+        if ( lodash.size(this.serialAssignGridData) > 0 && (this.chRecord.chSerials === 'T' || this.chRecord.chLotControlled === 'T') ) {
+            if (this.serialAssignGridData.length > 0) {
+                this.chEvaluation.lineQty = this.serialAssignGridData.length;
+            } else {
+                this.chEvaluation.lineQty = 0;
+            }
+            // this.updateViews();
         }
-        // this.updateViews();
     }
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel>  {

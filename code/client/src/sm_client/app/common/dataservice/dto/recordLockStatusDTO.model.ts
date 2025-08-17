@@ -9,5 +9,4 @@ export interface RecordLockStatusDTO extends BaseDTO {
     isLocked?: boolean;
     lockValue?: string;
     lockedInOtherSession?: string;
-    additionalInfo?: any;
 }

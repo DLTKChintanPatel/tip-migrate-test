@@ -90,7 +90,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.currentLetterScope.letterHighest = 'A';
 		this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -105,7 +104,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clearDomainData();
+			this.domain.clear();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -1188,6 +1187,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                     this.unlockCa(this.domain.getCaRecord().casn);
                 }
+                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
+                this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
             }
         } );

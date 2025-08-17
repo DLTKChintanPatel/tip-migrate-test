@@ -5,7 +5,6 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class ManufacturingPlanRequestDTO extends BaseRequestDTO {
     private Long planNumber;
     private Long planRevision;
-    private String actionItem;
 
     public Long getPlanNumber() {
         return planNumber;
@@ -21,13 +20,5 @@ public class ManufacturingPlanRequestDTO extends BaseRequestDTO {
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = planRevision;
-    }
-
-    public String getActionItem() {
-        return actionItem;
-    }
-
-    public void setActionItem(String actionItem) {
-        this.actionItem = actionItem;
     }
 }

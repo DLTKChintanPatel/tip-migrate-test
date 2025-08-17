@@ -22,7 +22,6 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
 import { GtMasterToolUsageModule } from "./gtMasterToolUsage/gtMasterToolUsage.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipEmailReportModule } from "../../tipBasicComponents/tip-email-report/tip-email-report.module";
-import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -50,7 +49,6 @@ import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip
         GtMasterRevisionHistoryModule,
         TipAttachmentBarModule,
         TipEmailReportModule,
-        TipNavigationBarModule
     ],
     declarations: [GtMasterComponent],
 })

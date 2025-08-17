@@ -7,7 +7,6 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
 import { QueryRequestDTO } from '../../../../common/dataservice/dto/queryRequestDTO.model';
-import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataservice/dto/MfgPlanforDashboardRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })
@@ -22,7 +21,7 @@ export class MdManufacturingPlanListService {
         return this.angularDataService.getManufacturingPlanQueryList(params).pipe(map(response => response.body ));
     }
 
-    getManufacturingPlanForDashboard(params: MfgPlanforDashboardRequestDTO) {
+    getManufacturingPlanForDashboard(params: BaseRequestDTO) {
         return this.angularDataService.getManufacturingPlanForDashboard(params).pipe(map(response => response.body ));
     }
 

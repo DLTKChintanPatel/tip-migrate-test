@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 import com.tiptech.tipqadatamodel.util.ListUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
@@ -126,7 +125,7 @@ public class ToolUsageService {
         }
         toolDAO.saveGtMaserUsageList(gtMasterUsageList);
         RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
-        BeanUtils.copyProperties(gtMasterUsageList.get(0), recordToolUsageRequestDTO, PropertyHelper.getNullPropertyNames(gtMasterUsageList.get(0)));
+        BeanUtils.copyProperties(gtMasterUsageList.get(0), recordToolUsageRequestDTO);
         return this.updateGtMasterAfterSavingTool(updateType, recordToolUsageRequestDTO, null);
     }
 

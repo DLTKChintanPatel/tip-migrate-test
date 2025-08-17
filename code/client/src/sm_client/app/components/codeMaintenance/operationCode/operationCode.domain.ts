@@ -10,7 +10,6 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
 import { RecordLock } from '../../../interfaces/RecordLock.interface';
 import { MODULE_NAME } from '../../common/enums-angular';
-import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
@@ -26,8 +25,7 @@ export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'LANGUAGE_READY' |
     'SET_SCREEN_VIEW_ONLY' | 
     'REFRESH_RECORD' | 
-    'RECORD_REFRESHED' |
-    'SUBSCRIBE_PLAN_UPDATE';
+    'RECORD_REFRESHED';
 
 const OC = new WeakMap();
 

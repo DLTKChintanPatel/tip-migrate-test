@@ -26,8 +26,8 @@ public class NcTaskPlanReportDTO {
     private String inspectedBy;
     private Long taskSequence;
     private String extendedBy;
-    private List<MemoTextForReportDTO> resultsContent;
-    private List<MemoTextForReportDTO> taskInstructionsContent;    //instruction text
+    private String resultsText;
+    private String taskPlanText;    //instruction text
     private List<String> resultsAttachmentsNames;
     private List<String> instructionAttachmentsNames;
     private Long lineNumber;
@@ -144,20 +144,20 @@ public class NcTaskPlanReportDTO {
         this.extendedBy = extendedBy;
     }
 
-    public List<MemoTextForReportDTO> getResultsContent() {
-        return resultsContent;
+    public String getResultsText() {
+        return resultsText;
     }
 
-    public void setResultsContent(List<MemoTextForReportDTO> resultsContent) {
-        this.resultsContent = resultsContent;
+    public void setResultsText(String resultsText) {
+        this.resultsText = resultsText;
     }
 
-    public List<MemoTextForReportDTO> getTaskInstructionsContent() {
-        return taskInstructionsContent;
+    public String getTaskPlanText() {
+        return taskPlanText;
     }
 
-    public void setTaskInstructionsContent(List<MemoTextForReportDTO> taskInstructionsContent) {
-        this.taskInstructionsContent = taskInstructionsContent;
+    public void setTaskPlanText(String taskPlanText) {
+        this.taskPlanText = taskPlanText;
     }
 
     public List<String> getResultsAttachmentsNames() {

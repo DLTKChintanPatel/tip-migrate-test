@@ -4,12 +4,11 @@
         <div class='col-xs-12'>
             <tip-grid #gridListComponent
             [gridContainer]="gridListContainer" 
-            [gridConfig]="gridConfig" 
-            [results]="customStore"
+            [gridConfig]="gridListConfig" 
+            [results]="domain.routingList"
             [stateGenericName]= "routingListGenericName"
             [lang]= "vari[0]"
             [gridHelper]="gridListHelper"
-            [currentGridState]="domain.gridStateInfo"
            ></tip-grid>     
         </div>
     </div>

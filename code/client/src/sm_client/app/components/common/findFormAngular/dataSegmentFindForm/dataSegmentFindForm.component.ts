@@ -11,7 +11,6 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { FindCustomElementsRequestDTO } from '../../../../common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
   selector: 'tip-data-segment-find-form',
   templateUrl: './dataSegmentFindForm.html',
@@ -330,10 +329,7 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     dataSegmentGridClickOK() {
-        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
-        if(!listNullOrEmpty(selectedRows)) {
-            this.onOkClicked.emit(selectedRows);
-        }
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
     }
 

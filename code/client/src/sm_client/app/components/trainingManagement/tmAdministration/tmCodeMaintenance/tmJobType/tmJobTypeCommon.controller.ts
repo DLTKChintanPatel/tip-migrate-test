@@ -24,7 +24,11 @@ export class TmJobTypeCommonController extends BaseComponentController {
     setAccess() {
         this.validateUnAuthorizedAccess("TMfrmTMJobCode575", "NOT_AUTHORIZED");
         if (this.userData.menuAccessMap.TMfrmTMJobCode575 && this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E') {
-            this.domain.viewOnly = false;
+            if (this.domain.currentSelectedRecord && this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit) {
+                this.domain.viewOnly = true;
+            } else {
+                this.domain.viewOnly = false;
+            }
         } else {
             this.domain.viewOnly = true;
         }
