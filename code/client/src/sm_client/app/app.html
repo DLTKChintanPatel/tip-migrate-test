@@ -1,9 +1,7 @@
 <!-- --ignore-html-conversion -->
 <!--Anything you want to be on every page, place it in this file-->
 
-<script src="assets/global/scripts/app.min.js"></script>
-<script src="assets/layouts/layout/scripts/layout.min.js"></script>
-<!--<script src="./assets/layouts/layout/scripts/demo.min.js"></script> -->
+<!-- Legacy script references removed - now using Angular modules -->
 <!-- sortable.js replaced with Angular CDK drag-drop -->
 <div>
     <!-- BEGIN HEADER -->
@@ -29,7 +27,7 @@
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
                 </a>
                 <span >
-                    <img  src="images/workflow.png" title="Workflow"/>
+                    <img  src="../images/workflow.png" title="Workflow"/>
                 </span>
             
                  <div class="dropdown module-dropdown">
@@ -194,7 +192,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('MD')">
                         <a (click)="megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/favorites.png" title="Master Data">
+                                <img src="../images/icons/favorites.png" title="Master Data">
                             </span>
                             <span class="title">{{vari?.[0]?.MASTER_DATA}}</span>
                         </a>
@@ -210,7 +208,7 @@
                                             <h4 class="panel-title">
                                               <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                                     <span class="left-menu-icon">
-                                                            <img src="images/icons/modules.png" title="Modules">
+                                                            <img src="../images/icons/modules.png" title="Modules">
                                                         </span>
                                                         <span class="title">{{vari?.[0]?.MODULES}}&nbsp;</span>
 
@@ -227,7 +225,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AC')">
                         <a (click)="megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/access_control.png" title="Access Control">
+                                <img src="../images/icons/access_control.png" title="Access Control">
                             </span>
                             <span class="title">{{vari?.[0]?.ACCESS_CONTROL}}</span>
                         </a>
@@ -237,7 +235,7 @@
                     <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('APQ') && showModuleToUser('APQ'))">
                         <a (click)="megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
+                                <img src="../images/icons/adv_product_quality.png" title="Adv. Product Quality">
                             </span>
                             <span class="title">{{vari?.[0]?.ADV_PRODUCT_QUALITY}}</span>
                         </a>
@@ -248,7 +246,7 @@
                         <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
                         <!-- <a uiSref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
-                                <img src="images/icons/audit_management.png" title="Audit Management">
+                                <img src="../images/icons/audit_management.png" title="Audit Management">
                             </span>
                             <span class="title">{{vari?.[0]?.AM}}</span>
                         </a>
@@ -256,7 +254,7 @@
                     <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('CM') && showModuleToUser('CM'))">
                         <a (click)="megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/change_management.png" title="Change Management">
+                                <img src="../images/icons/change_management.png" title="Change Management">
                             </span>
                             <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
                         </a>
@@ -266,7 +264,7 @@
                         <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
                         <!-- <a uiSref="app.correctiveaction.calist"> -->
                             <span class="left-menu-icon">
-                                <img src="images/icons/corrective_action.png" title="Corrective Action">
+                                <img src="../images/icons/corrective_action.png" title="Corrective Action">
                             </span>
                             <span class="title">{{vari?.[0]?.CA}}</span>
                         </a>
@@ -274,7 +272,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
                         <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/complaint_handling.png" title="Complaint Handling">
+                                <img src="../images/icons/complaint_handling.png" title="Complaint Handling">
                             </span>
                             <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
                         </a>
@@ -282,7 +280,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM') && showModuleToUser('DM')">
                         <a (click)="megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/document_management.png" title="Document Management">
+                                <img src="../images/icons/document_management.png" title="Document Management">
                             </span>
                             <span class="title">{{vari?.[0]?.DOCUMENT_MANAGEMENT}}</span>
                         </a>
@@ -290,7 +288,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('FME') && showModuleToUser('FME')">
                         <a (click)="megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
+                                <img src="../images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
                             </span>
                             <span class="title">{{vari?.[0]?.FAILURE_MODE_EFFECTS}}</span>
                         </a>
@@ -299,7 +297,7 @@
                         userData.licenseInfo.gt && isGTEnabled && !disableGT && !userData.restrictSupplier && showModuleToUser('GT')">
                         <a (click)="megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/gage_tool.png" title="Gage Tool">
+                                <img src="../images/icons/gage_tool.png" title="Gage Tool">
                             </span>
                             <span class="title">{{vari?.[0]?.GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
@@ -307,7 +305,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('IP') && showModuleToUser('IP')">
                         <a (click)="megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
+                                <img src="../images/icons/ip_inspection.png" title="In-Process Inspection">
                             </span>
                             <span class="title">{{vari?.[0]?.IN_PROCESS_INSPECTION}}</span>
                         </a>
@@ -317,7 +315,7 @@
                         <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
                         <!-- <a uiSref="app.nonconformance.nclist"> -->
                             <span class="left-menu-icon">
-                                <img src="images/icons/nonconformance.png" title="Nonconformance">
+                                <img src="../images/icons/nonconformance.png" title="Nonconformance">
                             </span>
                             <span class="title">{{vari?.[0]?.NC}}</span>
                         </a>
@@ -327,7 +325,7 @@
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
                         <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
                             <span class="left-menu-icon">
-                                <img src="images/icons/receiving_inspection.png" title="Source Inspection">
+                                <img src="../images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>
                             <span class="title">{{vari?.[0]?.SI}}</span>
                         </a>
@@ -335,7 +333,7 @@
                     <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
+                                <img src="../images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
                             </span>
                             <span class="title">{{vari?.[0]?.RECEIVING_INSPECTION}}</span>
                         </a>
@@ -343,7 +341,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('RSK') && showModuleToUser('RSK')">
                         <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
+                                <img src="../images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
                             </span>
                             <span class="title">{{vari?.[0]?.RISK_MANAGEMENT}}</span>
                         </a>
@@ -351,7 +349,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SN') && showModuleToUser('SN')">
                         <a (click)="megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
+                                <img src="../images/icons/serialized_inspection.png" title="Serialized Inspection">
                             </span>
                             <span class="title">{{vari?.[0]?.SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
@@ -359,7 +357,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SPC') && showModuleToUser('SPC')">
                         <a (click)="megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
+                                <img src="../images/icons/statistical_process_control.png" title="Statistical Process Control">
                             </span>
                             <span class="title">{{vari?.[0]?.STATISTICAL_PROCESS_CONTROL}}</span>
                         </a>
@@ -368,7 +366,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SM') && showModuleToUser('SM')">
                         <a (click)="megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/supplier_management.png" title="Supplier Management">
+                                <img src="../images/icons/supplier_management.png" title="Supplier Management">
                             </span>
                             <span class="title">{{vari?.[0]?.SUPPLIER_MANAGEMENT}}</span>
                         </a>
@@ -376,7 +374,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TCM') && showModuleToUser('TCM')">
                         <a (click)="megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
+                                <img src="../images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
                             </span>
                             <span class="title">{{vari?.[0]?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
@@ -384,7 +382,7 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TM') && showModuleToUser('TM')">
                         <a (click)="megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/training_management.png" title="Training Management">
+                                <img src="../images/icons/training_management.png" title="Training Management">
                             </span>
                             <span class="title">{{vari?.[0]?.TRAINING_MANAGEMENT}}</span>
                         </a>
@@ -399,7 +397,7 @@
                             <h4 class="panel-title">
                               <a class="nav-link nav-toggle collapsed" id ="favMenuLink" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree"  (click)="linkMenuClicked('favMenuLink')">
                                     <span class="left-menu-icon">
-                                            <img src="images/icons/favorites.png" title="Favorites">
+                                            <img src="../images/icons/favorites.png" title="Favorites">
                                         </span>
                                         <span class="title arrow">{{vari?.[0]?.FAVORITES}}</span>
 
@@ -456,7 +454,7 @@
                     <li class="nav-item side_Menu " id="sfeMenu" *ngIf="userData && userData.moduleId == enums.MODULE_NAME.SFE && userData.licenseInfo.sfe && userData.businessUnitObj">
                         <a (click)="megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
-                                <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
+                                <img src="../images/icons/shop_floor_execution.png" title="Shop Floor Execution">
                             </span>
                             <span class="title">{{vari?.[0]?.SHOP_FLOOR_EXECUTION}}</span>
                         </a>

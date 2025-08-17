@@ -46,6 +46,7 @@
       "dom"
     ],
     "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true,
     "useDefineForClassFields": false
