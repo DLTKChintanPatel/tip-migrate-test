@@ -6,7 +6,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { TipHelpModalComponent } from './tipHelpModal.component';
 import { first } from 'rxjs/operators';
 import { removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../../../environments/environment';
 
 const NUMBER_OF_LINES = 3;
 @Injectable({

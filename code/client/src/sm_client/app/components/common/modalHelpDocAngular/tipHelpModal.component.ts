@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../../../environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
