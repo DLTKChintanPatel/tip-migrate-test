@@ -19,7 +19,7 @@
       "prefix": "",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-builders/custom-webpack:browser",
           "options": {
             "outputPath": "dist/tipiframe",
             "baseHref": "/TipQAWeb/views/",
@@ -104,6 +104,9 @@
                 "output": "/tinymce/" 
               }
             ],
+            "customWebpackConfig": {
+              "path": "./webpack.config.js"
+            },
             "styles": [
               "src/sm_client/styles/bootstrap.css",
               "src/sm_client/styles/devExTheme.css",

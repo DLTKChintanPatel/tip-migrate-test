@@ -12,7 +12,7 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false,
+  _isCanceled: boolean,
   received: boolean,
   previousIndex?: number,
   currentIndex?: number,
@@ -98,7 +98,8 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
       }, 100)
     }
     if(changes['options'] && this.sortable) {
-      this.initializeSortable();
+      // Angular CDK drag-drop doesn't need initialization like jQuery sortable
+      this.refresh();
     }
   }
 

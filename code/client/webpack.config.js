@@ -11,10 +11,7 @@ const stylesHandler = 'style-loader';
 
 const config = {
     context: __dirname + "/src/sm_client",
-    entry: {
-        polyfills: './polyfills.ts',
-        main: './main.ts'
-    },
+    entry: './main.ts',
     output: {
         path: path.resolve(__dirname, 'src/sm_client'),
         filename: '[name].js',
@@ -45,11 +42,19 @@ const config = {
         new ngtools.AngularWebpackPlugin({
             tsConfigPath: './tsconfig.json',
             // Optimize for large codebases with 12k+ TypeScript files
-            directTemplateLoading: true,
+            directTemplateLoading: false,
             compilerOptions: {
                 preserveSymlinks: false,
                 disableTypeScriptVersionCheck: true,
-            }
+            },
+            // Fix LinkerPlugin hanging issue - disable problematic linker options
+            inlineStyleFileExtension: 'scss',
+            substitutions: {},
+            fileReplacements: {},
+            // Disable experimental features that cause hanging
+            jitMode: false,
+            emitClassMetadata: false,
+            emitNgModuleScope: false
         })
         // Add your plugins here
         // Learn more about plugins from https://webpack.js.org/configuration/plugins/
@@ -111,9 +116,22 @@ const config = {
                   // Creates `style` nodes from JS strings
                   'style-loader',
                   // Translates CSS into CommonJS
-                  'css-loader',
+                  {
+                    loader: 'css-loader',
+                    options: {
+                      sourceMap: false
+                    }
+                  },
                   // Compiles Sass to CSS
-                  'sass-loader',
+                  {
+                    loader: 'sass-loader',
+                    options: {
+                      sourceMap: false,
+                      sassOptions: {
+                        quietDeps: true
+                      }
+                    }
+                  }
                 ],
             },
             // {
@@ -142,12 +160,9 @@ const config = {
         symlinks: false,
         cacheWithContext: false
     },
-    // Memory optimization for 12k+ TypeScript files
+    // Disable caching to fix hanging issues
     cache: {
-        type: 'filesystem',
-        buildDependencies: {
-            config: [__filename]
-        }
+        type: 'memory'
     },
     // Improve build performance
     snapshot: {

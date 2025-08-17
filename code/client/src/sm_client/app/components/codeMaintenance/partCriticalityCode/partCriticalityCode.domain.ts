@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import $log from '../../../../scripts/hiram-logger.js';
+import * as $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import { GPartCriticality } from '../../../common/dataservice/domain/gPartCriticality.model.js';
