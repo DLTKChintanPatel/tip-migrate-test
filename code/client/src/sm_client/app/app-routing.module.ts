@@ -1,0 +1,51 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+/**
+ * Main Angular Router configuration
+ * This will gradually replace UI-Router as modules are migrated
+ * 
+ * Migration Status: Phase 1 - Foundation
+ * TODO: Add routes as modules are migrated from UI-Router
+ */
+const routes: Routes = [
+  // Start with basic route structure
+  { 
+    path: '', 
+    redirectTo: '/app', 
+    pathMatch: 'full' 
+  },
+  
+  // Main app route will be the container for all feature routes
+  {
+    path: 'app',
+    loadChildren: () => import('./app-shell/app-shell.module').then(m => m.AppShellModule)
+  },
+  
+  // Fallback route for unmigrated UI-Router routes
+  // This will be removed once migration is complete
+  {
+    path: '**',
+    redirectTo: '/app'
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes, {
+    // Use hash routing to maintain compatibility with current URL structure
+    useHash: true,
+    
+    // Enable router tracing for debugging during migration
+    enableTracing: false, // Set to true during development
+    
+    // Preload strategy for lazy loaded modules
+    preloadingStrategy: undefined // Will add after initial migration
+  })],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { 
+  
+  constructor() {
+    console.log('Angular Router initialized - Phase 1 Foundation');
+  }
+}

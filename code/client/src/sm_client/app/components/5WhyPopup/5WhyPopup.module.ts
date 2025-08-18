@@ -12,9 +12,11 @@ import { WhyPopUpAuditModule } from "../5WhyPopupAudit/5whyAuditTrail.module";
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
-        WhyPopUpAuditModule,
+        WhyPopUpAuditModule
     ],
-    declarations: [ Popup5WhyComponent ],
+    declarations: [
+        Popup5WhyComponent
+    ],
     exports: [
         Popup5WhyComponent
     ]
