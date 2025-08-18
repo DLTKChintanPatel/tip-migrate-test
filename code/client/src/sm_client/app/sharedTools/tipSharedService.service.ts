@@ -1,5 +1,7 @@
 import { Injectable, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+// MIGRATION: Replacing UIRouter with Angular Router NavigationService
+// import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipHelpModalService } from 'src/sm_client/app/components/common/modalHelpDocAngular/tipHelpModal.service';
 import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
@@ -17,7 +19,7 @@ export class TipSharedService {
    * 
    * @param angularDataService deprecated: AngularJS angularDataService will be removed in future
    * @param rootScope deprecated: AngularJS angularDataService will be removed in future
-   * \@param uiRouter Routing Service to handle state transition
+   * @param navigationService Angular Router NavigationService to handle state transition
    * @param angularDataService Angular AngularDataService for communicating with the server
    * @param tipHelpModalService Service to display help modal
    * @param stateInfoService Service that holds state transition information
@@ -25,7 +27,7 @@ export class TipSharedService {
    * @param appDomain A global domain which is used to subscribe or broadcast to events globally
    */
     constructor(public angularDataService: AngularDataService,
-      public  uiRouter : UIRouter, 
+      public  navigationService : NavigationService, 
       public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,
       public messageDialogBoxService: MessageDialogBoxService,

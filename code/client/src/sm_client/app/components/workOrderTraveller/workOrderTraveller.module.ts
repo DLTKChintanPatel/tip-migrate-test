@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UIRouterModule with Angular Router  
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
@@ -11,7 +13,8 @@ import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFi
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { WorkOrderTraveller } from "./workOrderTraveller.component";
-import { workOrderTravellerState } from "./workOrderTraveller.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { workOrderTravellerState } from "./workOrderTraveller.state";
 
 @NgModule({
     imports: [
@@ -26,12 +29,14 @@ import { workOrderTravellerState } from "./workOrderTraveller.state";
         RouteCodeFindFormModule,
         DxTemplateModule,
         TipDownloadFileModule,
-        WorkOrderTraveller,
-        UIRouterModule.forChild({
-            states: [
-                workOrderTravellerState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
+    ],
+    declarations: [
+        WorkOrderTraveller
+    ],
+    exports: [
+        WorkOrderTraveller
     ]
 })
 
