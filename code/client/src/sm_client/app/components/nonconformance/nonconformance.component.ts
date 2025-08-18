@@ -1083,12 +1083,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let ncType = this.domain.getNcType();
             let params: NcReverseRequestDTO = {
                 "ncsn":         this.domain.getNcData().ncsn,
-                "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                "businessUnit": selectedListRow?.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newNcStatus":  documentReversalNcStatus,
                 "comments":     comments,
                 "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true : false,
-                "locateCode":                 selectedListRow.ncLocation,
+                "locateCode":                 selectedListRow?.ncLocation,
                 "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
                 "ncWhoResp":                  newWhoResp,
                 "isInternalUser":             this.internalUser,
