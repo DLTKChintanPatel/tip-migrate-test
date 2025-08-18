@@ -10,7 +10,10 @@ import MessageDialogBoxService from './components/messageDialogBox/messageDialog
 import { TipTreeListComponent } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: Replacing UIRouter with Angular Router
+// import { UIRouter } from '@uirouter/core';
+import { Router } from '@angular/router';
+import { NavigationService } from './services/navigation.service';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
 import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
@@ -42,6 +45,7 @@ import { UserData } from './common/user/user';
 @Component({
     selector: 'app',
     templateUrl: './app.html',
+    standalone: false
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 

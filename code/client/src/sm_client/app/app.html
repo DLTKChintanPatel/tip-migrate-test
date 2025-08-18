@@ -484,7 +484,8 @@
                     <!-- Added in attempt to fix chrome autofill -->
                     <input id='app3' type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
-                    <app-state></app-state>
+                    <!-- MIGRATION: Replaced <app-state></app-state> with Angular Router -->
+                    <router-outlet></router-outlet>
                     <!-- END ACTUAL CONTENT -->
                 </div>
             </div>

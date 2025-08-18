@@ -29,8 +29,10 @@ import { firstValueFrom } from './utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { UserService } from './common/user/user.service';
 import { AppStateModule } from './app-state/app-state.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { appState } from './app-state/app.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from '@uirouter/angular';
+// import { appState } from './app-state/app.state';
+import { AppRoutingModule } from './app-routing.module';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
@@ -62,12 +64,8 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
         GtNotificationTemplateModule,
         MotdPopUpModule,
         ModalModule.forRoot(),
-        UIRouterModule.forRoot({
-            states: [
-                appState
-            ],
-            useHash: true
-        })], providers: [
+        // MIGRATION: Replacing UI-Router with Angular Router
+        AppRoutingModule], providers: [
         httpInterceptorProviders,
         {
             provide: APP_INITIALIZER,

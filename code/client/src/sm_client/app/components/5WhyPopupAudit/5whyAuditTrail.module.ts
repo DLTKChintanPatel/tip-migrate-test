@@ -15,7 +15,9 @@ import { WhyPopUpAuditComponent } from "./5whyauditTrail.component";
         GridModule,
         DxHtmlEditorModule
     ],
-    declarations: [WhyPopUpAuditComponent],
+    declarations: [
+        WhyPopUpAuditComponent
+    ],
     exports: [
         WhyPopUpAuditComponent
     ]

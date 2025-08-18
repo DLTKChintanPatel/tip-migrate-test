@@ -26,13 +26,13 @@ import { workOrderTravellerState } from "./workOrderTraveller.state";
         RouteCodeFindFormModule,
         DxTemplateModule,
         TipDownloadFileModule,
+        WorkOrderTraveller,
         UIRouterModule.forChild({
             states: [
                 workOrderTravellerState
             ]
         }),
-    ],
-    declarations: [WorkOrderTraveller]
+    ]
 })
 
 class WorkOrderTravellerModule {  }
