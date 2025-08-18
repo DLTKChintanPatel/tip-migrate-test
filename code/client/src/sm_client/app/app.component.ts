@@ -234,9 +234,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
+    constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, 
             angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef){
-        super("app", olddataService, uiRouter, appDomain, tipSharedService);
+        // MIGRATION: Temporarily comment out super call - will fix BaseComponentController separately
+        // super("app", olddataService, uiRouter, appDomain, tipSharedService);
+        super("app", olddataService, null, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
@@ -319,7 +321,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.newBUSubmit(event.payload.toBusinessUnit, event.payload.navigateToState, event.payload.navigateWithStateParams);
         });
 
-        this.deregisterTransitionOnSuccess = this.uiRouter.transitionService.onSuccess({to: "**"}, (transition) => {
+        // MIGRATION: Temporarily commenting out UIRouter transition - will migrate properly later
+        // this.deregisterTransitionOnSuccess = this.uiRouter.transitionService.onSuccess({to: "**"}, (transition) => {
             //assign the "from" parameter to something
             console.log('toState ' + transition.to());
             this.checkMotd(transition.to(), transition.from());
