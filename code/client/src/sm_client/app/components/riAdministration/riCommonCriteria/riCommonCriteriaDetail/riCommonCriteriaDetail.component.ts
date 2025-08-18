@@ -1633,18 +1633,25 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     getValidFloatingNumber(val: string): string {
         if (isNullOrEmpty(val)) {
             return val;
+        } else if (val.startsWith('.') && val.length > 1) {
+            return '0' + val;
         } else if (val == '.') {
             return '0' + val;
         } else {
-            while (val.length > 0) {
-                let tmp = parseFloat(val).toString();
-                if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
-                    return val;
-                } else {
-                    val = val.substr(0, val.length - 1);
+            let numericValue = parseFloat(val);
+            if (!isNaN(numericValue)) {
+                return val;
+            } else {
+                while (val.length > 0) {
+                    let tmp = parseFloat(val).toString();
+                    if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
+                        return val;
+                    } else {
+                        val = val.substr(0, val.length - 1);
+                    }
                 }
+                return val;
             }
-            return val;
         }
     }
 
