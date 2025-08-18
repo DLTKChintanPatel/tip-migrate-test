@@ -57,6 +57,7 @@
 	<field name="ncCustInterfacePopup2List" class="java.util.List"/>
 	<field name="ncFailureLevelPopupDTOList" class="java.util.List"/>
 	<field name="ncWorkCenterPopupList" class="java.util.List"/>
+	<field name="ncDeviceHistoryPopupList" class="java.util.ArrayList"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -770,6 +771,29 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Failure Level Popup"]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="35" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($F{popupId} != null && $F{popupId}.intValue() == 45)]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#D1D1D1" uuid="ca2ebcb5-8dee-4c8a-9cae-a6646336c4e8">
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC Device History Popup]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="15" width="555" height="20" uuid="dba5777c-b116-4127-87cc-9f85f8f317cc">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[$F{ncDeviceHistoryPopupList} != null]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncDeviceHistoryPopupList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDeviceHistoryPopup.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

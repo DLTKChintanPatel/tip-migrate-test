@@ -543,6 +543,9 @@ public class NonconformanceService {
     @Autowired
     private GageAndToolService gageAndToolService;
 
+    @Autowired
+    private ReportService reportService;
+
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -11787,6 +11790,12 @@ public class NonconformanceService {
             }
             ncDeviceHistoryPopupList = new ArrayList<>();
             ncDeviceHistoryPopupList.add(ncDeviceHistoryPopup);
+        } else if (request.isFromReport()) {
+            for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+                if (!isNull(ncDeviceHistoryPopup.getCommentsMtsn()) && ncDeviceHistoryPopup.getCommentsMtsn() > 0) {
+                    ncDeviceHistoryPopup.setCommentsContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", ncDeviceHistoryPopup.getBusinessUnit(), ncDeviceHistoryPopup.getCommentsMtsn()));
+                }
+            }
         }
         populateNcDeviceHistoryPopupComments(ncDeviceHistoryPopupList);
         response.setNcDeviceHistoryPopupList(ncDeviceHistoryPopupList);
