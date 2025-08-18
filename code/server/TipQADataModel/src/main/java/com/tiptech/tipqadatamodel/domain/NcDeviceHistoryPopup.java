@@ -41,6 +41,8 @@ public class NcDeviceHistoryPopup extends DomainBase {
     //non-DB field
     private String commentsText;
     private String isCommentsRevised;
+    private String complaintCode;
+    private String complaintDesc;
 
     public long getNcDeviceHistoryPopupPk() {
         return ncDeviceHistoryPopupPk;
@@ -176,5 +178,21 @@ public class NcDeviceHistoryPopup extends DomainBase {
 
     public void setIsCommentsRevised(String isCommentsRevised) {
         this.isCommentsRevised = isCommentsRevised;
+    }
+
+    public String getComplaintCode() {
+        return complaintCode;
+    }
+
+    public void setComplaintCode(String complaintCode) {
+        this.complaintCode = complaintCode;
+    }
+
+    public String getComplaintDesc() {
+        return complaintDesc;
+    }
+
+    public void setComplaintDesc(String complaintDesc) {
+        this.complaintDesc = complaintDesc;
     }
 }
