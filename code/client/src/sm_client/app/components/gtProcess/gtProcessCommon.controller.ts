@@ -1096,8 +1096,9 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.domain.gtListForReportDownload = await this.loadListForGtReportDownload(this.domain.lastQuery);
                 let params : GtProcessReportRequestDTO = this.prepParamsForReport();
                 if (params && params.toolNumList && params.toolNumList.length) {
-                    this.domain.tipDownloadFileComponent
-                    .downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: params});
+                    const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+                    this.domain.tipDownloadFileComponent.downloadFileFromServer(
+                        {method: 'POST', name: 'gt/getGtProcessReport', fields: params, listContainer: listContainer});
                 }
             } catch (error) {
                 $log.error("Error loading data for report download:", error);
@@ -1110,7 +1111,9 @@ export class GtProcessCommonController extends BaseComponentController {
             try {
                 this.domain.gtListForReportDownload = await this.loadListForGtReportDownload(this.domain.lastQuery);
                 let params : GtProcessReportRequestDTO = this.prepParamsForReport();
-                this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params});
+                const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+                this.domain.tipEmailReportComponent.openEmailReport(
+                    {emailClass: "GtProcessReportRequestDTO", emailParams: params, listContainer: listContainer});
             } catch (error) {
                 $log.error("Error loading data for report email:", error);
             }
