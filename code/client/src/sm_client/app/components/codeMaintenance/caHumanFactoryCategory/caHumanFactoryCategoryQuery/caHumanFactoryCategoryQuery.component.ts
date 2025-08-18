@@ -23,20 +23,20 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController impleme
     vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService, angularDataService: AngularDataService, 
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryQuery", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        super("caHumanFactoryCategoryQuery", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService);
         
         this.caHumanFactoryCategoryQueryService = caHumanFactoryCategoryQueryService;
         this.angularDataService = angularDataService;
         this.domain = caHumanFactoryCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

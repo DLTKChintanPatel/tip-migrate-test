@@ -1,12 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
-import { sfeTcListState } from "./sfeTcList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeTcListState } from ...;
 
 @NgModule({
     imports: [
@@ -16,11 +18,6 @@ import { sfeTcListState } from "./sfeTcList.state";
         AssetNumberFindFormModule,
         PartNumberFindFormModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeTcListState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeTcListModule {}

@@ -26,7 +26,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     recordLockListGridContainer: string;
     recordLockListGridGenericName: string;
@@ -37,14 +37,14 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('recordLockList', angularDataService, uiRouter, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('recordLockList', angularDataService, navigationService, recordLockDomain, tipSharedService);
         
         this.recordLockListService = recordLockListService;
         this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.recordLockListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AC_RECORD_LOCK_LIST_GRID_CONTAINER;

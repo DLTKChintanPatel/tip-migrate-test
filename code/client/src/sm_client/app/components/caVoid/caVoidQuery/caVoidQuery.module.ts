@@ -1,6 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { caVoidQueryState } from './caVoidQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caVoidQueryState } from ...;
 import { CaVoidQuery } from './caVoidQuery.component';
 import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -30,11 +33,8 @@ import { ReassigneeFindFormModule } from '../../common/findFormAngular/reassigne
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
-    UIRouterModule.forChild({
-      states: [
-        caVoidQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [CaVoidQuery]
 })

@@ -26,7 +26,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     fmeProcessReportTypeListService: FmeProcessReportTypeListService;
     domain: FmeProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -45,7 +45,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
         this.angularDataService = angularDataService;
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     

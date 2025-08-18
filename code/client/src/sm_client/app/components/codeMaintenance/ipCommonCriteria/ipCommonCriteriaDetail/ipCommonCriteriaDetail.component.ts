@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -152,8 +154,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaDetail", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
+        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDetailService  = ipCommonCriteriaDetailService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;

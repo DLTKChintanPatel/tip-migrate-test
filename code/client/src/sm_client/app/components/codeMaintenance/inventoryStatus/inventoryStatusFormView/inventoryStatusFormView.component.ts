@@ -24,7 +24,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: InventoryStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newInventoryStatusRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +44,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inventoryStatusFormView", angularDataService, uiRouter, inventoryStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("inventoryStatusFormView", angularDataService, navigationService, inventoryStatusDomain, tipSharedService);
 
         this.inventoryStatusFormViewService = inventoryStatusFormViewService;
         this.domain = inventoryStatusDomain;

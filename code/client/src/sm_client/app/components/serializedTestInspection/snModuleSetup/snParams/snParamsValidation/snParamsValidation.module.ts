@@ -1,8 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { snParamsValidationState } from "./snParamsValidation.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { snParamsValidationState } from ...;
 import { SnParamsValidation } from "./snParamsValidation.component";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
@@ -11,14 +13,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       CommonModule,
       FormsModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsValidationState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ SnParamsValidation ],
   })
   class SnParamsValidationModule { }
   
-  export { SnParamsValidationModule };

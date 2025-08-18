@@ -37,7 +37,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     mdCategoryCodeListGridConfig: TipGridConfig<any>;
     mdCategoryCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService,
@@ -49,7 +49,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         this.mdCategoryCodeListService = mdCategoryCodeListService;
         this.originalGridData = [];
         this.domain = mdCategoryCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();

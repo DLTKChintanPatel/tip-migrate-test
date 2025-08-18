@@ -29,14 +29,14 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCode", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCode", angularDataService, navigationService, causeCodeDomain, tipSharedService);
         this.domain = causeCodeDomain;
         this.angularDataService = angularDataService;
         this.causeCodeService = causeCodeService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.causecode")) {
             this.domain.clear();

@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -93,7 +95,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         }
     }
 
-    constructor(chListingService: ChListingService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+    constructor(chListingService: ChListingService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
         super('chListing', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chListingService = chListingService;

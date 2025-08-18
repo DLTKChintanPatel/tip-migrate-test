@@ -30,7 +30,7 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
     constructor(assetFamilyListService: AssetFamilyListService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyList", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        super("assetFamilyList", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
 
         this.assetFamilyListService = assetFamilyListService;
 

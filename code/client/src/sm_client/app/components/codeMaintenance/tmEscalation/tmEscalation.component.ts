@@ -21,13 +21,13 @@ export class TmEscalation extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmEscalationService: TmEscalationService, angularDataService: AngularDataService,
         tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalation", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
+        super("tmEscalation", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
 
         this.domain = tmEscalationDomain;
         this.angularDataService = angularDataService;
@@ -35,7 +35,7 @@ export class TmEscalation extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmEscalationService = tmEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -1,11 +1,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SmStatusUpdateComponent } from "./smStatusUpdate.component";
-import { smStatusUpdateState } from "./smStatusUpdate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { smStatusUpdateState } from ...;
 
 @NgModule({
     imports: [
@@ -13,12 +16,8 @@ import { smStatusUpdateState } from "./smStatusUpdate.state";
         FormsModule,
         GridModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-        states: [
-            smStatusUpdateState
-        ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         SmStatusUpdateComponent
     ],

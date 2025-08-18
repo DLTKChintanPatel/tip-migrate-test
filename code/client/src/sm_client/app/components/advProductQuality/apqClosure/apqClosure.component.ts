@@ -2,7 +2,9 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import lodash from 'lodash';
 import $log from 'hlog';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -65,11 +67,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqClosure', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqClosure', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

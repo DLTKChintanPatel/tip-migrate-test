@@ -1,11 +1,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CmTypeEscalationModule } from "./cmTypeEscalation/cmTypeEscalation.module";
 import { CmTypeNotificationModule } from "./cmTypeNotification/cmTypeNotification.module";
 import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
-import { cmTypeNotificationsState } from "./cmTypeNotifications.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { cmTypeNotificationsState } from ...;
 
 @NgModule({
   imports: [
@@ -13,9 +16,8 @@ import { cmTypeNotificationsState } from "./cmTypeNotifications.state";
     FormsModule,
     CmTypeNotificationModule,
     CmTypeEscalationModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeNotificationsState ],
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ CmTypeNotificationsComponent ],
 })

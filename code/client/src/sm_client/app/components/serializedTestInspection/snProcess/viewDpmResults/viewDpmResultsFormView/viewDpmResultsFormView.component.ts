@@ -21,7 +21,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
     angularDataService: AngularDataService;
     domain: ViewDpmResultsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;

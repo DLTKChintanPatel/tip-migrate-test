@@ -24,18 +24,18 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
     angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeFormView", angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("partCriticalityCodeFormView", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeFormViewService = partCriticalityCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if (this.domain.newRecord) {

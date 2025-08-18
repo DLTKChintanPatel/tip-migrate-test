@@ -1,7 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { gtProcessPmResultState } from './gtProcessPmResult.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtProcessPmResultState } from ...;
 import { GtProcessPmResult } from './gtProcessPmResult.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -10,12 +14,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   imports: [
     FormsModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        gtProcessPmResultState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [GtProcessPmResult]
 })
 class GtProcessPmResultModule { }

@@ -23,7 +23,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     angularDataService: AngularDataService;
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newQualitativeIndicatorRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     constructor(qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorFormView", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("qualitativeIndicatorFormView", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
 
         this.qualitativeIndicatorFormViewService = qualitativeIndicatorFormViewService;
         this.domain = qualitativeIndicatorDomain;

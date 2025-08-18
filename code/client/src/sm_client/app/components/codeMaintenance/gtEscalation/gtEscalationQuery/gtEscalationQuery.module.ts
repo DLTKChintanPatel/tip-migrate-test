@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { gtEscalationQueryState } from './gtEscalationQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtEscalationQueryState } from ...;
 import { GtEscalationQuery } from './gtEscalationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -23,11 +26,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GenericCodeMaintenanceQueryButtonRowModule,
     AssetNumberFindFormModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        gtEscalationQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [GtEscalationQuery]
 })

@@ -23,20 +23,20 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairQuery", angularDataService, uiRouter, repairDomain, tipSharedService);
+        super("repairQuery", angularDataService, navigationService, repairDomain, tipSharedService);
         
         this.repairQueryService = repairQueryService;
         this.angularDataService = angularDataService;
         this.domain = repairDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

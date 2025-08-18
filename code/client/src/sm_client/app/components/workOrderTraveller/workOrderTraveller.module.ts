@@ -3,7 +3,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UIRouterModule with Angular Router  
-// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";

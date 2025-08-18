@@ -21,13 +21,13 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
 
-        super("fracasFormView", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasFormView", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasFormViewService = fracasFormViewService;
         this.domain = fracasDomain;
 

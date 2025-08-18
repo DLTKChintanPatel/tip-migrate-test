@@ -22,7 +22,7 @@ export class DetectionControlFormView extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDetectionControlRecord: any;
     record: any;
     vari: any[];
@@ -32,8 +32,8 @@ export class DetectionControlFormView extends BaseComponentController implements
 
     constructor(detectionControlFormViewService: DetectionControlFormViewService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlFormView", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("detectionControlFormView", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 
         this.detectionControlFormViewService = detectionControlFormViewService;
         this.domain = detectionControlDomain;

@@ -30,7 +30,7 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
     constructor(assetLimitationListService: AssetLimitationListService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, 
         uiRouter : UIRouter,tipSharedService: TipSharedService) {
-        super("assetLimitationList", angularDataService, uiRouter, assetLimitationDomain, tipSharedService);
+        super("assetLimitationList", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 
         this.assetLimitationListService = assetLimitationListService;
 

@@ -1,11 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { reportSetupState } from './reportSetup.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { reportSetupState } from ...;
 import { ReportSetup } from './reportSetup.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { TipZoomMemoFormModule } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { RouterModule } from "@angular/router";import { TipZoomMemoFormModule } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 
@@ -16,12 +18,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     TipAttributeDirectivesModule,
     TipZoomMemoFormModule,
     DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        reportSetupState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ReportSetup]
 })
 class ReportSetupModule { }

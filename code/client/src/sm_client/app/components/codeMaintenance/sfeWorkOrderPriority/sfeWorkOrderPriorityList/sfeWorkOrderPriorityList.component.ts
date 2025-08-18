@@ -30,7 +30,7 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
     constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityList", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriorityList", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.sfeWorkOrderPriorityListService = sfeWorkOrderPriorityListService;
 

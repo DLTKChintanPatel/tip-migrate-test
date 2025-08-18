@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { programToNotificationRelationState } from "./programToNotificationRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { programToNotificationRelationState } from ...;
 import { ProgramToNotificationRelationComponent } from "./programToNotificationRelation.component";
 import { ProgramToNotificationRelationQueryModule } from "./programToNotificationRelationQuery/programToNotificationRelationQuery.module";
 import { ProgramToNotificationRelationListModule } from "./programToNotificationRelationList/programToNotificationRelationList.module";
@@ -15,13 +19,10 @@ import { ProgramToNotificationRelationFormViewModule } from "./programToNotifica
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-          states: [
-            programToNotificationRelationState
-          ]
-        }),
-        GenericCodeMaintenanceModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GenericCodeMaintenanceModule,GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ProgramToNotificationRelationQueryModule,
         ProgramToNotificationRelationListModule,

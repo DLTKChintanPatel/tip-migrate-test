@@ -22,20 +22,20 @@ export class PreventionControlQuery extends BaseComponentController implements O
     vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlQuery", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
+        super("preventionControlQuery", angularDataService, navigationService, preventionControlDomain, tipSharedService);
         
         this.preventionControlQueryService = preventionControlQueryService;
         this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

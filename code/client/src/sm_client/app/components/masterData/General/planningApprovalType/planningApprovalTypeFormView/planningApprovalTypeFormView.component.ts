@@ -68,7 +68,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-		uiRouter: UIRouter, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
+		navigationService: NavigationService, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
 
 		super("planningApprovalTypeFormView", uiRouter, planningApprovalTypeDomain, tipSharedService);
 

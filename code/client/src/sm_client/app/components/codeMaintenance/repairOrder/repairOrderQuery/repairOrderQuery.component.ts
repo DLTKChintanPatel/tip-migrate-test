@@ -23,7 +23,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     angularDataService: AngularDataService;
     vari: any[];
     domain: RepairOrderDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 	@ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;

@@ -30,7 +30,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     gridListContainer: string;
@@ -50,8 +50,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     constructor(locationCodeBinLocationService: LocationCodeBinLocationService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeBinLocation", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("locationCodeBinLocation", angularDataService, navigationService, locationCodeDomain, tipSharedService);
 
         this.locationCodeBinLocationService = locationCodeBinLocationService;
         this.domain = locationCodeDomain;

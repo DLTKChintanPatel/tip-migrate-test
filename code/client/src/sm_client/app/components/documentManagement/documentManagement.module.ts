@@ -2,10 +2,14 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DocumentManagement } from "./documentManagement.component";
-import { documentManagementState } from "./documentManagement.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { documentManagementState } from ...;
 import { SessionVariablesModule } from "./sessionVariables/sessionVariables.module";
 import { DmProcessModule } from "./dmProcess/dmProcess.module";
 
@@ -18,12 +22,8 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
     DxHtmlEditorModule,
     SessionVariablesModule,
     DmProcessModule,
-    UIRouterModule.forChild({
-        states: [
-          documentManagementState
-        ]
-      }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ DocumentManagement ],
   
 })

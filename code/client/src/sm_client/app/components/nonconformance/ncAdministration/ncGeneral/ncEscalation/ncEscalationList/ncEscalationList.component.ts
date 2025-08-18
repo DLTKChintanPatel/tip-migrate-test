@@ -27,7 +27,7 @@ export class NcEscalationList extends BaseComponentController implements OnInit,
     constructor(ncEscalationListService: NcEscalationListService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationList", angularDataService, uiRouter, ncEscalationDomain, tipSharedService);
+        super("ncEscalationList", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
 
         this.ncEscalationListService = ncEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_ESCALATION_GRID_CONTAINER;

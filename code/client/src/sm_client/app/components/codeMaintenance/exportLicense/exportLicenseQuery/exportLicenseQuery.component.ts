@@ -22,7 +22,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     domain: ExportLicenseDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     siteCodeList: string[];
 

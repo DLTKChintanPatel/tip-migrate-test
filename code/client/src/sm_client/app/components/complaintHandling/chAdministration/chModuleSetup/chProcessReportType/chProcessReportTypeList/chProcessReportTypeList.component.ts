@@ -27,7 +27,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
     chProcessReportTypeListService: ChProcessReportTypeListService;
     domain: ChProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -46,7 +46,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
         this.angularDataService = angularDataService;
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     

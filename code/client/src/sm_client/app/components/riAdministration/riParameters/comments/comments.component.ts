@@ -25,7 +25,7 @@ export class Comments extends RiParametersCommonController implements OnInit, On
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     commentsAttachSettings?: TipAttachmentSettings;

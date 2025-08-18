@@ -29,7 +29,7 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
     constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("ncTaskPlanTemplateQuery", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        super("ncTaskPlanTemplateQuery", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
         this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = ncTaskPlanTemplateDomain;

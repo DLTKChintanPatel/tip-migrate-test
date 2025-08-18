@@ -23,20 +23,20 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("costWorkTypeQuery", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService);
+        super("costWorkTypeQuery", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
         
         this.costWorkTypeQueryService = costWorkTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = costWorkTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

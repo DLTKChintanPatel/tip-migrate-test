@@ -30,7 +30,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProjectToPlanApprovalRelationRecord: any;
     record: GdProjectToLoginDTO;
     vari: any[];
@@ -54,8 +54,8 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
     constructor(projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationFormView", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("projectToPlanApprovalRelationFormView", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationFormViewService = projectToPlanApprovalRelationFormViewService;
         this.domain = projectToPlanApprovalRelationDomain;

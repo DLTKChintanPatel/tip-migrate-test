@@ -23,7 +23,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     workCenterGridHelper: GridHelper;
     workCenterGridConfig: TipGridConfig<GWorkCenter>
@@ -33,13 +33,13 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterList', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('workCenterList', angularDataService, navigationService, workCenterDomain, tipSharedService);
         this.workCenterListService = workCenterListService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GRID_CONTAINER;
     }

@@ -38,7 +38,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     angularDataService: AngularDataService;
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: ExtendedAmCommCrit;
     vari: any[];
     readOnly: boolean;
@@ -71,8 +71,8 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
 
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService) {
-        super("amCommonCriteriaFormView", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService) {
+        super("amCommonCriteriaFormView", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService);
 
         this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
         this.domain = amCommonCriteriaDomain;

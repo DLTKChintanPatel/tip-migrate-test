@@ -27,7 +27,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     supplierMRUValues: string[];
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -37,7 +37,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     
     constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetInventoryQueryService", angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
         this.domain.queryData.supplierList = [];

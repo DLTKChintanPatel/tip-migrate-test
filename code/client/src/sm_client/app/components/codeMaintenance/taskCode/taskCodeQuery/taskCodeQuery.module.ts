@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { TaskCodeQueryState } from './taskCodeQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TaskCodeQueryState } from ...;
 import { TaskCodeQuery } from './taskCodeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
@@ -17,11 +20,8 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
     CommonModule,
     SkillLevelFindFormModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        TaskCodeQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [TaskCodeQuery]
 })

@@ -27,7 +27,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     moduleListForAssignedTo: any;
     moduleListForAuthor: any;
@@ -39,13 +39,13 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
 
     constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, angularDataService: AngularDataService, 
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentQuery", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignmentQuery", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
         
         this.massDocReassignmentQueryService = massDocReassignmentQueryService;
         this.angularDataService = angularDataService;
         this.domain = massDocReassignmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.moduleListForAssignedTo = [

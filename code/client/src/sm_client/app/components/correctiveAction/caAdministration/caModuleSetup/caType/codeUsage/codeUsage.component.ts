@@ -32,7 +32,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
 	angularDataService: AngularDataService;
-	uiRouter: UIRouter;
+	navigationService: NavigationService;
 	standardTextGridContainer: string;
 	standardTextGenericName: string;
 	standardTextGridData: GStandardText[];
@@ -52,7 +52,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoFormComponent: TipZoomMemoFormComponent;
 
 	constructor(caTypeCodeUsageService: CaTypeCodeUsageService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("codeUsage", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeCodeUsageService = caTypeCodeUsageService;
 		this.angularDataService = tipSharedService.angularDataService;

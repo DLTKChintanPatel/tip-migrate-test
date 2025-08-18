@@ -31,7 +31,7 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
     constructor(processToCommonRelationListService: AmProcessToCommonRelationListService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationList", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationList", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonRelationListService = processToCommonRelationListService;
 

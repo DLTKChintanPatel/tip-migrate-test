@@ -26,7 +26,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -65,7 +65,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToCaRelationService = ncNcToCaRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.record = {};
         this.userData = this.angularDataService.getUser().getUserData();

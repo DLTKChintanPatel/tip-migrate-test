@@ -1,11 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amTypePopUpState } from "./amTypePopUp.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypePopUpState } from ...;
 import { AmTypePopUpComponent } from "./amTypePopUp.component";
 import { CommonModule } from "@angular/common";
-import { TipPopupModule } from '../../../tipBasicComponents/tip-popup/tip-popup.module';
+import { RouterModule } from "@angular/router";import { TipPopupModule } from '../../../tipBasicComponents/tip-popup/tip-popup.module';
 
 @NgModule({
     imports: [
@@ -13,13 +15,8 @@ import { TipPopupModule } from '../../../tipBasicComponents/tip-popup/tip-popup.
         TipAttributeDirectivesModule,
         FormsModule,
         TipPopupModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypePopUpState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AmTypePopUpComponent],
 })
 class AmTypePopUpModule {};
-export { AmTypePopUpModule };

@@ -1,7 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { projectToPlanApprovalRelationFormViewState } from './projectToPlanApprovalRelationFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { projectToPlanApprovalRelationFormViewState } from ...;
 import { ProjectToPlanApprovalRelationFormView } from './projectToPlanApprovalRelationFormView.component';
 import {GenericCodeMaintenanceFormViewModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxTextBoxModule } from 'devextreme-angular';
@@ -17,12 +21,8 @@ import { CommonModule } from '@angular/common';
     GridModule,
     LoginIdFindFormModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        projectToPlanApprovalRelationFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ProjectToPlanApprovalRelationFormView]
 })
 class ProjectToPlanApprovalRelationFormViewModule { }

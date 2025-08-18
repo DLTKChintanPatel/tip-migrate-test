@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { recordLockQueryState } from './recordLockQuery.state';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { recordLockQueryState } from ...;
 import { RecordLockQuery } from './recordLockQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -17,12 +20,8 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
         DxCheckBoxModule,
         CommonModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                recordLockQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [RecordLockQuery],
 })
 

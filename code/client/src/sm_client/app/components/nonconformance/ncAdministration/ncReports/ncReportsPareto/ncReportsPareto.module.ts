@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
 import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ComplaintCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/complaintCodeFindForm/complaintCodeFindForm.module";
@@ -27,7 +29,8 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { NcReportsPareto } from "./ncReportsPareto.component";
-import { ncReportsParetoState } from "./ncReportsPareto.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncReportsParetoState } from ...;
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 @NgModule({
   imports: [
@@ -58,12 +61,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     ComplaintCodeFindFormModule,
     ProcessFindFormModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ncReportsParetoState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ NcReportsPareto ],
   
 })

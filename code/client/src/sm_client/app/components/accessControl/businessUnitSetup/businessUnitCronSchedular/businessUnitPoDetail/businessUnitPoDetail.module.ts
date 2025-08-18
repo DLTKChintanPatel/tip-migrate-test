@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitPoDetailComponent } from "./businessUnitPoDetail.component";
-import { businessUnitPoDetailState } from "./businessUnitPoDetail.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { businessUnitPoDetailState } from ...;
 import { OptionsModule } from "./options/options.module";
 import { ScheduleModule } from "./schedule/schedule.module";
 
@@ -17,12 +20,8 @@ import { ScheduleModule } from "./schedule/schedule.module";
         AgentLogModule,
         ScheduleModule,
         OptionsModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitPoDetailState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ BusinessUnitPoDetailComponent ]
 })
 export class BusinessUnitPoDetailModule {};

@@ -22,13 +22,13 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: AssetLimitationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetLimitationService: AssetLimitationService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetLimitation", angularDataService, uiRouter, assetLimitationDomain, tipSharedService);
+        super("assetLimitation", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 
         this.domain = assetLimitationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetLimitationService = assetLimitationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

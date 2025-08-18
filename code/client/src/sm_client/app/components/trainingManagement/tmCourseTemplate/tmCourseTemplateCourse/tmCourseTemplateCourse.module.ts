@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { tmCourseTemplateCourseState } from "./tmCourseTemplateCourse.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmCourseTemplateCourseState } from ...;
 import { TmCourseTemplateCourse } from "./tmCourseTemplateCourse.component";
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
@@ -23,12 +26,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         SkillLevelFindFormModule,
         PersonnelIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateCourseState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TmCourseTemplateCourse],
     
 })

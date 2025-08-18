@@ -19,16 +19,16 @@ export class AssetClassificationQuery extends BaseComponentController implements
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetClassificationQueryService: AssetClassificationQueryService, angularDataService: AngularDataService, 
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassificationQuery", angularDataService, uiRouter, assetClassificationDomain, tipSharedService);
+        super("assetClassificationQuery", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = assetClassificationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

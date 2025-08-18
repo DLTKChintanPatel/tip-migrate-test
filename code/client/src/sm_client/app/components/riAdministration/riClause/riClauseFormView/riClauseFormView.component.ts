@@ -30,7 +30,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     angularDataService: AngularDataService;
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiClauseRecord: any;
     record: any;
     vari: any[];
@@ -46,8 +46,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     constructor(riClauseFormViewService: RiClauseFormViewService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseFormView", angularDataService, uiRouter, riClauseDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riClauseFormView", angularDataService, navigationService, riClauseDomain, tipSharedService)
 
         this.riClauseFormViewService = riClauseFormViewService;
         this.domain = riClauseDomain;

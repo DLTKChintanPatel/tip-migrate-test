@@ -23,7 +23,7 @@ export class PreventionControlFormView extends BaseComponentController implement
     angularDataService: AngularDataService;
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPreventionControlRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     constructor(preventionControlFormViewService: PreventionControlFormViewService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlFormView", angularDataService, uiRouter, preventionControlDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("preventionControlFormView", angularDataService, navigationService, preventionControlDomain, tipSharedService)
 
         this.preventionControlFormViewService = preventionControlFormViewService;
         this.domain = preventionControlDomain;

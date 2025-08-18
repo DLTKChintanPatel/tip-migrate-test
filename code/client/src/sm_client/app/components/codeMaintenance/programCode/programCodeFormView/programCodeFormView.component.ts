@@ -22,12 +22,12 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeFormView", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super("programCodeFormView", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeFormViewService = programCodeFormViewService;
         this.domain = programCodeDomain;
         this.angularDataService = angularDataService;

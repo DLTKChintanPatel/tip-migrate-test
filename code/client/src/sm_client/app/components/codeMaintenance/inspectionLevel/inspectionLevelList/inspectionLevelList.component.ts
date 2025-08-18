@@ -32,7 +32,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        super("inspectionLevelList", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
 
         this.inspectionLevelListService = inspectionLevelListService;
         this.messageDialogBoxService = messageDialogBoxService;

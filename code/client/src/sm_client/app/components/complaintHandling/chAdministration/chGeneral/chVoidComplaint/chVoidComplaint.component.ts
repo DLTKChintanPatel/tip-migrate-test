@@ -22,13 +22,13 @@ export class ChVoidComplaint extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(chVoidComplaintService: ChVoidComplaintService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaint", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaint", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 
         this.domain = chVoidComplaintDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class ChVoidComplaint extends BaseComponentController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.chVoidComplaintService = chVoidComplaintService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

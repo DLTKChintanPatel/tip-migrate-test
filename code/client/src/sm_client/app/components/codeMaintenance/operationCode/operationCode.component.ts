@@ -57,8 +57,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     gridHelper: GridHelper;
     stateParams: StateParams;
   
-    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-       super("operationCode", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+       super("operationCode", angularDataService, navigationService, operationcodedomain,  tipSharedService);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -66,7 +66,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.userData = this.angularDataService.getUser().getUserData();
         this.operationCodeservice = operationCodeservice;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.warningMessage = "You are not authorized to access operation Codes";

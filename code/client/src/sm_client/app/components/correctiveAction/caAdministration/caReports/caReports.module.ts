@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CaReports }  from './caReports.component';
-import { caReportsState } from './caReports.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caReportsState } from ...;
 import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
 import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
 import { CaResponsePendingModule } from "./caReportsCaResponsePending/caResponsePending.module";
@@ -29,12 +32,8 @@ import { CaReportsParetoModule } from "./caReportsPareto/caReportsPareto.module"
     CaReportsToAmRelationModule,
     CaResponsePendingModule,
     CaReportsParetoModule,
-    UIRouterModule.forChild({
-      states: [
-        caReportsState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaReports ],
   
 })

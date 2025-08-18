@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
-import { UIRouterModule } from "@uirouter/angular";
-import { ReceivingInspectionIdentificationState } from "./receivingInspectionIdentification.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ReceivingInspectionIdentificationState } from ...;
 import { ReceivingInspectionIdentification } from "./receivingInspectionIdentification.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -37,12 +39,8 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
   imports: [
     BrowserModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ReceivingInspectionIdentificationState
-      ]
-    }),
-    GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    GridModule,
     TipAttributeDirectivesModule,
     TipAdminUiDrawerModule,
     TipQaUiModule,

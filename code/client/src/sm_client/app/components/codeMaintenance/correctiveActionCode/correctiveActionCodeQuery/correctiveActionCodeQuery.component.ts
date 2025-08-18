@@ -19,17 +19,17 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     correctiveActionCodeMRUValues: any;
 
     constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeQuery', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('correctiveActionCodeQuery', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeQueryService = correctiveActionCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

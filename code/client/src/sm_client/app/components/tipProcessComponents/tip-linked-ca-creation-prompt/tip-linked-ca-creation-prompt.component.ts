@@ -137,7 +137,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) {
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService) {
   	}
 
 	ngOnInit(): void {

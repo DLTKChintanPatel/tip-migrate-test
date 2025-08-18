@@ -27,7 +27,7 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
     constructor(industrialSecurityClassificationListService: IndustrialSecurityClassificationListService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationList", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        super("industrialSecurityClassificationList", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
 
         this.industrialSecurityClassificationListService = industrialSecurityClassificationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER;

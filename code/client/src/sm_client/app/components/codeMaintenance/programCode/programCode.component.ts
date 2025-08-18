@@ -24,7 +24,7 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
     vari: any[];
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('programCode', angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeService = programCodeService;
         this.angularDataService = angularDataService;
         this.domain = programCodeDomain;

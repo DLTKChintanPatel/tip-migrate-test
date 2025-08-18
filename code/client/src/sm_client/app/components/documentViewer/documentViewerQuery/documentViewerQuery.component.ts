@@ -52,7 +52,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     currentSelectedBusinessUnits: any[] = [];
     dmViewerBusinessUnitListGridContainer: string;
     partNumberMRUValues: string[];

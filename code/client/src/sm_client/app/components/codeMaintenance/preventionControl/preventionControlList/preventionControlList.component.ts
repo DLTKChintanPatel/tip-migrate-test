@@ -30,7 +30,7 @@ export class PreventionControlList extends BaseComponentController implements On
     constructor(preventionControlListService: PreventionControlListService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlList", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
+        super("preventionControlList", angularDataService, navigationService, preventionControlDomain, tipSharedService);
 
         this.preventionControlListService = preventionControlListService;
 

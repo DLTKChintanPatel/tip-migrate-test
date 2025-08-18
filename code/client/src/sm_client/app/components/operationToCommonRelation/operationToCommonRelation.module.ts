@@ -1,6 +1,8 @@
-import {UIRouterModule} from "@uirouter/angular";
-import {OperationToCommonRelation} from "./operationToCommonRelation.component";
-import {operationToCommonRelationState} from "./operationToCommonRelation.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import {OperationToCommonRelation} from "./operationToCommonRelation.component";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {operationToCommonRelationState} from "./operationToCommonRelation.state";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {NgModule} from "@angular/core";
@@ -15,11 +17,8 @@ import {OperationToCommonQueryModule} from "./operationToCommonQuery/operationTo
        // TipAttributeDirectivesModule,
         //GenericCodeMaintenanceQueryModule,
         //GenericCodeMaintenanceQueryButtonRowModule,
-        UIRouterModule.forChild({
-            states: [
-                operationToCommonRelationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         OperationToCommonCritModule,
         OperationToCommonListModule,
         OperationToCommonQueryModule

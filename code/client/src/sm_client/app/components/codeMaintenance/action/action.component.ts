@@ -21,13 +21,13 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(actionService: ActionService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("action", angularDataService, uiRouter, actionDomain, tipSharedService);
+        super("action", angularDataService, navigationService, actionDomain, tipSharedService);
 
         this.domain = actionDomain;
         this.angularDataService = angularDataService;
@@ -35,7 +35,7 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.actionService = actionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

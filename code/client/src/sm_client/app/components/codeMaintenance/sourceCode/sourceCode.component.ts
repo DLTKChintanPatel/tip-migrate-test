@@ -24,13 +24,13 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sourceCodeService: SourceCodeService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCode", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
+        super("sourceCode", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
 
         this.domain = sourceCodeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +38,7 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
         this.userData = this.angularDataService.getUser().getUserData();
         this.sourceCodeService = sourceCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

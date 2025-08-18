@@ -30,7 +30,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     // @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;

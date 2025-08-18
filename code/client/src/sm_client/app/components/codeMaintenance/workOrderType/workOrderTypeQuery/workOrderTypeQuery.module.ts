@@ -4,7 +4,7 @@ import {FormsModule} from "@angular/forms";
 import {DxCheckBoxModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {workOrderTypeQueryState} from "./workOrderTypeQuery.state";
 import {WorkOrderTypeQuery} from "./workOrderTypeQuery.component";
 
@@ -15,12 +15,8 @@ import {WorkOrderTypeQuery} from "./workOrderTypeQuery.component";
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                workOrderTypeQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [WorkOrderTypeQuery]
 })
 class WorkOrderTypeQueryModule { }

@@ -28,7 +28,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     vari: any[];
     domain: ProgramToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programCodeFindFormInit(element: ProgramFindFormComponent) {

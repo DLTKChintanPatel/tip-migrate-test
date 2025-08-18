@@ -25,14 +25,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;
     apqTypeDomain: ApqTypeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: ApqTypeDomain
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;

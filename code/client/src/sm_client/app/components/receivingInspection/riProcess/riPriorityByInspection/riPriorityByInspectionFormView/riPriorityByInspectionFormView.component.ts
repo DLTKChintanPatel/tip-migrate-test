@@ -22,7 +22,7 @@ export class RiPriorityByInspectionFormView extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiPriorityByInspectionRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class RiPriorityByInspectionFormView extends BaseComponentController impl
     inspPriorities?: string[] = [ '', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
     constructor(riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionFormView", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riPriorityByInspectionFormView", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 
         this.riPriorityByInspectionFormViewService = riPriorityByInspectionFormViewService;
         this.domain = riPriorityByInspectionDomain;

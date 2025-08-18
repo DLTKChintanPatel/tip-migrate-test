@@ -3,9 +3,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { SpcPastResultsComponent } from "./spcPastResults.component";
-import { spcPastResultsState } from "./spcPastResults.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { spcPastResultsState } from ...;
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { SpcPastResultsListModule } from "./spcPastResultsList/spcPastResultsList.module";
@@ -21,12 +24,8 @@ import { SpcPastResultsDetailsModule } from "./spcPastResultsDetails/spcPastResu
       SpcPastResultsQueryModule,
       SpcPastResultsListModule,
       SpcPastResultsDetailsModule,
-      UIRouterModule.forChild({
-        states: [
-            spcPastResultsState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SpcPastResultsComponent]
   })
 

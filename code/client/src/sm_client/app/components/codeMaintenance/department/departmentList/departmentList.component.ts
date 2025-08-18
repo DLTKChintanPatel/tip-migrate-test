@@ -25,7 +25,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     domain: DepartmentDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -36,7 +36,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     departmentGridDataSource: TipGridDataSource<any>;
     constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentlist", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("departmentlist", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentListService = departmentListService;
         this.domain = departmentDomain;
 

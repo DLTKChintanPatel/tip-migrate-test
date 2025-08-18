@@ -31,7 +31,7 @@ export class ChangeClassificationList extends BaseComponentController implements
     constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationList", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassificationList", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationListService = changeClassificationListService;
 

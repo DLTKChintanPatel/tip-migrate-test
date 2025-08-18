@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { caFollowUpState } from "./caFollowUp.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caFollowUpState } from ...;
 import { CaFollowUpComponent } from "./caFollowUp.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -34,12 +37,8 @@ import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
     DxTextBoxModule,
     Ca6mPopUpModule,
     DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        caFollowUpState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [
     CaFollowUpComponent
   ],

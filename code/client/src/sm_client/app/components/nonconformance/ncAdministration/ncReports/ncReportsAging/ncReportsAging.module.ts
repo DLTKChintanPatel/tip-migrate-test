@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -24,7 +26,8 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { NcReportsAging }  from './ncReportsAging.component';
-import { ncReportsAgingState } from './ncReportsAging.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncReportsAgingState } from ...;
 
 @NgModule({
   imports: [
@@ -48,12 +51,8 @@ import { ncReportsAgingState } from './ncReportsAging.state';
     DefectLocationFindFormModule,
     LoginIdFindFormModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ncReportsAgingState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ NcReportsAging ],
   
 })

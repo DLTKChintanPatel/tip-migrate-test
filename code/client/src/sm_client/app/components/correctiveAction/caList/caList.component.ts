@@ -79,7 +79,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(private caListService: CaListService, public uiRouter: UIRouter,
+    constructor(private caListService: CaListService, public navigationService: NavigationService,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public correctiveActionService: CorrectiveActionService) {

@@ -24,7 +24,7 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     angularDataService: AngularDataService;
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newViewConsumableTransactionsRecord: any;
     record: any;
     vari: any[];
@@ -37,8 +37,8 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     memoLoading?: boolean;
     constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsFormView", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("viewConsumableTransactionsFormView", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
 
         this.viewConsumableTransactionsFormViewService = viewConsumableTransactionsFormViewService;
         this.domain = viewConsumableTransactionsDomain;

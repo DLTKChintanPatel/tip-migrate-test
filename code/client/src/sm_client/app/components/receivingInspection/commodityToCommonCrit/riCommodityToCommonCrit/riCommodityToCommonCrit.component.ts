@@ -36,7 +36,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCommodityToCommonCritRecord: RiCommodityToCommonDTO;
     record: GCommCode;
     vari: any[];

@@ -1,8 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { riClauseFormViewState } from './riClauseFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riClauseFormViewState } from ...;
 import { RiClauseFormView } from './riClauseFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -15,11 +17,8 @@ import {DxHtmlEditorModule} from "devextreme-angular";
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
-        UIRouterModule.forChild({
-            states: [
-                riClauseFormViewState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
     ],

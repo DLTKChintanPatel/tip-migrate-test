@@ -27,7 +27,7 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
     vari: any[];
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     projectMRUValues: string[];
     
 
@@ -37,13 +37,13 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
 
     constructor(riPriorityByProjectQueryService: RiPriorityByProjectQueryService, angularDataService: AngularDataService, 
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectQuery", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        super("riPriorityByProjectQuery", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
         
         this.riPriorityByProjectQueryService = riPriorityByProjectQueryService;
         this.angularDataService = angularDataService;
         this.domain = riPriorityByProjectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.projectMRUValues = this.angularDataService.getMRUList('projectMRU');
 

@@ -21,8 +21,8 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
     @Output() onQuery = new EventEmitter();
 
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericQueryButtonRowFormView", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("genericQueryButtonRowFormView", angularDataService, navigationService, tipSharedService);
     }
 
     ngOnInit(): void {

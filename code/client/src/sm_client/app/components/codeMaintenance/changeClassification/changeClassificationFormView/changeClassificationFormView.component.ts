@@ -23,7 +23,7 @@ export class ChangeClassificationFormView extends BaseComponentController implem
     angularDataService: AngularDataService;
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChangeClassificationRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class ChangeClassificationFormView extends BaseComponentController implem
 
     constructor(changeClassificationFormViewService: ChangeClassificationFormViewService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationFormView", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("changeClassificationFormView", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationFormViewService = changeClassificationFormViewService;
         this.domain = changeClassificationDomain;

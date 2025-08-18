@@ -30,7 +30,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("keyWordList", angularDataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService);
 
         this.keyWordListService = keyWordListService;
 

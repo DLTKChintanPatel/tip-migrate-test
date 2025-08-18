@@ -25,7 +25,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     angularDataService: AngularDataService;
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -35,7 +35,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     focusId: string;
     constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("projectFormView",projectFormViewService, angularDataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
         this.projectFormViewService = projectFormViewService;
         this.angularDataService = angularDataService;

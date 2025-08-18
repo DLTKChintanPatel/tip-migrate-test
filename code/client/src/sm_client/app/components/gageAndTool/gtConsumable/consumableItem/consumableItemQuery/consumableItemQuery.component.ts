@@ -26,7 +26,7 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -35,13 +35,13 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
 
     constructor(consumableItemQueryService: ConsumableItemQueryService, angularDataService: AngularDataService, 
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemQuery", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
+        super("consumableItemQuery", angularDataService, navigationService, consumableItemDomain, tipSharedService);
         
         this.consumableItemQueryService = consumableItemQueryService;
         this.angularDataService = angularDataService;
         this.domain = consumableItemDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

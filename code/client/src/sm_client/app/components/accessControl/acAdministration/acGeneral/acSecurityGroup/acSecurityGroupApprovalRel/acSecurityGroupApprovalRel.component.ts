@@ -55,8 +55,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         this.reassigneeFindForm.componentSetter(element);
     }
     
-    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupApprovalRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupApprovalRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
 
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;

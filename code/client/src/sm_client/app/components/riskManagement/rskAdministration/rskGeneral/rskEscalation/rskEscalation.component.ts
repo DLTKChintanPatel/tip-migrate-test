@@ -22,14 +22,14 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     fromEscalation?: boolean = false;
     constructor(rskEscalationService: RskEscalationService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalation", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalation", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 
         this.domain = rskEscalationDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.rskEscalationService = rskEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -37,7 +37,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     angularDataService: AngularDataService;
     domain: ProgramToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: NcGeneralProgramDataDTO;
     vari: any[];
     readOnly: boolean;

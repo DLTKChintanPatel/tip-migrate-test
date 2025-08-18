@@ -54,7 +54,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     newRouteCodeRev: any;
 
 
-    constructor(uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();

@@ -1,7 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { defectToFactoryRelationFactoryCodeState } from './defectToFactoryRelationFactoryCode.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectToFactoryRelationFactoryCodeState } from ...;
 import { DefectToFactoryRelationFactoryCode } from './defectToFactoryRelationFactoryCode.component';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -19,12 +22,8 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     FactoryFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        defectToFactoryRelationFactoryCodeState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DefectToFactoryRelationFactoryCode]
 })
 class DefectToFactoryRelationFactoryCodeModule { }

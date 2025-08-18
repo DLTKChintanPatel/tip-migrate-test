@@ -22,13 +22,13 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(caVoidService: CaVoidService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caVoid", angularDataService, uiRouter, caVoidDomain, tipSharedService);
+        super("caVoid", angularDataService, navigationService, caVoidDomain, tipSharedService);
 
         this.domain = caVoidDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.caVoidService = caVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

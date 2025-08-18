@@ -24,20 +24,20 @@ export class IntervalTypeQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: IntervalTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(intervalTypeQueryService: IntervalTypeQueryService, angularDataService: AngularDataService, 
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("intervalTypeQuery", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
+        super("intervalTypeQuery", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
         
         this.intervalTypeQueryService = intervalTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = intervalTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

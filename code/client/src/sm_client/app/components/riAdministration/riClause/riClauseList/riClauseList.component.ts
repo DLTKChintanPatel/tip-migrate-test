@@ -30,7 +30,7 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
     constructor(riClauseListService: RiClauseListService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseList", angularDataService, uiRouter, riClauseDomain, tipSharedService);
+        super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService);
 
         this.riClauseListService = riClauseListService;
 

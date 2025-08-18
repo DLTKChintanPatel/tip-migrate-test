@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
-import {ItemMasterIntegrationState} from "./itemMasterIntegration.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {ItemMasterIntegrationState} from "./itemMasterIntegration.state";
 import {ItemMasterIntegration} from "./itemMasterIntegration.component";
 import {
     CountryCodeFindFormModule
@@ -19,13 +22,10 @@ import {CommonModule} from "@angular/common";
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterIntegrationState
-            ]
-        }),
-        CountryCodeFindFormModule,
-        LocationFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        CountryCodeFindFormModule,LocationFindFormModule,
         DesignAuthorityFindFormModule,
         TipAttributeDirectivesModule,
     ],

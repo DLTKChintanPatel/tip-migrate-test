@@ -1,8 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { detectionControlFormViewState } from './detectionControlFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { detectionControlFormViewState } from ...;
 import { DetectionControlFormView } from './detectionControlFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -13,11 +16,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        detectionControlFormViewState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [DetectionControlFormView]
 })

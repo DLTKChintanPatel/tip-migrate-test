@@ -25,7 +25,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newApqEscalationRecord: any;
     record: ApqRecord;
     vari: any[];
@@ -38,8 +38,8 @@ export class ApqEscalationFormView extends BaseComponentController implements On
 
     constructor(apqEscalationFormViewService: ApqEscalationFormViewService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationFormView", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("apqEscalationFormView", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 
         this.apqEscalationFormViewService = apqEscalationFormViewService;
         this.domain = apqEscalationDomain;

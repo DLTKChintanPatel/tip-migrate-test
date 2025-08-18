@@ -15,8 +15,8 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    	super("genericQuery", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    	super("genericQuery", angularDataService, navigationService, tipSharedService);
   	}
 
 	ngOnInit(): void {

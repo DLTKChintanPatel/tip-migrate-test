@@ -22,13 +22,13 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
     vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(factoryToOperationRelationService: FactoryToOperationRelationService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelation", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelation", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
 
         this.domain = factoryToOperationRelationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
         this.userData = this.angularDataService.getUser().getUserData();
         this.factoryToOperationRelationService = factoryToOperationRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

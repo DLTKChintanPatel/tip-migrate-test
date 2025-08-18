@@ -25,7 +25,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RepairOrderDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

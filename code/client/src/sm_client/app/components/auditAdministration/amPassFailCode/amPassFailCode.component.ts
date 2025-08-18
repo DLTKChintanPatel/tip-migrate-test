@@ -23,13 +23,13 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amPassFailCodeService: AmPassFailCodeService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCode", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCode", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 
         this.domain = amPassFailCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class AmPassFailCode extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.amPassFailCodeService = amPassFailCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

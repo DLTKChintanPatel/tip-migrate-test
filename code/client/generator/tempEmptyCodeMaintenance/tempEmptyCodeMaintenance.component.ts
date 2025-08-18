@@ -22,7 +22,7 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
     vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService,

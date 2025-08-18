@@ -9,8 +9,11 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { correctiveActionState } from "./correctiveAction.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { correctiveActionState } from ...;
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -54,12 +57,8 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         CaTaskPlanModule,
         Popup5WhyModule,
         TipPopupModule,
-        UIRouterModule.forChild({
-            states: [
-                correctiveActionState
-            ]
-          }),
-    ], 
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ], 
     declarations: [ CorrectiveActionComponent ],
     
 })

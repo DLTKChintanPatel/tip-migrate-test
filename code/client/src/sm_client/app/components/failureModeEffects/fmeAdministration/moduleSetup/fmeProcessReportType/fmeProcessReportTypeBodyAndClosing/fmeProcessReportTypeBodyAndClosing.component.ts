@@ -24,7 +24,7 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     angularDataService: AngularDataService;
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,7 +33,7 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("fmeProcessReportTypeBodyAndClosing", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.fmeProcessReportTypeBodyAndClosingService = fmeProcessReportTypeBodyAndClosingService;

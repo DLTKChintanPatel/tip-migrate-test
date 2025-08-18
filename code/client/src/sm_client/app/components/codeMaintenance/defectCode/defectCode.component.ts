@@ -28,14 +28,14 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     constructor(defectCodeService: DefectCodeService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCode", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCode", angularDataService, navigationService, defectCodeDomain, tipSharedService);
         this.domain = defectCodeDomain;
         this.angularDataService = angularDataService;
         this.defectCodeService = defectCodeService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectcode")) {
             this.domain.clear();

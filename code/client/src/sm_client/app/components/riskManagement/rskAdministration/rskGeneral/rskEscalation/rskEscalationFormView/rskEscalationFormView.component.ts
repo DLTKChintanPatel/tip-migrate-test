@@ -26,7 +26,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRskEscalationRecord: any;
     record: any;
     vari: any[];
@@ -38,8 +38,8 @@ export class RskEscalationFormView extends BaseComponentController implements On
 
     constructor(rskEscalationFormViewService: RskEscalationFormViewService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationFormView", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("rskEscalationFormView", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 
         this.rskEscalationFormViewService = rskEscalationFormViewService;
         this.domain = rskEscalationDomain;

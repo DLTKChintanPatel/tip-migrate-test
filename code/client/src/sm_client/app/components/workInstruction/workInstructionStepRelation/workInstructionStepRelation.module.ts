@@ -1,9 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelation.component";
-import { WorkInstructionStepRelationState } from "./workInstructionStepRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { WorkInstructionStepRelationState } from ...;
 import { WorkInstructionStepSpecificInstructionsModule } from "./workInstructionStepSpecificInstructions/workInstructionStepSpecificInstructions.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { AngularSplitModule } from "angular-split";
@@ -17,12 +21,8 @@ import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStep
         WorkInstructionStepSpecificCriteriaModule,
         GridModule,
         AngularSplitModule,
-        UIRouterModule.forChild({
-            states: [
-                WorkInstructionStepRelationState
-              ]
-        })
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
     ],
     declarations: [
         WorkInstructionStepRelationComponent

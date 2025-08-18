@@ -22,13 +22,13 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sampleAdjustService: SampleAdjustService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjust", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjust", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.domain = sampleAdjustDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.sampleAdjustService = sampleAdjustService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

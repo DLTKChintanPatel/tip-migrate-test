@@ -28,7 +28,7 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
     vari: any[];
     domain: ProjectToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {

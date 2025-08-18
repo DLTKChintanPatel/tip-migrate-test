@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { ConfigurationInterfaceComponent } from "./configurationInterface.component";
-import { configurationInterfaceState } from "./configurationInterface.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { configurationInterfaceState } from ...;
 import { HostMappingModule } from "./hostMapping/hostMapping.module";
 import { MaintainenceModule } from "./maintainence/maintainence.module";
 import { OptionsModule } from "./options/options.module";
@@ -23,12 +27,8 @@ import { ScheduleModule } from "./schedule/schedule.module";
         HostMappingModule,
         MaintainenceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-          states: [
-            configurationInterfaceState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         ConfigurationInterfaceComponent
     ],

@@ -30,7 +30,7 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
     constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactList", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpactList", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
 
         this.potentialAreasOfImpactListService = potentialAreasOfImpactListService;
 

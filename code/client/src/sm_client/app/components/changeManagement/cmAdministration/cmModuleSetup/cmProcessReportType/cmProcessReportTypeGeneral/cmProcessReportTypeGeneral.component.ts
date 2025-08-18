@@ -17,13 +17,13 @@ export class CmProcessReportTypeGeneral extends CmProcessReportTypeCommonControl
     cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService;
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("cmProcessReportTypeGeneral", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.cmProcessReportTypeGeneralService = cmProcessReportTypeGeneralService;

@@ -66,9 +66,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	@ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
     
 
-    constructor(public ncApprovalsService: NcApprovalsService, public uiRouter: UIRouter, public domain: TransferDomain, 
+    constructor(public ncApprovalsService: NcApprovalsService, public navigationService: NavigationService, public domain: TransferDomain, 
 		public tipSharedService: TipSharedService) {
-        super("transfer", tipSharedService.angularDataService, uiRouter, domain, tipSharedService);
+        super("transfer", tipSharedService.angularDataService, navigationService, domain, tipSharedService);
 		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.angularDataService.getUser().getUserData();
 		this.domain = domain;

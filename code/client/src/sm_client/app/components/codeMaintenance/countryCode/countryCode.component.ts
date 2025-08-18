@@ -23,13 +23,13 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(countryCodeService: CountryCodeService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCode", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCode", angularDataService, navigationService, countryCodeDomain, tipSharedService);
 
         this.domain = countryCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.countrycode")) {
             this.domain.clear();

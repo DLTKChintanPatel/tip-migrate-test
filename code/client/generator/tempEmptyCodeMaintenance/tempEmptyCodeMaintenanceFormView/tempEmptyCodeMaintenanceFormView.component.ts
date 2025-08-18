@@ -22,7 +22,7 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
     angularDataService: AngularDataService;
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTempEmptyCodeMaintenanceRecord: any;
     record: any;
     vari: any[];

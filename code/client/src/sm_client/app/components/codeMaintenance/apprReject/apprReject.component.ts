@@ -22,12 +22,12 @@ import { map } from 'rxjs/operators';
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     apprRejectService: ApprRejectService;
    
-    constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apprReject', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('apprReject', angularDataService, navigationService, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

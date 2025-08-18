@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,

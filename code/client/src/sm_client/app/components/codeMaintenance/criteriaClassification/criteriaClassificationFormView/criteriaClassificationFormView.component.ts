@@ -27,7 +27,7 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     messageDialogBoxService: MessageDialogBoxService;
     
     constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('criteriaClassificationFormView', angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+        super('criteriaClassificationFormView', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
        
         this.criteriaClassificationFormViewService = criteriaClassificationFormViewService;
         this.domain = criteriaClassificationDomain;

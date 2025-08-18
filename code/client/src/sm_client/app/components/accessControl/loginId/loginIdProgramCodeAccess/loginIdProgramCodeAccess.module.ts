@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ProjectFindFormModule } from "../../../common/findFormAngular/ProjectFindForm/ProjectFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.component";
-import { loginIdProgramCodeAccessState } from "./loginIdProgramCodeAccess.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { loginIdProgramCodeAccessState } from ...;
 
 @NgModule({
     declarations: [
@@ -19,12 +22,8 @@ import { loginIdProgramCodeAccessState } from "./loginIdProgramCodeAccess.state"
         TipAttributeDirectivesModule,
         GridModule,
         ProgramFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                loginIdProgramCodeAccessState
-            ]
-        }),
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ]
 })
 class LoginIdProgramCodeAccessModule {};
 

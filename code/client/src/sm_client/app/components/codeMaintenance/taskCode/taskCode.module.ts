@@ -1,6 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TaskCode } from "./taskCode.component";
 import { TaskCodeState} from './taskCode.state';
 import { TaskCodeFormViewModule } from "./taskCodeFormView/taskCodeFormView.module";
@@ -9,12 +11,8 @@ import { TaskCodeQueryModule } from "./taskCodeQuery/taskCodeQuery.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        TaskCodeState
-      ]
-    }),
-    TaskCodeFormViewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    TaskCodeFormViewModule,
     TaskCodeListModule,
     TaskCodeQueryModule
   ],

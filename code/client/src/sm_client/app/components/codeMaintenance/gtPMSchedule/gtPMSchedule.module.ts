@@ -3,7 +3,9 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetCategoryFindFormModule } from "../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.module";
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -17,7 +19,8 @@ import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCente
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtPMSchedule }  from './gtPMSchedule.component';
-import { gtPMScheduleState } from './gtPMSchedule.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtPMScheduleState } from ...;
 
 @NgModule({
   imports: [
@@ -37,11 +40,8 @@ import { gtPMScheduleState } from './gtPMSchedule.state';
     StockRoomLocFindFormModule,
     AssetCategoryFindFormModule,
     AssetNumberFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        gtPMScheduleState
-      ]
-    })
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ GtPMSchedule ],
   

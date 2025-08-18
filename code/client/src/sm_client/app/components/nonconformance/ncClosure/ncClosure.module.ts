@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -12,7 +14,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcClosureComponent } from "./ncClosure.component";
-import { NcClosureState } from "./ncClosure.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { NcClosureState } from ...;
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 @NgModule({
@@ -30,12 +33,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
-        UIRouterModule.forChild({
-          states: [
-            NcClosureState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         NcClosureComponent
     ],

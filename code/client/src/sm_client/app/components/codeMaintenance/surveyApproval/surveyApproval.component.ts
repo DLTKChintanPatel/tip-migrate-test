@@ -23,13 +23,13 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(surveyApprovalService: SurveyApprovalService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApproval", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApproval", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 
         this.domain = surveyApprovalDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.surveyApprovalService = surveyApprovalService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

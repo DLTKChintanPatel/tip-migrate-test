@@ -1,8 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from '@angular/core';
-import { UIRouterModule } from '@uirouter/angular';
-import { manufacturerFormViewState } from './manufacturerFormView.state';
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { manufacturerFormViewState } from ...;
 import { ManufacturerFormView } from './manufacturerFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
@@ -15,12 +18,8 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
         TipAttributeDirectivesModule,
         CommonModule,
         CountryCodeFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                manufacturerFormViewState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ManufacturerFormView]
 })
 

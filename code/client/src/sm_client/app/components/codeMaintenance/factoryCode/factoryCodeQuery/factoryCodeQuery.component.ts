@@ -23,18 +23,18 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('factoryCodeQuery', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeQueryService = factoryCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.factorycode')) {

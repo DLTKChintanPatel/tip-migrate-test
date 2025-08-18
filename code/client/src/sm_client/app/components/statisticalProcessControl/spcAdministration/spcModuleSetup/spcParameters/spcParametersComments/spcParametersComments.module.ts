@@ -1,7 +1,9 @@
 import {FormsModule} from '@angular/forms';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {spcParametersCommentsState} from './spcParametersComments.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {spcParametersCommentsState} from './spcParametersComments.state';
 import {SpcParametersComments} from './spcParametersComments.component';
 import {
     TipAttributeDirectivesModule
@@ -15,11 +17,8 @@ import {TipAttachmentBarModule} from "../../../../../tipBasicComponents/tip-atta
         FormsModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                spcParametersCommentsState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
     ],

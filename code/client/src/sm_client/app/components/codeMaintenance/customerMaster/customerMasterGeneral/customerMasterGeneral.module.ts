@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
-import {CustomerMasterGeneralState} from "./customerMasterGeneral.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {CustomerMasterGeneralState} from "./customerMasterGeneral.state";
 import {CustomerMasterGeneral} from "./customerMasterGeneral.component";
 import {CustomerFindFormModule} from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -15,11 +18,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
 		TipTrimSpaceModule,
         CommonModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterGeneralState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CustomerFindFormModule,
         TipAttributeDirectivesModule,
     ],

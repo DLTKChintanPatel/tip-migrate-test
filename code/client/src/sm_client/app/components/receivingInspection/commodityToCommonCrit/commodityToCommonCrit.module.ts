@@ -1,9 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { RiCommodityCodeListModule } from './riCommodityCodeList/riCommodityCodeList.module';
 import { CommodityToCommonCrit }  from './commodityToCommonCrit.component';
-import { commodityToCommonCritState } from './commodityToCommonCrit.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { commodityToCommonCritState } from ...;
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -12,12 +14,8 @@ import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommo
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        commodityToCommonCritState
-      ]
-    }),
-    RiCommodityQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    RiCommodityQueryModule,
     RiCommodityCodeListModule,
     RiCommodityToCommonCritModule,
     GenericCodeMaintenanceModule,

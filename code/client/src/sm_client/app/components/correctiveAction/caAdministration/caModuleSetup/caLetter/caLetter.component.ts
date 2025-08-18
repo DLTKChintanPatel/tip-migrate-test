@@ -36,7 +36,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   
   constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
     uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("caLetter", angularDataService, uiRouter, null, tipSharedService);
+    super("caLetter", angularDataService, navigationService, null, tipSharedService);
     this.isScreenReadOnly =  !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E');        
     this.currentSelectedRecordIndex = 0;
   }

@@ -23,7 +23,7 @@ export class InspectionLevelFormView extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newInspectionLevelRecord: any;
     record: any;
     vari: any[];
@@ -34,8 +34,8 @@ export class InspectionLevelFormView extends BaseComponentController implements 
 
     constructor(inspectionLevelFormViewService: InspectionLevelFormViewService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelFormView", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("inspectionLevelFormView", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
 
         this.inspectionLevelFormViewService = inspectionLevelFormViewService;
         this.domain = inspectionLevelDomain;

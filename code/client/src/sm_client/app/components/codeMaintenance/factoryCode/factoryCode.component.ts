@@ -23,20 +23,20 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     stateParams: StateParams;
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('factoryCode', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('factoryCode', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
 
             this.factoryCodeService = factoryCodeService;
             this.angularDataService = angularDataService;
             this.domain = factoryCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmFactory953", "NOT_AUTHORIZED");

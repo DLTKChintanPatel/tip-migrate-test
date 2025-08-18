@@ -1,6 +1,6 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {exportClassificationState} from "./exportClassification.state";
 import {ExportClassification} from "./exportClassification.component";
 import {ExportClassificationQueryModule} from "./exportClassificationQuery/exportClassificationQuery.module";
@@ -10,11 +10,8 @@ import {ExportClassificationFormViewModule} from "./exportClassificationFormView
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                exportClassificationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         ExportClassificationQueryModule,
         ExportClassificationListModule,
         ExportClassificationFormViewModule

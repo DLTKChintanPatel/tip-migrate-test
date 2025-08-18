@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AuditCompletionReportService } from "./auditCompletionReport.service";
@@ -32,7 +34,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     angularDataService: AngularDataService;
     domain: AuditCompletionReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     record: RecordType;
@@ -53,14 +55,14 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditCompletionReportService: AuditCompletionReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditCompletionReportDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditCompletionReport", angularDataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("auditCompletionReport", angularDataService, navigationService, auditScheduleReportDomain, tipSharedService);
         
         this.auditCompletionReportService = auditCompletionReportService;
         this.angularDataService = angularDataService;
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.record = {}; 

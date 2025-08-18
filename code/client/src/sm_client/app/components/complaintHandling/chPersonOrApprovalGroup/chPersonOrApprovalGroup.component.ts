@@ -22,7 +22,7 @@ export class ChPersonOrApprovalGroup extends BaseComponentController implements 
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(angularDataService: AngularDataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroup", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        super("chPersonOrApprovalGroup", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
 
         this.domain = chPersonOrApprovalGroupDomain;
     }

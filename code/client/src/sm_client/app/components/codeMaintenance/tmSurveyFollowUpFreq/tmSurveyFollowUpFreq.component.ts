@@ -23,13 +23,13 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
     vari: any[];
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreq", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
+        super("tmSurveyFollowUpFreq", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.domain = tmSurveyFollowUpFreqDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmSurveyFollowUpFreqService = tmSurveyFollowUpFreqService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

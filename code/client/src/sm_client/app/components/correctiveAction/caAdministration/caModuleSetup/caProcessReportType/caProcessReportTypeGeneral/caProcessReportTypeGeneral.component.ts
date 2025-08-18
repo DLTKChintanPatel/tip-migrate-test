@@ -17,13 +17,13 @@ export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonControl
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caProcessReportTypeGeneral", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.caProcessReportTypeGeneralService = caProcessReportTypeGeneralService;

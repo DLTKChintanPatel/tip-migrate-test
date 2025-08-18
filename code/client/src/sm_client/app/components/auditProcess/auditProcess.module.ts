@@ -1,7 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { auditProcessState } from "./auditProcess.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { auditProcessState } from ...;
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { AuditProcessComponent } from "./auditProcess.component";
 import { AuditListModule } from "./auditList/auditList.module";
@@ -26,11 +30,10 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         TipAuditTrailModule,
         TipEmailReportModule,
         TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [auditProcessState]
-        }),
-        GridModule,
-        AuditListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GridModule,AuditListModule,
         AuditIdentificationModule,
         AuditResultModule,
         OfflineAuditModule,

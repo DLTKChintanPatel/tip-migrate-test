@@ -27,7 +27,7 @@ export class FederalSupplyCodeList extends BaseComponentController implements On
     constructor(federalSupplyCodeListService: FederalSupplyCodeListService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeList", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
+        super("federalSupplyCodeList", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
 
         this.federalSupplyCodeListService = federalSupplyCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER;

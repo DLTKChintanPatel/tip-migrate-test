@@ -32,7 +32,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     workOrderMRUValues: string[];
     toolQueryFieldName: string;
     assetNumber: string;
@@ -47,7 +47,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     
     constructor(assetRepairQueryService: AssetRepairQueryService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairQuery", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+        super("assetRepairQuery", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.assetRepairQueryService = assetRepairQueryService;
         this.domain = assetRepairDomain;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -22,7 +22,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
     vari: any[];
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
@@ -37,7 +37,7 @@ export class ChProcessReportType extends ChProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.chProcessReportTypeService = chProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

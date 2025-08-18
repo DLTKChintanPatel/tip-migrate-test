@@ -31,7 +31,7 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
     constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsList", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactionsList", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
 
         this.viewConsumableTransactionsListService = viewConsumableTransactionsListService;
 

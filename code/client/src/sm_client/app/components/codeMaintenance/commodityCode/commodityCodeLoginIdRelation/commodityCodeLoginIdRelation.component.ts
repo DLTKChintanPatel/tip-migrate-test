@@ -30,7 +30,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     angularDataService: AngularDataService;
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: CommCodeLoginIdRelationDTO;
     vari: any[];
     screenIsViewOnly: boolean;
@@ -52,8 +52,8 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
 
     constructor(commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeLoginIdRelation", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("commodityCodeLoginIdRelation", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.commodityCodeLoginIdRelationService = commodityCodeLoginIdRelationService;
         this.domain = commodityCodeDomain;

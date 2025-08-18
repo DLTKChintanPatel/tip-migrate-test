@@ -29,7 +29,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     domain: DefectCodeDomain;
     gridListConfig: TipGridConfig<any>;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     defectCodeRowData: any;
     vari: any[];
     defectCodeGridHelper: GridHelper;
@@ -39,7 +39,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeList", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeList", angularDataService, navigationService, defectCodeDomain, tipSharedService);
         
         this.defectCodeListService = defectCodeListService;
         this.domain = defectCodeDomain;

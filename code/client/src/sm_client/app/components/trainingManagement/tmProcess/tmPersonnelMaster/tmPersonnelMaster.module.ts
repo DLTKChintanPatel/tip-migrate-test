@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { tmPersonnelMasterState } from "./tmPersonnelMaster.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmPersonnelMasterState } from ...;
 import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module";
 import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
@@ -21,12 +24,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         PersonnelToSkillRelPromptModule,
         GridModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-          states: [
-            tmPersonnelMasterState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ TmPersonnelMasterComponent ],
 })
 

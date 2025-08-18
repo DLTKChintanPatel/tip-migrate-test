@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { ApqType }  from './apqType.component';
-import { apqTypeState } from './apqType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { apqTypeState } from ...;
 import { ApqTypeListModule } from './apqTypeList/apqTypeList.module';
 import { ApqTypeActivationModule } from './apqTypeActivation/apqTypeActivation.module';
 import { ApqTypeVoidRevisionReassignmentModule } from './apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.module';
@@ -17,12 +20,8 @@ import { ApqTypeUiConfigModule } from './uiConfig/uiConfig.module';
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeState
-      ]
-    }),
-    ApqTypeListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ApqTypeListModule,
     ApqTypeActivationModule,
     ApqTypeVoidRevisionReassignmentModule,
     ApqTypeNotificationsModule,

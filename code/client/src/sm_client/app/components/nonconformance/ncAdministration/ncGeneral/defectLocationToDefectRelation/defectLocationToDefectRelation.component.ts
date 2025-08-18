@@ -22,7 +22,7 @@ export class DefectLocationToDefectRelation extends DefectLocationToDefectRelati
     vari: any[];
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(defectLocationToDefectRelationService: DefectLocationToDefectRelationService, angularDataService: AngularDataService,
@@ -36,7 +36,7 @@ export class DefectLocationToDefectRelation extends DefectLocationToDefectRelati
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -19,19 +21,19 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     userCanEdit: boolean;
 
     constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewMonthlyResults", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("viewMonthlyResults", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         
         this.viewMonthlyResultsService = viewMonthlyResultsService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {

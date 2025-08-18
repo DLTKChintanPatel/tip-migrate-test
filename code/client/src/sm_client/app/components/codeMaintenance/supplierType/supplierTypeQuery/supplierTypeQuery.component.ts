@@ -23,20 +23,20 @@ export class SupplierTypeQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(supplierTypeQueryService: SupplierTypeQueryService, angularDataService: AngularDataService, 
         supplierTypeDomain: SupplierTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierTypeQuery", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
+        super("supplierTypeQuery", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
         
         this.supplierTypeQueryService = supplierTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = supplierTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

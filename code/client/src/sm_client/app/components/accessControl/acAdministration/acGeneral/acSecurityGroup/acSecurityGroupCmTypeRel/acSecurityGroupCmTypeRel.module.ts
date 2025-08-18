@@ -3,11 +3,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.component";
-import { acSecurityGroupCmTypeRelState } from "./acSecurityGroupCmTypeRel.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { acSecurityGroupCmTypeRelState } from ...;
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DispositionCodeFindFormModule } from "../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 
@@ -19,12 +22,8 @@ import { DispositionCodeFindFormModule } from "../../../../../common/findFormAng
       FindFormModule,
       TipAttributeDirectivesModule,
       DispositionCodeFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            acSecurityGroupCmTypeRelState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AcSecurityGroupCmTypeRelComponent]
   })
 

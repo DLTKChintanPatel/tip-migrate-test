@@ -28,7 +28,7 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
     vari: any[];
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -42,7 +42,7 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
         this.angularDataService = angularDataService;
         this.domain = projectToProgramRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

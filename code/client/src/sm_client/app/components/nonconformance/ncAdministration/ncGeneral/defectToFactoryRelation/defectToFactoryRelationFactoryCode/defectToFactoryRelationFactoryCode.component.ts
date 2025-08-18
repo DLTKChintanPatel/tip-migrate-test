@@ -30,7 +30,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     angularDataService: AngularDataService;
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     defectToFactoryRelationFactoryCodeGridContainer: string;
@@ -55,7 +55,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
     constructor(defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectToFactoryRelationFactoryCode",defectToFactoryRelationFactoryCodeService, angularDataService, messageDialogBoxService,uiRouter, defectToFactoryRelationDomain, tipSharedService);
 
         this.defectToFactoryRelationFactoryCodeService = defectToFactoryRelationFactoryCodeService;

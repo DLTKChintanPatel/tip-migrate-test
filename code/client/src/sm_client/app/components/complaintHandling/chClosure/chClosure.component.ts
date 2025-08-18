@@ -46,7 +46,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     userAcceptedAllWarnings: boolean;
     dataLoading : boolean;
     isStatusViewOnly: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     processClick: boolean;
     siState: string;

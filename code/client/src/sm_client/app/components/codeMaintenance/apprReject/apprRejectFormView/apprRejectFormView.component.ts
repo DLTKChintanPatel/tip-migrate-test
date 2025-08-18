@@ -28,7 +28,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     
 
     constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectFormView', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+        super('apprRejectFormView', angularDataService, navigationService, apprRejectDomain, tipSharedService);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;

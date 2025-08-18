@@ -21,7 +21,7 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newActionRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     constructor(actionFormViewService: ActionFormViewService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("actionFormView", angularDataService, uiRouter, actionDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("actionFormView", angularDataService, navigationService, actionDomain, tipSharedService);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;

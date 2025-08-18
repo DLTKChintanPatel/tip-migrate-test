@@ -28,14 +28,14 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupation", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupation", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
         this.domain = titleOccupationDomain;
         this.angularDataService = angularDataService;
         this.titleOccupationService = titleOccupationService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.titleoccupation")) {
             this.domain.clear();

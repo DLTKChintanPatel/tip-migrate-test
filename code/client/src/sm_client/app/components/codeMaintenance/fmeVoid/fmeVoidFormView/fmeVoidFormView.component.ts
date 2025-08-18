@@ -28,7 +28,7 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFmeVoidRecord: any;
     query: any;
     vari: any[];
@@ -43,8 +43,8 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
 
     constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidFormView", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("fmeVoidFormView", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidFormViewService = fmeVoidFormViewService;
         this.domain = fmeVoidDomain;

@@ -21,7 +21,7 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
     angularDataService: AngularDataService;
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFederalSupplyClassificationRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
 
     constructor(federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationFormView", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService)
+        navigationService: NavigationService,  tipSharedService: TipSharedService) {
+        super("federalSupplyClassificationFormView", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService)
 
         this.federalSupplyClassificationFormViewService = federalSupplyClassificationFormViewService;
         this.domain = federalSupplyClassificationDomain;

@@ -28,8 +28,8 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
 
     constructor(auditObjectiveCommentsListService: AuditObjectiveCommentsListService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsList", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsList", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 

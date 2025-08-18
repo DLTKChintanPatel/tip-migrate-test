@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { CommonModule } from '@angular/common';
 import { PlanningApprovalTypeModule } from './General/planningApprovalType/planningApprovalType.module';
 import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module';
@@ -6,8 +7,10 @@ import { ProgramToPlanApprovalRelationModule } from './General/programToPlanAppr
 import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturingPlan.module';
 import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
 import { MdRoutingModule } from './mdRouting/mdRouting.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { masterDataState } from './masterData.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { masterDataState } from ...;
 import { MasterDataComponent } from './masterData.component';
 
 @NgModule({
@@ -20,11 +23,7 @@ import { MasterDataComponent } from './masterData.component';
 MdManufacturingPlanModule,
     MdWorkOrderModule,
     MdRoutingModule,
-    UIRouterModule.forChild({
-      states: [
-          masterDataState
-      ]
-  }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
 })
 export class MasterDataModule { }

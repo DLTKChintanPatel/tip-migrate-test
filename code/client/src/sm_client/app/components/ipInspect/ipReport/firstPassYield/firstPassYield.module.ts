@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { FirstPassYield } from './firstPassYield.component';
-import { UIRouterModule } from '@uirouter/angular';
-import { firstPassYieldState } from './firstPassYield.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { firstPassYieldState } from ...;
 import { CommodityFindFormModule } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.module';
 import { FactoryFindFormModule } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.module';
 import { LocationFindFormModule } from '../../../common/findFormAngular/locationFindForm/locationFindForm.module';
@@ -33,12 +36,8 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
     ProjectFindFormModule,
     ProgramFindFormModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        firstPassYieldState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [FirstPassYield]
 
 })

@@ -47,7 +47,7 @@ export class CaTypeRelProcessCode extends CaTypeCommonController implements OnIn
     userData: any;
 
     constructor(relationService: CaTypeRelProcessCodeService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeRelProcessCode", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

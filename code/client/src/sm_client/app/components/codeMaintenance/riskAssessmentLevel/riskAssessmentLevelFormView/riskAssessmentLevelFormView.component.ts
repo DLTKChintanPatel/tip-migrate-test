@@ -22,7 +22,7 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     redirectToState: string;
     segmentRecord: GRiskAssessmentLevel;
     screenIsViewOnly: boolean;
@@ -30,13 +30,13 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelFormView', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelFormView', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelFormViewService = riskAssessmentLevelFormViewService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.newRecord) {
             this.initNew();

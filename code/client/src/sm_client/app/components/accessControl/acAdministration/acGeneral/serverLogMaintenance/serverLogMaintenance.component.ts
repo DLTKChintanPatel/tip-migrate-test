@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import $log from 'hlog';
 import lodash from "lodash";
@@ -26,7 +28,7 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     serverLogMaintenanceService: ServerLogMaintenanceService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     serverLogGridContainer: string;
     serverLogGridConfig: TipGridConfig<any>;
@@ -52,13 +54,13 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
     constructor(serverLogMaintenanceService: ServerLogMaintenanceService, angularDataService: AngularDataService,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("serverLogMaintenance", angularDataService, uiRouter, null, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("serverLogMaintenance", angularDataService, navigationService, null, tipSharedService);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

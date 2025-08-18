@@ -22,13 +22,13 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     taskCodeService: TaskCodeService;
    
-    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
        
-		super('taskCode', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+		super('taskCode', angularDataService, navigationService, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

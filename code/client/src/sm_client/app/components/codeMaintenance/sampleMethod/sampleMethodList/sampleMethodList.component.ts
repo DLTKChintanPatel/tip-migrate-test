@@ -34,7 +34,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
     constructor(sampleMethodListService: SampleMethodListService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleMethodList", angularDataService, uiRouter, sampleMethodDomain, tipSharedService);
+        super("sampleMethodList", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
 
         this.sampleMethodListService = sampleMethodListService;
 

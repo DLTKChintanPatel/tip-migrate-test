@@ -30,7 +30,7 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
     constructor(riPriorityByInspectionListService: RiPriorityByInspectionListService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionList", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspectionList", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 
         this.riPriorityByInspectionListService = riPriorityByInspectionListService;
 

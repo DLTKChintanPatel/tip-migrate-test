@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TcManageIndentureComponent } from "./tcManageIndenture.component";
-import { tcManageIndentureState } from "./tcManageIndenture.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tcManageIndentureState } from ...;
 import { TcManageIndentureEventHistoryModule } from "./tcManageIndentureEventHistory/tcManageIndentureEventHistory.module";
 import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
@@ -35,12 +39,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         TcManageIndentureConfigModule,
         TcManageIndentureRoutingModule,
         TipNodeViewModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ TcManageIndentureComponent ],
     
 })

@@ -23,19 +23,19 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
     constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('customerType', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('customerType', angularDataService, navigationService, customerTypeDomain, tipSharedService);
 
             this.customerTypeService = customerTypeService;
             this.angularDataService = angularDataService;
             this.domain = customerTypeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {

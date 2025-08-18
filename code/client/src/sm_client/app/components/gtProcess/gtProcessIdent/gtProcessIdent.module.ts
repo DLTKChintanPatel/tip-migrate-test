@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { gtProcessIdentState } from './gtProcessIdent.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtProcessIdentState } from ...;
 import { GtProcessIdent } from './gtProcessIdent.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -14,12 +18,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
     CommonModule,
     TipZoomMemoFormModule,
     TipQaUiModule,
-    UIRouterModule.forChild({
-      states: [
-        gtProcessIdentState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [GtProcessIdent]
 })
 class GtProcessIdentModule { }

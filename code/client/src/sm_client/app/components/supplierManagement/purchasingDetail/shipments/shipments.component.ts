@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -23,7 +25,7 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     shipmentsList: any[];
@@ -35,14 +37,14 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     warningMessage: any;
 
     constructor(shipmentsService: ShipmentsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("shipments", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("shipments", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.shipmentsService = shipmentsService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         this.getShipmentData();

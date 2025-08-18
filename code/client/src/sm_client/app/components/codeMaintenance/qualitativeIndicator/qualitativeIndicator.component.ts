@@ -23,13 +23,13 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
     vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(qualitativeIndicatorService: QualitativeIndicatorService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicator", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicator", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
 
         this.domain = qualitativeIndicatorDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.qualitativeIndicatorService = qualitativeIndicatorService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

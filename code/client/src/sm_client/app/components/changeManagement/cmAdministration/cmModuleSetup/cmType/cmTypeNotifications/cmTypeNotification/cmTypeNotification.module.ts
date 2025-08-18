@@ -2,11 +2,14 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { CmTypeNotificationComponent } from "./cmTypeNotification.component";
-import { cmTypeNotificationState } from "./cmTypeNotification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { cmTypeNotificationState } from ...;
 
 @NgModule({
   imports: [
@@ -15,9 +18,8 @@ import { cmTypeNotificationState } from "./cmTypeNotification.state";
 		TipTrimSpaceModule,
     NotificationTemplateFindFormModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeNotificationState ],
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ CmTypeNotificationComponent ],
 })

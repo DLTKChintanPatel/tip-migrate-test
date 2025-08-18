@@ -1,9 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
-import { supplierCategoryState } from "./supplierCategory.state";
+import { RouterModule } from "@angular/router";import { FormsModule } from "@angular/forms";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { supplierCategoryState } from ...;
 import { SupplierCategoryComponent } from "./supplierCategory.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -27,10 +29,7 @@ import { DownloadModuleTypeSettingsModule } from "../downloadModuleTypeSettings/
         TipInfoDrilldownModule,
         SupplierCategoryUiConfigModule,
         DownloadModuleTypeSettingsModule,
-        UIRouterModule.forChild({
-          states: [supplierCategoryState]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SupplierCategoryComponent],
 })
-export class SupplierCategoryModule {}

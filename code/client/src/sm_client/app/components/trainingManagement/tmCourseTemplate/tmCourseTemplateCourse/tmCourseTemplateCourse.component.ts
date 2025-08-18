@@ -2,7 +2,9 @@ import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
@@ -42,7 +44,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     coursePurposeAttachmentSettings: TipAttachmentSettings;
 
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
-        public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
+        public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
         super("tmCourseTemplateCourse", uiRouter, domain, tipSharedService, tmCourseTemplateService);
         this.angularDataService = tipSharedService.angularDataService;

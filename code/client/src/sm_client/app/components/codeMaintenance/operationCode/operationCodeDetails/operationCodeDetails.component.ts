@@ -122,8 +122,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
         operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
-        uiRouter: UIRouter, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
-        super("operationCodeDetails", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
+        navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
+        super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService);   
    
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;

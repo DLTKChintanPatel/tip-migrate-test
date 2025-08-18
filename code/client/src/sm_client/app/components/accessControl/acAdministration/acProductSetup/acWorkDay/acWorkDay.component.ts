@@ -28,7 +28,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     vari: any[];
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     showNewButton: boolean = true;
     showDeleteButton: boolean = true;
@@ -47,7 +47,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDay", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
+        super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.domain = acWorkDayDomain;
         this.angularDataService = angularDataService;
@@ -55,7 +55,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         this.userData = this.angularDataService.getUser().getUserData();
         this.acWorkDayService = acWorkDayService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

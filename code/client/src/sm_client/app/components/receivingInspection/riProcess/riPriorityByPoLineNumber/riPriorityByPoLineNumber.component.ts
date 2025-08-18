@@ -23,13 +23,13 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumber", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        super("riPriorityByPoLineNumber", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
 
         this.domain = riPriorityByPoLineNumberDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPoLineNumberService = riPriorityByPoLineNumberService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

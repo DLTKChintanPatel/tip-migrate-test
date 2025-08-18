@@ -93,8 +93,8 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     approvalOnly: boolean;
     
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
-        super("operationCodeQuery", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
+        super("operationCodeQuery", angularDataService, navigationService, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;
@@ -112,7 +112,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         }
         
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         let self1 = this;
         

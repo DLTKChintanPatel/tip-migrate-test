@@ -30,7 +30,7 @@ export class RskEscalationList extends BaseComponentController implements OnInit
     constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationList", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalationList", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 
         this.rskEscalationListService = rskEscalationListService;
 

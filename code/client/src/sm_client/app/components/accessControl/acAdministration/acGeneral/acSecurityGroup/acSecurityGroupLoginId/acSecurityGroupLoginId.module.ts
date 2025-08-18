@@ -3,11 +3,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupLoginIdComponent } from "./acSecurityGroupLoginId.component";
-import { acSecurityGroupLoginIdState } from "./acSecurityGroupLoginId.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { acSecurityGroupLoginIdState } from ...;
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -17,12 +20,8 @@ import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttrib
       GridModule,
       FindFormModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            acSecurityGroupLoginIdState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AcSecurityGroupLoginIdComponent]
   })
 

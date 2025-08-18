@@ -1,6 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { ipCommonCriteriaListState } from './ipCommonCriteriaList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipCommonCriteriaListState } from ...;
 import { IpCommonCriterialist } from './ipCommonCriteriaList.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -13,12 +16,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     FormsModule,
     GridModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ipCommonCriteriaListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpCommonCriterialist]
 })
 class IpCommonCriteriaListModule { }

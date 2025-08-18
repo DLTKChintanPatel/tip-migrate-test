@@ -24,20 +24,20 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockroomQuery", angularDataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroomQuery", angularDataService, navigationService, stockroomDomain, tipSharedService);
         
         this.stockroomQueryService = stockroomQueryService;
         this.angularDataService = angularDataService;
         this.domain = stockroomDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

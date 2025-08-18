@@ -23,7 +23,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetStatusRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
 
     constructor(assetStatusFormViewService: AssetStatusFormViewService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusFormView", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetStatusFormView", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 
         this.assetStatusFormViewService = assetStatusFormViewService;
         this.domain = assetStatusDomain;

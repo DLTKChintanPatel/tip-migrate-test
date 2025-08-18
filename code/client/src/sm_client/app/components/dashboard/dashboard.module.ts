@@ -1,9 +1,9 @@
-import { DashboardComponent } from './dashboard.component'
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: Replacing UI-Router with Angular Routerimport { DashboardComponent } from './dashboard.component'
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { dashboardState } from './dashboard.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dashboardState } from ...;
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { GridModule } from '../tipBasicComponents/grid/grid.module';
 import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxChartModule, DxCircularGaugeModule } from 'devextreme-angular';
@@ -14,7 +14,6 @@ import { DataManagerModule } from './dataManager/dataManager.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
 import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
-
 @NgModule({
     imports: [ 
         CommonModule,
@@ -30,13 +29,8 @@ import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-u
         ChartWizardModule,
         SfeDashboardModule,
         TipUiSortableModule,
-        UIRouterModule.forChild({
-            states: [
-                dashboardState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [DashboardComponent]
 })
 class DashboardModule { }
-export { DashboardModule };

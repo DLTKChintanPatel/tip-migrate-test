@@ -23,7 +23,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     query: any;
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
@@ -34,7 +34,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);

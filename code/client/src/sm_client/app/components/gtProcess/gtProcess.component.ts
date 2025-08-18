@@ -25,7 +25,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;

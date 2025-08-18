@@ -35,7 +35,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
     constructor(allocationStatusListService: AllocationStatusListService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatusList", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
+        super("allocationStatusList", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
 
         this.allocationStatusListService = allocationStatusListService;
         this.messageDialogBoxService = messageDialogBoxService;

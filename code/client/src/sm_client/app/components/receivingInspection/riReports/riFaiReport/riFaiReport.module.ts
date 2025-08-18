@@ -1,9 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { RiFaiReport }  from './riFaiReport.component';
-import { riFaiReportState } from './riFaiReport.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riFaiReportState } from ...;
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -19,12 +21,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     TipDateFieldModule,
     TipDownloadFileModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        riFaiReportState
-      ]
-    }),
-    PartNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    PartNumberFindFormModule,
     ManufacturerFindFormModule,
     SupplierFindFormModule,
   ],

@@ -2,11 +2,14 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
-import { ipGlobalParamsCriteriaState } from "./ipGlobalParamsCriteria.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipGlobalParamsCriteriaState } from ...;
 
 
 @NgModule({
@@ -16,12 +19,8 @@ import { ipGlobalParamsCriteriaState } from "./ipGlobalParamsCriteria.state";
 		TipTrimSpaceModule,
        ReassigneeFindFormModule,
        TipAttributeDirectivesModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsCriteriaState    
-        ]
-    })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IpGlobalParamsCriteria]
    
 })

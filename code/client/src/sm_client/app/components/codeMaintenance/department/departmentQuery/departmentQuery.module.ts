@@ -4,7 +4,7 @@ import {FormsModule} from "@angular/forms";
 import {DxCheckBoxModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {departmentQueryState} from "./departmentQuery.state";
 import {DepartmentQuery} from "./departmentQuery.component";
 
@@ -15,12 +15,8 @@ import {DepartmentQuery} from "./departmentQuery.component";
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                departmentQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [DepartmentQuery]
 })
 class DepartmentQueryModule { }

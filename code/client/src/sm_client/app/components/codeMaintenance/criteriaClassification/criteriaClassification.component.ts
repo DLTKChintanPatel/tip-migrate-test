@@ -23,13 +23,13 @@ import lodash from "lodash"
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
     
-    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('criteriaClassification', angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('criteriaClassification', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
         this.domain = criteriaClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

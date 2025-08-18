@@ -22,12 +22,12 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
     vari: any[];
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCodeQuery", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeQuery", angularDataService, navigationService, causeCodeDomain, tipSharedService);
 
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;

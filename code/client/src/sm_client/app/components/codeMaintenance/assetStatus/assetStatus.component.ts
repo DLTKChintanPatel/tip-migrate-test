@@ -22,14 +22,14 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetStatusService: AssetStatusService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatus", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        super("assetStatus", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 
         this.domain = assetStatusDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetStatusService = assetStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

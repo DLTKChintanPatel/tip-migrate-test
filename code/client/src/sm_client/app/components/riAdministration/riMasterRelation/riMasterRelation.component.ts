@@ -34,7 +34,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     siteCodeArray: string[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;

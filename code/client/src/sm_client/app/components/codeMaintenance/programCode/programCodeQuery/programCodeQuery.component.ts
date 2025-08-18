@@ -22,11 +22,11 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeQuery", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super("programCodeQuery", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeQueryService = programCodeQueryService;
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -42,8 +42,8 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
-    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactiongridview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactiongridview", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionGridViewService = assetTransactionGridviewService;
         this.assetTransactionservice = assetTransactionService;

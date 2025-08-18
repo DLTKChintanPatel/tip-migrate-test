@@ -127,8 +127,11 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
-import { codeMaintenanceState } from "./codeMaintenance.state";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { codeMaintenanceState } from ...;
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CodeMaintenanceComponent } from "./codeMaintenance.component";
 
 @NgModule({
@@ -260,11 +263,8 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
     PartGroupModule,
     SpecificInstructionModule,
     DataSegmentModule,
-    UIRouterModule.forChild({
-      states: [
-          codeMaintenanceState
-      ]
-  }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   
   declarations: [CodeMaintenanceComponent],

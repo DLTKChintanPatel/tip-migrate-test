@@ -19,16 +19,16 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelQuery', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelQuery', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelQueryService = riskAssessmentLevelQueryService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.initializeVariables();
     }
     

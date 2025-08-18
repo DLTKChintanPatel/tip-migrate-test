@@ -24,19 +24,19 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(amAuditTypeQueryService: AmAuditTypeQueryService, angularDataService: AngularDataService, 
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeQuery", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeQuery", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
         
         this.amAuditTypeQueryService = amAuditTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = amAuditTypeToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

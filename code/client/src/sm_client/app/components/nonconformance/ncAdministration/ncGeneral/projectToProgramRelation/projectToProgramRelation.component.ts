@@ -23,7 +23,7 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
     vari: any[];
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(projectToProgramRelationService: ProjectToProgramRelationService, angularDataService: AngularDataService,
@@ -37,7 +37,7 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToProgramRelationService = projectToProgramRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

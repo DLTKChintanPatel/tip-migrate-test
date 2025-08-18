@@ -24,7 +24,7 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAcWorkDayRecord: any;
     record: any;
     vari: any[];
@@ -36,8 +36,8 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
 
     constructor(acWorkDayFormViewService: AcWorkDayFormViewService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDayFormView", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("acWorkDayFormView", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.acWorkDayFormViewService = acWorkDayFormViewService;
         this.domain = acWorkDayDomain;

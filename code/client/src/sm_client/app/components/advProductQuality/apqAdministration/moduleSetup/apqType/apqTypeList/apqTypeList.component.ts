@@ -35,7 +35,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     apqTypeListCurrentGridConfig: TipGridConfig<any>;
     apqTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;

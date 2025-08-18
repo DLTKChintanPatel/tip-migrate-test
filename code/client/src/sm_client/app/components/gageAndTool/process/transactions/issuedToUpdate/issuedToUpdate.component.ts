@@ -36,7 +36,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     issuedToUpdateService: IssuedToUpdateService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     domain: any;
     record: any[];
@@ -60,12 +60,12 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('issuedToUpdate', angularDataService, uiRouter, null, tipSharedService);
+        super('issuedToUpdate', angularDataService, navigationService, null, tipSharedService);
 
         this.issuedToUpdateService = issuedToUpdateService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.userData = this.angularDataService.getUser().getUserData();
     }

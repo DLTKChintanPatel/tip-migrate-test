@@ -30,7 +30,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     angularDataService: AngularDataService;
     domain: FactoryToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectDefectCodeFindForm: boolean;
     relationDataEdited: boolean;
@@ -52,7 +52,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationDefectCode", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, factoryToDefectRelationDomain, tipSharedService);
 

@@ -25,13 +25,13 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     vari: any[];
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockroom", angularDataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService);
 
         this.domain = stockroomDomain;
         this.angularDataService = angularDataService;
@@ -39,7 +39,7 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
         this.userData = this.angularDataService.getUser().getUserData();
         this.stockroomService = stockroomService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

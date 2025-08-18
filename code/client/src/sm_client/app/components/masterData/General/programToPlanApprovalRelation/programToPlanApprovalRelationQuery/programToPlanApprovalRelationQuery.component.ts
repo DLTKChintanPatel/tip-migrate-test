@@ -31,7 +31,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, angularDataService: AngularDataService, 
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("programToPlanApprovalRelationQuery", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelationQuery", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = programToPlanApprovalRelationDomain;

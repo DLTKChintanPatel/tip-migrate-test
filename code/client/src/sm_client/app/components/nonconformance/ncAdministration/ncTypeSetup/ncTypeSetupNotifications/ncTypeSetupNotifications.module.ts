@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupNotifications }  from './ncTypeSetupNotifications.component';
-import { ncTypeSetupNotificationsState } from './ncTypeSetupNotifications.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupNotificationsState } from ...;
 import { NcTypeSetupNotificationModule } from "./ncTypeSetupNotification/ncTypeSetupNotification.module";
 import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetupEscalation.module";
 
@@ -12,12 +15,9 @@ import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetup
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupNotificationsState
-      ]
-    }),
-    NcTypeSetupNotificationModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcTypeSetupNotificationModule,
     NcTypeSetupEscalationModule,
   ],
   declarations: [ NcTypeSetupNotifications ],

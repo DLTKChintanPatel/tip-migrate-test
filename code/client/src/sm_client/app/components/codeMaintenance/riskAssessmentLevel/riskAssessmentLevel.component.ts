@@ -20,16 +20,16 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevel', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevel', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelService = riskAssessmentLevelService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;

@@ -6,7 +6,9 @@ import { AngularDataService } from '../../../../../../common/dataservice/angular
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -31,8 +33,8 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToLoginIdComponent') secGrpToLoginIdComponent:GridComponent;
 
-    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupLoginId", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupLoginId", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupLoginIdService = acSecurityGroupLoginIdService;

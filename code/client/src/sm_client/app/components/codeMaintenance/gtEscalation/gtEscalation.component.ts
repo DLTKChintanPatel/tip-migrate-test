@@ -21,7 +21,7 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor( angularDataService: AngularDataService, gtEscalationDomain: GtEscalationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalation", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        super("gtEscalation", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
         this.domain = gtEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

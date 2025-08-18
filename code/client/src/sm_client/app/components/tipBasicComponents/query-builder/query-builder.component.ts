@@ -190,7 +190,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+        super("queryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
         
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

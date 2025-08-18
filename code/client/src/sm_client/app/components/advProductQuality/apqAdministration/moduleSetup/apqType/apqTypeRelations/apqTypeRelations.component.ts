@@ -15,7 +15,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 export class ApqTypeRelations extends ApqTypeCommonController implements OnInit, OnDestroy {
 
     constructor(apqTypeRelationsService: ApqTypeRelationsService, apqTypeDomain: ApqTypeDomain,
-        apqTypeService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqTypeRelations", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
     }
 

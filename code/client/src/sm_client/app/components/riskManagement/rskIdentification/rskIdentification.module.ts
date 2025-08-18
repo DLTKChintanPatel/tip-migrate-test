@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -20,7 +21,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RskIdentificationComponent } from "./rskIdentification.component";
-import { rskIdentificationState } from "./rskIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskIdentificationState } from ...;
 
 @NgModule({
     imports: [
@@ -43,14 +45,9 @@ import { rskIdentificationState } from "./rskIdentification.state";
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-          states: [
-            rskIdentificationState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         RskIdentificationComponent
     ],
 })
-export class RskIdentificationModule {}

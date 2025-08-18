@@ -31,7 +31,7 @@ export class TmSkillClassificationList extends BaseComponentController implement
     constructor(tmSkillClassificationListService: TmSkillClassificationListService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassificationList", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassificationList", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
 
         this.tmSkillClassificationListService = tmSkillClassificationListService;
 

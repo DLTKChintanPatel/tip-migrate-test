@@ -1,7 +1,9 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import lodash from "lodash";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { SecGrpToRskTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
@@ -40,8 +42,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupRskTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupRskTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.acSecurityGroupRskTypeRelService = acSecurityGroupRskTypeRelService;
         this.secGrpToRskTypeRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];

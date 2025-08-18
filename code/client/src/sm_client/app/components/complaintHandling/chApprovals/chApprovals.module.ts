@@ -2,13 +2,16 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ChApprovalsComponent } from "./chApprovals.component";
-import { chApprovalsState } from "./chApprovals.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chApprovalsState } from ...;
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule ({
@@ -21,12 +24,8 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                chApprovalsState
-            ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ChApprovalsComponent]
 })
 

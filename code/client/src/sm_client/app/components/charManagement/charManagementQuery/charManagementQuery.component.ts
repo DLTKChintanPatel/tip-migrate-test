@@ -26,7 +26,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     queryDropDown: QueryDropDownType;

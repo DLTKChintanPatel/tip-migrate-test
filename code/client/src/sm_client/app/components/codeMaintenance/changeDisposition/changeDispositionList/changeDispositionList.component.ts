@@ -27,7 +27,7 @@ export class ChangeDispositionList extends BaseComponentController implements On
     constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionList", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
+        super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
 
         this.changeDispositionListService = changeDispositionListService;
 

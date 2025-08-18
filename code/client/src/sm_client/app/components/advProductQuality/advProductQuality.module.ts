@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -9,7 +11,8 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { AdvProductQualityComponent } from "./advProductQuality.component";
-import { advProductQualityState } from "./advProductQuality.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { advProductQualityState } from ...;
 import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.module";
 import { ApqListModule } from "./apqList/apqList.module";
 import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
@@ -40,11 +43,8 @@ import { ApqReportsModule } from "./apqReports/apqReports.module";
     ApqActionHistoryModule,
     ApqStatusPresentationModalModule,
     ApqReportsModule,
-    UIRouterModule.forChild({
-      states: [
-        advProductQualityState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ AdvProductQualityComponent ],
   

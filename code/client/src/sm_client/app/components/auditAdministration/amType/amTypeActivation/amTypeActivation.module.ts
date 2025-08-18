@@ -3,11 +3,13 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amTypeActivationState } from "./amTypeActivation.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypeActivationState } from ...;
 import { AmTypeActivationComponent } from "./amTypeActivation.component";
 import { CommonModule } from "@angular/common";
-import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { RouterModule } from "@angular/router";import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
     imports: [
@@ -17,13 +19,8 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         LoginIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypeActivationState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AmTypeActivationComponent],
 })
 class AmTypeActivationModule {};
-export { AmTypeActivationModule };

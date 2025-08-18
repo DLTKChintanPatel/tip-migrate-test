@@ -24,7 +24,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
     vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupService: PartGroupService,

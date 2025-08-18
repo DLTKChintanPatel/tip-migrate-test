@@ -21,7 +21,7 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(viewDpmResultsService: ViewDpmResultsService,

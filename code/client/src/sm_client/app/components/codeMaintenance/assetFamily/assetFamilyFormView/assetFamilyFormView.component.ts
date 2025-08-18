@@ -23,7 +23,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetFamilyRecord: any;
     record: any;
     vari: any[];
@@ -35,8 +35,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     activateFreqAdj?: boolean;
     constructor(assetFamilyFormViewService: AssetFamilyFormViewService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyFormView", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetFamilyFormView", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
 
         this.assetFamilyFormViewService = assetFamilyFormViewService;
         this.domain = assetFamilyDomain;

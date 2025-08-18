@@ -24,7 +24,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newEnvironmentRecord: any;
     record: ChEnvironment;
     vari: any[];
@@ -34,8 +34,8 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     constructor(environmentFormViewService: EnvironmentFormViewService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("environmentFormView", angularDataService, uiRouter, environmentDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("environmentFormView", angularDataService, navigationService, environmentDomain, tipSharedService)
 
         this.environmentFormViewService = environmentFormViewService;
         this.domain = environmentDomain;

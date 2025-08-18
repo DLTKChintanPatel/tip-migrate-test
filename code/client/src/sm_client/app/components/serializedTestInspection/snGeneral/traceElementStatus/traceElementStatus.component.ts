@@ -26,7 +26,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     vari: any[];
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     warningYesNoMessage: string;
     softWarningMessageClickYes : any;

@@ -31,7 +31,7 @@ export class StockroomList extends BaseComponentController implements OnInit, On
     constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockroomList", angularDataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroomList", angularDataService, navigationService, stockroomDomain, tipSharedService);
 
         this.stockroomListService = stockroomListService;
 

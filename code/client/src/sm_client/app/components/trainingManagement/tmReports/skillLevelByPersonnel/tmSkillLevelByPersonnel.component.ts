@@ -26,7 +26,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     screenIsViewOnly: boolean;
     queryActive: any; 
     

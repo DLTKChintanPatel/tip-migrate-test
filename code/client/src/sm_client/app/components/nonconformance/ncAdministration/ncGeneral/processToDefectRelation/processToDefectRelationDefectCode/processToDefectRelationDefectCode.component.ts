@@ -34,7 +34,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     angularDataService: AngularDataService;
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListContainer: string;
@@ -59,7 +59,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     constructor(processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
         super("processToDefectRelationDefectCode", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, processToDefectRelationDomain, tipSharedService);
 

@@ -15,7 +15,7 @@ import CaTypeCommonController from '../caTypeCommonController';
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeUiConfig", caTypeService, caTypeDomain, uiRouter, tipSharedService);
     }
 

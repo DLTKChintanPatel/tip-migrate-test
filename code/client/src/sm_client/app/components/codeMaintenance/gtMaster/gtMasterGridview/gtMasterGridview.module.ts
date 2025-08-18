@@ -2,9 +2,12 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { gtMasterGridViewState } from "./gtMasterGridview.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtMasterGridViewState } from ...;
 import { GtMasterGridViewComponent } from "./gtMasterGridview.component";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
@@ -24,14 +27,13 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         QueryBuilderModule,
         TipPivotGridModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [gtMasterGridViewState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxCheckBoxModule,
         ContractFindFormModule,
         CustomerFindFormModule,
         PartNumberFindFormModule,
-        AssetFamilyFindFormModule,
+        AssetFamilyFindFormModule
     ],
     declarations: [GtMasterGridViewComponent],
 })

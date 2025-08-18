@@ -31,8 +31,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     stateParams: StateParams;
     moduleName: String;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
-        super("operationCodeApprovals", angularDataService, uiRouter, operationcodedomain, tipSharedService);  
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+        super("operationCodeApprovals", angularDataService, navigationService, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeApprovalsService = operationCodeApprovalsService;

@@ -24,7 +24,7 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     angularDataService: AngularDataService;
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,7 +33,7 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("rskProcessReportTypeBodyAndClosing", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.rskProcessReportTypeBodyAndClosingService = rskProcessReportTypeBodyAndClosingService;

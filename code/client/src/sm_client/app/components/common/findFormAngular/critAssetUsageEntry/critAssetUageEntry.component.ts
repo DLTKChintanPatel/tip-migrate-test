@@ -33,7 +33,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() selectedCriteria: any;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     tipSharedService: TipSharedService;
     critAssetUsageEntryService: CritAssetUsageEntryService
     name: string;
@@ -85,11 +85,11 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService,
         tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
-        super('assetUsageEntry', angularDataService, uiRouter, null, tipSharedService);
+        super('assetUsageEntry', angularDataService, navigationService, null, tipSharedService);
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.critAssetUsageEntryService = critAssetUsageEntryService;

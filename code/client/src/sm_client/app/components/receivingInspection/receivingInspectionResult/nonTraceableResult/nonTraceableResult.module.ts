@@ -2,8 +2,10 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
-import { UIRouterModule } from "@uirouter/angular";
-import { NonTraceableResultState } from "./nonTraceableResult.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { NonTraceableResultState } from ...;
 import { NonTraceableResult } from "./nonTraceableResult.component";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -34,12 +36,8 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     BrowserModule,
     FormsModule,
 		TipTrimSpaceModule,
-    UIRouterModule.forChild({
-      states: [
-        NonTraceableResultState
-      ]
-    }),
-    GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    GridModule,
     DxCheckBoxModule, 
     TipAttributeDirectivesModule,
     TipAdminUiDrawerModule,

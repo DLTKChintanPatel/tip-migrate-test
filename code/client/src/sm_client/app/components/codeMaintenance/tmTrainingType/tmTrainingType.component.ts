@@ -25,13 +25,13 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmTrainingTypeService: TmTrainingTypeService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingType", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        super("tmTrainingType", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
 
         this.domain = tmTrainingTypeDomain;
         this.angularDataService = angularDataService;
@@ -39,7 +39,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmTrainingTypeService = tmTrainingTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

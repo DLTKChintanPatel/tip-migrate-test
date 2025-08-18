@@ -47,7 +47,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	userData: any;
 
 	constructor(relationService: CaTypeRelCauseCodeService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("caTypeRelCauseCode", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.relationService = relationService;
 		this.domain = caTypeDomain;

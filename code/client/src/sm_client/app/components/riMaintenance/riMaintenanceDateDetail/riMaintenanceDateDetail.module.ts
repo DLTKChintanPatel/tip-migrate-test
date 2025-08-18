@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';;
 import { RiMaintenanceDateDetail } from "./riMaintenanceDateDetail.component";
-import { RiMaintenanceDateDetailState } from "./riMaintenanceDateDetail.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { RiMaintenanceDateDetailState } from ...;
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
@@ -18,13 +22,10 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                RiMaintenanceDateDetailState
-            ]
-        }),
-        GridModule,
-        QueryBuilderModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GridModule,QueryBuilderModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         TipUiSortableModule,

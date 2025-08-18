@@ -25,7 +25,7 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCountryCodeRecord: any;
     record: any;
     vari: any[];
@@ -35,8 +35,8 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
 
     constructor(countryCodeFormViewService: CountryCodeFormViewService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeFormView", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("countryCodeFormView", angularDataService, navigationService, countryCodeDomain, tipSharedService);
 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;

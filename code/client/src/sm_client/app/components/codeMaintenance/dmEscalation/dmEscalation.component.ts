@@ -21,13 +21,13 @@ export class DmEscalation extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(dmEscalationService: DmEscalationService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalation", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        super("dmEscalation", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
 
         this.domain = dmEscalationDomain;
         this.angularDataService = angularDataService;
@@ -35,7 +35,7 @@ export class DmEscalation extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.dmEscalationService = dmEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

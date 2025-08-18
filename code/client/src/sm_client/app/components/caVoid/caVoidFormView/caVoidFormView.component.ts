@@ -28,7 +28,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCaVoidRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +44,8 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     constructor(caVoidFormViewService: CaVoidFormViewService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidFormView", angularDataService, uiRouter, caVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("caVoidFormView", angularDataService, navigationService, caVoidDomain, tipSharedService);
 
         this.caVoidFormViewService = caVoidFormViewService;
         this.domain = caVoidDomain;

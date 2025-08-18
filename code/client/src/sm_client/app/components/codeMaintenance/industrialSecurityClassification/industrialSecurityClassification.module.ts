@@ -1,6 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { IndustrialSecurityClassificationQueryModule } from './industrialSecurityClassificationQuery/industrialSecurityClassificationQuery.module';
 import { IndustrialSecurityClassificationListModule } from './industrialSecurityClassificationList/industrialSecurityClassificationList.module';
 import { IndustrialSecurityClassificationFormViewModule } from './industrialSecurityClassificationFormView/industrialSecurityClassificationFormView.module';
@@ -8,17 +11,15 @@ import { IndustrialSecurityClassification }  from './industrialSecurityClassific
 import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { industrialSecurityClassificationState } from "./industrialSecurityClassification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { industrialSecurityClassificationState } from ...;
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        industrialSecurityClassificationState
-      ]
-    }),
-    IndustrialSecurityClassificationQueryModule,
-    IndustrialSecurityClassificationListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        IndustrialSecurityClassificationQueryModule,IndustrialSecurityClassificationListModule,
     IndustrialSecurityClassificationFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,

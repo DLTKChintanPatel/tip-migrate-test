@@ -20,7 +20,7 @@ export class ProjectToNcrApprovalRelation extends BaseComponentController implem
     vari: any[];
     domain: ProjectToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService,

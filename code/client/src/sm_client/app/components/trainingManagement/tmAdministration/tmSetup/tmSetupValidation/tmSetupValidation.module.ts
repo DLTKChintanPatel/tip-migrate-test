@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmSetupValidationState } from "./tmSetupValidation.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmSetupValidationState } from ...;
 import { TmSetupValidation } from "./tmSetupValidation.component";
 import { FormsModule } from "@angular/forms";
 
@@ -9,12 +12,8 @@ import { FormsModule } from "@angular/forms";
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                tmSetupValidationState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ TmSetupValidation ]
 })
 

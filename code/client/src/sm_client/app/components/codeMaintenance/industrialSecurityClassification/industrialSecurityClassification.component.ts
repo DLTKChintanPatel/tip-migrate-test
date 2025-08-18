@@ -17,18 +17,18 @@ export class IndustrialSecurityClassification extends BaseComponentController im
     angularDataService: AngularDataService;
     vari: any[];
     domain: IndustrialSecurityClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private industrialSecurityClassificationService: IndustrialSecurityClassificationService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassification", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        super("industrialSecurityClassification", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
         this.domain = industrialSecurityClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

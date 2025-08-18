@@ -17,18 +17,18 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCategoryDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private assetCategoryService: AssetCategoryService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategory", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
+        super("assetCategory", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
         this.domain = assetCategoryDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

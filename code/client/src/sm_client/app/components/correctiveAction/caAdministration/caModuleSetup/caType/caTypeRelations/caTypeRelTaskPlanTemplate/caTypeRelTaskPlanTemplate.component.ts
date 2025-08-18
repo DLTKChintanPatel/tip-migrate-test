@@ -48,7 +48,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
     userData: any;
 
     constructor(relationService: CaTypeRelTaskPlanTemplateService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeRelTaskPlanTemplate", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

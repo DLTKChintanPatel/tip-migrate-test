@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { gtMasterTestStationState } from "./gtMasterTestStation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtMasterTestStationState } from ...;
 import { GtMasterTestStationComponent } from "./gtMasterTestStation.component";
 import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
@@ -17,12 +20,11 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         GridModule,
         TipPivotGridModule,
         DevExtremeModule,
-        UIRouterModule.forChild({
-            states: [gtMasterTestStationState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        AssetNumberFindFormModule,
+        AssetNumberFindFormModule
     ],
     declarations: [GtMasterTestStationComponent],
 })

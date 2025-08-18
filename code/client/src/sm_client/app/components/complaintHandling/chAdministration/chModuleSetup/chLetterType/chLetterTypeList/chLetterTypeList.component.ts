@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -26,7 +28,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     chLetterTypeRowData: any;
@@ -40,13 +42,13 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(chLetterTypeListService: ChLetterTypeListService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeList", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("chLetterTypeList", angularDataService, navigationService, chLetterTypeDomain, tipSharedService);
         this.chLetterTypeListService = chLetterTypeListService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;

@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { WOPickListComponent } from "./woPickList.component";
-import { woPickListState } from "./woPickList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { woPickListState } from ...;
 
 @NgModule({
     imports: [
@@ -13,12 +17,8 @@ import { woPickListState } from "./woPickList.state";
         FormsModule,
         DxCheckBoxModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                woPickListState
-              ]
-        })
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
     ],
     declarations: [
         WOPickListComponent

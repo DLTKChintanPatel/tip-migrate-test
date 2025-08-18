@@ -23,13 +23,13 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
     vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riSkipLotGeneralService: RiSkipLotGeneralService, angularDataService: AngularDataService,
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneral", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        super("riSkipLotGeneral", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
 
         this.domain = riSkipLotGeneralDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class RiSkipLotGeneral extends BaseComponentController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.riSkipLotGeneralService = riSkipLotGeneralService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

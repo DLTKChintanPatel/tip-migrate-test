@@ -1,6 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -20,7 +22,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { CmIdentificationComponent } from "./cmIdentification.component";
-import { cmIdentificationState } from "./cmIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { cmIdentificationState } from ...;
 
 @NgModule({
     imports: [
@@ -43,12 +46,8 @@ import { cmIdentificationState } from "./cmIdentification.state";
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-          states: [
-            cmIdentificationState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         CmIdentificationComponent
     ],

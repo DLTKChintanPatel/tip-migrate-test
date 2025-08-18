@@ -19,16 +19,16 @@ export class StandardDispositionQuery extends BaseComponentController implements
     angularDataService: AngularDataService;
     vari: any[];
     domain: StandardDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private standardDispositionQueryService: StandardDispositionQueryService, angularDataService: AngularDataService, 
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionQuery", angularDataService, uiRouter, standardDispositionDomain, tipSharedService);
+        super("standardDispositionQuery", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = standardDispositionDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

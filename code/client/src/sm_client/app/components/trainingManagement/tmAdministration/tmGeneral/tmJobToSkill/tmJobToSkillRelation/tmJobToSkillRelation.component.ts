@@ -32,7 +32,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
@@ -54,8 +54,8 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
     constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillRelation", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("tmJobToSkillRelation", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillRelationService = tmJobToSkillRelationService;
         this.domain = tmJobToSkillDomain;

@@ -2,7 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
@@ -23,20 +25,20 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("processCodeFormViewService", angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("processCodeFormViewService", angularDataService, navigationService, processCodeDomain, tipSharedService);
     
         this.processCodeFormViewService = processCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.warningMessOkClickAction = null;

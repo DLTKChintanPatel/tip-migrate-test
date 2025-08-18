@@ -32,7 +32,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

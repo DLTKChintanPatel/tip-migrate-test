@@ -30,7 +30,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
     constructor(assetStatusListService: AssetStatusListService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusList", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        super("assetStatusList", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 
         this.assetStatusListService = assetStatusListService;
 

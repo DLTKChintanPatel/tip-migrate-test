@@ -33,7 +33,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentList", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignmentList", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
         this.massDocReassignmentListService = massDocReassignmentListService;
 

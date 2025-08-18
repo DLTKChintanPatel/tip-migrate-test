@@ -24,7 +24,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectLoginIdFindForm: boolean;
     loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;

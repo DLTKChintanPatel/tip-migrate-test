@@ -28,7 +28,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCmVoidRecord: any;
     vari: any[];
     readOnly: boolean;
@@ -42,8 +42,8 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     query: any;
     constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidFormView", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("cmVoidFormView", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.cmVoidFormViewService = cmVoidFormViewService;
         this.domain = cmVoidDomain;

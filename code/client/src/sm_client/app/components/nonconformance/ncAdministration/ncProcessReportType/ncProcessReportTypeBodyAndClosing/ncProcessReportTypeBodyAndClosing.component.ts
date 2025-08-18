@@ -24,7 +24,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     angularDataService: AngularDataService;
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,7 +33,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncProcessReportTypeBodyAndClosing", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.ncProcessReportTypeBodyAndClosingService = ncProcessReportTypeBodyAndClosingService;

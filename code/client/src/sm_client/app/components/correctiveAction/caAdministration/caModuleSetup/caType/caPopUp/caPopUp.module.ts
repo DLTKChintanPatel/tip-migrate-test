@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeCaPopUpState } from "./caPopUp.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTypeCaPopUpState } from ...;
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaTypeCaPopUp } from "./caPopUp.component";
@@ -26,12 +29,8 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
     TipAttributeDirectivesModule,
     TipPopupModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeCaPopUpState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaTypeCaPopUp ],
   
 })

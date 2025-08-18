@@ -29,7 +29,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
 
     constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super( 'WorkInstructionSpecificInstructionsList', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
+        super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService);
 
         this.domain = workInstructionDomain;
 

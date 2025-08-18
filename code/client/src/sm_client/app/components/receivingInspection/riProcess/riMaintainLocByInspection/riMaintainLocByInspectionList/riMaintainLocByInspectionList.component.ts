@@ -30,7 +30,7 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
     constructor(riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionList", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspectionList", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.riMaintainLocByInspectionListService = riMaintainLocByInspectionListService;
 

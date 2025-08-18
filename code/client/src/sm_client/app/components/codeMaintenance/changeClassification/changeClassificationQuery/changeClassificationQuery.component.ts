@@ -23,20 +23,20 @@ export class ChangeClassificationQuery extends BaseComponentController implement
     vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(changeClassificationQueryService: ChangeClassificationQueryService, angularDataService: AngularDataService, 
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationQuery", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassificationQuery", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
         
         this.changeClassificationQueryService = changeClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = changeClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

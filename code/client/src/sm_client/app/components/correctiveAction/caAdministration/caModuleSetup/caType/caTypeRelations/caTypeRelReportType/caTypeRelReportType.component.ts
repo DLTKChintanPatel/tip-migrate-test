@@ -47,7 +47,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     reportTypeList: CaProcessReport[];
 
     constructor(relationService: CaTypeRelReportTypeService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeRelReportType", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

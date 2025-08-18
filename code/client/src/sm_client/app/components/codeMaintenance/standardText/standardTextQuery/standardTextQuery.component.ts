@@ -25,20 +25,20 @@ export class StandardTextQuery extends StandardTextCommonController implements O
     vari: any[];
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(standardTextQueryService: StandardTextQueryService, angularDataService: AngularDataService, 
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardTextQuery", angularDataService, uiRouter, standardTextDomain, tipSharedService);
+        super("standardTextQuery", angularDataService, navigationService, standardTextDomain, tipSharedService);
         
         this.standardTextQueryService = standardTextQueryService;
         this.angularDataService = angularDataService;
         this.domain = standardTextDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

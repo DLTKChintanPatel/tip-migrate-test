@@ -1,7 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { rskVoidFormViewState } from './rskVoidFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskVoidFormViewState } from ...;
 import { RskVoidFormView } from './rskVoidFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -19,12 +22,8 @@ import { TipQaUiModule } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
     CommonModule,
     TipAttachmentBarModule,
     TipQaUiModule,
-    UIRouterModule.forChild({
-      states: [
-        rskVoidFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RskVoidFormView]
 })
 class RskVoidFormViewModule { }

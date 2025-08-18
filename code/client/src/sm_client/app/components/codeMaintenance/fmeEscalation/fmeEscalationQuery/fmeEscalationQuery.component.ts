@@ -27,7 +27,7 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     fmeTypeList?: FmeType[];
     
 
@@ -35,13 +35,13 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
 
     constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationQuery", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = fmeEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

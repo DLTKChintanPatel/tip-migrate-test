@@ -21,7 +21,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;

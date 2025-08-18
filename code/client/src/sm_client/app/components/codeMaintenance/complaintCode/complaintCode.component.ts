@@ -22,11 +22,11 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("complaintCode", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("complaintCode", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.domain = complaintCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

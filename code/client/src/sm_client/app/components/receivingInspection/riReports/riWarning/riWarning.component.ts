@@ -15,15 +15,15 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
     riWarningService: RiWarningService;
     domain: RiWarningDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
             super('riwarning', uiRouter, riWarningDomain, tipSharedService);
         this.riWarningService = riWarningService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.accessType = this.userData?.menuAccessMap.RIfrmRiWarning36?.accessType;
     }

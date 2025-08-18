@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { ncTypeSetupUiConfigState } from './ncTypeSetupUiConfig.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupUiConfigState } from ...;
 import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { NcTypeSetupUiConfigIdentificationModule } from './ncTypeSetupUiConfigIdentification/ncTypeSetupUiConfigIdentification.module';
@@ -17,12 +20,9 @@ import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/n
     CommonModule,
     FormsModule,
     LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupUiConfigState
-      ]
-    }),
-    NcTypeSetupUiConfigIdentificationModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcTypeSetupUiConfigIdentificationModule,
     NcTypeSetupUiConfigDiscrepancyModule,
     NcTypeSetupUiConfigCauseCorrectiveActionModule,
     NcTypeSetupUiConfigDispositionModule,

@@ -14,8 +14,8 @@ export class AmNotificationTemplate extends BaseComponentController implements O
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('amNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('amNotificationScreen', angularDataService, navigationService, null, tipSharedService );
     }
 
     ngOnInit(): void {

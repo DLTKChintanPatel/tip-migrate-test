@@ -2,7 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
@@ -25,21 +27,21 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: ChCustomerType;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(customerTypeFormViewService: CustomerTypeFormViewService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("customerTypeFormViewService", angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("customerTypeFormViewService", angularDataService, navigationService, customerTypeDomain, tipSharedService);
     
         this.customerTypeFormViewService = customerTypeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         if (this.domain.newRecord) {

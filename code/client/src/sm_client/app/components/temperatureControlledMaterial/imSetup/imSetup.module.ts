@@ -1,8 +1,12 @@
 import {CommonModule} from "@angular/common";
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {ImSetup} from './imSetup.component';
-import {imSetupState} from './imSetup.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {revisionHistoryState} from "./revisionHistory.state";
+import { RouterModule } from "@angular/router";import {ImSetup} from './imSetup.component';
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {revisionHistoryState} from "./revisionHistory.state";
 import {
     GenericCodeMaintenanceTabsModule
 } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -20,11 +24,8 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                imSetupState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         ActivationModule,
         CommentsModule,
         RevisionHistoryModule,

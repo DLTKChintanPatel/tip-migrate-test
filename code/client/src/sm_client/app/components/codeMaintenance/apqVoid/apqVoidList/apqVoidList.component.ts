@@ -37,7 +37,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     apqVoidListGridConfig: TipGridConfig<any>;
     apqVoidGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
@@ -49,7 +49,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.apqVoidListService = apqVoidListService;
         this.originalGridData = [];
         this.domain = apqVoidDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();

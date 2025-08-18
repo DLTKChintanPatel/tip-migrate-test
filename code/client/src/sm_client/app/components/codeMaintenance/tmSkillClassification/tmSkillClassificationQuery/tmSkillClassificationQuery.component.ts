@@ -22,20 +22,20 @@ export class TmSkillClassificationQuery extends BaseComponentController implemen
     vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, angularDataService: AngularDataService, 
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("tmSkillClassificationQuery", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassificationQuery", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
         
         this.tmSkillClassificationQueryService = tmSkillClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmSkillClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

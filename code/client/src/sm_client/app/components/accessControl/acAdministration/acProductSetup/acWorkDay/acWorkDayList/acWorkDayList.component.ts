@@ -37,7 +37,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDayList", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
+        super("acWorkDayList", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.acWorkDayListService = acWorkDayListService;
 

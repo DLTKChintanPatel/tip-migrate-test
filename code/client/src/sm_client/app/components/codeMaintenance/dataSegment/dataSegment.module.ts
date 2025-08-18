@@ -1,22 +1,25 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DataSegmentQueryModule } from './dataSegmentQuery/dataSegmentQuery.module';
 import { DataSegmentListModule } from './dataSegmentList/dataSegmentList.module';
 import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.module';
 import { DataSegment } from './dataSegment.component';
-import { dataSegmentState } from './dataSegment.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dataSegmentState } from ...;
 import { FormsModule } from "@angular/forms";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [ dataSegmentState ]
-        }),
-        DataSegmentQueryModule,
-        DataSegmentListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        DataSegmentQueryModule,DataSegmentListModule,
         DataSegmentDetailModule
     ],
     declarations: [DataSegment],

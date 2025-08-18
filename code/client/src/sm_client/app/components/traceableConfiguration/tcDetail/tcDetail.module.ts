@@ -2,7 +2,10 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -25,7 +28,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
-import { TcDetailState } from "./tcDetail.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TcDetailState } from ...;
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
@@ -62,12 +66,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     DxTextBoxModule,
     TipSfeIncompleteOperationModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-        states: [
-            TcDetailState
-        ]
-      }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ TcDetail ],
   
 })

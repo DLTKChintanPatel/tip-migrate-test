@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { ipTypeParamsListState } from './ipTypeParamsList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipTypeParamsListState } from ...;
 import { IpTypeParamsList } from './iptypeParamsList.component';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -12,12 +15,8 @@ import { CommonModule } from "@angular/common";
     GridModule,
     CommonModule,
     DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpTypeParamsList]
 })
 class IpTypeParamsListModule { }

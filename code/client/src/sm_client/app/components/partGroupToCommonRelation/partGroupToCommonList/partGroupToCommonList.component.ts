@@ -32,7 +32,7 @@ export class PartGroupToCommonList extends BaseComponentController implements On
     partGroupToCommonListService : PartGroupToCommonListService;
     domain : PartGroupToCommonRelationDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
 
@@ -50,13 +50,13 @@ export class PartGroupToCommonList extends BaseComponentController implements On
         partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         
-        super('partGroupToCommonList', angularDataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
+        super('partGroupToCommonList', angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService);
 
         this.partGroupToCommonListService = partGroupToCommonListService;
         this.angularDataService = angularDataService;
         this.domain = partGroupToCommonRelationDomain;
        // this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
        // this.queryButton = false;
        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER;

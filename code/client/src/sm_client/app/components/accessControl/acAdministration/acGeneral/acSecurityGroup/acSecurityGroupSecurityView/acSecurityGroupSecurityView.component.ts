@@ -22,10 +22,10 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     gSetup: GSetupDTO;
     messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
-    uiRouter: UIRouter
+    navigationService: NavigationService
 
-    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupSecurityView", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupSecurityView", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
   
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
@@ -34,7 +34,7 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
         this.gSetup = this.angularDataService.getGSetup();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.recordEdited) {
             this.createRecord();

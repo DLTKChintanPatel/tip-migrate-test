@@ -29,7 +29,7 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
     constructor(programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationList", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelationList", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationListService = programToPlanApprovalRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

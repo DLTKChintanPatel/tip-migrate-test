@@ -1,11 +1,13 @@
 import { TipAttachmentBarModule } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiCommonCriteriaDetail } from "./riCommonCriteriaDetail.component";
-import { riCommonCriteriaDetailState } from "./riCommonCriteriaDetail.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riCommonCriteriaDetailState } from ...;
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -28,15 +30,10 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
       DxTextBoxModule,
       TipAttributeDirectivesModule,
       TipDateFieldModule,
-      UIRouterModule.forChild({
-          states: [
-            riCommonCriteriaDetailState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RiCommonCriteriaDetail ],
 })
 
 class RiCommonCriteriaDetailModule { }
 
-export { RiCommonCriteriaDetailModule };

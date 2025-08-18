@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
-import { apqTypeNotificationsState } from './apqTypeNotifications.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { apqTypeNotificationsState } from ...;
 import { ApqTypeNotifications } from './apqTypeNotifications.component';
 import { ApqNotificationModule } from "./apqNotification/apqNotification.module";
 import { ApqEscalationModule } from './apqEscalation/apqEscalation.module'
@@ -12,12 +15,8 @@ import { ApqEscalationModule } from './apqEscalation/apqEscalation.module'
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeNotificationsState
-      ]
-    }),
-    ApqNotificationModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ApqNotificationModule,
     ApqEscalationModule
   ],
   declarations: [ApqTypeNotifications]

@@ -5,7 +5,8 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: Replacing UI-Router AppStateComponent with Angular Router structure
 // import { AppStateComponent } from "./app-state.component";
 // import { appState } from "./app.state";
-// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
 
 // The AppStateComponent functionality is now handled by AppShellComponent
 // and Angular Router in app-routing.module.ts

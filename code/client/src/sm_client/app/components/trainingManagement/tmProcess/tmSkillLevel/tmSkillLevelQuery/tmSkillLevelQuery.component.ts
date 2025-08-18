@@ -28,7 +28,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
     vari: any[];
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     previousStateName: string;
     
 

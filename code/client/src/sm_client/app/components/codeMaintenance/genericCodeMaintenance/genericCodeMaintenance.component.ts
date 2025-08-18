@@ -16,8 +16,8 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 	@Input() lang: Map<string, string>;
     @Input() ignoreAccessCheck: boolean = false;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, public tipSharedService: TipSharedService) {
-        super("genericFormView", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService) {
+        super("genericFormView", angularDataService, navigationService, tipSharedService);
     }
 
     ngOnInit(): void {

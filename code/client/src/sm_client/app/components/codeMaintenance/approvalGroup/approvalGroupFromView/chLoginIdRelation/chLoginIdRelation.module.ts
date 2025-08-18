@@ -1,13 +1,17 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { chLoginIdRelationState } from "./chLoginIdRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chLoginIdRelationState } from ...;
 import { ChLoginIdRelationComponent } from "./chLoginIdRelation.component";
 
 @NgModule({
@@ -19,12 +23,8 @@ import { ChLoginIdRelationComponent } from "./chLoginIdRelation.component";
     DxTextBoxModule,
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
-    UIRouterModule.forChild({
-      states: [
-        chLoginIdRelationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ChLoginIdRelationComponent],
   
 })

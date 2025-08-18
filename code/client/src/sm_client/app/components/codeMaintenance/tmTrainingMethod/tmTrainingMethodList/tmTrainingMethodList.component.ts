@@ -31,7 +31,7 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
     constructor(tmTrainingMethodListService: TmTrainingMethodListService, angularDataService: AngularDataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingMethodList", angularDataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
+        super("tmTrainingMethodList", angularDataService, navigationService, tmTrainingMethodDomain, tipSharedService);
 
         this.tmTrainingMethodListService = tmTrainingMethodListService;
 

@@ -32,7 +32,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -47,13 +47,13 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     criticalView?: TipQaUiElement[];
     constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService, 
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidQuery", angularDataService, uiRouter, caVoidDomain, tipSharedService);
+        super("caVoidQuery", angularDataService, navigationService, caVoidDomain, tipSharedService);
         
         this.caVoidQueryService = caVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = caVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.defaultUiFields();

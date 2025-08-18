@@ -1,10 +1,12 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TraceableResultState } from "./traceableResult.state";
+import { RouterModule } from "@angular/router";import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TraceableResultState } from ...;
 import { TraceableResultService } from "./traceableResult.service";
 import { TraceableResult } from "./traceableResult.component";
 import { TipQaUiLabelModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
@@ -60,12 +62,8 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
         LinkedNcCreationPromptModule,
         TipZoomMemoFormModule,
         SpcPastResultsDetailsModule,
-        UIRouterModule.forChild({
-            states: [
-                TraceableResultState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     providers: [TraceableResultService],
     declarations: [TraceableResult]
 })

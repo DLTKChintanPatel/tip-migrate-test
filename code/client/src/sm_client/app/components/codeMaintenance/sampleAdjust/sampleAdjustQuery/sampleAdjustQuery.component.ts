@@ -23,20 +23,20 @@ export class SampleAdjustQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sampleAdjustQueryService: SampleAdjustQueryService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustQuery", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjustQuery", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustQueryService = sampleAdjustQueryService;
         this.angularDataService = angularDataService;
         this.domain = sampleAdjustDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

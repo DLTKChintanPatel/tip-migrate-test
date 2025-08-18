@@ -31,7 +31,7 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
     constructor(repairListService: RepairListService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairList", angularDataService, uiRouter, repairDomain, tipSharedService);
+        super("repairList", angularDataService, navigationService, repairDomain, tipSharedService);
 
         this.repairListService = repairListService;
 

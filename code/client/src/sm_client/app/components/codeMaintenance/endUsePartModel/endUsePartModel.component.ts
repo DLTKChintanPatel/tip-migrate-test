@@ -20,12 +20,12 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     endUsePartModelService: EndUsePartModelService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService,
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModel", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModel", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -22,13 +22,13 @@ export class DmVoidDocument extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(dmVoidDocumentService: DmVoidDocumentService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocument", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocument", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
 
         this.domain = dmVoidDocumentDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class DmVoidDocument extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.dmVoidDocumentService = dmVoidDocumentService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

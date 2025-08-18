@@ -22,13 +22,13 @@ export class InventoryStatus extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: InventoryStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(inventoryStatusService: InventoryStatusService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inventoryStatus", angularDataService, uiRouter, inventoryStatusDomain, tipSharedService);
+        super("inventoryStatus", angularDataService, navigationService, inventoryStatusDomain, tipSharedService);
 
         this.domain = inventoryStatusDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class InventoryStatus extends BaseComponentController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.inventoryStatusService = inventoryStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

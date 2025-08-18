@@ -30,7 +30,7 @@ export class DmEscalationList extends BaseComponentController implements OnInit,
     constructor(dmEscalationListService: DmEscalationListService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationList", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        super("dmEscalationList", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
 
         this.dmEscalationListService = dmEscalationListService;
 

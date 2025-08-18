@@ -23,7 +23,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     subscriptionIdentifierGridHelper: GridHelper;
     subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>
@@ -33,13 +33,13 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
     subscriptionIdentifierListData: GSubscriptionIdent [];
 
     constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierList', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifierList', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierListService = subscriptionIdentifierListService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.subscriptionIdentifierGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
         this.subscriptionIdentifierGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
     }

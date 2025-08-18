@@ -28,7 +28,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -41,13 +41,13 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidQuery", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoidQuery", angularDataService, navigationService, cmVoidDomain, tipSharedService);
         
         this.cmVoidQueryService = cmVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = cmVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

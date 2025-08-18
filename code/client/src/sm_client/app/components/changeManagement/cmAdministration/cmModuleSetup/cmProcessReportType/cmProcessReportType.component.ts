@@ -23,7 +23,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
     vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
@@ -38,7 +38,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmProcessReportTypeService = cmProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

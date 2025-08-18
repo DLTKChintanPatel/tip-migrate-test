@@ -24,7 +24,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
     vari: any[];
     constructor( departmentService: DepartmentService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("department", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentService = departmentService;
         this.angularDataService = angularDataService;
         this.domain = departmentDomain;

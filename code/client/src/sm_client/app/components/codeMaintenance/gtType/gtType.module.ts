@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GtType }  from './gtType.component';
-import { gtTypeState } from './gtType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtTypeState } from ...;
 import { GtTypeActivationModule } from "./gtTypeActivation/gtTypeActivation.module";
 import { GtTypeCommentsModule } from "./gtTypeComments/gtTypeComments.module";
 import { GtTypeEscalationModule } from "./gtTypeEscalation/gtTypeEscalation.module";
@@ -18,13 +22,10 @@ import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        gtTypeState
-      ]
-    }),
-    GtTypeValidationModule,
-    GtTypeListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GtTypeValidationModule,GtTypeListModule,
     GtTypeIntegrationModule,
     GtTypeHistoryModule,
     GtTypeEscalationModule,

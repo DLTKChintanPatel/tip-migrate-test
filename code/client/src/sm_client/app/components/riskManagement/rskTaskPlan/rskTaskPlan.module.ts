@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -9,7 +10,8 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { RskTaskPlanComponent } from "./rskTaskPlan.component";
-import { rskTaskPlanState } from "./rskTaskPlan.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskTaskPlanState } from ...;
 import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
@@ -24,11 +26,8 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
         ReassigneeFindFormModule,
         TipLinkedCaCreationPromptModule,
         TipTaskPlanCommonModule,
-        UIRouterModule.forChild({
-          states: [ rskTaskPlanState ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RskTaskPlanComponent ],
     exports: []
 })
-export class RskTaskPlanModule {}

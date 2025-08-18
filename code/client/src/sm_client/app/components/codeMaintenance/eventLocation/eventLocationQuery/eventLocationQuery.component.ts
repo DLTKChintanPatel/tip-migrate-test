@@ -23,20 +23,20 @@ export class EventLocationQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(eventLocationQueryService: EventLocationQueryService, angularDataService: AngularDataService, 
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationQuery", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocationQuery", angularDataService, navigationService, eventLocationDomain, tipSharedService);
         
         this.eventLocationQueryService = eventLocationQueryService;
         this.angularDataService = angularDataService;
         this.domain = eventLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { fmeProcessReportTypeIntroductionState } from './fmeProcessReportTypeIntroduction.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeProcessReportTypeIntroductionState } from ...;
 import { FmeProcessReportTypeIntroduction } from './fmeProcessReportTypeIntroduction.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -15,13 +18,9 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         FormsModule,
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                fmeProcessReportTypeIntroductionState
-            ]
-        }),
-        TipZoomMemoFormModule,
-        DxHtmlEditorModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        TipZoomMemoFormModule,
+        DxHtmlEditorModule
     ],
   declarations: [FmeProcessReportTypeIntroduction]
 })

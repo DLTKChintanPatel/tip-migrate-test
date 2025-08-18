@@ -20,16 +20,16 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCriticalityCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, angularDataService: AngularDataService, 
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeQuery", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        super("assetCriticalityCodeQuery", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = assetCriticalityCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

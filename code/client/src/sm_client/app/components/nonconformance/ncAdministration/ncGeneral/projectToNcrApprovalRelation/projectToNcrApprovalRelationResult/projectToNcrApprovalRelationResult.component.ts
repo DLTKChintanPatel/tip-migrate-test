@@ -33,7 +33,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
     angularDataService: AngularDataService;
     domain: ProjectToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProjectToNcrApprovalRelationRecord: ProjectLoginRelDTO;
     record: NcGeneralProjectDataDTO;
     vari: any[];

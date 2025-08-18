@@ -21,19 +21,19 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     accessType: String;
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService,
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('partcriticalitycode', angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeService = partCriticalityCodeService;
         this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         // if (!this.$state.previousState.includes("app.codemaintenance.partcriticalitycode")) {
         //     this.domain.clear();

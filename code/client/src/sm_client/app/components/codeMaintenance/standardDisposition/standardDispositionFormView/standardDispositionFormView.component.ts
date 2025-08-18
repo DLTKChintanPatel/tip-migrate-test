@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: StandardDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GStandardDisp;
     vari: any[];
     readOnly: boolean;
@@ -42,8 +42,8 @@ export class StandardDispositionFormView extends BaseComponentController impleme
 
     constructor(private standardDispositionFormViewService: StandardDispositionFormViewService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionFormView", angularDataService, uiRouter, standardDispositionDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("standardDispositionFormView", angularDataService, navigationService, standardDispositionDomain, tipSharedService)
 
         this.domain = standardDispositionDomain;
         this.angularDataService = angularDataService;

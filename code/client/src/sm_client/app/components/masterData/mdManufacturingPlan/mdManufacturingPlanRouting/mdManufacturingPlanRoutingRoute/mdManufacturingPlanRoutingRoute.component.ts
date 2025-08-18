@@ -32,7 +32,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     planAccessType: string;
 
     constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+        super("MdManufacturingPlanRoutingRoute", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
    
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
         this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;

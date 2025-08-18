@@ -25,7 +25,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     snProcessReportTypeListService: SnProcessReportTypeListService;
     domain: SnProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -44,7 +44,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
         this.angularDataService = angularDataService;
         this.domain = snProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;

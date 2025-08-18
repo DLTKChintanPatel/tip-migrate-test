@@ -31,7 +31,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         locateCode?: boolean,
     } = {};
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -53,7 +53,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToChRelationService = ncNcToChRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
         this.activate();
         this.resetFields();

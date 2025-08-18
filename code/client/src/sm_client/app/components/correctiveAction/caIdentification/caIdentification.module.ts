@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { CaIdentificationComponent } from "./caIdentification.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -35,7 +37,8 @@ import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/
 import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { caIdentificationState } from "./caIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caIdentificationState } from ...;
 
 @NgModule({
   imports: [
@@ -72,12 +75,8 @@ import { caIdentificationState } from "./caIdentification.state";
     AuditFindFormModule,
     ChangeManagementFindFormModule,
     DxTextBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        caIdentificationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [
     CaIdentificationComponent
   ],

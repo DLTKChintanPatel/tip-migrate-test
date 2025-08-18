@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { manufacturerQueryState } from './manufacturerQuery.state';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { manufacturerQueryState } from ...;
 import { ManufacturerQuery } from './manufacturerQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -18,12 +21,8 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
         DxCheckBoxModule,
         CommonModule,
         CountryCodeFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                manufacturerQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ManufacturerQuery],
 })
 

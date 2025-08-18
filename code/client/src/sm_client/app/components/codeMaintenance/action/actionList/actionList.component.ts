@@ -30,7 +30,7 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
     constructor(actionListService: ActionListService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("actionList", angularDataService, uiRouter, actionDomain, tipSharedService);
+        super("actionList", angularDataService, navigationService, actionDomain, tipSharedService);
 
         this.actionListService = actionListService;
 

@@ -2,8 +2,11 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeCodeUsageState } from "./codeUsage.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTypeCodeUsageState } from ...;
 import { CaTypeCodeUsage } from "./codeUsage.component";
 import { ProcessFindFormModule } from "../../../../../common/findFormAngular/processFindForm/processFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
@@ -23,12 +26,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     DxHtmlEditorModule,
     TipZoomMemoFormModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeCodeUsageState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaTypeCodeUsage ],
   
 })

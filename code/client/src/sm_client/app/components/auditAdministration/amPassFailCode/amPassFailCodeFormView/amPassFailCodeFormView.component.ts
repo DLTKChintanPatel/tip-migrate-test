@@ -24,7 +24,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAmPassFailCodeRecord: any;
     record: any;
     vari: any[];
@@ -34,8 +34,8 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeFormView", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("amPassFailCodeFormView", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
         this.domain = amPassFailCodeDomain;

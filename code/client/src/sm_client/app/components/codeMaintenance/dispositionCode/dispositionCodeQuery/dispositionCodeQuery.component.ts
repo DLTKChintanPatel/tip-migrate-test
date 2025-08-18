@@ -20,16 +20,16 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     vari: any[];
     domain: DispositionCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private dispositionCodeQueryService: DispositionCodeQueryService, angularDataService: AngularDataService, 
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeQuery", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        super("dispositionCodeQuery", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = dispositionCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

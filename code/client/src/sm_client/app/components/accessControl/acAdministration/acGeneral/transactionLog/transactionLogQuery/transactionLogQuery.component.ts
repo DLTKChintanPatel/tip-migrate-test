@@ -23,7 +23,7 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: TransactionLogDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     transactionType: string[];
     
 
@@ -32,13 +32,13 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
 
     constructor(transactionLogQueryService: TransactionLogQueryService, angularDataService: AngularDataService, 
         transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("transactionLogQuery", angularDataService, uiRouter, transactionLogDomain, tipSharedService);
+        super("transactionLogQuery", angularDataService, navigationService, transactionLogDomain, tipSharedService);
         
         this.transactionLogQueryService = transactionLogQueryService;
         this.angularDataService = angularDataService;
         this.domain = transactionLogDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.transactionType = ["", "Internal", "Supplier"];
     }

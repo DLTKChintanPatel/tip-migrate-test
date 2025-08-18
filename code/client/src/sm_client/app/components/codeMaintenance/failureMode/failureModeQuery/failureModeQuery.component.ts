@@ -22,20 +22,20 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeQuery", angularDataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureModeQuery", angularDataService, navigationService, failureModeDomain, tipSharedService);
         
         this.failureModeQueryService = failureModeQueryService;
         this.angularDataService = angularDataService;
         this.domain = failureModeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -1,18 +1,17 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { IpSkipLotList } from "./ipSkipLotList.component";
-import { ipSkipLotListState } from "./ipSkipLotList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipSkipLotListState } from ...;
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                ipSkipLotListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IpSkipLotList]
 })
 

@@ -27,7 +27,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -37,13 +37,13 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationQuery", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelationQuery", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

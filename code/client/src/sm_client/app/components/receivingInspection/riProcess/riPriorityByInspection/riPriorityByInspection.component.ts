@@ -22,14 +22,14 @@ export class RiPriorityByInspection extends BaseComponentController implements O
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     fromEscalation?: boolean = false;
     constructor(riPriorityByInspectionService: RiPriorityByInspectionService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspection", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspection", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 
         this.domain = riPriorityByInspectionDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class RiPriorityByInspection extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByInspectionService = riPriorityByInspectionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

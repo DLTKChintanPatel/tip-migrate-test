@@ -1,17 +1,17 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { dispositionCodeListState } from './dispositionCodeList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dispositionCodeListState } from ...;
 import { DispositionCodeList } from './dispositionCodeList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        dispositionCodeListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [DispositionCodeList]
 })

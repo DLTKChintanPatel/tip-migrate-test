@@ -24,7 +24,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(traceableElementTransactionsService: TraceableElementTransactionsService,

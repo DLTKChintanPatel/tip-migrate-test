@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -10,7 +12,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.component";
-import { NcCauseCorrectiveActionState } from "./ncCauseCorrectiveAction.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { NcCauseCorrectiveActionState } from ...;
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 @NgModule({
@@ -25,12 +28,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         TipZoomMemoFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
-        UIRouterModule.forChild({
-          states: [
-            NcCauseCorrectiveActionState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         NcCauseCorrectiveActionComponent
     ],

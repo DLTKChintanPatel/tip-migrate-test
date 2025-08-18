@@ -1,11 +1,14 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { WarehouseFindFormModule } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 import { OperationFindFormModule } from '../../common/findFormAngular/operationFindForm/operationFindForm.module';
 import { CommonCriteriaFindFormModule } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { commodityToCommonCrireriaState } from './commodityToCommonRelationFormView.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { commodityToCommonCrireriaState } from ...;
 import { CommodityToCommonCriteria } from './commodityToCommonRelationFormView.component';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { DxNumberBoxModule, DxTextBoxModule } from 'devextreme-angular';
@@ -22,11 +25,8 @@ import { CommonModule } from '@angular/common';
     WarehouseFindFormModule,
     OperationFindFormModule,
     CommonCriteriaFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        commodityToCommonCrireriaState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [CommodityToCommonCriteria]
 })

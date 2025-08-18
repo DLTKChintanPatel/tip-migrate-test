@@ -20,10 +20,40 @@ export class NavigationService {
   // State mapping from UI-Router state names to Angular Router paths
   // This will be populated as modules are migrated
   private readonly stateToRouteMap: { [key: string]: string } = {
-    // Example mappings (to be populated during migration):
-    // 'app.codeMaintenance': '/app/code-maintenance',
-    // 'app.codeMaintenance.list': '/app/code-maintenance/list',
-    // 'app.accessControl': '/app/access-control'
+    // Core application states (migrated in Phase 2C)
+    'app': '/app',
+    'app.dashboard': '/app/dashboard',
+    'error': '/error',
+    
+    // Shop Floor Execution states
+    'app.shopfloorexecution.sfelist': '/app/shop-floor-execution/list',
+    'app.wostatus': '/app/work-order-status',
+    'app.transfer': '/app/transfer',
+    
+    // Module states (gradually being migrated)
+    'app.auditprocess.auditlist': '/app/audit-process/list',
+    'app.correctiveaction.calist': '/app/corrective-action/list',
+    'app.complainthandling.chlist': '/app/complaint-handling/list',
+    'app.documentmanagement.dmprocess.dmlist': '/app/document-management/list',
+    'app.ipinspect.ipinspectlist': '/app/ip-inspection/list',
+    'app.nonconformance.nclist': '/app/nonconformance/list',
+    'app.receivinginspection.receivinginspectionlist': '/app/receiving-inspection/list',
+    
+    // Supplier Management states
+    'app.suppliermaster.supplierquery': '/app/supplier-master/query',
+    'app.suppliermanagement.letterdistribution': '/app/supplier-management/letter-distribution',
+    'app.suppliermanagement.purchasingdetail.gridview': '/app/supplier-management/purchasing-detail/grid-view',
+    'app.suppliermanagement.supplierrecovery': '/app/supplier-management/supplier-recovery',
+    'app.suppliermanagement.viewmonthlyresults.suppliergridview': '/app/supplier-management/monthly-results/grid-view',
+    
+    // Process and other modules
+    'app.processmonthlyresults.receivingdelivery': '/app/process-monthly-results/receiving-delivery',
+    'app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist': '/app/training-management/personnel-master/list',
+    'app.inventorymaster.inventorymasterlist': '/app/inventory-master/list',
+    'app.riskmanagement.rsklist': '/app/risk-management/list',
+    
+    // Document viewer
+    'app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery': '/app/unauthorized-document-viewer/query'
   };
 
   constructor(

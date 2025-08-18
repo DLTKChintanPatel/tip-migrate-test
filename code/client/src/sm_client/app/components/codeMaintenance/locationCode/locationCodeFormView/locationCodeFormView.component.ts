@@ -24,7 +24,7 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newLocationCodeRecord: any;
     record: GLocationCodes;
     vari: any[];
@@ -37,8 +37,8 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
 
     constructor(locationCodeFormViewService: LocationCodeFormViewService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeFormView", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("locationCodeFormView", angularDataService, navigationService, locationCodeDomain, tipSharedService);
 
         this.locationCodeFormViewService = locationCodeFormViewService;
         this.domain = locationCodeDomain;

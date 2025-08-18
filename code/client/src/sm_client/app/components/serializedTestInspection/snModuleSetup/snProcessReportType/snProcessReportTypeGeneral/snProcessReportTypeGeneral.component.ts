@@ -17,13 +17,13 @@ export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonControl
     snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService;
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("snProcessReportTypeGeneral", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.snProcessReportTypeGeneralService = snProcessReportTypeGeneralService;

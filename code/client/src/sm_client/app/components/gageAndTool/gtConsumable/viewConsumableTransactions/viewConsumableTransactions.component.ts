@@ -22,13 +22,13 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
     vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(viewConsumableTransactionsService: ViewConsumableTransactionsService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactions", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactions", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
 
         this.domain = viewConsumableTransactionsDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
         this.userData = this.angularDataService.getUser().getUserData();
         this.viewConsumableTransactionsService = viewConsumableTransactionsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

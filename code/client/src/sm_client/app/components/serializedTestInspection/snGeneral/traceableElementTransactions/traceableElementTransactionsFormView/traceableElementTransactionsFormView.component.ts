@@ -61,7 +61,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     angularDataService: AngularDataService;
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
 

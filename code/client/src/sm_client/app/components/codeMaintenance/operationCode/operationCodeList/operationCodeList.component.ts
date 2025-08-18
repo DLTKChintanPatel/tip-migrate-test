@@ -48,8 +48,8 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     gridHelper: GridHelper;
     @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
     
-    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain) {
-        super("operationCodeList", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain) {
+        super("operationCodeList", angularDataService, navigationService, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeListService = operationCodeListService;
         this.domain = operationcodedomain;
@@ -63,7 +63,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.filter = null;
         this.sortOptions = null;
         this.domain.firstLoad = true;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.tipSharedService = tipSharedService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.angularDataService = angularDataService;

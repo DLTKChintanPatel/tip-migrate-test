@@ -22,20 +22,20 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     correctiveActionCodeMRUValues: any;
     record: GCaCode;
     newRecord: GCaCode;
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeFormView', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('correctiveActionCodeFormView', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.setRecord(this.domain.currentSelectedRecord);

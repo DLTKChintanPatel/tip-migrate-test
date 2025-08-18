@@ -23,13 +23,13 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(supplierStatusService: SupplierStatusService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatus", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatus", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
 
         this.domain = supplierStatusDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class SupplierStatus extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.supplierStatusService = supplierStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

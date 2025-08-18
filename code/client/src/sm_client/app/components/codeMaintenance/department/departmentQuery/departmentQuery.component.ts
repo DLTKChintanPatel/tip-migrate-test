@@ -21,11 +21,11 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     domain: DepartmentDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentquery", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("departmentquery", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentQueryService = departmentQueryService;
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;

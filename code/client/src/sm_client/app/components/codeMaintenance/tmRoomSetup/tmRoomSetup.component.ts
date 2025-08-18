@@ -23,13 +23,13 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmRoomSetupService: TmRoomSetupService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetup", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        super("tmRoomSetup", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 
         this.domain = tmRoomSetupDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmRoomSetupService = tmRoomSetupService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

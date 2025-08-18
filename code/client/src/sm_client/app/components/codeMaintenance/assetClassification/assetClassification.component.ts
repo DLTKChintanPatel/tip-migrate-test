@@ -17,18 +17,18 @@ export class AssetClassification extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private assetClassificationService: AssetClassificationService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassification", angularDataService, uiRouter, assetClassificationDomain, tipSharedService);
+        super("assetClassification", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
         this.domain = assetClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

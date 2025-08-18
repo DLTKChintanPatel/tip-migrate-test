@@ -3,7 +3,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
 import { SpcPastResultsDetailsStandaloneComponent } from "./spcPastResultsDetailsStandalone.component";
 import { DxChartModule } from "devextreme-angular";

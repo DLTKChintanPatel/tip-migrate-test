@@ -2,7 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
@@ -33,8 +35,8 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     isBUOracleERPIntegrated: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
-        super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService){
+        super("mdRoutingRoute", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

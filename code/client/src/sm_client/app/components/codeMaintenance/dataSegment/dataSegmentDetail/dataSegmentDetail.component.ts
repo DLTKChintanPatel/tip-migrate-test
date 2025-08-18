@@ -69,7 +69,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     timeLapseRowLookUp: CustomElementDTO[];
     timeLapseRowLookUpCount: number;
     toleranceValidationList: { id: string; name: any; }[]
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
     vari: any[];

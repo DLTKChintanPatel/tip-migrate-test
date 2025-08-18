@@ -38,9 +38,9 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     
     
 
-    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
         
-        super('apprRejectList', angularDataService, uiRouter, apprRejectdomain, tipSharedService);
+        super('apprRejectList', angularDataService, navigationService, apprRejectdomain, tipSharedService);
         
         this.apprRejectListService = apprRejectListService;
 

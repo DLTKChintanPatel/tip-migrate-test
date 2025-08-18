@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { rskTrackingReportState } from "./rskTrackingReport.state";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskTrackingReportState } from ...;
 import { RskTrackingReport } from "./rskTrackingReport.component";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -29,11 +31,8 @@ import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip
 		TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                rskTrackingReportState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         PoNumberFindFormModule,
@@ -51,4 +50,3 @@ import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip
     declarations: [ RskTrackingReport ]
 })
 
-export class RskTrackingReportModule {};

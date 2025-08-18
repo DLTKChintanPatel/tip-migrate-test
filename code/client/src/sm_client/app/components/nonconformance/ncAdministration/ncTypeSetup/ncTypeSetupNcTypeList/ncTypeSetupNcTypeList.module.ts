@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { ncTypeSetupNcTypeListState } from './ncTypeSetupNcTypeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupNcTypeListState } from ...;
 import { NcTypeSetupNcTypeList } from './ncTypeSetupNcTypeList.component';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -10,12 +13,8 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
   imports: [
     GridModule,
     DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupNcTypeListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [NcTypeSetupNcTypeList]
 })
 class NcTypeSetupNcTypeListModule { }

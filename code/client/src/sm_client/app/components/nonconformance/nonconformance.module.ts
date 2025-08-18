@@ -1,7 +1,9 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
@@ -13,7 +15,8 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { FormsModule } from "@angular/forms";
-import { nonconformanceState } from "./nonconformance.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { nonconformanceState } from ...;
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
@@ -75,12 +78,8 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         TipPopupModule,
         TipNavigationBarModule,
         NcTypeListModalModule,
-        UIRouterModule.forChild({
-            states: [
-                nonconformanceState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [NonconformanceComponent],
 })
 

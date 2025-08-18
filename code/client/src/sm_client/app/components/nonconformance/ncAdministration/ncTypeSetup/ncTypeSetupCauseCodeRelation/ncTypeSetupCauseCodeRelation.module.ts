@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupCauseCodeRelation } from './ncTypeSetupCauseCodeRelation.component';
-import { ncTypeSetupCauseCodeRelationState } from './ncTypeSetupCauseCodeRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupCauseCodeRelationState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
 
@@ -16,12 +19,8 @@ import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/fin
     DevExtremeModule,
     GridModule,
     CauseCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupCauseCodeRelationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [NcTypeSetupCauseCodeRelation],
   
 })

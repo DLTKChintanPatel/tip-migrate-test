@@ -35,14 +35,14 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.partGroupFindForm.componentSetter(e);
     }
 
-    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        super( 'partGroupToCommonQuery', angularDataService, uiRouter,  partGroupToCommonRelationDomain, tipSharedService );
+    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
+        super( 'partGroupToCommonQuery', angularDataService, navigationService,  partGroupToCommonRelationDomain, tipSharedService );
        
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
         this.angularDataService = angularDataService;
         this.domain = partGroupToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;       
     }
 

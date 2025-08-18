@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { DmType }  from './dmType.component';
-import { dmTypeState } from './dmType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmTypeState } from ...;
 import { DmTypeActivationModule } from "./dmTypeActivation/dmTypeActivation.module";
 import { DmTypeApprovalGroupModule } from "./dmTypeApprovalGroup/dmTypeApprovalGroup.module";
 import { DmTypeCategoryRelationModule } from "./dmTypeCategoryRelation/dmTypeCategoryRelation.module";
@@ -22,13 +26,10 @@ import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        dmTypeState
-      ]
-    }),
-    DmTypeVoidRevReassignModule,
-    DmTypeValidationModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        DmTypeVoidRevReassignModule,DmTypeValidationModule,
     DmTypeListModule,
     DmTypeIntegrationModule,
     DmTypeHistoryModule,

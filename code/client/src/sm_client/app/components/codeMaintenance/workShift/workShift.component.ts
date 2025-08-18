@@ -25,7 +25,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, uiRouter : UIRouter,
 			tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super('workShift', angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+		super('workShift', angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftService = workShiftService;
         this.angularDataService = angularDataService;
 		this.domain = workShiftDomain;

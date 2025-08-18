@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { specificCriteriaQueryState } from './specificCriteriaQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { specificCriteriaQueryState } from ...;
 import { SpecificCriteriaQuery } from './specificCriteriaQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -35,12 +39,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     SkillLevelFindFormModule,
     DefectLocationFindFormModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        specificCriteriaQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [SpecificCriteriaQuery]
 })
 class SpecificCriteriaQueryModule { }

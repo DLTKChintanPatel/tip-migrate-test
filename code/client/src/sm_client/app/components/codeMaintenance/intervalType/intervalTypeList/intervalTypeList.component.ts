@@ -31,7 +31,7 @@ export class IntervalTypeList extends BaseComponentController implements OnInit,
     constructor(intervalTypeListService: IntervalTypeListService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("intervalTypeList", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
+        super("intervalTypeList", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
 
         this.intervalTypeListService = intervalTypeListService;
 

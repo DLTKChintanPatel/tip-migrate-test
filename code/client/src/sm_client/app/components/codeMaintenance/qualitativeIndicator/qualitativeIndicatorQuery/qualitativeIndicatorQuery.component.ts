@@ -23,20 +23,20 @@ export class QualitativeIndicatorQuery extends BaseComponentController implement
     vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, angularDataService: AngularDataService, 
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorQuery", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicatorQuery", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
         
         this.qualitativeIndicatorQueryService = qualitativeIndicatorQueryService;
         this.angularDataService = angularDataService;
         this.domain = qualitativeIndicatorDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

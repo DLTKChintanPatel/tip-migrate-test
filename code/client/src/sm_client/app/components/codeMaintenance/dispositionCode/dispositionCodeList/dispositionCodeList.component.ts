@@ -27,7 +27,7 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
     constructor(dispositionCodeListService: DispositionCodeListService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeList", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
 
         this.dispositionCodeListService = dispositionCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_DISPOSITION_CODE_GRID_CONTAINER;

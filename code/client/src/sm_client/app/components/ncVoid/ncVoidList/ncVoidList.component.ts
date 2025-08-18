@@ -30,7 +30,7 @@ export class NcVoidList extends BaseComponentController implements OnInit, OnDes
     constructor(ncVoidListService: NcVoidListService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidList", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoidList", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 
         this.ncVoidListService = ncVoidListService;
 

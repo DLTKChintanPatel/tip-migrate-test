@@ -21,13 +21,13 @@ export class RiMaintainLocByInspection extends BaseComponentController implement
     vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riMaintainLocByInspectionService: RiMaintainLocByInspectionService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspection", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspection", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.domain = riMaintainLocByInspectionDomain;
         this.angularDataService = angularDataService;
@@ -35,7 +35,7 @@ export class RiMaintainLocByInspection extends BaseComponentController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.riMaintainLocByInspectionService = riMaintainLocByInspectionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -1,7 +1,7 @@
 import {CommonModule} from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 
 import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 import {ProcessMonthlyResultsState} from "./processMonthlyResults.state";
@@ -27,12 +27,8 @@ import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                ProcessMonthlyResultsState
-            ]
-        }),
-        SupplierFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        SupplierFindFormModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         GenericCodeMaintenanceTabsModule,
@@ -46,7 +42,7 @@ import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/
         PoDeliveryModule,
         PmrNonconformanceModule,
         PmrCorrectiveActionModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [ProcessMonthlyResults],
     

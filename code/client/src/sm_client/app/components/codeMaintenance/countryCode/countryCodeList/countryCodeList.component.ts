@@ -30,7 +30,7 @@ export class CountryCodeList extends BaseComponentController implements OnInit, 
     constructor(countryCodeListService: CountryCodeListService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeList", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCodeList", angularDataService, navigationService, countryCodeDomain, tipSharedService);
 
         this.countryCodeListService = countryCodeListService;
 

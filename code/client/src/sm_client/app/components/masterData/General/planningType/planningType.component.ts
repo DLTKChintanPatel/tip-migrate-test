@@ -22,7 +22,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(planningTypeService: PlanningTypeService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,

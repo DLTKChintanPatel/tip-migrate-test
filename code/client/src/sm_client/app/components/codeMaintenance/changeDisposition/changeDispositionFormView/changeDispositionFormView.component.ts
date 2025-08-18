@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: ChangeDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: CmChangeDisposition;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class ChangeDispositionFormView extends BaseComponentController implement
 
     constructor(private changeDispositionFormViewService: ChangeDispositionFormViewService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionFormView", angularDataService, uiRouter, changeDispositionDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("changeDispositionFormView", angularDataService, navigationService, changeDispositionDomain, tipSharedService)
 
         this.domain = changeDispositionDomain;
         this.angularDataService = angularDataService;

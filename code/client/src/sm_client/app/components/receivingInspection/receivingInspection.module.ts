@@ -20,8 +20,10 @@ import { CommodityFindFormModule } from "../common/findFormAngular/commodityFind
 import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { ReceivingInspectionState } from "./receivingInspection.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ReceivingInspectionState } from ...;
 import { ReceivingInspection } from "./receivingInspection.component";
 import { FormsModule } from "@angular/forms";
 import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
@@ -73,12 +75,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     TraceableResultModule,
     TipEmailReportModule,
     TipDownloadFileModule,
-    UIRouterModule.forChild({
-      states: [
-        ReceivingInspectionState
-      ]
-    }),
-    ReceivingInspectionListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ReceivingInspectionListModule,
     ReceivingInspectionIdentificationModule,
     NonTraceableResultModule,
     RIInitiationModule,

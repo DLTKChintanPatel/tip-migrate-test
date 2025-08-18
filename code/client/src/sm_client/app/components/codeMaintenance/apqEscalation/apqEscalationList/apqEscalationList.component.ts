@@ -31,7 +31,7 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
     constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationList", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 
         this.apqEscalationListService = apqEscalationListService;
 

@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { partCriticalityCodeQueryState } from "./partCriticalityCodeQuery.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { partCriticalityCodeQueryState } from ...;
 import { PartCriticalityCodeQuery} from "./partCriticalityCodeQuery.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -15,12 +18,8 @@ import { CommonModule } from "@angular/common";
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                partCriticalityCodeQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [PartCriticalityCodeQuery],
 })
 

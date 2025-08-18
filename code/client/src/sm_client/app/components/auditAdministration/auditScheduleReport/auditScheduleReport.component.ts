@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
@@ -34,7 +36,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     angularDataService: AngularDataService;
     domain: AuditScheduleReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     record: RecordType;
@@ -55,14 +57,14 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditScheduleReportService: AuditScheduleReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditScheduleReportDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditScheduleReport", angularDataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("auditScheduleReport", angularDataService, navigationService, auditScheduleReportDomain, tipSharedService);
         
         this.auditScheduleReportService = auditScheduleReportService;
         this.angularDataService = angularDataService;
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.validateUnAuthorizedAccess("AMfrmAuditScheduleReport406", "NOT_AUTHORIZED");

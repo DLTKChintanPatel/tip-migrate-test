@@ -21,11 +21,11 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationQuery", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationQuery", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationQueryService = exportClassificationQueryService;
         this.domain = exportClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;

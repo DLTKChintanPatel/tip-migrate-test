@@ -1,12 +1,16 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TcDetailModule } from "./tcDetail/tcDetail.module";
 import { TcListModule } from "./tcList/tcList.module";
 import { TraceableConfiguration } from "./traceableConfiguration.component";
-import { TraceableConfigurationState } from "./traceableConfiguration.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TraceableConfigurationState } from ...;
 import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.module";
 
 
@@ -19,12 +23,8 @@ import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.m
     TcDetailModule,
     TipDownloadFileModule,
     TcManageIndentureModule,
-    UIRouterModule.forChild({
-        states: [
-            TraceableConfigurationState
-        ]
-      }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ TraceableConfiguration ],
   
 })

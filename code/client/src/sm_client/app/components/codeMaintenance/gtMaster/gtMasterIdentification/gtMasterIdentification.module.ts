@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { gtMasterIdentificationState } from "./gtMasterIdentification.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtMasterIdentificationState } from ...;
 import { GtMasterIdentificationComponent } from "./gtMasterIdentification.component";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -25,9 +28,8 @@ import { WarehouseFindFormModule } from "../../../common/findFormAngular/warehou
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [gtMasterIdentificationState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipInfoDrilldownModule,
         TipZoomMemoFormModule,
         TipAdminUiDrawerModule,
@@ -43,7 +45,7 @@ import { WarehouseFindFormModule } from "../../../common/findFormAngular/warehou
         LoginIdFindFormModule,
         DataSegmentFindFormModule,
         PoNumberFindFormModule,
-        WarehouseFindFormModule,
+        WarehouseFindFormModule
     ],
     declarations: [GtMasterIdentificationComponent],
 })

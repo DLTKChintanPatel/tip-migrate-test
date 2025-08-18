@@ -38,9 +38,9 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
     
     
 
-    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
         
-        super('taskCodeList', angularDataService, uiRouter, taskCodedomain, tipSharedService);
+        super('taskCodeList', angularDataService, navigationService, taskCodedomain, tipSharedService);
         
         this.taskCodeListService = taskCodeListService;
 

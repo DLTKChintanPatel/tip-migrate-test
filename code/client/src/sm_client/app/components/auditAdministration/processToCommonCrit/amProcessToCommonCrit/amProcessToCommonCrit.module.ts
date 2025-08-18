@@ -1,7 +1,9 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amProcessToCommonCritState } from './amProcessToCommonCrit.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amProcessToCommonCritState } from ...;
 import {amProcessToCommonCritComponent} from './amProcessToCommonCrit.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {CommonCriteriaFindFormModule} from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
@@ -14,11 +16,8 @@ import {CommonModule} from "@angular/common";
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                amProcessToCommonCritState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CommonCriteriaFindFormModule,
         GridModule,
         DxTextBoxModule,

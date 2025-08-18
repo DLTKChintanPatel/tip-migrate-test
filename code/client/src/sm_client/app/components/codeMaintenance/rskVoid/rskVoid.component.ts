@@ -22,13 +22,13 @@ export class RskVoid extends BaseComponentController implements OnInit, OnDestro
     vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(rskVoidService: RskVoidService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoid", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoid", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 
         this.domain = rskVoidDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class RskVoid extends BaseComponentController implements OnInit, OnDestro
         this.userData = this.angularDataService.getUser().getUserData();
         this.rskVoidService = rskVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

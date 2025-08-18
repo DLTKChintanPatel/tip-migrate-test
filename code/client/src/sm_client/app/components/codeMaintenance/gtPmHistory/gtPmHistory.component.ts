@@ -76,7 +76,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     constructor(private gtPmHistoryService: GtPmHistoryService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtPmHistory", angularDataService, uiRouter, null, tipSharedService);
+        super("gtPmHistory", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

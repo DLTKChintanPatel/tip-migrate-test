@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { ChTypeRelApprovalGroupModule } from "./chTypeRelApprovalGroup/ChTypeRelApprovalGroup.module";
 import { ChTypeRelationsComponent } from "./chTypeRelations.component";
-import { chTypeRelationsState } from "./chTypeRelations.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chTypeRelationsState } from ...;
 import { ChTypeRelCaTypeModule } from "./chTypeRelCaType/ChTypeRelCaType.module";
 import { ChTypeRelCauseCodeModule } from "./chTypeRelCauseCode/ChTypeRelCauseCode.module";
 import { ChTypeRelComplaintCodeModule } from "./chTypeRelComplaintCode/ChTypeRelComplaintCode.module";
@@ -18,11 +21,8 @@ import { ChTypeRelSourceCodeModule } from "./chTypeRelSourceCode/ChTypeRelSource
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                chTypeRelationsState
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         ChTypeRelCaTypeModule,
         ChTypeRelCauseCodeModule,
         ChTypeRelSourceCodeModule,

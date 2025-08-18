@@ -27,7 +27,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -38,13 +38,13 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
 
     constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, 
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidQuery", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoidQuery", angularDataService, navigationService, rskVoidDomain, tipSharedService);
         
         this.rskVoidQueryService = rskVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = rskVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

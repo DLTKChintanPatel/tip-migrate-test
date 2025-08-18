@@ -21,7 +21,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
     vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -34,7 +34,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncProcessReportTypeService = ncProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

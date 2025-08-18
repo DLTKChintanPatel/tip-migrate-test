@@ -19,16 +19,16 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     vari: any[];
     domain: StandardClosureDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureQuery", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
+        super("standardClosureQuery", angularDataService, navigationService, standardClosureDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = standardClosureDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

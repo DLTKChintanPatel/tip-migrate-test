@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { manufacturerListState } from './manufacturerList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { manufacturerListState } from ...;
 import { ManufacturerList } from './manufacturerList.component';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonModule } from "@angular/common";
@@ -10,12 +13,8 @@ import { CommonModule } from "@angular/common";
     imports:[
         GridModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                manufacturerListState
-            ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ManufacturerList],
 })
 

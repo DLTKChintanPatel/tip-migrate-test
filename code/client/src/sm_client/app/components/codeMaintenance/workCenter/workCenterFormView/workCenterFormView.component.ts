@@ -21,20 +21,20 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     workCenterMRUValues: any;
     record: GWorkCenter;
     newRecord: GWorkCenter;
     readOnly: boolean;
 
     constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterFormView', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('workCenterFormView', angularDataService, navigationService, workCenterDomain, tipSharedService);
         this.workCenterFormViewService = workCenterFormViewService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.setCurrentRecord();

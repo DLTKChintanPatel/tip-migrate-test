@@ -24,20 +24,20 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetFamilyQueryService: AssetFamilyQueryService, angularDataService: AngularDataService, 
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyQuery", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        super("assetFamilyQuery", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
         
         this.assetFamilyQueryService = assetFamilyQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetFamilyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

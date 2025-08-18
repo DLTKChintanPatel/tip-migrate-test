@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -20,7 +22,7 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     bySupplierService: BySupplierService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
     gridContainer: string;
@@ -33,12 +35,12 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(bySupplierService: BySupplierService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("bySupplier", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
+        super("bySupplier", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.bySupplierService = bySupplierService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "bySupplierGridView";

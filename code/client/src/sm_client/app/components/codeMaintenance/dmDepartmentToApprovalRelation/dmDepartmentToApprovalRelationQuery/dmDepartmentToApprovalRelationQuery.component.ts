@@ -23,20 +23,20 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
     vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationQuery", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelationQuery", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
         
         this.dmDepartmentToApprovalRelationQueryService = dmDepartmentToApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

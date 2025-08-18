@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -9,7 +10,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { FmeClosureComponent } from "./fmeClosure.component";
-import { fmeClosureState } from "./fmeClosure.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeClosureState } from ...;
 
 @NgModule({
     imports: [
@@ -21,12 +23,8 @@ import { fmeClosureState } from "./fmeClosure.state";
         TipInfoDrilldownModule,
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
-        UIRouterModule.forChild({
-          states: [
-            fmeClosureState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         FmeClosureComponent
     ],
@@ -34,4 +32,3 @@ import { fmeClosureState } from "./fmeClosure.state";
         FmeClosureComponent
     ]
 })
-export class FmeClosureModule {}

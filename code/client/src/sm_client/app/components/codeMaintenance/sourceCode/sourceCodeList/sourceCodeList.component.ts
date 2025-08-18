@@ -30,7 +30,7 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
     constructor(sourceCodeListService: SourceCodeListService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeList", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
+        super("sourceCodeList", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
 
         this.sourceCodeListService = sourceCodeListService;
 

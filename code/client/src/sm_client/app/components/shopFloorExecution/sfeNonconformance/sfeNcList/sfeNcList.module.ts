@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { CopyMultiNcFormModule } from "../../../common/copyMultiNcForm/copyMultiNcForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -11,7 +12,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { sfeNcListState } from "./sfeNcList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeNcListState } from ...;
 
 @NgModule({
     imports: [
@@ -26,11 +28,6 @@ import { sfeNcListState } from "./sfeNcList.state";
         MassReassCommForNcCaModule,
         CopyMultiNcFormModule,
         TipConditionFormatModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeNcListState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeNcListModule {}

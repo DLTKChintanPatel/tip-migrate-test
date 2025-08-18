@@ -26,13 +26,13 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
     vari: any[];
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupToCommonRelationService: PartGroupToCommonRelationService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonRelation", angularDataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
+        super("partGroupToCommonRelation", angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService);
 
         this.domain = partGroupToCommonRelationDomain;
         this.angularDataService = angularDataService;
@@ -40,7 +40,7 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonRelationService = partGroupToCommonRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

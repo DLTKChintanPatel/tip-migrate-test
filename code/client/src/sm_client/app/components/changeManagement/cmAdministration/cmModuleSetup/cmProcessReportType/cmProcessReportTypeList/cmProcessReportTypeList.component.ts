@@ -26,7 +26,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
     cmProcessReportTypeListService: CmProcessReportTypeListService;
     domain: CmProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -45,7 +45,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
         this.angularDataService = angularDataService;
         this.domain = cmProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     

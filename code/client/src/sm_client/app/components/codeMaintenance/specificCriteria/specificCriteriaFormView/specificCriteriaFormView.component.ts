@@ -54,7 +54,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     specificCriteriaFormViewService: SpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: SpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();

@@ -1,13 +1,17 @@
 // // LINT_TAG A3D31BF012936E79B9A1654DC17687287D4AEC322A4B938D8F8841FF5FD4A0E7
 'use strict';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationCodeApprovalsComponent } from "./operationCodeApprovals.component";
-import { operationCodeApprovalsState } from "./operationCodeApprovals.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { operationCodeApprovalsState } from ...;
 import { GenericApprovalModule } from "../../../common/genericApproval/genericApproval.module";
 
 @NgModule({
@@ -17,12 +21,8 @@ import { GenericApprovalModule } from "../../../common/genericApproval/genericAp
       TipAttributeDirectivesModule,
       GridModule,
       GenericApprovalModule,
-      UIRouterModule.forChild({
-        states: [
-            operationCodeApprovalsState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [OperationCodeApprovalsComponent]
   })
 

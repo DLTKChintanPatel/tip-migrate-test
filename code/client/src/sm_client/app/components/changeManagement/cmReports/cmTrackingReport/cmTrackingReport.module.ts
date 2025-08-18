@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { cmTrackingReportState } from "./cmTrackingReport.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { cmTrackingReportState } from ...;
 import { CmTrackingReport } from "./cmTrackingReport.component";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -30,11 +33,8 @@ import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFind
 		TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                cmTrackingReportState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         PoNumberFindFormModule,

@@ -29,7 +29,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
         this.processFindForm.componentSetter(e);
@@ -44,12 +44,12 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
     constructor(private amSpecificCriteriaService: AmSpecificCriteriaService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteria", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        super("amSpecificCriteria", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -23,13 +23,13 @@ export class DetectionControl extends BaseComponentController implements OnInit,
     vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(detectionControlService: DetectionControlService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControl", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControl", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 
         this.domain = detectionControlDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class DetectionControl extends BaseComponentController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.detectionControlService = detectionControlService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

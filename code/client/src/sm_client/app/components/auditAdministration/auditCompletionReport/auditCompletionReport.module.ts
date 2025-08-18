@@ -1,9 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { auditCompletionReportState } from "./auditCompletionReport.state";
+import { RouterModule } from "@angular/router";import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { auditCompletionReportState } from ...;
 import { AuditCompletionReport } from "./auditCompletionReport.component";
 
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -32,13 +34,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         ReassigneeFindFormModule,
         PartNumberFindFormModule,
         TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [
-                auditCompletionReportState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ AuditCompletionReport ]
 })
 
-export class AuditCompletionReportModule {};

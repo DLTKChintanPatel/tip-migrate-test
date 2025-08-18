@@ -23,13 +23,13 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(environmentService: EnvironmentService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("environment", angularDataService, uiRouter, environmentDomain, tipSharedService);
+        super("environment", angularDataService, navigationService, environmentDomain, tipSharedService);
 
         this.domain = environmentDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.environmentService = environmentService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

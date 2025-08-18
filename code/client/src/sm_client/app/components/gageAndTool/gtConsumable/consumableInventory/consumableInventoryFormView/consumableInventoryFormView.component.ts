@@ -32,7 +32,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     angularDataService: AngularDataService;
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newConsumableInventoryRecord: any;
     record: any;
     vari: any[];
@@ -51,8 +51,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     consumableAttachmentSettings: TipAttachmentSettings;
     constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryFormView", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("consumableInventoryFormView", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
 
         this.consumableInventoryFormViewService = consumableInventoryFormViewService;
         this.domain = consumableInventoryDomain;

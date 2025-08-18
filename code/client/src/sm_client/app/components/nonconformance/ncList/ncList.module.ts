@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -10,7 +12,8 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { NcListComponent } from "./ncList.component";
-import { ncListState } from "./ncList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncListState } from ...;
 import { MassReassCommForNcCaModule } from "../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
 import { CopyMultiNcFormModule } from "../../common/copyMultiNcForm/copyMultiNcForm.module";
 import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
@@ -29,12 +32,8 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         MassReassCommForNcCaModule,
         CopyMultiNcFormModule,
         TipConditionFormatModule,
-        UIRouterModule.forChild({
-          states: [
-            ncListState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         NcListComponent
     ],

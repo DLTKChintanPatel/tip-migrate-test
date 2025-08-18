@@ -53,8 +53,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     @ViewChild(TipLinkedNcCreationPromptComponent) linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
 
     constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairFormView", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetRepairFormView", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.assetRepairFormViewService = assetRepairFormViewService;
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;

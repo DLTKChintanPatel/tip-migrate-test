@@ -31,7 +31,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     partNumberMRUValues: string[];
     directionArray: string[];

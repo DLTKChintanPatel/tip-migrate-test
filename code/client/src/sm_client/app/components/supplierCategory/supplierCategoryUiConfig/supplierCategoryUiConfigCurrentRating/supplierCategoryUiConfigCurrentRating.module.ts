@@ -1,21 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { supplierCategoryUiConfigCurrentRatingState } from "./supplierCategoryUiConfigCurrentRating.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { supplierCategoryUiConfigCurrentRatingState } from ...;
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
-      UIRouterModule.forChild({
-        states: [
-            supplierCategoryUiConfigCurrentRatingState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     
   })
   class SupplierCategoryUiConfigCurrentRatingModule { }
   
-  export { SupplierCategoryUiConfigCurrentRatingModule };

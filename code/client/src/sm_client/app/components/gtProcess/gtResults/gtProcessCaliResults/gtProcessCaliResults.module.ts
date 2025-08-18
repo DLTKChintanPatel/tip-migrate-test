@@ -3,8 +3,12 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { gtProcessCaliResultsState } from "./gtProcessCaliResults.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtProcessCaliResultsState } from ...;
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -28,13 +32,10 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [
-                gtProcessCaliResultsState,
-            ],
-        }),
-        ReassigneeFindFormModule,
-        TipInfoDrilldownModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ReassigneeFindFormModule,TipInfoDrilldownModule,
         SupplierFindFormModule,
         LocationFindFormModule,
         AssetNumberFindFormModule,

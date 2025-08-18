@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
-import { snParamsOperationRoutesState } from "./snParamsOperationRoutes.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { snParamsOperationRoutesState } from ...;
 import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 
 @NgModule({
@@ -15,14 +17,9 @@ import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
       OperationFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsOperationRoutesState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ SnParamsOperationRoutes ],
   })
   class SnParamsOperationRoutesModule { }
   
-  export { SnParamsOperationRoutesModule };

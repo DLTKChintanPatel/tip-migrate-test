@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupHistory }  from './ncTypeSetupHistory.component';
-import { ncTypeSetupHistoryState } from '././ncTypeSetupHistory.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupHistoryState } from ...;
 import { GenericHistoryModule } from "src/sm_client/app/components/tipTypeParameterComponents/genericHistory/genericHistory.module";
 
 @NgModule({
@@ -12,11 +15,8 @@ import { GenericHistoryModule } from "src/sm_client/app/components/tipTypeParame
     CommonModule,
     FormsModule,
     GenericHistoryModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupHistoryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ NcTypeSetupHistory ],
   

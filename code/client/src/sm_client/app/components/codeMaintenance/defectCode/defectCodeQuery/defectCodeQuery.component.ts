@@ -22,12 +22,12 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     vari: any[];
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeQuery", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService);
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;

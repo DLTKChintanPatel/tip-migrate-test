@@ -25,18 +25,18 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('recordLockQuery', angularDataService, uiRouter, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super('recordLockQuery', angularDataService, navigationService, recordLockDomain, tipSharedService);
         
         this.recordLockQueryService = recordLockQueryService;
         this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.recordlock')) {

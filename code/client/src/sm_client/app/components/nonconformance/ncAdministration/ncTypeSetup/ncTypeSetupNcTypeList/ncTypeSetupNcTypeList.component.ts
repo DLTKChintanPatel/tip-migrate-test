@@ -39,7 +39,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ncTypeSetupListCurrentGridConfig: TipGridConfig<any>;
     ncTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;

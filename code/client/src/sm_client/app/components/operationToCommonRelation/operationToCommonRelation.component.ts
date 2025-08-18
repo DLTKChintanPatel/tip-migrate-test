@@ -17,7 +17,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     angularDataService: AngularDataService;
     operationToCommonRelationService: OperationToCommonRelationService;
     domain: OperationToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationToCommmonRelationService: OperationToCommonRelationService;
     tipSharedService: TipSharedService;
 

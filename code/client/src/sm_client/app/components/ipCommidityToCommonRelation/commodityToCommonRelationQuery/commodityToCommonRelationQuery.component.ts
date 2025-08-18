@@ -25,7 +25,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     commodityCodeMRUValues: string[];
     
 
@@ -44,7 +44,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
         this.angularDataService = angularDataService;
         this.domain = commodityToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

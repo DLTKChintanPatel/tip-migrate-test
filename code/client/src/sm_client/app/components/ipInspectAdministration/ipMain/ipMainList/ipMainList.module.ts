@@ -3,12 +3,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { IpMainListComponent } from "./ipMainList.component";
-import { ipMainListState } from "./ipMainList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipMainListState } from ...;
 
 
 @NgModule({
@@ -18,12 +21,8 @@ import { ipMainListState } from "./ipMainList.state";
         GridModule,
         DxCheckBoxModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [
-                ipMainListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ IpMainListComponent ]
 })
 

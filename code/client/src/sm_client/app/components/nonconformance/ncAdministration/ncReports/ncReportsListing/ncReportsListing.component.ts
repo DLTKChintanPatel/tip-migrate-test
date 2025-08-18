@@ -40,7 +40,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: NcListingReportRequestDTO;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -145,7 +145,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsListingService = ncReportsListingService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
     }
 

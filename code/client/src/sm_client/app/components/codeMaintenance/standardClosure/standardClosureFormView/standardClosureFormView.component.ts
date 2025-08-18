@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: StandardClosureDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GStandardClosure;
     vari: any[];
     readOnly: boolean;
@@ -43,8 +43,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
     constructor(private standardClosureFormViewService: StandardClosureFormViewService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureFormView", angularDataService, uiRouter, standardClosureDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("standardClosureFormView", angularDataService, navigationService, standardClosureDomain, tipSharedService)
 
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;

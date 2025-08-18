@@ -21,7 +21,7 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
     vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(contractToLocationRelationService: ContractToLocationRelationService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -34,7 +34,7 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
         this.userData = this.angularDataService.getUser().getUserData();
         this.contractToLocationRelationService = contractToLocationRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

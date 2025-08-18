@@ -2,9 +2,13 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GtTypeCalibration } from "./gtTypeCalibration.component";
-import { gtTypeCalibrationState } from "./gtTypeCalibration.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtTypeCalibrationState } from ...;
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -13,12 +17,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       FormsModule,
 		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            gtTypeCalibrationState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ GtTypeCalibration ],
   })
   class GtTypeCalibrationModule { }

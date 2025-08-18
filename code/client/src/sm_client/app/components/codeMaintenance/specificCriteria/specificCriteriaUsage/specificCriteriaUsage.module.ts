@@ -1,6 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { specificCriteriaUsageState } from './specificCriteriaUsage.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { specificCriteriaUsageState } from ...;
 import { SpecificCriteriaUsage } from './specificCriteriaUsage.component';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -9,12 +13,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
   imports: [
     GridModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        specificCriteriaUsageState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [SpecificCriteriaUsage]
 })
 class SpecificCriteriaUsageModule { }

@@ -1,7 +1,9 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { rskReportsState } from './rskReports.state';
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskReportsState } from ...;
 import { RskReports } from "./rskReports.component";
 import { RskTrackingReportModule } from "./rskTrackingReport/rskTrackingReport.module";
 
@@ -10,13 +12,8 @@ import { RskTrackingReportModule } from "./rskTrackingReport/rskTrackingReport.m
     imports: [
         CommonModule,
         RskTrackingReportModule,
-        UIRouterModule.forChild({
-            states: [
-                rskReportsState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RskReports ]
 })
 
-export class RskReportsModule {};

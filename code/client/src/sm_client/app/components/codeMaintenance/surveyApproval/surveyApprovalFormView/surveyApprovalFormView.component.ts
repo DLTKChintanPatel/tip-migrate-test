@@ -23,7 +23,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSurveyApprovalRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
     constructor(surveyApprovalFormViewService: SurveyApprovalFormViewService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApprovalFormView", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("surveyApprovalFormView", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 
         this.surveyApprovalFormViewService = surveyApprovalFormViewService;
         this.domain = surveyApprovalDomain;

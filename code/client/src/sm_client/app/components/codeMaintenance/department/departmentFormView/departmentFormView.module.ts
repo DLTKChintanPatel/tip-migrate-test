@@ -3,7 +3,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {departmentFormViewState} from "./departmentFormView.state";
 import {DepartmentFormView} from "./departmentFormView.component";
 import {DxCheckBoxModule} from "devextreme-angular";
@@ -15,12 +15,8 @@ import {DxCheckBoxModule} from "devextreme-angular";
         CommonModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                departmentFormViewState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [DepartmentFormView]
 })
 class DepartmentFormViewModule { }

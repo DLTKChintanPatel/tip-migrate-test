@@ -30,7 +30,7 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
     constructor(manufacturerSiteListService: ManufacturerSiteListService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteList", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        super("manufacturerSiteList", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
 
         this.manufacturerSiteListService = manufacturerSiteListService;
 

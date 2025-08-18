@@ -49,7 +49,7 @@ export class CaTypeRelStandardText extends CaTypeCommonController implements OnI
     userData: any;
 
     constructor(relationService: CaTypeRelStandardTextService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeRelStandardText", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

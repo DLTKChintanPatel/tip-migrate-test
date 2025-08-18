@@ -33,7 +33,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newIpMasterRelationRecord: IpSampLevel;
     record: ExtendedIpMaster;
     vari: any[];

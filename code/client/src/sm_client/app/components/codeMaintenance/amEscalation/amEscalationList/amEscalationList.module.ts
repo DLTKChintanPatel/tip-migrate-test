@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { amEscalationListState } from './amEscalationList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amEscalationListState } from ...;
 import { AmEscalationList } from './amEscalationList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { AmEscalationQueryModule } from "../amEscalationQuery/amEscalationQuery.module";
@@ -10,12 +13,8 @@ import { AmEscalationQueryModule } from "../amEscalationQuery/amEscalationQuery.
   imports: [
     GenericCodeMaintenanceListModule,
     AmEscalationQueryModule,
-    UIRouterModule.forChild({
-      states: [
-        amEscalationListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [AmEscalationList]
 })
 class AmEscalationListModule { }

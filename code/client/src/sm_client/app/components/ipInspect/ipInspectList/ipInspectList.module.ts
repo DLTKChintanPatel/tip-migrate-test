@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { ipInspectListState } from "./ipInspectList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipInspectListState } from ...;
 import { IpInspectListComponent } from "./ipInspectList.component";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
@@ -17,13 +21,10 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
         CommonModule,
         FormsModule,
         BrowserModule,
-        UIRouterModule.forChild({
-            states: [
-                ipInspectListState
-            ]
-          }),
-        GridModule,
-        DxCheckBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GridModule,DxCheckBoxModule,
         TipPivotGridModule,
         QueryBuilderModule
     ],

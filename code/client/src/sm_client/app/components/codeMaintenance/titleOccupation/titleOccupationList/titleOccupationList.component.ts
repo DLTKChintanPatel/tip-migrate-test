@@ -28,7 +28,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
     domain: TitleOccupationDomain;
     titleOccupationListGridConfig: TipGridConfig<any>;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     titleOccupationRowData: any;
     vari: any[];
     titleOccupationGridHelper: GridHelper;
@@ -38,7 +38,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
     constructor(titleOccupationListService: TitleOccupationListService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupationList", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupationList", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
         
         this.titleOccupationListService = titleOccupationListService;
         this.domain = titleOccupationDomain;

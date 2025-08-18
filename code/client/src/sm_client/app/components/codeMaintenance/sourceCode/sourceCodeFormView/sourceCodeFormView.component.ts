@@ -23,7 +23,7 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
     angularDataService: AngularDataService;
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSourceCodeRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
 
     constructor(sourceCodeFormViewService: SourceCodeFormViewService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeFormView", angularDataService, uiRouter, sourceCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("sourceCodeFormView", angularDataService, navigationService, sourceCodeDomain, tipSharedService)
 
         this.sourceCodeFormViewService = sourceCodeFormViewService;
         this.domain = sourceCodeDomain;

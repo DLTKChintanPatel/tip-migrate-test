@@ -21,7 +21,7 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
     angularDataService: AngularDataService;
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newMassDocReassignmentRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
 
     constructor(massDocReassignmentFormViewService: MassDocReassignmentFormViewService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentFormView", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("massDocReassignmentFormView", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
         this.massDocReassignmentFormViewService = massDocReassignmentFormViewService;
         this.domain = massDocReassignmentDomain;

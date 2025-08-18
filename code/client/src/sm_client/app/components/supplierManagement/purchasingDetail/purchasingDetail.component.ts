@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -26,7 +28,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     hasOracleInterface: boolean;
     poAuditGridContainer: string;
@@ -40,13 +42,13 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     gridHelper: GridHelper;
 
     constructor(purchasingDetailService: PurchasingDetailService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("purchasingDetail", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("purchasingDetail", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.purchasingDetailService = purchasingDetailService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;

@@ -40,7 +40,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     vari: any[];
     domain: RiDefaultCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     recordEdited: boolean;
     dataLoading: boolean;

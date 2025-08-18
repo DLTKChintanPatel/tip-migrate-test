@@ -1,25 +1,22 @@
 
 
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SourceNcCriteriaSelectComponent } from "./sourceNcCriteriaSelect.component";
-import { sourceNcCriteriaSelectState } from "./sourceNcCriteriaSelect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sourceNcCriteriaSelectState } from ...;
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                sourceNcCriteriaSelectState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ SourceNcCriteriaSelectComponent ]
 })
 
-export class SourceNcCriteriaSelectModule {};

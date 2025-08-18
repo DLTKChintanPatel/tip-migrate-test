@@ -29,7 +29,7 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     
     constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairList", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+        super("assetRepairList", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         
         this.assetRepairListService = assetRepairListService;
         this.domain = assetRepairDomain;

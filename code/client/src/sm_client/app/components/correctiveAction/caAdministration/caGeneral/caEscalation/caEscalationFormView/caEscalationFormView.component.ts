@@ -28,7 +28,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 })
 export class CaEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: CaEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: Correct;
     vari: any[];
     readOnly: boolean;
@@ -50,8 +50,8 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private caEscalationFormViewService: CaEscalationFormViewService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationFormView", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("caEscalationFormView", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService)
 
         
         this.taskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;

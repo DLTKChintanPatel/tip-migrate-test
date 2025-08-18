@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.component';
-import { fmeTypeRelProcessReportState } from './fmeTypeRelProcessReport.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeTypeRelProcessReportState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
@@ -14,12 +17,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     DevExtremeModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeTypeRelProcessReportState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [FmeTypeRelProcessReportComponent],
   
 })

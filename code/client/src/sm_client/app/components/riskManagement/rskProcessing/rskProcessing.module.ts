@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -13,7 +14,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RskProcessingComponent } from "./rskProcessing.component";
-import { rskProcessingState } from "./rskProcessing.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskProcessingState } from ...;
 
 @NgModule({
     imports: [
@@ -29,10 +31,8 @@ import { rskProcessingState } from "./rskProcessing.state";
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
-        UIRouterModule.forChild({
-          states: [ rskProcessingState ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RskProcessingComponent ],
     exports: []
 })

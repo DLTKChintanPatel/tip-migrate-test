@@ -1,24 +1,23 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { FmeProcessReportTypeIntroductionModule } from './fmeProcessReportTypeIntroduction/fmeProcessReportTypeIntroduction.module';
 import { FmeProcessReportTypeListModule } from './fmeProcessReportTypeList/fmeProcessReportTypeList.module';
 import { FmeProcessReportTypeGeneralModule } from './fmeProcessReportTypeGeneral/fmeProcessReportTypeGeneral.module';
 import { FmeProcessReportType }  from './fmeProcessReportType.component';
-import { fmeProcessReportTypeState } from './fmeProcessReportType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeProcessReportTypeState } from ...;
 import {FmeProcessReportTypeBodyAndClosingModule} from "./fmeProcessReportTypeBodyAndClosing/fmeProcessReportTypeBodyAndClosing.module";
 import {FormsModule} from "@angular/forms";
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeProcessReportTypeState
-      ]
-    }),
-    FmeProcessReportTypeIntroductionModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    FmeProcessReportTypeIntroductionModule,
     FmeProcessReportTypeListModule,
     FmeProcessReportTypeGeneralModule,
     FmeProcessReportTypeBodyAndClosingModule

@@ -13,8 +13,8 @@ export class TcmNotificationTemplate extends BaseComponentController implements 
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tcmNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('tcmNotificationScreen', angularDataService, navigationService, null, tipSharedService );
     }
 
     ngOnInit(): void {

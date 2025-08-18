@@ -89,7 +89,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     
     constructor(private gtPMScheduleService: GtPMScheduleService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtPMSchedule", angularDataService, uiRouter, null, tipSharedService);
+        super("gtPMSchedule", angularDataService, navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {

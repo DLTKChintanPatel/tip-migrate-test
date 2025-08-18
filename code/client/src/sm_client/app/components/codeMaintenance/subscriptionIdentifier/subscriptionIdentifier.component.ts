@@ -19,16 +19,16 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifier', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifier', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.ACfrmGSubscriptionIdent330.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;

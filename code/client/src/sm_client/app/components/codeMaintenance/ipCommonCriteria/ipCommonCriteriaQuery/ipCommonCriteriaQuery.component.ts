@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
@@ -66,8 +68,8 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
 
 
     constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaQuery", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
+        super("ipCommonCriteriaQuery", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaQueryService = ipCommonCriteriaQueryService;

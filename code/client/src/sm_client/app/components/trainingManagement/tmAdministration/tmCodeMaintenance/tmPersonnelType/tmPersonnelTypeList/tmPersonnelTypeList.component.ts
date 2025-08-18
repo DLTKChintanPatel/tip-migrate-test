@@ -37,7 +37,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     
 
 
-    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super('tmPersonnelTypeList', uiRouter, tmPersonnelTypeDomain, tipSharedService);
         
 

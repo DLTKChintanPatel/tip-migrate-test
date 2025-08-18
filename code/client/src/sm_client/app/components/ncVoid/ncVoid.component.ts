@@ -22,13 +22,13 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(ncVoidService: NcVoidService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoid", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoid", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 
         this.domain = ncVoidDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncVoidService = ncVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -48,7 +48,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     gridDataSource: TipGridDataSource<any>;
 
     constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, 
-            messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super('riwarningrecipient', uiRouter, riWarningDomain, tipSharedService);
         this.domain = riWarningDomain;
         this.riWarningRecipientService = riWarningRecipientService;

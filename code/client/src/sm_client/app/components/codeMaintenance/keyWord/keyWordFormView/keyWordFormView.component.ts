@@ -24,7 +24,7 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newKeyWordRecord: any;
     record: any;
     vari: any[];
@@ -34,8 +34,8 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
 
     constructor(keyWordFormViewService: KeyWordFormViewService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("keyWordFormView", angularDataService, uiRouter, keyWordDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("keyWordFormView", angularDataService, navigationService, keyWordDomain, tipSharedService);
 
         this.keyWordFormViewService = keyWordFormViewService;
         this.domain = keyWordDomain;

@@ -21,17 +21,17 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,uiRouter : UIRouter,
                 tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeFormView", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCodeFormView", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
         this.domain = complaintCodeDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {

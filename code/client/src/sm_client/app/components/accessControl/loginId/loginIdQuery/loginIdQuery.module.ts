@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
@@ -12,7 +14,8 @@ import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFi
 import { SecurityGroupFindFormModule } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { LoginIdQueryComponent } from "./loginIdQuery.component";
-import { loginIdQueryState } from "./loginIdQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { loginIdQueryState } from ...;
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
@@ -30,12 +33,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         CustomerFindFormModule,
         DxCheckBoxModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                loginIdQueryState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         LoginIdQueryComponent
     ]

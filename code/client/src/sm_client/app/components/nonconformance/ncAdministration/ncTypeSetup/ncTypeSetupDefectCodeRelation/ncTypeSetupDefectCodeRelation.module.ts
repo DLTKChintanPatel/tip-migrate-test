@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.component';
-import { ncTypeSetupDefectCodeRelationState } from './ncTypeSetupDefectCodeRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupDefectCodeRelationState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
 
@@ -16,12 +19,8 @@ import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/fi
     DevExtremeModule,
     GridModule,
     DefectCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupDefectCodeRelationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [NcTypeSetupDefectCodeRelation],
   
 })

@@ -25,13 +25,13 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(commodityCodeService: CommodityCodeService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCode", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        super("commodityCode", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.domain = commodityCodeDomain;
         this.angularDataService = angularDataService;
@@ -39,7 +39,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityCodeService = commodityCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

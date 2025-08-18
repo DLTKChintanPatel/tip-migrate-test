@@ -31,7 +31,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: SnReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: MtbfReportingRecord;
     vari: any[];
     readOnly: boolean;
@@ -72,7 +72,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
     constructor(mtbfReportingService: MtbfReportingService,
         snReportsDomain: SnReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
             super("ncReports",  uiRouter, tipSharedService);
 
         this.mtbfReportingService = mtbfReportingService;

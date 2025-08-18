@@ -52,7 +52,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     passedQuery: any;
     receivingInspectionGridContainer: string;
     receivingInspectionGenericName: string;

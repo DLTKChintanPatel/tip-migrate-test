@@ -26,7 +26,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     commodityCodeMRUValues: string[];
     
 
@@ -36,13 +36,13 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
 
     constructor(commodityCodeQueryService: CommodityCodeQueryService, angularDataService: AngularDataService, 
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeQuery", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        super("commodityCodeQuery", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
         
         this.commodityCodeQueryService = commodityCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = commodityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

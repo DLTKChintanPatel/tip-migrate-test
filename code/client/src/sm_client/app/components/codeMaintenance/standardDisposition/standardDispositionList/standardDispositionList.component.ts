@@ -27,7 +27,7 @@ export class StandardDispositionList extends BaseComponentController implements 
     constructor(standardDispositionListService: StandardDispositionListService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionList", angularDataService, uiRouter, standardDispositionDomain, tipSharedService);
+        super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
 
         this.standardDispositionListService = standardDispositionListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_DISPOSITION_LIST_GRID_CONTAINER;

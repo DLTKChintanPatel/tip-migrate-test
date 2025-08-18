@@ -2,11 +2,15 @@
 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { MdManufacturingPlanComponent } from "./mdManufacturingPlan.component";
-import { mdManufacturingPlanState } from "./mdManufacturingPlan.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdManufacturingPlanState } from ...;
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { MdManufacturingPlanListModule } from "./mdManufacturingPlanList/mdManufacturingPlanList.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
@@ -37,12 +41,8 @@ import { MdManufacturingPlanSpecificInstructionsModule } from "./mdManufacturing
       MdManufacturingPlanSpecificInstructionsModule,
       DxCheckBoxModule,
       TipAttachmentBarModule,
-      UIRouterModule.forChild({
-        states: [
-            mdManufacturingPlanState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [MdManufacturingPlanComponent]
   })
 

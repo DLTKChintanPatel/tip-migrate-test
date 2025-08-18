@@ -15,7 +15,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     templateUrl: './menuItemAccess.html'
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 
         public tipSharedService: TipSharedService) {
         super("menuItemAccess", domain, tipSharedService);

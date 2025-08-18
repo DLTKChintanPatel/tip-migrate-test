@@ -21,19 +21,19 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('machineCode', angularDataService, uiRouter, machineCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService);
             
             this.machineCodeService = machineCodeService;
             this.angularDataService = angularDataService;
             this.domain = machineCodeDomain;
             this.userData = this.angularDataService.getUser().getUserData();
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.setAccess();

@@ -26,7 +26,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(ReassigneeFindFormComponent) approvalGroupFindForm: ReassigneeFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
@@ -34,7 +34,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     constructor(massDocReassignmentService: MassDocReassignmentService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignment", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignment", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
         this.domain = massDocReassignmentDomain;
         this.angularDataService = angularDataService;
@@ -42,7 +42,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
         this.userData = this.angularDataService.getUser().getUserData();
         this.massDocReassignmentService = massDocReassignmentService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

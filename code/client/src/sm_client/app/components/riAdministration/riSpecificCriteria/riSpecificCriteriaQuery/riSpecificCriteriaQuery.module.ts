@@ -1,12 +1,14 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { riSpecificCriteriaQueryState } from './riSpecificCriteriaQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riSpecificCriteriaQueryState } from ...;
 import { RiSpecificCriteriaQuery } from './riSpecificCriteriaQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { DxCheckBoxModule } from "devextreme-angular";
+import { RouterModule } from "@angular/router";import { DxCheckBoxModule } from "devextreme-angular";
 import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -33,12 +35,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     LoginIdFindFormModule,
     SkillLevelFindFormModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        riSpecificCriteriaQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RiSpecificCriteriaQuery]
 })
 class RiSpecificCriteriaQueryModule { }

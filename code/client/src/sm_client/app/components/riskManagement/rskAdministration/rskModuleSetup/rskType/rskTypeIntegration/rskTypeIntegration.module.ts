@@ -1,19 +1,20 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { RskTypeIntegrationComponent } from "./rskTypeIntegration.component";
-import { rskTypeIntegrationState } from "./rskTypeIntegration.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskTypeIntegrationState } from ...;
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [ rskTypeIntegrationState ],
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ RskTypeIntegrationComponent ],
 })

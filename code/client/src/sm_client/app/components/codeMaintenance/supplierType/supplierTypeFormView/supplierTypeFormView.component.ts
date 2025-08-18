@@ -23,7 +23,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSupplierTypeRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
     constructor(supplierTypeFormViewService: SupplierTypeFormViewService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierTypeFormView", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("supplierTypeFormView", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
 
         this.supplierTypeFormViewService = supplierTypeFormViewService;
         this.domain = supplierTypeDomain;

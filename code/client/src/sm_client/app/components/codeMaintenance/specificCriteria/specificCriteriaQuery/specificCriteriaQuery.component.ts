@@ -33,7 +33,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     domain: SpecificCriteriaDomain;
     specificCriteriaQueryService: SpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

@@ -21,13 +21,13 @@ export class TmJobToSkill extends BaseComponentController implements OnInit, OnD
     tmJobToSkillService: TmJobToSkillService;
     vari: any[];
     domain: TmJobToSkillDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmJobToSkillService: TmJobToSkillService,
         tmJobToSkillDomain: TmJobToSkillDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkill", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkill", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
 
         this.domain = tmJobToSkillDomain;
         this.angularDataService = tipSharedService.angularDataService;

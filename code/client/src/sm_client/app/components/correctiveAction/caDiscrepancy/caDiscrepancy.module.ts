@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { caDiscrepancyState } from "./caDiscrepancy.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caDiscrepancyState } from ...;
 import { CaDiscrepancyComponent } from "./caDiscrepancy.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -36,11 +39,8 @@ import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupp
     DxTextBoxModule,
     DxHtmlEditorModule,
     CaSupplierRecoveryPopUpModule,
-    UIRouterModule.forChild({
-      states: [
-        caDiscrepancyState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [
     CaDiscrepancyComponent

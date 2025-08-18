@@ -29,7 +29,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -48,13 +48,13 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     receiverNumberMRUValues?: string[];
     constructor(riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService, angularDataService: AngularDataService, 
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionQuery", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspectionQuery", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
         
         this.riPriorityByInspectionQueryService = riPriorityByInspectionQueryService;
         this.angularDataService = angularDataService;
         this.domain = riPriorityByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');

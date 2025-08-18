@@ -45,8 +45,8 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     operationFormParams: any = {};
     isBUOracleERPIntegrated: boolean;
 
-    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingQuery", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
            this.angularDataService = angularDataService;

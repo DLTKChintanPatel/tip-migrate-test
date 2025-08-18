@@ -2,22 +2,21 @@ import { CommonModule } from '@angular/common';
 
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from '@uirouter/angular';
+import { RouterModule } from '@angular/router';
 import { IpSkipLotComponent } from './ipSkipLot.component';
-import { ipSkipLotState } from './ipSkipLot.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipSkipLotState } from ...;
 import { IpSkipLotFormViewModule } from './ipSkipLotFormView/ipSkipLotFormView.module';
 import { IpSkipLotListModule } from './ipSkipLotList/ipSkipLotList.module';
 import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ipSkipLotState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         IpSkipLotQueryModule,
         IpSkipLotFormViewModule,
         IpSkipLotListModule

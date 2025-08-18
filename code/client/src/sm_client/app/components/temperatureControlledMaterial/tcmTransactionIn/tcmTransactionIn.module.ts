@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { tcmTransactionInState } from "./tcmTransactionIn.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tcmTransactionInState } from ...;
 import { CommonModule } from "@angular/common";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
@@ -19,9 +22,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         GridModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [tcmTransactionInState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         AssetNumberFindFormModule,
         WorkOrderFindFormModule,
         InventoryItemNumberFindFormModule,

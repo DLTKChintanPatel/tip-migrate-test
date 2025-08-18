@@ -21,17 +21,17 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupFormView', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        super('productSubgroupFormView', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
         this.productSubgroupFormViewService = productSubgroupFormViewService;
         this.domain = productSubgroupDomain;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
         this.record = {};

@@ -1,8 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { traceElementStatusFormViewState } from './traceElementStatusFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { traceElementStatusFormViewState } from ...;
 import { TraceElementStatusFormView } from './traceElementStatusFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
@@ -15,7 +17,7 @@ import { WorkCenterFindFormModule } from 'src/sm_client/app/components/common/fi
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from "@angular/router";
 @NgModule({
   imports: [
     CommonModule,
@@ -23,12 +25,8 @@ import { CommonModule } from '@angular/common';
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        traceElementStatusFormViewState
-      ]
-    }),
-    PartNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    PartNumberFindFormModule,
     WorkOrderFindFormModule,
     OperationFindFormModule,
     FactoryFindFormModule,

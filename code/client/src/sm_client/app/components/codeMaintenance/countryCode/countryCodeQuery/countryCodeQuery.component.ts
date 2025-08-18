@@ -24,7 +24,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -33,13 +33,13 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
 
     constructor(countryCodeQueryService: CountryCodeQueryService, angularDataService: AngularDataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeQuery", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCodeQuery", angularDataService, navigationService, countryCodeDomain, tipSharedService);
         
         this.countryCodeQueryService = countryCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = countryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

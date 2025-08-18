@@ -1,24 +1,24 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { CaVoidQueryModule } from './caVoidQuery/caVoidQuery.module';
 import { CaVoidListModule } from './caVoidList/caVoidList.module';
 import { CaVoidFormViewModule } from './caVoidFormView/caVoidFormView.module';
 import { CaVoid }  from './caVoid.component';
-import { caVoidState } from './caVoid.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caVoidState } from ...;
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        caVoidState
-      ]
-    }),
-    CaVoidQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CaVoidQueryModule,
     CaVoidListModule,
     CaVoidFormViewModule,
     GenericCodeMaintenanceModule,

@@ -48,7 +48,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelLoginIdRelation", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelLoginIdRelation", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
         this.domain = endUsePartModelDomain;

@@ -37,7 +37,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     assetTransactionService: AssetTransactionService;
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     tipSharedService: TipSharedService;
     workOrderMRUValues: string[];
     assetTransactionComponent: AssetTransactionComponent;
@@ -69,14 +69,14 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     flag_chkInStkRoom: boolean;
     flag_chkOutStkRoom: boolean;
 
-    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactionQuery", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactionQuery", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionQueryService = assetTransactionQueryService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.assetTransactionComponent = assetTransactionComponent;

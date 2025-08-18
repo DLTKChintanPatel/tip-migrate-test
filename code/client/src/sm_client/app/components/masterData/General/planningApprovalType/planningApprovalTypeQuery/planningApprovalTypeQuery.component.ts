@@ -16,7 +16,7 @@ import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.se
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
         planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
         super("planningApprovalTypeQuery", uiRouter, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.setQueryModeBtnState();

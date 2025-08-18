@@ -33,7 +33,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: AmSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -60,8 +60,8 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaFormView", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("amSpecificCriteriaFormView", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService)
 
         this.domain = amSpecificCriteriaDomain;
         this.angularDataService = angularDataService;

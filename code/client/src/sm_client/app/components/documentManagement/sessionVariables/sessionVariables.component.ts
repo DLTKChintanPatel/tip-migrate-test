@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
@@ -27,9 +29,9 @@ export class SessionVariables extends DocumentManagementController implements On
             this.dmTypeFindForm.componentSetter(e)
     }
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, 
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, private sessionVariablesService: SessionVariablesService, 
             tipSharedService: TipSharedService, domain: DmProcessDomain) {
-        super('sessionVariables', angularDataService, uiRouter, tipSharedService);
+        super('sessionVariables', angularDataService, navigationService, tipSharedService);
         this.domain = domain;
 
     }

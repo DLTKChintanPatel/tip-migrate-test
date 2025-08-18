@@ -33,7 +33,7 @@ export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController impl
     constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, angularDataService: AngularDataService, 
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,
         tipSharedService: TipSharedService, amCommonCriteriaService: AmCommonCriteriaService) {
-        super("amCommonCriteriaQuery", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
+        super("amCommonCriteriaQuery", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
         
         this.amCommonCriteriaQueryService = amCommonCriteriaQueryService;
         this.angularDataService = angularDataService;

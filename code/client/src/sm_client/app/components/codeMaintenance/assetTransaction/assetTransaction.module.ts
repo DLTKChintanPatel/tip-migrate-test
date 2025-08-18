@@ -3,11 +3,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { AssetTransactionComponent } from "./assetTransaction.component";
-import { assetTransactionState } from "./assetTransaction.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { assetTransactionState } from ...;
 import { AssetTransactionFormViewModule } from "./assetTransactionFormView/assetTransactionFormView.module";
 import { AssetTransactionGridviewModule } from "./assetTransactionGridview/assetTransactionGridview.module";
 import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransactionQuery.module";
@@ -22,12 +26,8 @@ import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransa
       AssetTransactionQueryModule,
       AssetTransactionGridviewModule,
       AssetTransactionFormViewModule,
-      UIRouterModule.forChild({
-        states: [
-            assetTransactionState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AssetTransactionComponent]
   })
 

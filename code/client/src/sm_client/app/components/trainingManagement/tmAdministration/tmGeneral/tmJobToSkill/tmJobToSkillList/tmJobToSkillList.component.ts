@@ -28,7 +28,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
     constructor(tmJobToSkillListService: TmJobToSkillListService,
         tmJobToSkillDomain: TmJobToSkillDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillList", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillList", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillListService = tmJobToSkillListService;
 

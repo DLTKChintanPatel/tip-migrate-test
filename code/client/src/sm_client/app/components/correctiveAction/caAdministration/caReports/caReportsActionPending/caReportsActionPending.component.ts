@@ -55,7 +55,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     caNumberMRUValues: string [];
     partNumberMRUValues: string [];
     commodityCodeMRUValues: string [];
@@ -171,7 +171,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsActionPendingService = caReportsActionPendingService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

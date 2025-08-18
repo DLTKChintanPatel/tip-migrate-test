@@ -4,10 +4,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { OptionsComponent } from "./options.component";
-import { optionsState } from "./options.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { optionsState } from ...;
 
 
 @NgModule({
@@ -15,12 +18,8 @@ import { optionsState } from "./options.state";
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                optionsState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ OptionsComponent ]
 })
 

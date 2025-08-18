@@ -44,7 +44,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     
     constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtReprintReceipts", angularDataService, uiRouter, null, tipSharedService);
+        super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {

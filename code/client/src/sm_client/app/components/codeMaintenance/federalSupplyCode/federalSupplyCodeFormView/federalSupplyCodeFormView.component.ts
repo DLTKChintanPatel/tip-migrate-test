@@ -18,7 +18,7 @@ import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: FederalSupplyCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtFedSupplyCodeResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
 
     constructor(private federalSupplyCodeFormViewService: FederalSupplyCodeFormViewService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeFormView", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("federalSupplyCodeFormView", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService)
 
         this.domain = federalSupplyCodeDomain;
         this.angularDataService = angularDataService;

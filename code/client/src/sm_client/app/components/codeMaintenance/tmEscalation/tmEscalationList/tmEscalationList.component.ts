@@ -30,7 +30,7 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
     constructor(tmEscalationListService: TmEscalationListService, angularDataService: AngularDataService,
         tmEscalationDomain: TmEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalationList", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
+        super("tmEscalationList", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
 
         this.tmEscalationListService = tmEscalationListService;
 

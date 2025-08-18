@@ -22,18 +22,18 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('customerTypeQuery', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);
         
         this.customerTypeQueryService = customerTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {

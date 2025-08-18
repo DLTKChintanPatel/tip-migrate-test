@@ -52,8 +52,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
-        super("mdRouting", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService){
+        super("mdRouting", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
    
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;

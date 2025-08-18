@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
-import { ipGlobalParamsHistoryState } from "./ipGlobalParamsHistory.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipGlobalParamsHistoryState } from ...;
 
 
 @NgModule({
@@ -12,12 +15,8 @@ import { ipGlobalParamsHistoryState } from "./ipGlobalParamsHistory.state";
        CommonModule,
        FormsModule,
        GridModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsHistoryState    
-        ]
-    })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IpGlobalParamsHistory]
    
 })

@@ -17,13 +17,13 @@ export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonControl
     chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService;
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("chProcessReportTypeGeneral", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.chProcessReportTypeGeneralService = chProcessReportTypeGeneralService;

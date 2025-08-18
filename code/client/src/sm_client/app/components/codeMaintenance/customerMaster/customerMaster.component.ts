@@ -19,7 +19,7 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
     customerMasterService: CustomerMasterService;
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(customerMasterService: CustomerMasterService, customerMasterDomain: CustomerMasterDomain,

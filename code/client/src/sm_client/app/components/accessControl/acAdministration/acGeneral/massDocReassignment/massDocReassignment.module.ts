@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { MassDocReassignmentQueryModule } from './massDocReassignmentQuery/massDocReassignmentQuery.module';
 import { MassDocReassignmentListModule } from './massDocReassignmentList/massDocReassignmentList.module';
 import { MassDocReassignmentFormViewModule } from './massDocReassignmentFormView/massDocReassignmentFormView.module';
 import { MassDocReassignment }  from './massDocReassignment.component';
-import { massDocReassignmentState } from './massDocReassignment.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { massDocReassignmentState } from ...;
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -23,12 +26,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 		TipTrimSpaceModule,
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        massDocReassignmentState
-      ]
-    }),
-    MassDocReassignmentQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    MassDocReassignmentQueryModule,
     MassDocReassignmentListModule,
     MassDocReassignmentFormViewModule,
     GenericCodeMaintenanceModule,

@@ -21,13 +21,13 @@ export class ProgramToProjectRelation extends BaseComponentController implements
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProgramToProjectRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(programToProjectRelationService: ProgramToProjectRelationService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelation", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelation", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 
         this.domain = programToProjectRelationDomain;
         this.angularDataService = angularDataService;

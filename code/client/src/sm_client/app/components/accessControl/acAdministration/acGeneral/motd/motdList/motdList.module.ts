@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { MotdList } from "./motdList.component";
-import { motdListState } from "./motdList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { motdListState } from ...;
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 
@@ -12,12 +15,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
         CommonModule,
         GridModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                motdListState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ MotdList ]
 })
 

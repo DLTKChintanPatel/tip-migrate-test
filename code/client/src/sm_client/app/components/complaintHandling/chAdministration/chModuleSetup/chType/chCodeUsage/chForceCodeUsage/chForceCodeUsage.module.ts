@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { ChForceCodeUsageComponent } from "./chForceCodeUsage.component";
-import { chForceCodeUsageState } from "./chForceCodeUsage.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chForceCodeUsageState } from ...;
 
 @NgModule({
     imports: [
@@ -12,12 +15,8 @@ import { chForceCodeUsageState } from "./chForceCodeUsage.state";
         DxCheckBoxModule,
         FormsModule,
         UIRouterModule,
-        UIRouterModule.forChild({
-            states: [
-                chForceCodeUsageState
-            ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ChForceCodeUsageComponent]
 })
 

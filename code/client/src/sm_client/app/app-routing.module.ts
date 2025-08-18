@@ -16,6 +16,12 @@ const routes: Routes = [
     pathMatch: 'full' 
   },
   
+  // Error route at root level (matches UI-Router pattern)
+  {
+    path: 'error',
+    loadChildren: () => import('./components/error/error.module').then(m => m.ErrorModule)
+  },
+  
   // Main app route will be the container for all feature routes
   {
     path: 'app',

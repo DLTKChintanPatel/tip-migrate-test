@@ -2,7 +2,10 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -20,7 +23,8 @@ import { ToolTypeFindFormModule } from "../../../common/findFormAngular/toolType
 import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { AssetTransactionQueryComponent } from "./assetTransactionQuery.component";
-import { assetTransactionQueryState } from "./assetTransactionQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { assetTransactionQueryState } from ...;
 
 @NgModule({
     imports: [
@@ -43,12 +47,8 @@ import { assetTransactionQueryState } from "./assetTransactionQuery.state";
       ProgramFindFormModule,
       CustomerFindFormModule,
       StockRoomFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            assetTransactionQueryState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AssetTransactionQueryComponent]
   })
 

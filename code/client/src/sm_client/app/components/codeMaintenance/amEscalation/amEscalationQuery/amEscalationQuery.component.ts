@@ -26,20 +26,20 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: AmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 
 
     constructor(amEscalationQueryService: AmEscalationQueryService, angularDataService: AngularDataService, 
         amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amEscalationQuery", angularDataService, uiRouter, amEscalationDomain, tipSharedService);
+        super("amEscalationQuery", angularDataService, navigationService, amEscalationDomain, tipSharedService);
         
         this.amEscalationQueryService = amEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = amEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

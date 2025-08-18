@@ -23,19 +23,19 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
     angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('recordLock', angularDataService, uiRouter, recordLockDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('recordLock', angularDataService, navigationService, recordLockDomain, tipSharedService);
 
             this.recordLockService = recordLockService;
             this.angularDataService = angularDataService;
             this.domain = recordLockDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;

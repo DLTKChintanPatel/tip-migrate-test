@@ -22,21 +22,21 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 
     constructor(manufacturerQueryService: ManufacturerQueryService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('manufacturerQuery', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super('manufacturerQuery', angularDataService, navigationService, manufacturerDomain, tipSharedService);
         
         this.manufacturerQueryService = manufacturerQueryService;
         this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.manufacturer')) {

@@ -1,19 +1,18 @@
 import { NgModule } from '@angular/core';
-import { UIRouterModule } from '@uirouter/angular';
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
 
-import { partCriticalityCodeListState } from './partCriticalityCodeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { partCriticalityCodeListState } from ...;
 import { PartCriticalityCodeList } from './partCriticalityCodeList.component';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                partCriticalityCodeListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [PartCriticalityCodeList]
 })
 

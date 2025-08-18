@@ -84,7 +84,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     traceBySerialGridContainer: string;
     disableProcessCodeDelete:boolean;
     findFormLoaded: any;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     stateInfoService: StateInfoService;
     disableIncludeInspectionCriteria: boolean;
     disableIncludeDetailedManagementResult: boolean;

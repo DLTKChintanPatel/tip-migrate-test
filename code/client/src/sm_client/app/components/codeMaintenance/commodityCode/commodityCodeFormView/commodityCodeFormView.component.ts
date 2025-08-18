@@ -24,7 +24,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GCommCode;
     vari: any[];
     readOnly: boolean;
@@ -33,8 +33,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
 
     constructor(commodityCodeFormViewService: CommodityCodeFormViewService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeFormView", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("commodityCodeFormView", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.commodityCodeFormViewService = commodityCodeFormViewService;
         this.domain = commodityCodeDomain;

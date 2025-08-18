@@ -2,13 +2,16 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { PersonnelIdFindFormModule } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CurrentBusinessUnitModule } from "./currenBusinessUnit/currentBusinessUnit.module";
 import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
 import { LoginIdComponent } from "./loginId.component";
-import { loginIdState } from "./loginId.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { loginIdState } from ...;
 import { LoginIdDetailsModule } from "./loginIdDetails/loginIdDetails.module";
 import { LoginIdListModule } from "./loginIdList/loginIdList.module";
 import { LoginIdProgramCodeAccessModule } from "./loginIdProgramCodeAccess/loginIdProgramCodeAccess.module";
@@ -37,12 +40,8 @@ import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip
         ExportLicenseListModule,
         TipAttributeDirectivesModule,
         TipNavigationBarModule,
-        UIRouterModule.forChild({
-            states: [
-              loginIdState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         LoginIdComponent
     ]

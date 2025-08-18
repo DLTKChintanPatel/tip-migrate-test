@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { apqTypeListState } from './apqTypeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { apqTypeListState } from ...;
 import { ApqTypeList } from './apqTypeList.component';
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
@@ -12,11 +15,8 @@ import { CommonModule } from "@angular/common";
     GridModule,
     CommonModule,
     DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ApqTypeList]
 })

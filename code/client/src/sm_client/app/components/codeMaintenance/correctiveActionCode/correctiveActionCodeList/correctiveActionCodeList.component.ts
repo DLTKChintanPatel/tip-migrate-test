@@ -23,7 +23,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     correctiveActionCodeGridHelper: GridHelper;
     correctiveActionCodeGridConfig: TipGridConfig<GCaCode>
@@ -33,13 +33,13 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeList', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('correctiveActionCodeList', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeListService = correctiveActionCodeListService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER;
     }

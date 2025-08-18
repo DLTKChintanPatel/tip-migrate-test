@@ -1,7 +1,10 @@
 import {FormsModule} from '@angular/forms';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {globalProductParametersDmViewerListState} from './globalProductParametersDmViewerList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import {globalProductParametersDmViewerListState} from './globalProductParametersDmViewerList.state';
 import {GlobalProductParametersDmViewerListComponent} from './globalProductParametersDmViewerList.component';
 import {CommonModule} from "@angular/common";
 import {DxHtmlEditorModule} from "devextreme-angular";
@@ -13,11 +16,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                globalProductParametersDmViewerListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule
     ],

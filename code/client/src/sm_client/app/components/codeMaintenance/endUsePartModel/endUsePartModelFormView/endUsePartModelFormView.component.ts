@@ -36,7 +36,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelFormView", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelFormView", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;

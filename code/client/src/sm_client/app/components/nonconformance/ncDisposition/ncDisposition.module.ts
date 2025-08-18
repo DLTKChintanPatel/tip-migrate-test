@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -13,7 +15,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcDispositionComponent } from "./ncDisposition.component";
-import { NcDispositionState } from "./ncDisposition.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { NcDispositionState } from ...;
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
 
@@ -34,12 +37,8 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         NcTypeListModalModule,
-        UIRouterModule.forChild({
-          states: [
-            NcDispositionState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         NcDispositionComponent
     ],

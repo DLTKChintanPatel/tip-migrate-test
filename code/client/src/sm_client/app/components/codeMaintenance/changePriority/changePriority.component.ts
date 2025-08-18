@@ -23,13 +23,13 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(changePriorityService: ChangePriorityService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changePriority", angularDataService, uiRouter, changePriorityDomain, tipSharedService);
+        super("changePriority", angularDataService, navigationService, changePriorityDomain, tipSharedService);
 
         this.domain = changePriorityDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.changePriorityService = changePriorityService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

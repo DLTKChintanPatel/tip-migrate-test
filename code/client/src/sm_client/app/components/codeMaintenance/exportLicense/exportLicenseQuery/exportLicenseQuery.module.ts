@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { exportLicenseQueryState } from './exportLicenseQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { exportLicenseQueryState } from ...;
 import { ExportLicenseQuery } from './exportLicenseQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -20,12 +24,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        exportLicenseQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ExportLicenseQuery]
 })
 class ExportLicenseQueryModule { }

@@ -25,7 +25,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -37,12 +37,12 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,) {
-        super("complaintCodeList", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCodeList", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeListService = complaintCodeListService;
         this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;

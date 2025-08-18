@@ -3,7 +3,10 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -18,7 +21,8 @@ import { StockRoomFindFormModule } from "../../common/findFormAngular/stockRoomF
 import { StockRoomLocFindFormModule } from "../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
 import { ToolTypeFindFormModule } from "../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import { GtCalibrationSchedule }  from './gtCalibrationSchedule.component';
-import { gtCalibrationScheduleState } from './gtCalibrationSchedule.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtCalibrationScheduleState } from ...;
 
 @NgModule({
   imports: [
@@ -39,12 +43,8 @@ import { gtCalibrationScheduleState } from './gtCalibrationSchedule.state';
     TipAttributeDirectivesModule,    
     AssetStatusFindFormModule,
     ProcedureCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        gtCalibrationScheduleState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ GtCalibrationSchedule ],
   
 })

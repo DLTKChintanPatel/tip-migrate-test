@@ -1,14 +1,16 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { riMasterRelationListState } from './riMasterRelationList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riMasterRelationListState } from ...;
 import { RiMasterRelationList } from './riMasterRelationList.component';
 import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CommonModule } from "@angular/common";
-
+import { RouterModule } from "@angular/router";
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
@@ -17,12 +19,8 @@ import { CommonModule } from "@angular/common";
 		TipTrimSpaceModule,
     CommonModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        riMasterRelationListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RiMasterRelationList]
 })
 class RiMasterRelationListModule { }

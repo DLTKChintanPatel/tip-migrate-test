@@ -3,11 +3,13 @@ import { TipAttachmentBarModule } from './../../../tipBasicComponents/tip-attach
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amTypeCommentsState } from "./amTypeComments.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypeCommentsState } from ...;
 import { AmTypeCommentsComponent } from "./amTypeComments.component";
 import { CommonModule } from "@angular/common";
-
+import { RouterModule } from "@angular/router";
 @NgModule({
     imports: [
         CommonModule,
@@ -15,13 +17,8 @@ import { CommonModule } from "@angular/common";
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypeCommentsState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AmTypeCommentsComponent],
 })
 class AmTypeCommentsModule {};
-export { AmTypeCommentsModule };

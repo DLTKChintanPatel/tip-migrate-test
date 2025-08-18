@@ -34,7 +34,7 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(caTypeActivationService: CaTypeActivationService,
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("activation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeActivationService = caTypeActivationService;
         this.angularDataService = tipSharedService.angularDataService;

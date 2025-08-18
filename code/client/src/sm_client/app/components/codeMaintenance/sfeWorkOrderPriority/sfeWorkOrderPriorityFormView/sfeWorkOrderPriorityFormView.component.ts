@@ -22,7 +22,7 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
     angularDataService: AngularDataService;
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSfeWorkOrderPriorityRecord: any;
     record: SfeWorkOrderPriority;
     vari: any[];
@@ -32,8 +32,8 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
 
     constructor(sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityFormView", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("sfeWorkOrderPriorityFormView", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.sfeWorkOrderPriorityFormViewService = sfeWorkOrderPriorityFormViewService;
         this.domain = sfeWorkOrderPriorityDomain;

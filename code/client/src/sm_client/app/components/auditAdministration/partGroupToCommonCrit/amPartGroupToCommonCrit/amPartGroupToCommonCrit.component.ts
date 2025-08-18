@@ -35,7 +35,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     angularDataService: AngularDataService;
     domain: PartGroupToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPartGroupToCommonCritRecord: AmPgrpToCrit;
     vari: any[];
     readOnly: boolean;
@@ -66,8 +66,8 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCritFormView", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("partGroupToCommonCritFormView", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 
         this.partGroupToCommonCritFormViewService = partGroupToCommonCritFormViewService;
         this.domain = partGroupToCommonCritDomain;

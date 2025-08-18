@@ -24,20 +24,20 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService, angularDataService: AngularDataService, 
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityQuery", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriorityQuery", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
         
         this.sfeWorkOrderPriorityQueryService = sfeWorkOrderPriorityQueryService;
         this.angularDataService = angularDataService;
         this.domain = sfeWorkOrderPriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

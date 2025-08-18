@@ -30,7 +30,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     angularDataService: AngularDataService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     commentAttachmentSetting: TipAttachmentSettings;
     commentsText: string;

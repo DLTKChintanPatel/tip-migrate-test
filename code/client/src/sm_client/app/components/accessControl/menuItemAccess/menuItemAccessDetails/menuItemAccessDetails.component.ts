@@ -50,7 +50,7 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;
     viewonlyAccessType: string;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     menuItemAccessListGridCanEdit: boolean;
     menuItemAccessListGridContainer: string;
     menuItemAccessListGenericName: string;

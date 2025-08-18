@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { programToPlanApprovalRelationQueryState } from './programToPlanApprovalRelationQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { programToPlanApprovalRelationQueryState } from ...;
 import { ProgramToPlanApprovalRelationQuery } from './programToPlanApprovalRelationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -21,12 +25,8 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
     GenericCodeMaintenanceQueryButtonRowModule,
     ProgramFindFormModule,
     LoginIdFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        programToPlanApprovalRelationQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ProgramToPlanApprovalRelationQuery]
 })
 class ProgramToPlanApprovalRelationQueryModule { }

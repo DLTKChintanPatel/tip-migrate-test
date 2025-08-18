@@ -44,7 +44,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
 
     constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, angularDataService: AngularDataService, 
         chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupQuery", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        super("chPersonOrApprovalGroupQuery", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
         this.domain = chPersonOrApprovalGroupDomain;

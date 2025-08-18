@@ -131,7 +131,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     stateInfoService: StateInfoService;
     currentStateName: string;
 

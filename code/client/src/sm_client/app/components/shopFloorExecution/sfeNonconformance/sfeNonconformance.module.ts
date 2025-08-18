@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -22,7 +23,8 @@ import { SfeNcDispositionModule } from "./sfeNcDisposition/sfeNcDisposition.modu
 import { SfeNcIdentificationModule } from "./sfeNcIdentification/sfeNcIdentification.module";
 import { SfeNcListModule } from "./sfeNcList/sfeNcList.module";
 import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
-import { sfeNonConformanceState } from "./sfeNonconformance.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeNonConformanceState } from ...;
 
 @NgModule({
     imports: [
@@ -49,11 +51,6 @@ import { sfeNonConformanceState } from "./sfeNonconformance.state";
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
         NcWorkFlowHoldStatusPromptModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeNonConformanceState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeNonconformanceModule {}

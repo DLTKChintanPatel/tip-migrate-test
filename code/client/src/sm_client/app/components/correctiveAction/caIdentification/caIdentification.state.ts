@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaIdentificationComponent } from "./caIdentification.component";
 
@@ -19,4 +24,6 @@ export const caIdentificationState: Ng2StateDeclaration = {
     "flowOverItemMasterDataSegments": false,
     "stateToReturnFromParent":        null
   }
-};
+};*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

@@ -121,7 +121,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     
     constructor(private gtAssetsCurrentlyInUseService: GtAssetsCurrentlyInUseService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtAssetsCurrentlyInUse", angularDataService, uiRouter, null, tipSharedService);
+        super("gtAssetsCurrentlyInUse", angularDataService, navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {

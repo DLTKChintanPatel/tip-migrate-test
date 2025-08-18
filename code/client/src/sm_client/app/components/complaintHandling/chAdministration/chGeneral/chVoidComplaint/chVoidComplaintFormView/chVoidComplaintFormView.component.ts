@@ -26,7 +26,7 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChVoidComplaintRecord: any;
     record: any;
     vari: any[];
@@ -41,8 +41,8 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
 
     constructor(chVoidComplaintFormViewService: ChVoidComplaintFormViewService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintFormView", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("chVoidComplaintFormView", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 
         this.chVoidComplaintFormViewService = chVoidComplaintFormViewService;
         this.domain = chVoidComplaintDomain;

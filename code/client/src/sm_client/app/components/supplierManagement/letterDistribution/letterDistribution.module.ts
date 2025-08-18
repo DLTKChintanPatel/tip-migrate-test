@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { letterDistributionState } from "./letterDistribution.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { letterDistributionState } from ...;
 import { LetterDistributionComponent } from "./letterDistribution.component";
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -15,13 +19,10 @@ import { LetterdistributionListModule } from "./letterDistributionList/letterDis
     imports: [
       CommonModule,
       FormsModule,
-      UIRouterModule.forChild({
-        states: [
-          letterDistributionState
-        ]
-      }),
-      GenericCodeMaintenanceModule,
-      GenericCodeMaintenanceHeaderButtonRowModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GenericCodeMaintenanceModule,GenericCodeMaintenanceHeaderButtonRowModule,
       GenericCodeMaintenanceTabsModule,
       LetterdistributionQueryModule,
       LetterdistributionListModule,

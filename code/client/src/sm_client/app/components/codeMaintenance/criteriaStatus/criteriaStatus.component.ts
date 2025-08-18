@@ -22,13 +22,13 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
 
     constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatus", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatus", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
         this.domain = criteriaStatusDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaStatusService = criteriaStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.criteriastatus")) {
             this.domain.clear();

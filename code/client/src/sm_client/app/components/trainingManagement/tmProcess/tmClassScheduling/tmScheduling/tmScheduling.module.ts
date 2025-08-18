@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { tmSchedulingState } from "./tmScheduling.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmSchedulingState } from ...;
 import { TmSchedulingComponent } from "./tmScheduling.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ExpiredSkillSearchFormModule } from "src/sm_client/app/components/common/findFormAngular/expiredSkillSearchForm/expiredSkillSearchForm.module";
@@ -23,10 +26,8 @@ import { DxTextBoxModule, DxHtmlEditorModule } from "devextreme-angular";
         TipAttributeDirectivesModule,
         DxTextBoxModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-          states: [tmSchedulingState]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TmSchedulingComponent],
 })
 export class TmSchedulingModule {}

@@ -21,7 +21,7 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
     vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(findingCodeService: FindingCodeService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,

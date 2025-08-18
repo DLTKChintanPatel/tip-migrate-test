@@ -3,12 +3,15 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtReprintReceipts }  from './gtReprintReceipts.component';
-import { gtReprintReceiptsState } from './gtReprintReceipts.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtReprintReceiptsState } from ...;
 
 @NgModule({
   imports: [
@@ -19,12 +22,8 @@ import { gtReprintReceiptsState } from './gtReprintReceipts.state';
     BrowserModule,
     LoginIdFindFormModule,
     AssetNumberFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        gtReprintReceiptsState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ GtReprintReceipts ],
   
 })

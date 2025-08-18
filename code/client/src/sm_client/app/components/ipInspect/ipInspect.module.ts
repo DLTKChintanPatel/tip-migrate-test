@@ -1,14 +1,18 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { ipInspectState } from "./ipInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipInspectState } from ...;
 import { IpInspectComponent } from "./ipInspect.component";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
@@ -56,13 +60,10 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         FormsModule,
 		TipTrimSpaceModule,
         BrowserModule,
-        UIRouterModule.forChild({
-            states: [
-                ipInspectState
-            ]
-          }),
-        GridModule,
-        PartNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GridModule,PartNumberFindFormModule,
         PartGroupFindFormModule,
         CommodityFindFormModule,
         FactoryFindFormModule,

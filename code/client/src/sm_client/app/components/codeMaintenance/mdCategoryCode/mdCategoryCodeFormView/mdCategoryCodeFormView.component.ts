@@ -23,7 +23,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     angularDataService: AngularDataService;
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -33,7 +33,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
         this.angularDataService = angularDataService;

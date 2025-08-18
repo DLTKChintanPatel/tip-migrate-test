@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MdRoutingListComponent } from "./mdRoutingList.component";
-import { mdRoutingListState } from "./mdRoutingList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdRoutingListState } from ...;
 
 @NgModule({
     imports: [
@@ -13,12 +17,8 @@ import { mdRoutingListState } from "./mdRoutingList.state";
       FormsModule,
       GridModule,
       FindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            mdRoutingListState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [MdRoutingListComponent]
   })
 

@@ -24,7 +24,7 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTmEscalationRecord: any;
     record: GSkillsToEmp;
     vari: any[];
@@ -36,8 +36,8 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
 
     constructor(tmEscalationFormViewService: TmEscalationFormViewService, angularDataService: AngularDataService,
         tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalationFormView", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("tmEscalationFormView", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
 
         this.tmEscalationFormViewService = tmEscalationFormViewService;
         this.domain = tmEscalationDomain;

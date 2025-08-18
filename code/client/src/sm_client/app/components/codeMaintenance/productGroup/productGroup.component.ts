@@ -23,12 +23,12 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     productGroupService: ProductGroupService;
    
-    constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroup', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('productGroup', angularDataService, navigationService, productGroupDomain, tipSharedService);
         this.domain = productGroupDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {IpInspectCreateUi} from "./ipInspectCreateUi.component";
-import {IpInspectCreateUiState} from "./ipInspectCreateUi.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {IpInspectCreateUiState} from "./ipInspectCreateUi.state";
 import {DataSegmentFindFormModule} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {TipZoomMemoFormModule} from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import {TipAdminUiDrawerModule} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -19,13 +23,10 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectCreateUiState
-            ]
-        }),
-        DataSegmentFindFormModule,
-        TipZoomMemoFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        DataSegmentFindFormModule,TipZoomMemoFormModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipValidationTypeInfoModule,

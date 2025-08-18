@@ -22,13 +22,13 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
     vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sfeWorkOrderPriorityService: SfeWorkOrderPriorityService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriority", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriority", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.domain = sfeWorkOrderPriorityDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.sfeWorkOrderPriorityService = sfeWorkOrderPriorityService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

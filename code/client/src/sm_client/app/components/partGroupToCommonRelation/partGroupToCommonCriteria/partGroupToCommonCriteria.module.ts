@@ -1,10 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { PartGroupToCommonCriteria } from './partGroupToCommonCriteria.component';
-import { partGroupToCommonCritState } from './partGroupToCommonCriteria.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { partGroupToCommonCritState } from ...;
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonCriteriaFindFormModule } from './../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
@@ -23,12 +26,8 @@ import { OperationFindFormModule } from '../../common/findFormAngular/operationF
       FormsModule,
       TipAttributeDirectivesModule,
       GenericCodeMaintenanceFormViewModule,
-      UIRouterModule.forChild({
-        states: [
-            partGroupToCommonCritState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [PartGroupToCommonCriteria]
   })
 

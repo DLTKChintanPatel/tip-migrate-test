@@ -27,7 +27,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
 
     constructor(private gtEscalationQueryService: GtEscalationQueryService, angularDataService: AngularDataService, 
         gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationQuery", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        super("gtEscalationQuery", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = gtEscalationDomain;

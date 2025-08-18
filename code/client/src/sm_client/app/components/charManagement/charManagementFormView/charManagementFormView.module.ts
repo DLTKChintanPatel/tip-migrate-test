@@ -1,13 +1,15 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { charManagementFormViewState } from './charManagementFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { charManagementFormViewState } from ...;
 import { CharManagementFormView } from './charManagementFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { CommonModule } from '@angular/common';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { RouterModule } from "@angular/router";import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { TipZoomMemoFormModule } from '../../common/tipZoomMemoForm/tipZoomMemoForm.module';
 import { CustomerFindFormModule } from '../../common/findFormAngular/customerFindForm/customerFindForm.module';
 import { SupplierFindFormModule } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
@@ -37,12 +39,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     SpecificCriteriaFormViewModule,
     DxLoadIndicatorModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        charManagementFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [CharManagementFormView]
 })
 class CharManagementFormViewModule { }

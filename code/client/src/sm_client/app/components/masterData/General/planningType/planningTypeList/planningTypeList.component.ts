@@ -35,7 +35,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     domain: PlanningTypeDomain;
     planningTypeListGridConfig: TipGridConfig<any>;
     planningTypeGridHelper: GridHelper;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(planningTypeListService: PlanningTypeListService,
@@ -47,7 +47,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         this.planningTypeListService = planningTypeListService;
         this.originalGridData = [];
         this.domain = planningTypeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();

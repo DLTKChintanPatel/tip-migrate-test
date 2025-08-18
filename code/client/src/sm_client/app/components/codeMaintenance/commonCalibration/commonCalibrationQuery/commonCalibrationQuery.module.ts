@@ -2,9 +2,12 @@ import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonCalibrationQueryComponent } from "./commonCalibrationQuery.component";
-import { commonCalibrationQueryState } from "./commonCalibrationQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { commonCalibrationQueryState } from ...;
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { InspectionSkillLevelFindFormModule } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.module";
@@ -17,9 +20,8 @@ import { InspectionSkillLevelFindFormModule } from "../../../common/findFormAngu
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
     InspectionSkillLevelFindFormModule,
-    UIRouterModule.forChild({
-      states: [commonCalibrationQueryState]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [CommonCalibrationQueryComponent]
 })

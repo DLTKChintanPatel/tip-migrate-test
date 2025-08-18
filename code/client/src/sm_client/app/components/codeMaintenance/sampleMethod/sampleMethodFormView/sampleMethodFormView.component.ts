@@ -24,7 +24,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: SampleMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSampleMethodRecord: GSamplePlansDTO;
     record: GSamplePlansDTO;
     vari: any[];
@@ -35,8 +35,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
 
     constructor(sampleMethodFormViewService: SampleMethodFormViewService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sampleMethodFormView", angularDataService, uiRouter, sampleMethodDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("sampleMethodFormView", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
 
         this.sampleMethodFormViewService = sampleMethodFormViewService;
         this.domain = sampleMethodDomain;

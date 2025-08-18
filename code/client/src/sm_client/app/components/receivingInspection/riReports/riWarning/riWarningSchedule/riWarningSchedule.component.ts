@@ -17,7 +17,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
     riWarningScheduleService: RiWarningScheduleService;
     domain: RiWarningDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     recordEdited: boolean;
     isRunOnceHidden: boolean;
@@ -39,12 +39,12 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
     interfaceServer: string[];
 
     constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super('riwarningschedule', uiRouter, riWarningDomain, tipSharedService);
         this.riWarningScheduleService = riWarningScheduleService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
     
     ngOnInit(): void {

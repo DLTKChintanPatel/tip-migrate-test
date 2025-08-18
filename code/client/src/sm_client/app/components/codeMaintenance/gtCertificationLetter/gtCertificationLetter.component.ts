@@ -25,7 +25,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
 	
     constructor(private gtCertificationLetterService: GtCertificationLetterService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCertificationLetter", angularDataService, uiRouter, null, tipSharedService);
+        super("gtCertificationLetter", angularDataService, navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {

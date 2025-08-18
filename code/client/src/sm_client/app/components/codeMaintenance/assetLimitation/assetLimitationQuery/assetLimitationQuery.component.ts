@@ -23,20 +23,20 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     vari: any[];
     domain: AssetLimitationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetLimitationQueryService: AssetLimitationQueryService, angularDataService: AngularDataService, 
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("assetLimitationQuery", angularDataService, uiRouter, assetLimitationDomain, tipSharedService);
+        super("assetLimitationQuery", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
         
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetLimitationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -1,11 +1,15 @@
 // // LINT_TAG 98B95E9F59D00B20F628E9E3F605EFAEDC2EF53DF1D105873B718CA405F5E8F9
 'use strict';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { MdManufacturingPlanRoutingComponent } from "./mdManufacturingPlanRouting.component";
-import { mdManufacturingPlanRoutingState } from "./mdManufacturingPlanRouting.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdManufacturingPlanRoutingState } from ...;
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
@@ -24,12 +28,8 @@ import { MassUpdateWorkOrderModule } from "../../mdRouting/mdRoutingOpStep/massU
       MdManufacturingPlanRoutingRouteModule,
       MdManufacturingPlanRoutingOpStepModule,
       MassUpdateWorkOrderModule,
-      UIRouterModule.forChild({
-        states: [
-            mdManufacturingPlanRoutingState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [MdManufacturingPlanRoutingComponent]
   })
 

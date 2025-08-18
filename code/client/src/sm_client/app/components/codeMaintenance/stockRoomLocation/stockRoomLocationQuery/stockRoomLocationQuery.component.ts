@@ -25,7 +25,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
@@ -33,13 +33,13 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
     openedFindForm: string;
     constructor(stockRoomLocationQueryService: StockRoomLocationQueryService, angularDataService: AngularDataService, 
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationQuery", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocationQuery", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
         
         this.stockRoomLocationQueryService = stockRoomLocationQueryService;
         this.angularDataService = angularDataService;
         this.domain = stockRoomLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -44,7 +44,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: (QueryValues) = {};
     siteCodes: string[];
     partNumberMRUValues: string [];

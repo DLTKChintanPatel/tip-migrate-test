@@ -1,9 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { BrowserModule } from "@angular/platform-browser";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -19,7 +20,8 @@ import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFi
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
-import { unauthorizedDocumentViewerQueryState } from "./dmViewerQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { unauthorizedDocumentViewerQueryState } from ...;
 
 @NgModule({
   imports: [
@@ -42,12 +44,8 @@ import { unauthorizedDocumentViewerQueryState } from "./dmViewerQuery.state";
     DmCategoryFindFormModule,
     KeywordFindFormModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        unauthorizedDocumentViewerQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
 })
 class UnauthorizedDocumentViewerQueryModule { }
 

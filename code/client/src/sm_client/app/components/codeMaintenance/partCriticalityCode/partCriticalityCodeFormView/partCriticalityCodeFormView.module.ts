@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
 
 import { PartCriticalityCodeFormView } from './partCriticalityCodeFormView.component';
-import { partCriticalityCodeFormViewState } from './partCriticalityCodeFormView.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { partCriticalityCodeFormViewState } from ...;
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
@@ -14,12 +17,8 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                partCriticalityCodeFormViewState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [PartCriticalityCodeFormView],
 })
 

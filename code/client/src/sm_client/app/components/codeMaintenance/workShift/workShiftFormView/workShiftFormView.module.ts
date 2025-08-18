@@ -1,11 +1,14 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from '@angular/forms';
 import {CommonModule} from "@angular/common";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {WorkShiftFormView} from "./workShiftFormView.component";
-import {workShiftFormViewState} from "./workShiftFormView.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {workShiftFormViewState} from "./workShiftFormView.state";
 
 @NgModule({
     imports: [
@@ -13,12 +16,8 @@ import {workShiftFormViewState} from "./workShiftFormView.state";
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                workShiftFormViewState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [WorkShiftFormView]
 })
 class WorkShiftFormViewModule { }

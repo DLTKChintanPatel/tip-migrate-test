@@ -91,7 +91,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     fromAppHeader: boolean;
     currentWorkOrderChargesOnly: boolean;
     currentWorkOrderChargesOnlyViewOnly: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     fromGroupManagement: any;
     multipleStepClockState: any;
     selectedStepInSfeClockModalGrid: any[];
@@ -100,12 +100,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     workOrderInfo: any;
     hasSelectedWorkOrder: boolean;
 
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
         this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
         this.userData = angularDataService.getUser().getUserData();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
     
     ngOnInit(): void {

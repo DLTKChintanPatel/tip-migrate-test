@@ -20,7 +20,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
     vari: any[];
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -33,7 +33,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.snProcessReportTypeService = snProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

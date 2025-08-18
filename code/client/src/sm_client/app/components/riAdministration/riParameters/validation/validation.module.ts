@@ -1,23 +1,21 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { validationState } from './validation.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { validationState } from ...;
 import { Validation } from './validation.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from "@angular/router";
 
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        validationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [Validation]
 })
 class ValidationModule { }

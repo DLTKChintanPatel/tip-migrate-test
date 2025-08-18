@@ -1,25 +1,26 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { PreventionControlQueryModule } from './preventionControlQuery/preventionControlQuery.module';
 import { PreventionControlListModule } from './preventionControlList/preventionControlList.module';
 import { PreventionControlFormViewModule } from './preventionControlFormView/preventionControlFormView.module';
 import { PreventionControl }  from './preventionControl.component';
-import { preventionControlState } from './preventionControl.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { preventionControlState } from ...;
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        preventionControlState
-      ]
-    }),
-    PreventionControlQueryModule,
-    PreventionControlListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        PreventionControlQueryModule,PreventionControlListModule,
     PreventionControlFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,

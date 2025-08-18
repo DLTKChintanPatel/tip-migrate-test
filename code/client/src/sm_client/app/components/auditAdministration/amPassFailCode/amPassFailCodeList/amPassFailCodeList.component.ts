@@ -30,7 +30,7 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
     constructor(amPassFailCodeListService: AmPassFailCodeListService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeList", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCodeList", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeListService = amPassFailCodeListService;
 

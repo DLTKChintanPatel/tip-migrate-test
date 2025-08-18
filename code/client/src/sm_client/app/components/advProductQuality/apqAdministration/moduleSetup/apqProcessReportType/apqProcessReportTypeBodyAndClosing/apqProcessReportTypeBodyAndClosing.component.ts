@@ -24,7 +24,7 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     angularDataService: AngularDataService;
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newApqProcessReportTypeRecord: any;
     vari: any[];
 
@@ -34,7 +34,7 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqProcessReportTypeBodyAndClosing", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.apqProcessReportTypeBodyAndClosingService = apqProcessReportTypeBodyAndClosingService;

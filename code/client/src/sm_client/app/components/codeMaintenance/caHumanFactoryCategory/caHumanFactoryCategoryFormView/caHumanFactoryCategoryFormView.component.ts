@@ -23,7 +23,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCaHumanFactoryCategoryRecord: any;
     record: any;
     vari: any[];
@@ -36,8 +36,8 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
 
     constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryFormView", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("caHumanFactoryCategoryFormView", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService)
 
         this.caHumanFactoryCategoryFormViewService = caHumanFactoryCategoryFormViewService;
         this.domain = caHumanFactoryCategoryDomain;

@@ -30,7 +30,7 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
     constructor(commodityCodeListService: CommodityCodeListService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeList", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        super("commodityCodeList", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.commodityCodeListService = commodityCodeListService;
 

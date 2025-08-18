@@ -24,7 +24,7 @@ export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommon
     angularDataService: AngularDataService;
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,7 +33,7 @@ export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caProcessReportTypeBodyAndClosing", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.caProcessReportTypeBodyAndClosingService = caProcessReportTypeBodyAndClosingService;

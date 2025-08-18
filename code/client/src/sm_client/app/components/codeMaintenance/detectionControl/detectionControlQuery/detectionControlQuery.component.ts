@@ -22,20 +22,20 @@ export class DetectionControlQuery extends BaseComponentController implements On
     vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlQuery", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControlQuery", angularDataService, navigationService, detectionControlDomain, tipSharedService);
         
         this.detectionControlQueryService = detectionControlQueryService;
         this.angularDataService = angularDataService;
         this.domain = detectionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

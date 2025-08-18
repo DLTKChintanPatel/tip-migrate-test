@@ -26,7 +26,7 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     angularDataService: AngularDataService;
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTitleOccupationRecord: any;
     record: AcPersonnelTitle;
     vari: any[];
@@ -37,9 +37,9 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
 
     constructor(titleOccupationDetailsService: TitleOccupationDetailsService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, titleOccupationService: TitleOccupationService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
 
-        super("titleOccupationDetails", angularDataService, uiRouter, titleOccupationDomain, tipSharedService)
+        super("titleOccupationDetails", angularDataService, navigationService, titleOccupationDomain, tipSharedService)
         
         this.titleOccupationDetailsService = titleOccupationDetailsService;
         this.titleOccupationService = titleOccupationService;

@@ -22,14 +22,14 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(procedureCodeService: ProcedureCodeService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCode", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCode", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 
         this.domain = procedureCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.procedureCodeService = procedureCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.statusFieldName = "status";
     }
 

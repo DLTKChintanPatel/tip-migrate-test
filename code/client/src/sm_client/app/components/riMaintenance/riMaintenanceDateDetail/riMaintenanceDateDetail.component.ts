@@ -34,7 +34,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riMaintenanceDateDetailGridHelper: GridHelper;
     riMaintenanceDateDetailListGridContainer: string;

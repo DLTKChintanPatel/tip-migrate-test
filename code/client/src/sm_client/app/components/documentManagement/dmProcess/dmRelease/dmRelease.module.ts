@@ -2,12 +2,16 @@ import { TipDateFieldModule } from './../../../tipBasicComponents/tip-date-field
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DmRelease } from "./dmRelease.component";
-import { dmReleaseState } from "./dmRelease.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmReleaseState } from ...;
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipAuditTrailModule } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module';
 import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
@@ -28,12 +32,8 @@ import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassi
       CustomerFindFormModule,
       SupplierFindFormModule,
       ReassigneeFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-          dmReleaseState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ DmRelease ],
   })
 export class DmReleaseModule { }

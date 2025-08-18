@@ -1,7 +1,9 @@
 // LINT_TAG A61EE0A7421F9AC7B57DEADD33C21D5567323243ED35C476B56D1E97C4E48821
 'use strict';
 
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
@@ -79,7 +81,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
     constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
-        super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        super("mdManufacturingPlanFormView", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
    
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;

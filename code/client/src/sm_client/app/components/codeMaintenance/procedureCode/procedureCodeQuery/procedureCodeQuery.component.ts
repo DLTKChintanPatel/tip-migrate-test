@@ -23,19 +23,19 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeQuery", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCodeQuery", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
         
         this.procedureCodeQueryService = procedureCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
     }

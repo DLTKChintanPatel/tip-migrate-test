@@ -23,13 +23,13 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(supplierTypeService: SupplierTypeService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierType", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
+        super("supplierType", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
 
         this.domain = supplierTypeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.supplierTypeService = supplierTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

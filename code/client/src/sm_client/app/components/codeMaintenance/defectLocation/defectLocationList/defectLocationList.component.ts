@@ -31,14 +31,14 @@ export class DefectLocationList extends DefectLocationCommonController implement
     gridListConfig: TipGridConfig<any>;
     defectLocationGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(defectLocationListService: DefectLocationListService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationList", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationList", angularDataService, navigationService, defectLocationDomain, tipSharedService);
 
         this.defectLocationListService = defectLocationListService;
 
@@ -47,7 +47,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
 
         this.domain = defectLocationDomain;
         this.defectLocationGridData = [];
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
 
         this.vari = this.angularDataService.languageObject;

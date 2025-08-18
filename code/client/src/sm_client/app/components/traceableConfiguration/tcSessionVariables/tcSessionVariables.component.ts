@@ -27,8 +27,8 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
          this.operationFindForm.componentSetter(e);
     }
 
-     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tcSessionVariables', angularDataService, uiRouter, null, tipSharedService);
+     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('tcSessionVariables', angularDataService, navigationService, null, tipSharedService);
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

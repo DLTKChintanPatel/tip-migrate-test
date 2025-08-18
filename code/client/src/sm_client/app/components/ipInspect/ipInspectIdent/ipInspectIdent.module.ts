@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import {IpInspectIdent} from "./ipInspectIdent.component";
-import {IpInspectIdentState} from "./IpInspectIdentState.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {IpInspectIdentState} from "./IpInspectIdentState.state";
 import {ProgramFindFormModule} from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {PartNumberFindFormModule} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -35,13 +39,10 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectIdentState
-            ]
-        }),
-        ProgramFindFormModule,
-        PartNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ProgramFindFormModule,PartNumberFindFormModule,
         CommodityFindFormModule,
         PartGroupFindFormModule,
         ProjectFindFormModule,

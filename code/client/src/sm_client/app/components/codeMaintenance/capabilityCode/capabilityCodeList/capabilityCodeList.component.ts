@@ -30,7 +30,7 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
     constructor(capabilityCodeListService: CapabilityCodeListService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeList", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        super("capabilityCodeList", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
 
         this.capabilityCodeListService = capabilityCodeListService;
 

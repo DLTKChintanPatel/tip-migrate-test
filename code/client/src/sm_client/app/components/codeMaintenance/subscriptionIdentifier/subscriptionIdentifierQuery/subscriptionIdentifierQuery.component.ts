@@ -19,17 +19,17 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     subscriptionIdentifierMRUValues: any;
 
     constructor(subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierQuery', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifierQuery', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierQueryService = subscriptionIdentifierQueryService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { WorkInstructionSpecificInstructionsListComponent } from "./workInstructionSpecificInstructionsList.component";
-import { WorkInstructionSpecificInstructionsListState } from "./workInstructionSpecificInstructionsList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { WorkInstructionSpecificInstructionsListState } from ...;
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
@@ -15,12 +19,8 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
       FormsModule,
       GridModule,
       //child modules
-      UIRouterModule.forChild({
-        states: [
-            WorkInstructionSpecificInstructionsListState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [WorkInstructionSpecificInstructionsListComponent]
   })
 

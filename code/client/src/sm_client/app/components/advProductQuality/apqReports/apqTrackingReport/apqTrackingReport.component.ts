@@ -1,6 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { ApqTrackingReportService } from "./apqTrackingReport.service";
 import { ApqReportsDomain } from "../apqReports.domain";
 import { ApqReportsCommonController } from "../apqReportsCommon.controller";
@@ -137,8 +139,8 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     }
 
     constructor(private apqTrackingReportService: ApqTrackingReportService, apqReportsService: ApqReportsService,
-                apqReportsDomain: ApqReportsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqTrackingReport", apqReportsService, uiRouter, apqReportsDomain, tipSharedService);
+                apqReportsDomain: ApqReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("apqTrackingReport", apqReportsService, navigationService, apqReportsDomain, tipSharedService);
 
         this.domain = apqReportsDomain;
     }

@@ -3,11 +3,13 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amTypeEscalationState } from "./amTypeEscalation.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypeEscalationState } from ...;
 import { AmTypeEscalationComponent } from "./amTypeEscalation.component";
 import { CommonModule } from "@angular/common";
-
+import { RouterModule } from "@angular/router";
 @NgModule({
     imports: [
         CommonModule,
@@ -15,13 +17,8 @@ import { CommonModule } from "@angular/common";
         FormsModule,
 		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypeEscalationState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AmTypeEscalationComponent],
 })
 class AmTypeEscalationModule {};
-export { AmTypeEscalationModule };

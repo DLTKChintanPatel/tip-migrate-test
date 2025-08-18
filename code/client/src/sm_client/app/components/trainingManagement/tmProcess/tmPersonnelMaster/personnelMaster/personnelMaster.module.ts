@@ -1,11 +1,14 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from '@angular/common';
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { PersonnelMasterComponent } from './personnelMaster.component';
-import { personnelMasterState } from './personnelMaster.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { personnelMasterState } from ...;
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { PersonnelClassFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelClassFindForm/personnelClassFindForm.module';
 import { PersonnelTypeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.module';
@@ -27,11 +30,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     DxHtmlEditorModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        personnelMasterState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [PersonnelMasterComponent]
 })

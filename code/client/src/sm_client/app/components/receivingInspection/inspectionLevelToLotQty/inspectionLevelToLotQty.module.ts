@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { inspectionLevelToLotQtyState } from './inspectionLevelToLotQty.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { inspectionLevelToLotQtyState } from ...;
 import { InspectionLevelToLotQty } from "./inspectionLevelToLotQty.component";
 import { InspectionLevelListModule } from "./inspectionLevelList/inspectionLevelList.module";
 import { InspectionlevellotqtyrelModule } from "./inspectionlevellotqtyrel/inspectionlevellotqtyrel.module";
@@ -16,13 +18,8 @@ import { FormsModule } from "@angular/forms";
         InspectionLevelListModule,
         InspectionlevellotqtyrelModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                inspectionLevelToLotQtyState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ InspectionLevelToLotQty ]
 })
 
-export class InspectionLevelToLotQtyModule {};

@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { gtTypeUiConfigState } from './gtTypeUiConfig.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtTypeUiConfigState } from ...;
 import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { GtTypeUiConfigGtMasterIdentificationModule } from "./gtTypeUiConfigGtMasterIdentification/gtTypeUiConfigGtMasterIdentification.module";
@@ -15,13 +19,10 @@ import { GtTypeUiConfigGtMasterPropertyRecordModule } from "./gtTypeUiConfigGtMa
     CommonModule,
     FormsModule,
     LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        gtTypeUiConfigState
-      ]
-    }),
-    GtTypeUiConfigGtMasterCalibrationModule,
-    GtTypeUiConfigGtMasterIdentificationModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GtTypeUiConfigGtMasterCalibrationModule,GtTypeUiConfigGtMasterIdentificationModule,
     GtTypeUiConfigGtMasterToolStatusModule,
     GtTypeUiConfigGtMasterPropertyRecordModule
   ],

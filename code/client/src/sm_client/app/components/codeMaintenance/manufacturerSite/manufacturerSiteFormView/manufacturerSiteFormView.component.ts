@@ -23,7 +23,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newManufacturerSiteRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
 
     constructor(manufacturerSiteFormViewService: ManufacturerSiteFormViewService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteFormView", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("manufacturerSiteFormView", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService)
 
         this.manufacturerSiteFormViewService = manufacturerSiteFormViewService;
         this.domain = manufacturerSiteDomain;

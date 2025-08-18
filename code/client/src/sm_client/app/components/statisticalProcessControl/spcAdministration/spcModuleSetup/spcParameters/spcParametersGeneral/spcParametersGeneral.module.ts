@@ -1,8 +1,10 @@
 import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {spcParametersGeneralState} from './spcParametersGeneral.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {spcParametersGeneralState} from './spcParametersGeneral.state';
 import {SpcParametersGeneral} from './spcParametersGeneral.component';
 import {
     TipAttributeDirectivesModule
@@ -15,12 +17,8 @@ import {CommonModule} from "@angular/common";
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                spcParametersGeneralState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SpcParametersGeneral]
 })
 class SpcParametersGeneralModule {

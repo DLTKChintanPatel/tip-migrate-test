@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmCourseTemplateListState } from "./tmCourseTemplateList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmCourseTemplateListState } from ...;
 import { TmCourseTemplateList } from "./tmCourseTemplateList.component";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
@@ -11,12 +14,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         CommonModule,
         GridModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TmCourseTemplateList],
     
 })

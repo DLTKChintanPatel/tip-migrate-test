@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { processCodeListState } from './processCodeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { processCodeListState } from ...;
 import { ProcessCodeList } from './processCodeList.component';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonModule } from "@angular/common";
@@ -10,12 +14,8 @@ import { CommonModule } from "@angular/common";
     imports:[
         GridModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                processCodeListState
-            ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ProcessCodeList],
 })
 

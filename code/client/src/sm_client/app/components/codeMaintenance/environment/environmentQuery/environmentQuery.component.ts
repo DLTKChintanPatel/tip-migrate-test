@@ -23,20 +23,20 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("environmentQuery", angularDataService, uiRouter, environmentDomain, tipSharedService);
+        super("environmentQuery", angularDataService, navigationService, environmentDomain, tipSharedService);
         
         this.environmentQueryService = environmentQueryService;
         this.angularDataService = angularDataService;
         this.domain = environmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

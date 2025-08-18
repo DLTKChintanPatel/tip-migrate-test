@@ -30,7 +30,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProcessToCommonRelationRecord: any;
     record: any;
     vari: any[];
@@ -58,8 +58,8 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     constructor(amProcessToCommonCritService: AmProcessToCommonCritService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationCommonCrit", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("processToCommonRelationCommonCrit", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
 
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = processToCommonRelationDomain;

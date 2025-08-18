@@ -30,7 +30,7 @@ export class RiPriorityByProjectList extends BaseComponentController implements 
     constructor(riPriorityByProjectListService: RiPriorityByProjectListService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectList", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        super("riPriorityByProjectList", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
 
         this.riPriorityByProjectListService = riPriorityByProjectListService;
 

@@ -2,13 +2,17 @@
 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { OperationCodeComponent } from "./operationCode.component";
-import { operationCodeState } from "./operationCode.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { operationCodeState } from ...;
 import { OperationCustomDataCaptureModule } from "./operationCustomDataCapture/operationCustomDataCapture.module";
 import { OperationCodeListModule } from "./operationCodeList/operationCodeList.module";
 import { OperationCodeQueryModule } from "./operationCodeQuery/operationCodeQuery.module";
@@ -34,12 +38,8 @@ import { OperationCodeDetailsModule } from "./operationCodeDetails/operationCode
       OperationCodeDefectRelationModule,
       OperationCodeDetailsModule,
       DxCheckBoxModule,
-      UIRouterModule.forChild({
-        states: [
-          operationCodeState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [OperationCodeComponent]
   })
 

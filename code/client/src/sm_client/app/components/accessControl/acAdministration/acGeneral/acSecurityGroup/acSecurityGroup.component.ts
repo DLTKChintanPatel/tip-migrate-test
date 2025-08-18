@@ -25,10 +25,10 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     acSecurityGroupService: AcSecurityGroupService;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("acSecurityGroup", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("acSecurityGroup", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupService = acSecurityGroupService;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         let self = this;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.validateUnAuthorizedAccess("ACfrmSecGroupMaint326", "NOT_AUTHORIZED");
 

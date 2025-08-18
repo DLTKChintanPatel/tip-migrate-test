@@ -2,8 +2,12 @@ import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { UIRouterModule } from "@uirouter/angular";
-import { assetFamilyFormViewState } from './assetFamilyFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { assetFamilyFormViewState } from ...;
 import { AssetFamilyFormView } from './assetFamilyFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -19,12 +23,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        assetFamilyFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [AssetFamilyFormView]
 })
 class AssetFamilyFormViewModule { }

@@ -23,13 +23,13 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(standardTextService: StandardTextService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardText", angularDataService, uiRouter, standardTextDomain, tipSharedService);
+        super("standardText", angularDataService, navigationService, standardTextDomain, tipSharedService);
 
         this.domain = standardTextDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.standardTextService = standardTextService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

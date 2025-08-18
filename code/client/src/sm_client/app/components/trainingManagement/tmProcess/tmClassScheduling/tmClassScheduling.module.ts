@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { tmClassSchedulingState } from "./tmClassScheduling.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmClassSchedulingState } from ...;
 import { TmClassSchedulingComponent } from "./tmClassScheduling.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -23,10 +26,8 @@ import { TmSchedulingModule } from "./tmScheduling/tmScheduling.module";
         ClassSchedulingListModule,
         TmClassModule,
         TmSchedulingModule,
-        UIRouterModule.forChild({
-          states: [tmClassSchedulingState]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TmClassSchedulingComponent],
 })
 export class TmClassSchedulingModule {}

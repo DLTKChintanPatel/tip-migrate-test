@@ -1,17 +1,17 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TmPersonnelTypeListState } from './tmPersonnelTypeList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TmPersonnelTypeListState } from ...;
 import { TmPersonnelTypeList } from './tmPersonnelTypeList.component';
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
   imports: [
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        TmPersonnelTypeListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [TmPersonnelTypeList]
 })

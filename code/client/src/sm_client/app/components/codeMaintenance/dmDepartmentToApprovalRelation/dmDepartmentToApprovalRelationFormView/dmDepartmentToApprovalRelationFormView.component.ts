@@ -33,7 +33,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     angularDataService: AngularDataService;
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GDepartments;
     vari: any[];
     readOnly: boolean;
@@ -52,8 +52,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
     constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.domain = dmDepartmentToApprovalRelationDomain;

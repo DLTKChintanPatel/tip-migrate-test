@@ -36,7 +36,7 @@ import lodash from 'lodash';
     projectListGridConfig: TipGridConfig<any>;
     projectGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;
@@ -49,7 +49,7 @@ import lodash from 'lodash';
         this.projectListService = projectListService;
         this.originalGridData = [];
         this.domain = projectDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
     }

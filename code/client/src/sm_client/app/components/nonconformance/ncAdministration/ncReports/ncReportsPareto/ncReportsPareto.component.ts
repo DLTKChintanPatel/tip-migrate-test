@@ -50,7 +50,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	
     record: NcParetoRequestDTO;
     partNumberMRUValues: string[];
@@ -190,7 +190,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsParetoService = ncReportsParetoService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.setupReport();

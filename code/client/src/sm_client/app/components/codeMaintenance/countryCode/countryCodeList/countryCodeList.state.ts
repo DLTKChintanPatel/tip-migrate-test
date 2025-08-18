@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CountryCodeList} from './countryCodeList.component';
 
@@ -5,4 +10,6 @@ export const countryCodeListState: Ng2StateDeclaration = { // declares that 'con
   name: "app.codemaintenance.countrycode.countrycodelist",
   url: "/countrycodelist",
   component: CountryCodeList
-};
+};*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

@@ -25,7 +25,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridContainerGenericName: string;
@@ -36,13 +36,13 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     workOrderTypeGridDataSource: TipGridDataSource<any>;
     constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeList", angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+        super("workOrderTypeList", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
 
         this.workOrderTypeListService = workOrderTypeListService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_CONTAINER;

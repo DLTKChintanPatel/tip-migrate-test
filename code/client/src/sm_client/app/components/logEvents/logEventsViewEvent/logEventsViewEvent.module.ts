@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -12,7 +13,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
-import { logEventsViewEventState } from "./logEventsViewEvent.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { logEventsViewEventState } from ...;
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
@@ -31,11 +33,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         WorkOrderFindFormModule,
         SerialAssignFindFormModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                logEventsViewEventState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAttributeDirectivesModule,
     ],
     exports: [
@@ -47,4 +46,3 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
 })
 
 class LogEventsViewEventModule{ }
-export {LogEventsViewEventModule}

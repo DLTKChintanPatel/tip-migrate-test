@@ -30,7 +30,7 @@ export class ConsumableItemList extends BaseComponentController implements OnIni
     constructor(consumableItemListService: ConsumableItemListService, angularDataService: AngularDataService,
         consumableItemDomain: ConsumableItemDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemList", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
+        super("consumableItemList", angularDataService, navigationService, consumableItemDomain, tipSharedService);
 
         this.consumableItemListService = consumableItemListService;
 

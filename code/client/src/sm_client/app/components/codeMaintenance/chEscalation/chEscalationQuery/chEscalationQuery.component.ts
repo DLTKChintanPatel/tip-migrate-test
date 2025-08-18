@@ -26,7 +26,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     chNumberMRUList: string[];
     toggleBtn: string;
 
@@ -36,13 +36,13 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
 
     constructor(chEscalationQueryService: ChEscalationQueryService, angularDataService: AngularDataService, 
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationQuery", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalationQuery", angularDataService, navigationService, chEscalationDomain, tipSharedService);
         
         this.chEscalationQueryService = chEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = chEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         // this.chNumberMRUList = this.angularDataService.getMRUList("chNumberMRU");
         this.chNumberMRUList = this.chEscalationQueryService.getMRUList("chNumberMRU", angularDataService);

@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceQueryModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
@@ -10,7 +11,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { LogEventsQuery } from "./logEventsQuery.component";
-import { logEventsQueryState } from "./logEventsQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { logEventsQueryState } from ...;
 
 @NgModule({
     imports:[
@@ -23,11 +25,8 @@ import { logEventsQueryState } from "./logEventsQuery.state";
         PartNumberFindFormModule,
         WorkOrderFindFormModule,
         DataSegmentFindFormModule,
-        UIRouterModule.forChild({
-            states:[
-                logEventsQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         
     ],
     declarations: [LogEventsQuery],
@@ -35,4 +34,3 @@ import { logEventsQueryState } from "./logEventsQuery.state";
 })
 
 class LogEventsQueryModule { }
-export { LogEventsQueryModule }

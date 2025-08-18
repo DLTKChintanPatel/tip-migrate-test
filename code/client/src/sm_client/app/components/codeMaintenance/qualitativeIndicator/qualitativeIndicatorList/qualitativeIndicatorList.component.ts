@@ -30,7 +30,7 @@ export class QualitativeIndicatorList extends BaseComponentController implements
     constructor(qualitativeIndicatorListService: QualitativeIndicatorListService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorList", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicatorList", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
 
         this.qualitativeIndicatorListService = qualitativeIndicatorListService;
 

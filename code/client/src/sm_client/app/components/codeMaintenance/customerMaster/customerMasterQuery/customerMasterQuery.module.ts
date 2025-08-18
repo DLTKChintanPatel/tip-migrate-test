@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
-import {CustomerMasterQueryState} from "./customerMasterQuery.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {CustomerMasterQueryState} from "./customerMasterQuery.state";
 import {CustomerMasterQuery} from "./customerMasterQuery.component";
 import {CommonModule} from "@angular/common";
 import {GenericCodeMaintenanceQueryModule} from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
@@ -14,11 +17,8 @@ import {DxCheckBoxModule} from "devextreme-angular";
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         DxCheckBoxModule,

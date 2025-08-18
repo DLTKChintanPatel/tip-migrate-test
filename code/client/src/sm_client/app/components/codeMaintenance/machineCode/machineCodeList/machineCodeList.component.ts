@@ -25,7 +25,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     
     machineCodeRowData: any;
@@ -38,14 +38,14 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     machineCodeGridDataSource: TipGridDataSource<any>;
     constructor(machineCodeListService: MachineCodeListService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-            super('machineCodeList', angularDataService, uiRouter, machineCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+            super('machineCodeList', angularDataService, navigationService, machineCodeDomain, tipSharedService)
 
             this.machineCodeListService = machineCodeListService;
             this.angularDataService = angularDataService;
             this.domain = machineCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.machineCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_CONTAINER;

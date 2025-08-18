@@ -25,7 +25,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -36,7 +36,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     programCodeGridDataSource: TipGridDataSource<any>;
     constructor(programCodeListService : ProgramCodeListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeList", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super("programCodeList", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeListService = programCodeListService;
         this.domain = programCodeDomain;
 

@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+import {} from "@uirouter/angular";
 
 import {fracasState} from "./fracas.state";
 import {FracasQueryModule} from "./fracasQuery/fracasQuery.module";
@@ -10,12 +11,8 @@ import {Fracas} from "./fracas.component";
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                fracasState
-            ]
-        }),
-        FracasQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        FracasQueryModule,
         FracasListModule,
         FracasFormViewModule
     ],

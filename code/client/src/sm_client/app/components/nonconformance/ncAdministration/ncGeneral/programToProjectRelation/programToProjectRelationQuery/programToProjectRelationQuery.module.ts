@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { programToProjectRelationQueryState } from './programToProjectRelationQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { programToProjectRelationQueryState } from ...;
 import { ProgramToProjectRelationQuery } from './programToProjectRelationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -19,12 +22,8 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     ProgramFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        programToProjectRelationQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ProgramToProjectRelationQuery]
 })
 class ProgramToProjectRelationQueryModule { }

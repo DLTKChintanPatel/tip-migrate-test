@@ -19,13 +19,13 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
     vari: any[];
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     titleOccupationQuery: any;
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupationQuery", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;

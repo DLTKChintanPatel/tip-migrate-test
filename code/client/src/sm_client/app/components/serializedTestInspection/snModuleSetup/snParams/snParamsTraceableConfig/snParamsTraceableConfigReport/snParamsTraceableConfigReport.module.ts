@@ -1,9 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.component";
-import { snParamsTraceableConfigReportState } from "./snParamsTraceableConfigReport.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { snParamsTraceableConfigReportState } from ...;
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
@@ -12,13 +14,8 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                snParamsTraceableConfigReportState
-            ]
-        }),
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ]
 })
   class SnParamsTraceableConfigReportModule { }
   
-  export { SnParamsTraceableConfigReportModule };

@@ -258,7 +258,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     OperationToCommonRelationModule,
     LoggedInUsersModule,
     MotdModule,
-    WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
     InternalCustSerialNumRelModule,
     RiMasterRelationModule,

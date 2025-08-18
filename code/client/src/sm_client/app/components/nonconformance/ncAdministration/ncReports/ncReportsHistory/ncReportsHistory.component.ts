@@ -45,7 +45,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     record: NcHistoryReportRequestDTO;
     partNumberMRUValues: string[];
@@ -148,7 +148,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsHistoryService = ncReportsHistoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

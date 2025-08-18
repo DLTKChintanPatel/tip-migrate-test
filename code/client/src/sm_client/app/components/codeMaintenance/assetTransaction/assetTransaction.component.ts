@@ -20,17 +20,17 @@ export class AssetTransactionComponent extends BaseComponentController implement
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
     assetTransactionService: AssetTransactionService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("assetTransaction", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("assetTransaction", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         
         this.domain = assetTransactionDomain;
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetTransactionService = assetTransactionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!this.vari) {
             this.initLanguage();
