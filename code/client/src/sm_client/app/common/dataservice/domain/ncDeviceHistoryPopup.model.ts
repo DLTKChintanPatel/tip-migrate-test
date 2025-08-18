@@ -7,12 +7,12 @@ export interface NcDeviceHistoryPopup extends DomainBase {
     ncLetter?: string;
     ncLetterOrd?: number;
     whoModified?: string;
-    dateModified?: string;
-    manufactureDate?: string;
-    expirationDate?: string;
+    dateModified?: Date;
+    manufactureDate?: Date;
+    expirationDate?: Date;
     investRequired?: string;
     investAssignedTo?: string;
-    dateInvestAssigned?: string;
+    dateInvestAssigned?: Date;
     commentsMtsn?: number;
     attachmentGrp?: number;
     revision?: number;
@@ -20,4 +20,6 @@ export interface NcDeviceHistoryPopup extends DomainBase {
     // non-DB fields
     commentsText?: string;
     isCommentsRevised?: string;
+    complaintCode?: string;
+    complaintDesc?: string;
 }
