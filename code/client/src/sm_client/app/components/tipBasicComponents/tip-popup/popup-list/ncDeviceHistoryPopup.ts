@@ -15,6 +15,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
     prepareElements(self: TipPopupComponent, fromAuditTrail: boolean = false) {
                let dataSource = fromAuditTrail ? self.currentPopupHistData : self.currentPopupData;
                let dataSourceName = fromAuditTrail ? "currentPopupHistData" : "currentPopupData";
+               let isReadOnly = self.screenIsViewOnly || fromAuditTrail;
                let elementList: TipQaUiElement[] = [{
                    "id":                   "revision",
                    "elementType":          "tippopupinput",
@@ -57,7 +58,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "elementType":          "tippopupdate",
                    "displayLabelID":       "MANUFACTURER_DATE",
                    "isVisible":            true,
-                   "isReadOnly":           true,
+                   "isReadOnly":           isReadOnly,
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "manufactureDate",
@@ -104,7 +105,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "elementType":          "tippopupdate",
                    "displayLabelID":       "EXPIRATION_DATE",
                    "isVisible":            true,
-                   "isReadOnly":           true,
+                   "isReadOnly":           isReadOnly,
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "expirationDate",
@@ -117,12 +118,12 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                     "elementType":          "tippopupsearchableinput",
                     "displayLabelID":       "ASSIGNED_TO",
                     "isVisible":            true,
-                    "isReadOnly":           self.screenIsViewOnly,
+                    "isReadOnly":           isReadOnly,
                     "dataSource":           dataSource,
                     "dataSourceName":       dataSourceName,
                     "bindValue":            "investAssignedTo",
                     "ngChangeEvent":        self.dataModified.bind(self),
-                    "ngClickEvent":         self.openLoginIdFindForm.bind(self),
+                    "ngClickEvent":         self.openLoginIdFindForm.bind(self, "investAssignedTo"),
                     "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
                     "cssClassLabel":        "col-sm-6",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
@@ -131,9 +132,9 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
             }, {
                     "id":                   "investigationRequired",
                     "elementType":          "tippopupcheckbox",
-                    "displayLabelID":       "INVESTIGATION_REQUIRED",
+                    "displayLabelID":       "INVESTIGATION_REQ",
                     "isVisible":            true,
-                    "isReadOnly":           self.screenIsViewOnly,
+                    "isReadOnly":           isReadOnly,
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "dataSource":           dataSource,
                     "dataSourceName":       dataSourceName,
@@ -145,7 +146,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "elementType":          "tippopupdate",
                    "displayLabelID":       "DATE_ASSIGNED",
                    "isVisible":            true,
-                   "isReadOnly":           true,
+                   "isReadOnly":           isReadOnly,
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "dateInvestAssigned",
@@ -159,11 +160,11 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                     "elementType":          "tippopuptextarea",
                     "displayLabelID":       "COMMENTS",
                     "isVisible":            true,
-                    "isReadOnly":           self.screenIsViewOnly,
+                    "isReadOnly":           isReadOnly,
                     "dataSource":           dataSource,
                     "dataSourceName":       dataSourceName,
                     "bindValue":            "commentsText",
-                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "ngChangeEvent":        self.textAreaFieldEdited.bind(self, "isCommentsRevised"),
                     "cssClass":             "col-sm-1",
                     "cssClassLabel":        "col-sm-12",
                     "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
@@ -191,6 +192,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "id":           "manufactureDate",
                 "alignment":    "center",
                 "dataField":    "manufactureDate",
+                "dataType":     "date",
                 "caption":      lang['MANUFACTURER_DATE'],
                 "format":       "MM/dd/yyyy",
                 "allowEditing": false
@@ -199,6 +201,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "id":           "expirationDate",
                 "alignment":    "center",
                 "dataField":    "expirationDate",
+                "dataType":     "date",
                 "caption":      lang['EXPIRATION_DATE'],
                 "format":       "MM/dd/yyyy",
                 "allowEditing": false
@@ -207,7 +210,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "id":           "investRequired",
                 "alignment":    "center",
                 "dataField":    "investRequired",
-                "caption":      lang['INVESTIGATION_REQUIRED'],
+                "caption":      lang['INVESTIGATION_REQ'],
                 "allowEditing": false
             },
             {
@@ -237,6 +240,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "id":           "dateModified",
                 "alignment":    "center",
                 "dataField":    "dateModified",
+                "dataType":     "date",
                 "caption":      lang['DATE_REVISED'],
                 "format":       "MM/dd/yyyy hh:mm:ss a",
                 "allowEditing": false

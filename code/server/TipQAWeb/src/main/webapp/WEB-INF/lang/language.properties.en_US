@@ -12350,4 +12350,6 @@ INSPECTION_IS_NOT_ALLOWED=Inspection is not allowed.
 PRINT_ONLY_CRITERIA = Print Criteria Only
 NC_DEVICE_HISTORY_POPUP = Nc Pop Up ID 45 - NC Device History Popup
 MANUFACTURER_DATE = Manufacturer Date
-INVESTIGATION_REQUIRED = Investigation Required
+INVESTIGATION_REQ=Investigation Required
+INVESTIGATION_REQUIRED_ENTER_ASSIGNED_TO_DATE_ASSIGNED=If an investigation is  required, then you must enter an Assigned To and Date Assigned before continuing.
+INVESTIGATION_NOT_REQUIRED_ENTER_COMMENT=If an investigation is not required, then you must enter a comment before continuing.
