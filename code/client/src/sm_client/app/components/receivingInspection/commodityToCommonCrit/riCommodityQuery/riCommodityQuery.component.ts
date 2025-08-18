@@ -26,7 +26,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     commodityFindFormComponent = new LazyLoadedChildHelper<CommodityFindFormComponent>();
     commodityCodeMRUValues: string[];

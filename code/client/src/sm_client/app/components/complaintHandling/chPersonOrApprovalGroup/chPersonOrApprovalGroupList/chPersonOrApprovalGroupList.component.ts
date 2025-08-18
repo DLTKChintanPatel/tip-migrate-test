@@ -30,7 +30,7 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
     constructor(chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService, angularDataService: AngularDataService,
         chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupList", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        super("chPersonOrApprovalGroupList", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
 
         this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
 

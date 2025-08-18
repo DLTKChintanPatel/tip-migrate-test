@@ -23,7 +23,7 @@ export class EventLocationFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newEventLocationRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class EventLocationFormView extends BaseComponentController implements On
 
     constructor(eventLocationFormViewService: EventLocationFormViewService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationFormView", angularDataService, uiRouter, eventLocationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("eventLocationFormView", angularDataService, navigationService, eventLocationDomain, tipSharedService)
 
         this.eventLocationFormViewService = eventLocationFormViewService;
         this.domain = eventLocationDomain;

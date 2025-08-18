@@ -23,20 +23,20 @@ export class ChangePriorityQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(changePriorityQueryService: ChangePriorityQueryService, angularDataService: AngularDataService, 
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changePriorityQuery", angularDataService, uiRouter, changePriorityDomain, tipSharedService);
+        super("changePriorityQuery", angularDataService, navigationService, changePriorityDomain, tipSharedService);
         
         this.changePriorityQueryService = changePriorityQueryService;
         this.angularDataService = angularDataService;
         this.domain = changePriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

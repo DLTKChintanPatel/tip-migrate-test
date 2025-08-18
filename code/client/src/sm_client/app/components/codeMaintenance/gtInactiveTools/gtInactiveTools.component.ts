@@ -38,7 +38,7 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     constructor(angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtInactiveTools", angularDataService, uiRouter, null, tipSharedService);
+        super("gtInactiveTools", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

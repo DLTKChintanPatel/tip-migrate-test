@@ -28,7 +28,7 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
 
     constructor(private caEscalationQueryService: CaEscalationQueryService, 
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationQuery",  tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalationQuery",  tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;

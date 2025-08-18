@@ -48,7 +48,7 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 	userData: any;
 
 	constructor(relationService: CaTypeRelCategoryCodeService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("caTypeRelCategoryCode", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.relationService = relationService;
 		this.domain = caTypeDomain;

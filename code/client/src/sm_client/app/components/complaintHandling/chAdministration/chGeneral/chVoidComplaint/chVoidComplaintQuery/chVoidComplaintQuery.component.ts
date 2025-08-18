@@ -31,7 +31,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -42,13 +42,13 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
 
     constructor(chVoidComplaintQueryService: ChVoidComplaintQueryService, angularDataService: AngularDataService, 
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintQuery", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaintQuery", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
         
         this.chVoidComplaintQueryService = chVoidComplaintQueryService;
         this.angularDataService = angularDataService;
         this.domain = chVoidComplaintDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");

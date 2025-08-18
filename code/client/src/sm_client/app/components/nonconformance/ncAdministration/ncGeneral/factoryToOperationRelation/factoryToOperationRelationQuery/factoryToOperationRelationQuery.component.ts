@@ -25,7 +25,7 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -33,13 +33,13 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
 
     constructor(factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService, angularDataService: AngularDataService, 
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationQuery", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelationQuery", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
         
         this.factoryToOperationRelationQueryService = factoryToOperationRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = factoryToOperationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

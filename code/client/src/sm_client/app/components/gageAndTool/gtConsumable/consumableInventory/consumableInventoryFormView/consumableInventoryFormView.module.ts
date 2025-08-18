@@ -1,8 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { consumableInventoryFormViewState } from './consumableInventoryFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { consumableInventoryFormViewState } from ...;
 import { ConsumableInventoryFormView } from './consumableInventoryFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -23,11 +26,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
     ConsumableItemFindFormModule,
     GenericCodeMaintenanceFormViewModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        consumableInventoryFormViewState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ConsumableInventoryFormView]
 })

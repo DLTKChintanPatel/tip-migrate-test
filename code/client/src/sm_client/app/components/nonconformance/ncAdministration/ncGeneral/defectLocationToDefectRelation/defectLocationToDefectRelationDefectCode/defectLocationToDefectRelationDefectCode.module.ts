@@ -1,6 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { defectLocationToDefectRelationDefectCodeState } from './defectLocationToDefectRelationDefectCode.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectLocationToDefectRelationDefectCodeState } from ...;
 import { DefectLocationToDefectRelationDefectCode } from './defectLocationToDefectRelationDefectCode.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
@@ -13,11 +16,8 @@ import { CommonModule } from "@angular/common";
     DefectCodeFindFormModule,
     DxTextBoxModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        defectLocationToDefectRelationDefectCodeState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [DefectLocationToDefectRelationDefectCode]
 })

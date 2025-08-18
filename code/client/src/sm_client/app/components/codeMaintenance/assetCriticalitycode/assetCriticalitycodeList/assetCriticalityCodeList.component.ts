@@ -27,7 +27,7 @@ export class AssetCriticalityCodeList extends BaseComponentController implements
     constructor(assetCriticalityCodeListService: AssetCriticalityCodeListService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeList", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        super("assetCriticalityCodeList", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
 
         this.assetCriticalityCodeListService = assetCriticalityCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_ASSET_CRITICALITY_LIST_GRID_CONTAINER;

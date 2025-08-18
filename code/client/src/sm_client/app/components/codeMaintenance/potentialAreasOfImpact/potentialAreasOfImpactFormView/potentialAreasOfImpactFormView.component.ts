@@ -22,7 +22,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPotentialAreasOfImpactRecord: any;
     record: any;
     vari: any[];
@@ -32,8 +32,8 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
 
     constructor(potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactFormView", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("potentialAreasOfImpactFormView", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
 
         this.potentialAreasOfImpactFormViewService = potentialAreasOfImpactFormViewService;
         this.domain = potentialAreasOfImpactDomain;

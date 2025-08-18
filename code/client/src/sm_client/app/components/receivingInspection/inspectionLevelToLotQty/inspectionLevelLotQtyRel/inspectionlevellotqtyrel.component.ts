@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
@@ -26,7 +28,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     originalGridData: GSampleLettersDTO[];
     gridCanUpdate: boolean;
@@ -44,13 +46,13 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     mapSource: any;
 
     constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionlevellotqtyrel", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("inspectionlevellotqtyrel", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
         this.inspectionLevelLotQtyRelService = inspectionLevelLotQtyRelService;
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

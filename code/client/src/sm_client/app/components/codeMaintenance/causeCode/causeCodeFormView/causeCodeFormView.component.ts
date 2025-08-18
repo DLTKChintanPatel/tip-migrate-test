@@ -25,16 +25,16 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCauseCodeRecord: any;
     record: GCauseCodes;
     vari: any[];
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
 
-        super("causeCodeFormView", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeFormView", angularDataService, navigationService, causeCodeDomain, tipSharedService);
         
         this.causeCodeFormViewService = causeCodeFormViewService;
         this.causeCodeService = causeCodeService;

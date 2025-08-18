@@ -20,7 +20,7 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
     angularDataService: AngularDataService;
     vari: any[];
     domain: IpCommodityToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(commodityToCommonRelationService: CommodityToCommonRelationService, angularDataService: AngularDataService,
@@ -33,7 +33,7 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonRelationService = commodityToCommonRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

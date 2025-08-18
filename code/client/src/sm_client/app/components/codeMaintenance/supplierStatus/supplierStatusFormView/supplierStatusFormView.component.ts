@@ -26,7 +26,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSupplierStatusRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +44,8 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
     constructor(supplierStatusFormViewService: SupplierStatusFormViewService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusFormView", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("supplierStatusFormView", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
 
         this.supplierStatusFormViewService = supplierStatusFormViewService;
         this.domain = supplierStatusDomain;

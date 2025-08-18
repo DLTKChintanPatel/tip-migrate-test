@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { mdManufacturingPlanOperationCodeState } from "./mdManufacturingPlanOperationCode.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdManufacturingPlanOperationCodeState } from ...;
 import { MdManufacturingPlanOperationCodeSkillLevelRelationModule } from "./mdManufacturingPlanOperationCodeSkillLevelRelation/mdManufacturingPlanOperationCodeSkillLevelRelation.module";
 import { MdManufacturingPlanOperationCodeQueryModule } from "./mdManufacturingPlanOperationCodeQuery/mdManufacturingPlanOperationCodeQuery.module";
 import { MdManufacturingPlanOperationCodeListModule } from "./mdManufacturingPlanOperationCodeList/mdManufacturingPlanOperationCodeList.module";
@@ -22,12 +26,8 @@ import { MdManufacturingPlanOperationCodeApprovalsModule } from "./mdManufacturi
     MdManufacturingPlanOperationCodeDefectCodeRelationModule,
     MdManufacturingPlanOperationCodeDataCaptureModule,
     MdManufacturingPlanOperationCodeApprovalsModule,
-    UIRouterModule.forChild({
-      states: [
-        mdManufacturingPlanOperationCodeState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   
 })
 class MdManufacturingPlanOperationCodeModule { }

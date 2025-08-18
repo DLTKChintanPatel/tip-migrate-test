@@ -12,8 +12,11 @@ import {
     GlobalProductParametersModule
 } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
 import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { accessControlState } from "./accessControl.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { accessControlState } from ...;
 import { AccessControlComponent } from "./accessControl.component";
 
 @NgModule({
@@ -28,12 +31,8 @@ import { AccessControlComponent } from "./accessControl.component";
         GlobalProductParametersModule,
         ImportExportBuSettingsModule,
         ServerLogMaintenanceModule,
-        UIRouterModule.forChild({
-          states: [
-            accessControlState
-          ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AccessControlComponent],
 })
 

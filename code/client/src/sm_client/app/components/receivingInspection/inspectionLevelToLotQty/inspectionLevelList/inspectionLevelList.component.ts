@@ -23,7 +23,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     inspectionLevelListGridContainer: string;
     inspectionLevelListGenericName: string;
@@ -35,13 +35,13 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     isFilteredOrSorted: any;
 
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("inspectionLevelList", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
         this.inspectionLevelListService = inspectionLevelListService;
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

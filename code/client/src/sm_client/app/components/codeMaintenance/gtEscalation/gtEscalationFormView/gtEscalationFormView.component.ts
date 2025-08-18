@@ -31,7 +31,7 @@ import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataser
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: GtEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtMasterResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -53,8 +53,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private gtEscalationFormViewService: GtEscalationFormViewService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationFormView", angularDataService, uiRouter, gtEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("gtEscalationFormView", angularDataService, navigationService, gtEscalationDomain, tipSharedService)
 
         
         this.preventiveMaintenanceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;

@@ -1,7 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { factoryToOperationRelationOperationCodeState } from './factoryToOperationRelationOperationCode.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { factoryToOperationRelationOperationCodeState } from ...;
 import { FactoryToOperationRelationOperationCode } from './factoryToOperationRelationOperationCode.component';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -19,11 +22,8 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
     GridModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        factoryToOperationRelationOperationCodeState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [FactoryToOperationRelationOperationCode]
 })

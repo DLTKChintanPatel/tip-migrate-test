@@ -15,7 +15,7 @@ import { RiParametersService } from '../../riParameters.service';
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {
     generalService: GeneralService;
     domain: RiParametersDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     checkBoxes: string[];
     ncStatusRateOptions: string[];
 

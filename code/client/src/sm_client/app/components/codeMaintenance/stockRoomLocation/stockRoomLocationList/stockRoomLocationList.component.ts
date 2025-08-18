@@ -30,7 +30,7 @@ export class StockRoomLocationList extends BaseComponentController implements On
     constructor(stockRoomLocationListService: StockRoomLocationListService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationList", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocationList", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
 
         this.stockRoomLocationListService = stockRoomLocationListService;
 

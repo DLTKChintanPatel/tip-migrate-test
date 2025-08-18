@@ -38,7 +38,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
 
     constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageList", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+        super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
         this.dmHeaderPageListService = dmHeaderPageListService;
         this.domain = dmHeaderPageDomain;       
         this.angularDataService = angularDataService;

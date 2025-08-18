@@ -21,7 +21,7 @@ export class CaEscalation extends BaseComponentController implements OnInit, OnD
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalation", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
         this.domain = caEscalationDomain;
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

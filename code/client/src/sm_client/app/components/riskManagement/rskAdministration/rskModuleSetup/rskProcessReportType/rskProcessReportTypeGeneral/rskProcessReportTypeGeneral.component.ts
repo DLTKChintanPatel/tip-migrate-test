@@ -17,13 +17,13 @@ export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonContr
     rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService;
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("rskProcessReportTypeGeneral", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.rskProcessReportTypeGeneralService = rskProcessReportTypeGeneralService;

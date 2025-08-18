@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
@@ -13,7 +14,8 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { SourceIdentificationModule } from "./sourceIdentification/sourceIdentification.module";
 import { SourceInspectionComponent } from "./sourceInspection.component";
-import { sourceInspectionState } from "./sourceInspection.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sourceInspectionState } from ...;
 import { SourceListModule } from "./sourceList/sourceList.module";
 import { SourceNcCriteriaSelectModule } from "./sourceNcCriteriaSelect/sourceNcCriteriaSelect.module";
 import { SourceResultsModule } from "./sourceResults/sourceResults.module";
@@ -37,14 +39,9 @@ import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-dat
         SourceNcCriteriaSelectModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                sourceInspectionState
-            ]
-        }),
-       
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule       
     ],
     declarations: [ SourceInspectionComponent ]
 })
 
-export class SourceInspectionModule {};

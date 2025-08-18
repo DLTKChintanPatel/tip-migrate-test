@@ -11,11 +11,8 @@ import {TipZoomMemoFormModule} from "../../../../common/tipZoomMemoForm/tipZoomM
     imports: [
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                snProcessReportTypeBodyAndClosingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
     ],

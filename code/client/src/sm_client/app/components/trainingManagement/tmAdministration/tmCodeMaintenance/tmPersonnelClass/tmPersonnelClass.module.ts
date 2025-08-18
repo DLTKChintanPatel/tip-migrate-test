@@ -1,20 +1,20 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TmPersonnelClassQueryModule } from './tmPersonnelClassQuery/tmPersonnelClassQuery.module';
 import { TmPersonnelClassListModule } from './tmPersonnelClassList/tmPersonnelClassList.module';
 import { TmPersonnelClassFormViewModule } from './tmPersonnelClassFormView/tmPersonnelClassFormView.module';
 import { TmPersonnelClassComponent }  from './tmPersonnelClass.component';
-import { tmPersonnelClassState } from './tmPersonnelClass.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmPersonnelClassState } from ...;
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        tmPersonnelClassState
-      ]
-    }),
-    TmPersonnelClassQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmPersonnelClassQueryModule,
     TmPersonnelClassListModule,
     TmPersonnelClassFormViewModule
   ],

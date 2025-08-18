@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { DmAssociatedSuppliers } from './dmAssociatedSuppliers.component';
-import { dmAssociatedSuppliersState } from './dmAssociatedSuppliers.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmAssociatedSuppliersState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
@@ -16,12 +20,8 @@ import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
     GridModule,
     SupplierFindFormModule,
     DxTextBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        dmAssociatedSuppliersState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DmAssociatedSuppliers],
   
 })

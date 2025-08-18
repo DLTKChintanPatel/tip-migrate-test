@@ -1,24 +1,23 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { ViewConsumableTransactionsQueryModule } from './viewConsumableTransactionsQuery/viewConsumableTransactionsQuery.module';
 import { ViewConsumableTransactionsListModule } from './viewConsumableTransactionsList/viewConsumableTransactionsList.module';
 import { ViewConsumableTransactionsFormViewModule } from './viewConsumableTransactionsFormView/viewConsumableTransactionsFormView.module';
 import { ViewConsumableTransactions }  from './viewConsumableTransactions.component';
-import { viewConsumableTransactionsState } from './viewConsumableTransactions.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { viewConsumableTransactionsState } from ...;
 import { GenericCodeMaintenanceModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        viewConsumableTransactionsState
-      ]
-    }),
-    ViewConsumableTransactionsQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ViewConsumableTransactionsQueryModule,
     ViewConsumableTransactionsListModule,
     ViewConsumableTransactionsFormViewModule,
     GenericCodeMaintenanceModule,

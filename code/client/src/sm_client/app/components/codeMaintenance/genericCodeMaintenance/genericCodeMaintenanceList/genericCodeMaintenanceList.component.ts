@@ -27,14 +27,14 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     gridDataSource: TipGridDataSource<any>;
     gridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("genericList", angularDataService, uiRouter, tipSharedService);
+        super("genericList", angularDataService, navigationService, tipSharedService);
 
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
     }
     

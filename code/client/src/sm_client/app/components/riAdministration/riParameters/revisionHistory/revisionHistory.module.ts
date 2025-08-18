@@ -1,11 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { revisionHistoryState } from './revisionHistory.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { revisionHistoryState } from ...;
 import { RevisionHistory } from './revisionHistory.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { RouterModule } from "@angular/router";import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 
 @NgModule({
@@ -14,12 +16,8 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
     CommonModule,
     GridModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        revisionHistoryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RevisionHistory]
 })
 class RevisionHistoryModule { }

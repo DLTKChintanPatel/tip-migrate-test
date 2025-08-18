@@ -2,8 +2,9 @@ import {NgModule} from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
 import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
-import {NcProcessReportTypeBodyAndClosing} from "./ncProcessReportTypeBodyAndClosing.component";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import {NcProcessReportTypeBodyAndClosing} from "./ncProcessReportTypeBodyAndClosing.component";
 import {ncProcessReportTypeBodyAndClosingState} from "./ncProcessReportTypeBodyAndClosing.state";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {TipZoomMemoFormModule} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -13,11 +14,8 @@ import {TipZoomMemoFormModule} from "../../../../common/tipZoomMemoForm/tipZoomM
         FormsModule,
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                ncProcessReportTypeBodyAndClosingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
     ],

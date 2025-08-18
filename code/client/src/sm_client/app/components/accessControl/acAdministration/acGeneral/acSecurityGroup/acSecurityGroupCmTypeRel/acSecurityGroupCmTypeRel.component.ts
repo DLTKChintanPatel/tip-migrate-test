@@ -1,7 +1,9 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import lodash from "lodash";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { SecGrpToCmTypeRelDTO } from "../../../../../../common/dataservice/dto/secGrpToCmTypeRelDTO.model";
@@ -43,8 +45,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupCmTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupCmTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupCmTypeRelService = acSecurityGroupCmTypeRelService;
         this.secGrpToCmTypeRelationGridData = [];

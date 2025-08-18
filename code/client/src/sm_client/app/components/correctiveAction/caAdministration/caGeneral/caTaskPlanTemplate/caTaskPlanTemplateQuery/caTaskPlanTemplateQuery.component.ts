@@ -29,7 +29,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("caTaskPlanTemplateQuery", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = caTaskPlanTemplateDomain;

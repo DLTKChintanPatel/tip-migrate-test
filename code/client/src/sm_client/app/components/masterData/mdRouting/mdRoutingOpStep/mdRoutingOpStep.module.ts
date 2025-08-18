@@ -3,7 +3,10 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
@@ -11,7 +14,8 @@ import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCe
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MassUpdateWorkOrderModule } from "./massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
-import { mdRoutingOpStepState } from "./mdRoutingOpStep.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdRoutingOpStepState } from ...;
 import { DevExtremeModule } from "devextreme-angular";
 
 @NgModule({
@@ -25,12 +29,8 @@ import { DevExtremeModule } from "devextreme-angular";
       OperationFindFormModule,
       WorkCenterFindFormModule,
       DepartmentFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            mdRoutingOpStepState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [MdRoutingOpStepComponent]
   })
 

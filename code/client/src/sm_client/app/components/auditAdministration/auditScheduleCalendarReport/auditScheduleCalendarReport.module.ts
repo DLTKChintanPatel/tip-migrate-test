@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { auditScheduleCalendarReportState } from './auditScheduleCalendarReport.state';
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { auditScheduleCalendarReportState } from ...;
 import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.component";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { FormsModule } from "@angular/forms";
@@ -32,13 +34,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         ProgramFindFormModule,
         ReassigneeFindFormModule,
         TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [
-                auditScheduleCalendarReportState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ AuditScheduleCalendarReport ]
 })
 
-export class AuditScheduleCalendarReportModule {};

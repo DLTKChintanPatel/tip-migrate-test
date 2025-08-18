@@ -1,8 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { defectLocationFormViewState } from './defectLocationFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectLocationFormViewState } from ...;
 import { DefectLocationFormView } from './defectLocationFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
@@ -13,12 +16,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        defectLocationFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DefectLocationFormView]
 })
 class DefectLocationFormViewModule { }

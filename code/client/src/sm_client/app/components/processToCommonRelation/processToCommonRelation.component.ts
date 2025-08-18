@@ -21,7 +21,7 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
     vari: any[];
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToCommonRelationService: ProcessToCommonRelationService,

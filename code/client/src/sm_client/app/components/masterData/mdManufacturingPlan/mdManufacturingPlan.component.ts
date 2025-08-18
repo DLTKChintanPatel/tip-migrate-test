@@ -58,7 +58,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     API_BASE_URL: any;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
         this.angularDataService = angularDataService;

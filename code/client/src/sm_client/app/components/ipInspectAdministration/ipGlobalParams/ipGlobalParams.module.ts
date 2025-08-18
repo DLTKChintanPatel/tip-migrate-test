@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { IpGlobalParams } from "./ipGlobalParams.component";
-import { ipGlobalParamsState } from "./ipGlobalParams.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipGlobalParamsState } from ...;
 import { IpGlobalParamsActivationModule } from "./ipGlobalParamsActivation/ipGlobalParamsActivation.module";
 import { IpGlobalParamsAutoSamplingModule } from "./ipGlobalParamsAutoSampling/ipGlobalParamsAutoSampling.module";
 import { IpGlobalParamsCommentsModule } from "./ipGlobalParamsComments/ipGlobalParamsComments.module";
@@ -26,12 +29,8 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
        IpGlobalParamsDefaultModule,
        IpGlobalParamsValidationModule,
        DownloadModuleTypeSettingsModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsState    
-        ]
-    })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IpGlobalParams]
    
 })

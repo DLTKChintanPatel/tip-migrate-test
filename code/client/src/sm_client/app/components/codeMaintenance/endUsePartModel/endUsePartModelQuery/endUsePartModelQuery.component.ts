@@ -20,7 +20,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
 
     constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelQuery", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelQuery", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.endusepartmodel")) {

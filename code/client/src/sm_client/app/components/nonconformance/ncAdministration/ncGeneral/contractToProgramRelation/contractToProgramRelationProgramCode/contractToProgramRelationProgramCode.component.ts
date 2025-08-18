@@ -35,7 +35,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     angularDataService: AngularDataService;
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newContractToProgramRelationRecord: ContractProgramRelDTO;
     record: ContractProgramRelDTO;
     vari: any[];
@@ -62,7 +62,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     constructor(contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
         super("contractToProgramRelationProgramCode", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
 
         this.contractToProgramRelationProgramCodeService = contractToProgramRelationProgramCodeService;

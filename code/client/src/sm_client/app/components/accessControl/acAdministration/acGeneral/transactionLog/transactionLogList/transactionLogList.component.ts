@@ -30,7 +30,7 @@ export class TransactionLogList extends BaseComponentController implements OnIni
     constructor(transactionLogListService: TransactionLogListService, angularDataService: AngularDataService,
         transactionLogDomain: TransactionLogDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("transactionLogList", angularDataService, uiRouter, transactionLogDomain, tipSharedService);
+        super("transactionLogList", angularDataService, navigationService, transactionLogDomain, tipSharedService);
 
         this.transactionLogListService = transactionLogListService;
 

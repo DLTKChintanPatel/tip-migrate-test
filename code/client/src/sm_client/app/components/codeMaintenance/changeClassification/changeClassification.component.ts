@@ -23,13 +23,13 @@ export class ChangeClassification extends BaseComponentController implements OnI
     vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(changeClassificationService: ChangeClassificationService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassification", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassification", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 
         this.domain = changeClassificationDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class ChangeClassification extends BaseComponentController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.changeClassificationService = changeClassificationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

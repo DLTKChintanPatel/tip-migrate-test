@@ -18,7 +18,7 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: AssetCriticalityCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtToolCriticalityResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -27,8 +27,8 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
 
     constructor(private assetCriticalityCodeFormViewService: AssetCriticalityCodeFormViewService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeFormView", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetCriticalityCodeFormView", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService)
 
         this.domain = assetCriticalityCodeDomain;
         this.angularDataService = angularDataService;

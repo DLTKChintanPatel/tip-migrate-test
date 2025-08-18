@@ -1,20 +1,20 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import {DepartmentQueryModule} from "./departmentQuery/departmentQuery.module";
 import {DepartmentListModule} from "./departmentList/departmentList.module";
 import {DepartmentFormViewModule} from "./departmentFormView/departmentFormView.module";
 import {Department} from "./department.component";
-import {departmentState} from "./department.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {departmentState} from "./department.state";
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                departmentState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DepartmentQueryModule,
         DepartmentListModule,
         DepartmentFormViewModule

@@ -53,7 +53,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
 
   constructor(private firstPassYieldService: FirstPassYieldService, angularDataService: AngularDataService, 
     uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("firstpassyield", angularDataService, uiRouter, null, tipSharedService);
+    super("firstpassyield", angularDataService, navigationService, null, tipSharedService);
   }
 
   ngOnInit(): void {

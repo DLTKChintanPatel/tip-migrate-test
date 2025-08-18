@@ -22,7 +22,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,

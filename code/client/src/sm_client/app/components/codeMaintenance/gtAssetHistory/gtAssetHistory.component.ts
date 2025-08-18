@@ -151,7 +151,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
 
     constructor(private gtAssetHistoryService: GtAssetHistoryService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtAssetHistory", angularDataService, uiRouter, null, tipSharedService);
+        super("gtAssetHistory", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

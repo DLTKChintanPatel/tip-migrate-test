@@ -34,8 +34,8 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     securityGridHelper: GridHelper;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
-    constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupList", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupList", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
 
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;

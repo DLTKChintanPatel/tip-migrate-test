@@ -23,13 +23,13 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     vari: any[];
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(potentialAreasOfImpactService: PotentialAreasOfImpactService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpact", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpact", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
 
         this.domain = potentialAreasOfImpactDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.potentialAreasOfImpactService = potentialAreasOfImpactService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

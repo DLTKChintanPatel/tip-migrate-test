@@ -30,7 +30,7 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
     constructor(costWorkTypeListService: CostWorkTypeListService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("costWorkTypeList", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService);
+        super("costWorkTypeList", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
 
         this.costWorkTypeListService = costWorkTypeListService;
 

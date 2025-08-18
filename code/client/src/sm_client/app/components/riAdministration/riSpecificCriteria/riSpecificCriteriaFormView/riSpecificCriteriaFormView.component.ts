@@ -51,7 +51,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();

@@ -31,7 +31,7 @@ export class DmTaskPlanTemplateList extends BaseComponentController implements O
     constructor(dmTaskPlanTemplateListService: DmTaskPlanTemplateListService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateList", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplateList", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
 
         this.dmTaskPlanTemplateListService = dmTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

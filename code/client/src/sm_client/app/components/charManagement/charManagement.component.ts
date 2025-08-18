@@ -32,7 +32,7 @@ export class CharManagement extends CharManagementCommonController implements On
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
     usedIp: boolean = false;

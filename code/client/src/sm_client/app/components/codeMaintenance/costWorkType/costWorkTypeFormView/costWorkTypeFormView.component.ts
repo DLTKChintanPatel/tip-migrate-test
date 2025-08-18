@@ -21,7 +21,7 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCostWorkTypeRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
 
     constructor(costWorkTypeFormViewService: CostWorkTypeFormViewService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("costWorkTypeFormView", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService)
+        navigationService: NavigationService,  tipSharedService: TipSharedService) {
+        super("costWorkTypeFormView", angularDataService, navigationService, costWorkTypeDomain, tipSharedService)
 
         this.costWorkTypeFormViewService = costWorkTypeFormViewService;
         this.domain = costWorkTypeDomain;

@@ -19,16 +19,16 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
     angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private federalSupplyCodeQueryService: FederalSupplyCodeQueryService, angularDataService: AngularDataService, 
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeQuery", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
+        super("federalSupplyCodeQuery", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = federalSupplyCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

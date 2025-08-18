@@ -22,7 +22,7 @@ import lodash from 'lodash';
     tmPersonnelTypeService: TmPersonnelTypeService;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super('tmPersonnelType', uiRouter, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;

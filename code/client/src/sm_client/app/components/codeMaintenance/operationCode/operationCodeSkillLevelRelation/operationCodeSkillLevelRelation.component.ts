@@ -52,8 +52,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
-        super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+        super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;

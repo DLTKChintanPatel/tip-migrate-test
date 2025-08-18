@@ -13,8 +13,8 @@ export class ApqNotificationTemplate extends BaseComponentController implements 
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apqNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('apqNotificationScreen', angularDataService, navigationService, null, tipSharedService );
     }
 
     ngOnInit(): void {

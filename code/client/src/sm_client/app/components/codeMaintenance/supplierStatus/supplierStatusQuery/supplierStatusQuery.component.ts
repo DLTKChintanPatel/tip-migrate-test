@@ -24,20 +24,20 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     mrpList = ["", "A", "D", "U"];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(supplierStatusQueryService: SupplierStatusQueryService, angularDataService: AngularDataService, 
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusQuery", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatusQuery", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
         
         this.supplierStatusQueryService = supplierStatusQueryService;
         this.angularDataService = angularDataService;
         this.domain = supplierStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

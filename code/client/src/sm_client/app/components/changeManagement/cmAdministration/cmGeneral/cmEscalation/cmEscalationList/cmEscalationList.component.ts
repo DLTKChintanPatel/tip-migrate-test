@@ -27,7 +27,7 @@ export class CmEscalationList extends BaseComponentController implements OnInit,
     constructor(cmEscalationListService: CmEscalationListService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationList", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+        super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
 
         this.cmEscalationListService = cmEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_ESCALATION_GRID_CONTAINER;

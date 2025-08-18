@@ -1,8 +1,10 @@
 import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {spcParametersControlState} from './spcParametersControl.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {spcParametersControlState} from './spcParametersControl.state';
 import {SpcParametersControl} from './spcParametersControl.component';
 import {
     TipAttributeDirectivesModule
@@ -16,11 +18,8 @@ import {LoginIdFindFormModule} from "../../../../../common/findFormAngular/login
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                spcParametersControlState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         LoginIdFindFormModule,
     ],
     declarations: [SpcParametersControl]

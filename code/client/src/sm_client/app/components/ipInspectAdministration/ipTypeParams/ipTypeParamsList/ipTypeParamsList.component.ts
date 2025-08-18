@@ -33,7 +33,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     domain: IpTypeParamsDomain;
     ipTypeParamsGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

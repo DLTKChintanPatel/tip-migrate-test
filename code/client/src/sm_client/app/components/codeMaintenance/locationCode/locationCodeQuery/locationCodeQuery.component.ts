@@ -27,7 +27,7 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     contactLoginFind: string;
     
 
@@ -36,13 +36,13 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
 
     constructor(locationCodeQueryService: LocationCodeQueryService, angularDataService: AngularDataService, 
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeQuery", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        super("locationCodeQuery", angularDataService, navigationService, locationCodeDomain, tipSharedService);
         
         this.locationCodeQueryService = locationCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = locationCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

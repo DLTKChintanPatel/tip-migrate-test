@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { chLetterTypeListState } from "./chLetterTypeList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chLetterTypeListState } from ...;
 import { ChLetterTypeList } from "./chLetterTypeList.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
@@ -10,12 +13,8 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                chLetterTypeListState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ ChLetterTypeList ]
 })
 

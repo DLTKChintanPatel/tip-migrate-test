@@ -26,7 +26,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
     angularDataService: AngularDataService;
 	domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     workShiftGridContainer: string;
@@ -38,7 +38,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
 
     constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, uiRouter : UIRouter,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftList", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+        super("workShiftList", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftListService = workShiftListService;
         this.domain = workShiftDomain;
 

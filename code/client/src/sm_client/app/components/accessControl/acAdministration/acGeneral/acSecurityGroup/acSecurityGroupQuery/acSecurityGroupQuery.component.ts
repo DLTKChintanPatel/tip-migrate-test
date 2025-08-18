@@ -21,8 +21,8 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
     angularDataService: AngularDataService;
     mapSource: DataSource<any, any>;
 
-    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("acSecurityGroupQuery", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("acSecurityGroupQuery", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
         this.angularDataService = angularDataService;

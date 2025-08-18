@@ -4,11 +4,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { BusinessUnitSrMonthlyResultModule } from "./businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.module";
 import { BusienssUnitAutoSamplingModule } from "./businessUnitAutoSampling/businessUnitAutoSampling.module";
 import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.component";
-import { businessUnitCronSchedularState } from "./businessUnitCronSchedular.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { businessUnitCronSchedularState } from ...;
 import { BusinessUnitDpmResultsModule } from "./BusinessUnitDpmResults/businessUnitDpmResults.module";
 import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessUnitRiRoutings.module";
 import { BusinessUnitPoDetailModule } from "./businessUnitPoDetail/businessUnitPoDetail.module";
@@ -31,12 +34,8 @@ import { BusinessUnitEmailIntegrationModule } from "./businessUnitEmailIntegrati
         BusinessUnitLaborDataSyncModule,
         BusinessUnitEmailIntegrationModule,
         BusinessUnitLetterDistributionModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitCronSchedularState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ BusinessUnitCronSchedularComponent ],
  
 })

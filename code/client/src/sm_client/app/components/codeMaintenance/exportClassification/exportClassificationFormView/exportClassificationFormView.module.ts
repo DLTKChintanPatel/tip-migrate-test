@@ -3,7 +3,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {exportClassificationFormViewState} from "./exportClassificationFormView.state";
 import {ExportClassificationFormView} from "./exportClassificationFormView.component";
 
@@ -13,12 +13,8 @@ import {ExportClassificationFormView} from "./exportClassificationFormView.compo
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                exportClassificationFormViewState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ExportClassificationFormView]
 })
 class ExportClassificationFormViewModule { }

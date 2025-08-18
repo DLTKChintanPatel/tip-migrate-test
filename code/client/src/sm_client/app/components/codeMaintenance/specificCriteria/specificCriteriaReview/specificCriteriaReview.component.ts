@@ -22,7 +22,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     domain: SpecificCriteriaDomain;
     specificCriteriaReviewService: SpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;

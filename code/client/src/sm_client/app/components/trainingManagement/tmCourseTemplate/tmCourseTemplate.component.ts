@@ -1,7 +1,9 @@
 'use restrict';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
@@ -20,7 +22,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
     constructor( public domain: TmCourseTemplateDomain,
-        public uiRouter: UIRouter, public tipSharedService: TipSharedService,
+        public navigationService: NavigationService, public tipSharedService: TipSharedService,
         public tmCourseTemplateService: TmCourseTemplateService) {
         super("tmCourseTemplate", uiRouter, domain, tipSharedService, tmCourseTemplateService);
         this.angularDataService = tipSharedService.angularDataService;

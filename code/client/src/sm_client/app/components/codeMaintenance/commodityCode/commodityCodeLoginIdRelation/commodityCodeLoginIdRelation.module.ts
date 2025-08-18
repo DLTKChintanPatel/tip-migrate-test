@@ -1,12 +1,16 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommodityCodeLoginIdRelation } from './commodityCodeLoginIdRelation.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { commodityCodeLoginIdRelationState } from './commodityCodeLoginIdRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { commodityCodeLoginIdRelationState } from ...;
 import { GenericCodeMaintenanceFormViewModule } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
@@ -19,11 +23,8 @@ import { DxTextBoxModule } from 'devextreme-angular';
     LoginIdFindFormModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        commodityCodeLoginIdRelationState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [CommodityCodeLoginIdRelation]
 })

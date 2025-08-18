@@ -56,7 +56,7 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     
     constructor(private reorderPointService: ReorderPointService, angularDataService: AngularDataService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("reorderPoint", angularDataService, uiRouter, null, tipSharedService);
+        super("reorderPoint", angularDataService, navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {

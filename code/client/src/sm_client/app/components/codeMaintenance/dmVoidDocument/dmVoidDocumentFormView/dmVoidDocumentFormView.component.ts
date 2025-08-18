@@ -27,7 +27,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDmVoidDocumentRecord: any;
     record: any;
     vari: any[];
@@ -42,8 +42,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     constructor(dmVoidDocumentFormViewService: DmVoidDocumentFormViewService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentFormView", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmVoidDocumentFormView", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
 
         this.dmVoidDocumentFormViewService = dmVoidDocumentFormViewService;
         this.domain = dmVoidDocumentDomain;

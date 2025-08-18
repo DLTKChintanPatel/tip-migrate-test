@@ -29,7 +29,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: AllocationStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAllocationStatusRecord: any;
     record: any;
     vari: any[];
@@ -49,8 +49,8 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
     constructor(allocationStatusFormViewService: AllocationStatusFormViewService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatusFormView", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("allocationStatusFormView", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
 
         this.allocationStatusFormViewService = allocationStatusFormViewService;
         this.domain = allocationStatusDomain;

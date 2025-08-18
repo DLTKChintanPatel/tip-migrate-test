@@ -45,8 +45,8 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     stateParams: StateParams;
 
     
-    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsQuery", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResultsQuery", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.angularDataService = angularDataService;
         this.domain = spcPastResultsDomain;

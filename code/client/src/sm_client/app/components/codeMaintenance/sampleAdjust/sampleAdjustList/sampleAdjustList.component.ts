@@ -31,7 +31,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     constructor(sampleAdjustListService: SampleAdjustListService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustList", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjustList", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustListService = sampleAdjustListService;
 

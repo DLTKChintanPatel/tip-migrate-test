@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { intervalTypeQueryState } from './intervalTypeQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { intervalTypeQueryState } from ...;
 import { IntervalTypeQuery } from './intervalTypeQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -19,12 +23,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     DxCheckBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        intervalTypeQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IntervalTypeQuery]
 })
 class IntervalTypeQueryModule { }

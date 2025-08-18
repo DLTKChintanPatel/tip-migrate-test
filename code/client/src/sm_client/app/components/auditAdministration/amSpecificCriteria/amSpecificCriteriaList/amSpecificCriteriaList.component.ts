@@ -27,7 +27,7 @@ export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController i
     constructor(amSpecificCriteriaListService: AmSpecificCriteriaListService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaList", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        super("amSpecificCriteriaList", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
 
         this.amSpecificCriteriaListService = amSpecificCriteriaListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;

@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { tmSkillLevelByPersonnelState } from './tmSkillLevelByPersonnel.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmSkillLevelByPersonnelState } from ...;
 import { TmSkillLevelByPersonnel } from './tmSkillLevelByPersonnel.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -24,11 +27,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        tmSkillLevelByPersonnelState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [TmSkillLevelByPersonnel]
 })

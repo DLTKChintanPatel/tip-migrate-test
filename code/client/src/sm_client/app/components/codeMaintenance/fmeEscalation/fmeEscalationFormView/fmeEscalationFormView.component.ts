@@ -24,7 +24,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFmeEscalationRecord: any;
     record: FmeRecord;
     vari: any[];
@@ -37,8 +37,8 @@ export class FmeEscalationFormView extends BaseComponentController implements On
 
     constructor(fmeEscalationFormViewService: FmeEscalationFormViewService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationFormView", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("fmeEscalationFormView", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 
         this.fmeEscalationFormViewService = fmeEscalationFormViewService;
         this.domain = fmeEscalationDomain;

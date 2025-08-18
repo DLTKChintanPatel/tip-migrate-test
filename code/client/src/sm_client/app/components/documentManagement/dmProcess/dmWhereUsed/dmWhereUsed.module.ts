@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { dmWhereUsedState } from "./dmWhereUsed.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmWhereUsedState } from ...;
 import { DmWhereUsedComponent } from "./dmWhereUsed.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
@@ -11,10 +15,8 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
     CommonModule,
     FormsModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [dmWhereUsedState]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DmWhereUsedComponent],
 })
 export class DmWhereUsedModule {}

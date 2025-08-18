@@ -23,8 +23,8 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     messageDialogBoxService: MessageDialogBoxService;
    
    
-    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {        
-        super("criteriaClassificationQuery", angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {        
+        super("criteriaClassificationQuery", angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
      
         this.criteriaClassificationQueryService = criteriaClassificationQueryService;
         this.domain = criteriaClassificationDomain;

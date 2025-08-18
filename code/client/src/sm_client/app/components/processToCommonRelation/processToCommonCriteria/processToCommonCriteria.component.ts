@@ -32,7 +32,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProcessToCommonRelationRecord: any;
     vari: any[];
 

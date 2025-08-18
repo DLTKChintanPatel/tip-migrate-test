@@ -35,7 +35,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     vari: any[];
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];

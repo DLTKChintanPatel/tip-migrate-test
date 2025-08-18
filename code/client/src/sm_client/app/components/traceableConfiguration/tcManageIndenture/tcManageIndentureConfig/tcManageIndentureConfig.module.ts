@@ -1,9 +1,12 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {TcManageIndentureConfigComponent} from "./tcManageIndentureConfig.component";
-import {tcManageIndentureConfigState} from "./tcManageIndentureConfig.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {tcManageIndentureConfigState} from "./tcManageIndentureConfig.state";
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
@@ -11,13 +14,10 @@ import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.mod
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureConfigState
-            ]
-        }),
-        TipAttachmentBarModule,
-        TipQaUiModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipAttachmentBarModule,TipQaUiModule,
     ],
 
     declarations: [ TcManageIndentureConfigComponent ],

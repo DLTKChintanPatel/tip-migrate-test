@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -29,12 +31,8 @@ import { woOpStepRelState } from "./woOpStepRel.state";
         GridModule,
         DxTextBoxModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                woOpStepRelState
-              ]
-        })
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
     ],
     declarations: [
         WOOpStepRelComponent

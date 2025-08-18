@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { AlternatePartFindFormModule } from "../../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { BinLocationFindFormModule } from "../../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CommodityFindFormModule } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -31,7 +32,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { sfeNcIdentificationState } from "./sfeNcIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeNcIdentificationState } from ...;
 
 
 @NgModule({
@@ -67,11 +69,6 @@ import { sfeNcIdentificationState } from "./sfeNcIdentification.state";
         BinLocationFindFormModule,
         TipZoomMemoFormModule,
         TipTwoPaneFormModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeNcIdentificationState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeNcIdentificationModule {}

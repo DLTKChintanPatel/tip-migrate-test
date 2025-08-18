@@ -30,7 +30,7 @@ export class ProgramToProjectRelationList extends BaseComponentController implem
     constructor(programToProjectRelationListService: ProgramToProjectRelationListService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelationList", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelationList", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 
         this.programToProjectRelationListService = programToProjectRelationListService;
 

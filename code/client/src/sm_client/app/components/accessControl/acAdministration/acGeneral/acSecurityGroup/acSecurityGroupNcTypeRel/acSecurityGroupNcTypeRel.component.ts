@@ -45,8 +45,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
     
-    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupNcTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupNcTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupNcTypeRelService = acSecurityGroupNcTypeRelService;
         this.angularDataService = angularDataService;

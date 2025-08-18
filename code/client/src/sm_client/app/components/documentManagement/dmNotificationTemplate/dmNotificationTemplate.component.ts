@@ -14,8 +14,8 @@ export class DmNotificationTemplate extends BaseComponentController implements O
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('dmNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('dmNotificationScreen', angularDataService, navigationService, null, tipSharedService );
     }
 
     ngOnInit(): void {

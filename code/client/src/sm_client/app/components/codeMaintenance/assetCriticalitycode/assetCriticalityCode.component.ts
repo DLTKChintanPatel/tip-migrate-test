@@ -17,18 +17,18 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCriticalityCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private assetCriticalityCodeService: AssetCriticalityCodeService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCode", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        super("assetCriticalityCode", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
         this.domain = assetCriticalityCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

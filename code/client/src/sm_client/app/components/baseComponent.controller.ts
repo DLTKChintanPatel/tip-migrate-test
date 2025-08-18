@@ -5,7 +5,9 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Transition, UIRouter } from '@uirouter/core';
+// MIGRATION: Replacing UIRouter with NavigationService
+// import { Transition, UIRouter } from '@uirouter/core';
+import { NavigationService } from '../services/navigation.service';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
@@ -80,7 +82,7 @@ class BaseComponentController {
     angularDataService: AngularDataService;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         this.angularDataService = angularDataService;
         USER.set(this, this.angularDataService.getUser());
@@ -163,18 +165,22 @@ class BaseComponentController {
     }
 
     registerDefaultTransitionStart() {
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-            return this.beforeTransitionStart(transition)
-        });
+        // MIGRATION: Replace UI-Router transition handling with Angular Router equivalent
+        // TODO: Implement Angular Router navigation guards when needed
+        // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
+        //     return this.beforeTransitionStart(transition)
+        // });
+        console.log('BaseComponentController: Transition handling temporarily disabled during migration');
     }
 
-    beforeTransitionStart(transition: Transition) {
-        let stateTransitionInfo: StateTransitionInfo = {
-            goingToState: transition.to().name,
-            leavingState: transition.from().name,
-            goingToStateParams: transition.targetState().params(),
+    // MIGRATION: Modified for Angular Router compatibility
+    beforeTransitionStart(stateTransitionInfo?: StateTransitionInfo) {
+        // For Angular Router, state transition info will be passed directly
+        if (stateTransitionInfo) {
+            return this.cleanup("stateChange", stateTransitionInfo);
         }
-        return this.cleanup("stateChange", stateTransitionInfo);
+        // Default cleanup when called without transition info
+        return this.cleanup("stateChange", null);
     }
 
     deregisterAllEvents() {
@@ -868,7 +874,7 @@ class BaseComponentController {
 
     navigateToUnAuthorizedState(errorMsg) {
         let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-        this.uiRouter.stateService.go('error', { "data": message });
+        this.navigationService.goToState('error', { "data": message });
     }
 
     // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
@@ -1766,86 +1772,86 @@ class BaseComponentController {
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
             if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
-                this.uiRouter.stateService.go('app.dashboard', {}, { "reload": true});
+                this.navigationService.goToState('app.dashboard', {}, { "reload": true});
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
                 document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
+                this.navigationService.goToState('app.shopfloorexecution.sfelist',  {}, { "reload": true });
                 return;
             }
             if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
-                this.uiRouter.stateService.go('app.auditprocess.auditlist');
+                this.navigationService.goToState('app.auditprocess.auditlist');
                 return;
             }
             if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
-                this.uiRouter.stateService.go('app.correctiveaction.calist');
+                this.navigationService.goToState('app.correctiveaction.calist');
                 return;
             }
             if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
-                this.uiRouter.stateService.go('app.complainthandling.chlist');
+                this.navigationService.goToState('app.complainthandling.chlist');
                 return;
             }
             if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
-                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmlist');
+                this.navigationService.goToState('app.documentmanagement.dmprocess.dmlist');
                 return;
             }
             if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
-                this.uiRouter.stateService.go('app.ipinspect.ipinspectlist');
+                this.navigationService.goToState('app.ipinspect.ipinspectlist');
                 return;
             }
             if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
-                this.uiRouter.stateService.go('app.nonconformance.nclist');
+                this.navigationService.goToState('app.nonconformance.nclist');
                 return;
             }
             if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-                this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionlist');
+                this.navigationService.goToState('app.receivinginspection.receivinginspectionlist');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
-                this.uiRouter.stateService.go('app.suppliermaster.supplierquery');
+                this.navigationService.goToState('app.suppliermaster.supplierquery');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.letterdistribution');
+                this.navigationService.goToState('app.suppliermanagement.letterdistribution');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
-                this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery');
+                this.navigationService.goToState('app.processmonthlyresults.receivingdelivery');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
+                this.navigationService.goToState('app.suppliermanagement.purchasingdetail.gridview');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.supplierrecovery');
+                this.navigationService.goToState('app.suppliermanagement.supplierrecovery');
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+                this.navigationService.goToState('app.suppliermanagement.viewmonthlyresults.suppliergridview');
                 return;
             }
             if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
-                this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+                this.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
                 return;
             }
             if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
-                this.uiRouter.stateService.go('app.inventorymaster.inventorymasterlist');
+                this.navigationService.goToState('app.inventorymaster.inventorymasterlist');
                 return;
             }
             if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.navigationService.goToState('app.riskmanagement.rsklist');
                 return;
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
-                    this.uiRouter.stateService.go(sfeLoadUrl);
+                    this.navigationService.goToState(sfeLoadUrl);
                 } else {
-                    this.uiRouter.stateService.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+                    this.navigationService.goToState('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
                 }
             } else {
-                this.uiRouter.stateService.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+                this.navigationService.goToState('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
             }
         }
 

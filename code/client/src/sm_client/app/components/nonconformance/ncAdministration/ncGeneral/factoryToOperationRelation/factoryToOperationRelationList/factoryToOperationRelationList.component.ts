@@ -30,7 +30,7 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
     constructor(factoryToOperationRelationListService: FactoryToOperationRelationListService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationList", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelationList", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
 
         this.factoryToOperationRelationListService = factoryToOperationRelationListService;
 

@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { processCodeQueryState } from './processCodeQuery.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { processCodeQueryState } from ...;
 import { ProcessCodeQuery } from './processCodeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -15,12 +18,8 @@ import { CommonModule } from '@angular/common';
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                processCodeQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ProcessCodeQuery],
 })
 

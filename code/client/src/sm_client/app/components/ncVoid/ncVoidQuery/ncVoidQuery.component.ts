@@ -35,7 +35,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -51,13 +51,13 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     criticalView?: TipQaUiElement[];
     constructor(ncVoidQueryService: NcVoidQueryService, angularDataService: AngularDataService, 
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidQuery", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoidQuery", angularDataService, navigationService, ncVoidDomain, tipSharedService);
         
         this.ncVoidQueryService = ncVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = ncVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         

@@ -22,13 +22,13 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(federalSupplyClassificationService: FederalSupplyClassificationService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter,tipSharedService: TipSharedService) {
-        super("federalSupplyClassification", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        super("federalSupplyClassification", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
 
         this.domain = federalSupplyClassificationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class FederalSupplyClassification extends BaseComponentController impleme
         this.userData = this.angularDataService.getUser().getUserData();
         this.federalSupplyClassificationService = federalSupplyClassificationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

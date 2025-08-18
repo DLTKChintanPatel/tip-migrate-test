@@ -1,7 +1,8 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
@@ -11,7 +12,8 @@ import { DxHtmlEditorModule, DxCheckBoxModule, DxTextBoxModule } from "devextrem
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { shopFloorExecutionState } from "./shopFloorExecution.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { shopFloorExecutionState } from ...;
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
@@ -88,12 +90,8 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         ProjectFindFormModule,
         TipAttributeDirectivesModule,
         DxTextBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                shopFloorExecutionState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ShopFloorExecutionComponent]
 })
 

@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RskVoidList} from './rskVoidList.component';
 
@@ -5,4 +10,6 @@ export const rskVoidListState: Ng2StateDeclaration = {
   name: "app.rskvoid.rskvoidlist",
   url: "/rskvoidlist",
   component: RskVoidList
-};
+};*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

@@ -27,7 +27,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 	@ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
@@ -41,11 +41,11 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaQuery", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        super("amSpecificCriteriaQuery", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = amSpecificCriteriaDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");

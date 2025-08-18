@@ -23,7 +23,7 @@ export class ExportClassification extends ExportClassificationCommonController i
     vari: any[];
     constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('exportClassification', angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super('exportClassification', angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationService = exportClassificationService;
         this.domain = exportClassificationDomain;
         this.angularDataService = angularDataService;

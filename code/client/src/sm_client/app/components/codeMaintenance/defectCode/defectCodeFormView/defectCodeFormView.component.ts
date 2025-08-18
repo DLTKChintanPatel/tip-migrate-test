@@ -22,16 +22,16 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     angularDataService: AngularDataService;
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDefectCodeRecord: any;
     record: any;
     vari: any[];
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
 
-        super("defectCodeFormView", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeFormView", angularDataService, navigationService, defectCodeDomain, tipSharedService);
         
         this.defectCodeFormViewService = defectCodeFormViewService;
         this.domain = defectCodeDomain;

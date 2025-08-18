@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
 import { ClauseToCommonCritQueryModule } from './clauseToCommonCritQuery/clauseToCommonCritQuery.module';
 import { RiClauseIdListModule } from './riClauseIdList/riClauseIdList.module';
 import { ClauseToCommonCrit }  from './clauseToCommonCrit.component';
-import { clauseToCommonCritState } from './clauseToCommonCrit.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { clauseToCommonCritState } from ...;
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -13,12 +15,8 @@ import { RiClauseToCommonCritModule } from "./riClauseToCommonCrit/riClauseToCom
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        clauseToCommonCritState
-      ]
-    }),
-    ClauseToCommonCritQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ClauseToCommonCritQueryModule,
     RiClauseIdListModule,
     RiClauseToCommonCritModule,
     GenericCodeMaintenanceModule,

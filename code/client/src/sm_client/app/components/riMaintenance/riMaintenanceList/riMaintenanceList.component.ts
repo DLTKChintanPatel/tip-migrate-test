@@ -34,7 +34,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     riMaintenanceGridContainer: string;
     riMaintenanceGenericName: string;
     savedQuery: QueryBuilderQueryType;

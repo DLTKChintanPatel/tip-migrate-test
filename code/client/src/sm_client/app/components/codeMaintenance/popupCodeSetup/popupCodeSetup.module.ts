@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { popupCodeSetupState } from './popupCodeSetup.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { popupCodeSetupState } from ...;
 import { PopupCodeSetup } from "./popupCodeSetup.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -19,11 +23,8 @@ import { DxTextBoxModule } from "devextreme-angular";
         TipTreeListModule,
         DxTextBoxModule,
         LoginIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                popupCodeSetupState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GenericCodeMaintenanceTabsModule,
     ],
     declarations: [ PopupCodeSetup ]

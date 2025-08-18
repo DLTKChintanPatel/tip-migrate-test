@@ -1,7 +1,9 @@
 import {NgModule} from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
-import {globalProductParametersPasswordRequirementsState} from "./globalProductParametersPasswordRequirements.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import {globalProductParametersPasswordRequirementsState} from "./globalProductParametersPasswordRequirements.state";
 import {
     GlobalProductParametersPasswordRequirementsComponent
 } from "./globalProductParametersPasswordRequirements.component";
@@ -16,11 +18,8 @@ import {
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                globalProductParametersPasswordRequirementsState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAttributeDirectivesModule,
     ],
     declarations: [GlobalProductParametersPasswordRequirementsComponent]

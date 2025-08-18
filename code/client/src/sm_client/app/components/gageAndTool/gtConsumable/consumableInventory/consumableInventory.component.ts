@@ -23,13 +23,13 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
     vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(consumableInventoryService: ConsumableInventoryService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventory", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventory", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
 
         this.domain = consumableInventoryDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
         this.userData = this.angularDataService.getUser().getUserData();
         this.consumableInventoryService = consumableInventoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

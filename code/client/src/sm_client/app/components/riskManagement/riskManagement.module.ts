@@ -4,8 +4,10 @@ import {RskReportsModule} from "./rskReports/rskReports.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { riskManagementState } from "./riskManagement.state";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riskManagementState } from ...;
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { RskListModule } from "./rsklist/rskList.module";
@@ -43,13 +45,8 @@ import { RskNotificationTemplateModule } from "./rskAdministration/rskModuleSetu
         RskActionHistoryModule,
         RskSubscriptionModule,
         RskNotificationTemplateModule,
-        UIRouterModule.forChild({
-            states: [
-              riskManagementState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [RiskManagementComponent],
 })
 
-export class RiskManagementModule {};

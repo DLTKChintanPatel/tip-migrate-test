@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupVoidRevReassign }  from './ncTypeSetupVoidRevReassign.component';
-import { ncTypeSetupVoidRevReassignState } from './ncTypeSetupVoidRevReassign.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncTypeSetupVoidRevReassignState } from ...;
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 
@@ -13,12 +16,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupVoidRevReassignState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ NcTypeSetupVoidRevReassign ],
   
 })

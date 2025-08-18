@@ -18,16 +18,16 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenter', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService);
         this.workCenterService = workCenterService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmWorkCenter953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;

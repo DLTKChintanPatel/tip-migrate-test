@@ -1,11 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { samplingState } from './sampling.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { samplingState } from ...;
 import { Sampling } from './sampling.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { AutomaticSamplingModule } from './automaticSampling/automaticSampling.module';
+import { RouterModule } from "@angular/router";import { AutomaticSamplingModule } from './automaticSampling/automaticSampling.module';
 import { GeneralModule } from './general/general.module';
 
 
@@ -16,12 +18,8 @@ import { GeneralModule } from './general/general.module';
     AutomaticSamplingModule,
     GeneralModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        samplingState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [Sampling]
 })
 class SamplingModule { }

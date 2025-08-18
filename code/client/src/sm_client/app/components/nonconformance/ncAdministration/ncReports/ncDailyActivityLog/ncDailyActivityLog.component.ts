@@ -37,7 +37,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindFormComponent.componentSetter(element);
@@ -87,7 +87,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncDailyActivityLogService = ncDailyActivityLogService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

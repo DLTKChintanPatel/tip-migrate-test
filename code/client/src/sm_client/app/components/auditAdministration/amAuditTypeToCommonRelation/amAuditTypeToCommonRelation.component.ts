@@ -23,7 +23,7 @@ export class AmAuditTypeToCommonRelation extends BaseComponentController impleme
 
     constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelation", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeToCommonRelation", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.domain = amAuditTypeToCommonRelationDomain;
         this.angularDataService = angularDataService;

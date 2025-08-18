@@ -3,11 +3,14 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { ChToNcRelation } from "./chToNcRelation.component";
-import { chToNcRelationState } from "./chToNcRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chToNcRelationState } from ...;
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 
 @NgModule({
@@ -19,12 +22,8 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
     LocationFindFormModule,
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        chToNcRelationState,
-      ]
-    }),
-  
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  
   ],
   declarations: [ ChToNcRelation],
   

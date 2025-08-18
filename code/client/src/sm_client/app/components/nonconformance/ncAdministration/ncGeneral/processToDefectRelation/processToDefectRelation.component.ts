@@ -22,7 +22,7 @@ export class ProcessToDefectRelation extends ProcessToDefectRelationCommonContro
     vari: any[];
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToDefectRelationService: ProcessToDefectRelationService, angularDataService: AngularDataService,
@@ -37,7 +37,7 @@ export class ProcessToDefectRelation extends ProcessToDefectRelationCommonContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.processToDefectRelationService = processToDefectRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

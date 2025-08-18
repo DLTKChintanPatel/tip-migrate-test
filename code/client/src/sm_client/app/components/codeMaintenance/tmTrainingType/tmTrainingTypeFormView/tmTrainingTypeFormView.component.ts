@@ -23,7 +23,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTmTrainingTypeRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
 
     constructor(tmTrainingTypeFormViewService: TmTrainingTypeFormViewService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingTypeFormView", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("tmTrainingTypeFormView", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
 
         this.tmTrainingTypeFormViewService = tmTrainingTypeFormViewService;
         this.domain = tmTrainingTypeDomain;

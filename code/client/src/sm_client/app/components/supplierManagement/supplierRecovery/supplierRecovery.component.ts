@@ -62,7 +62,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     currentRecordIndex: number;
     currentSelectedRecord: any;
     mapSource: DataSource<any, any>;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     gridListHelper: GridHelper;
     stateParams: StateParams;
     menuAccessKey: string;
@@ -75,15 +75,15 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
-        super("supplierRecovery", angularDataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
+        super("supplierRecovery", angularDataService, navigationService, supplierRecoveryDomain,  tipSharedService);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";

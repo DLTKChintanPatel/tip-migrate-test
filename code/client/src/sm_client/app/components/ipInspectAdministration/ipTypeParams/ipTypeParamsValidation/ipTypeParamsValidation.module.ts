@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
-import { ipTypeParamsValidationState } from './ipTypeParamsValidation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipTypeParamsValidationState } from ...;
 import { IpTypeParamsValidation } from './iptypeParamsValidation.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -12,12 +15,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsValidationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpTypeParamsValidation]
 })
 class IpTypeParamsValidationModule { }

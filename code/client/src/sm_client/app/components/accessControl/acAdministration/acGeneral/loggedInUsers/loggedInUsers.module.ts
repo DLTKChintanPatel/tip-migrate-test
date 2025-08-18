@@ -3,23 +3,23 @@
 
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { LoggedInUsersComponent } from "./loggedInUsers.component";
-import { loggedInUsersState } from "./loggedInUsers.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { loggedInUsersState } from ...;
 import { LoggedInUsersChartModule } from "./loggedInUsersChart/loggedInUsersChart.module";
 import { LoggedInUsersListModule } from "./loggedInUsersList/loggedInUsersList.module";
 
 @NgModule({
     imports:[
         CommonModule,
-        UIRouterModule.forChild({
-            states:[
-                loggedInUsersState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         LoggedInUsersChartModule,
         LoggedInUsersListModule,
         GenericCodeMaintenanceModule,

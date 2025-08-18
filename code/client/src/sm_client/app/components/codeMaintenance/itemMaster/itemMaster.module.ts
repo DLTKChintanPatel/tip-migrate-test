@@ -1,9 +1,12 @@
 import {CommonModule} from "@angular/common";
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 
 import {ItemMaster} from "./itemMaster.component";
-import {ItemMasterState} from "./itemMaster.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {ItemMasterState} from "./itemMaster.state";
 import {ItemMasterIntegrationModule} from "./itemMasterIntegration/itemMasterIntegration.module";
 import {ItemMasterAlternatePartsModule} from "./itemMasterAlternateParts/itemMasterAlternateParts.module";
 import {ItemMasterListModule} from "./itemMasterList/itemMasterList.module";
@@ -26,13 +29,10 @@ import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterState
-            ]
-        }),
-        ItemMasterAlternatePartsModule,
-        ItemMasterControlModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ItemMasterAlternatePartsModule,ItemMasterControlModule,
         ItemMasterIntegrationModule,
         ItemMasterListModule,
         ItemMasterOpportunityCountModule,

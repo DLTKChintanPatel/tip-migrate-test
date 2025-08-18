@@ -23,9 +23,9 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 	messageDialogBoxService: MessageDialogBoxService;
 	vari: any[];
 
-	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, uiRouter: UIRouter,
+	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
 		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super("programCodeQuery", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+		super("programCodeQuery", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
 		this.workShiftQueryService = workShiftQueryService;
 		this.domain = workShiftDomain;
 		this.messageDialogBoxService = messageDialogBoxService;

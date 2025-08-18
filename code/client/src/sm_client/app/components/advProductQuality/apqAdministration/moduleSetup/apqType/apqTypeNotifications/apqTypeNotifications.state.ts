@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApqTypeNotifications} from './apqTypeNotifications.component';
 
@@ -6,4 +11,6 @@ export const apqTypeNotificationsState: Ng2StateDeclaration = {
   url: "/apqtypenotifications",
   component: ApqTypeNotifications,
   abstract: true
-};
+};*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

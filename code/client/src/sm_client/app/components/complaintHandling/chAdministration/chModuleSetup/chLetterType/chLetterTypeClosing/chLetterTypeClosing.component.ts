@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -21,7 +23,7 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     memoLoading: boolean;
     memoText: any;
@@ -29,13 +31,13 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
     constructor(chLetterTypeClosingService: ChLetterTypeClosingService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeClosing", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("chLetterTypeClosing", angularDataService, navigationService, chLetterTypeDomain, tipSharedService);
         this.chLetterTypeClosingService = chLetterTypeClosingService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         

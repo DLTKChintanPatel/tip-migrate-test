@@ -26,20 +26,20 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     vari: any[];
     domain: ProgramToProjectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(programToProjectRelationQueryService: ProgramToProjectRelationQueryService, angularDataService: AngularDataService, 
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelationQuery", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelationQuery", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
         
         this.programToProjectRelationQueryService = programToProjectRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = programToProjectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

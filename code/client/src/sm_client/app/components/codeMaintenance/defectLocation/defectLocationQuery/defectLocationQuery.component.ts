@@ -23,17 +23,17 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationQuery", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationQuery", angularDataService, navigationService, defectLocationDomain, tipSharedService);
         
         this.defectLocationQueryService = defectLocationQueryService;
         this.angularDataService = angularDataService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

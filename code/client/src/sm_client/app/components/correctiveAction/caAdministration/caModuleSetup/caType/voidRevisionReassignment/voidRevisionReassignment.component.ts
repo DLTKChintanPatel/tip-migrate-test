@@ -22,7 +22,7 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 	vari: any;
 
 	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("voidRevisionReassignment", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeVoidRevisionReassignmentService = caTypeVoidRevisionReassignmentService;
 		this.angularDataService = tipSharedService.angularDataService;

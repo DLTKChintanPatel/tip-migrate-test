@@ -23,7 +23,7 @@ export class EventsQueryComponent extends EventsCommonController implements OnIn
     vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

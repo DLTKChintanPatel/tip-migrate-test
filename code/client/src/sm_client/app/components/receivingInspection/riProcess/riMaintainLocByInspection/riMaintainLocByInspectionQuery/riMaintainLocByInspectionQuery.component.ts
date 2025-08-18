@@ -32,7 +32,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     partNumberMRUValues: string[];
     supplierMRUValues: string[];
@@ -54,13 +54,13 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
 
     constructor(riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService, angularDataService: AngularDataService, 
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionQuery", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspectionQuery", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
         
         this.riMaintainLocByInspectionQueryService = riMaintainLocByInspectionQueryService;
         this.angularDataService = angularDataService;
         this.domain = riMaintainLocByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

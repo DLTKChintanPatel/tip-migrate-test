@@ -21,7 +21,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 export class CmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: CmEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: CmRecord;
     vari: any[];
     readOnly: boolean;
@@ -31,8 +31,8 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private cmEscalationFormViewService: CmEscalationFormViewService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationFormView", angularDataService, uiRouter, cmEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("cmEscalationFormView", angularDataService, navigationService, cmEscalationDomain, tipSharedService)
 
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;

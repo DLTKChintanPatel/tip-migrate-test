@@ -25,20 +25,20 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, angularDataService: AngularDataService, 
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeQuery", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCodeQuery", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = mdTaskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

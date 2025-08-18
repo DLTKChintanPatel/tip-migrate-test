@@ -31,7 +31,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
 
@@ -56,8 +56,8 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonCrit", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("amAuditTypeToCommonCrit", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amAuditTypeToCommonRelationDomain;

@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { queryBuildState } from "./queryBuild.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { queryBuildState } from ...;
 import { QueryBuild } from "./queryBuild.component";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -20,13 +24,10 @@ import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCo
 
 @NgModule({
     imports: [TipTrimSpaceModule, CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                queryBuildState
-            ]
-        }),
-        PartNumberFindFormModule,
-        SupplierFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        PartNumberFindFormModule,SupplierFindFormModule,
         CommodityFindFormModule,
         PartGroupFindFormModule,
         PartCriticalityFindFormModule,

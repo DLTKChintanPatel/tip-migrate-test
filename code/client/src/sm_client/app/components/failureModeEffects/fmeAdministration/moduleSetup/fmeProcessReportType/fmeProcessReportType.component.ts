@@ -23,7 +23,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
@@ -38,7 +38,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeProcessReportTypeService = fmeProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

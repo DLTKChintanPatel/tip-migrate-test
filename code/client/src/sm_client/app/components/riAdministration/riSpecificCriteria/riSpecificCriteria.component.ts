@@ -42,7 +42,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaService: RiSpecificCriteriaService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

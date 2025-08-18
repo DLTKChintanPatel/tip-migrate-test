@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { complaintCodeQueryState } from './complaintCodeQuery.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { complaintCodeQueryState } from ...;
 import { ComplaintCodeQuery } from './complaintCodeQuery.component';
 import {FormsModule} from "@angular/forms";
 import {DxCheckBoxModule} from "devextreme-angular";
@@ -14,12 +18,8 @@ import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirec
 		TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                complaintCodeQueryState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ComplaintCodeQuery]
 })
 class ComplaintCodeQueryModule { }

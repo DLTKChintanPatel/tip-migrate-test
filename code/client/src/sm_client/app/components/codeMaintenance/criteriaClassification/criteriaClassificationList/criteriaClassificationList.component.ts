@@ -38,9 +38,9 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
     firstLoad: boolean;
     
    
-    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
      
-        super('criteriaClassificationList', angularDataService, uiRouter, criteriaClassificationdomain, tipSharedService);
+        super('criteriaClassificationList', angularDataService, navigationService, criteriaClassificationdomain, tipSharedService);
      
         this.criteriaClassificationListService = criteriaClassificationListService;
 

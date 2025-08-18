@@ -22,13 +22,13 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(apqEscalationService: ApqEscalationService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalation", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalation", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 
         this.domain = apqEscalationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqEscalationService = apqEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {

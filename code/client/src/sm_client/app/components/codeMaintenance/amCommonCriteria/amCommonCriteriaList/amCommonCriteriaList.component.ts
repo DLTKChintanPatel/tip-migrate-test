@@ -30,7 +30,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     constructor(amCommonCriteriaListService: AmCommonCriteriaListService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaList", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteriaList", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService);
 
         this.amCommonCriteriaListService = amCommonCriteriaListService;
 

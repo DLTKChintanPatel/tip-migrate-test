@@ -23,13 +23,13 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteria", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
+        super("amCommonCriteria", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
         
 
         this.domain = amCommonCriteriaDomain;
@@ -38,7 +38,7 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.amCommonCriteriaService = amCommonCriteriaService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

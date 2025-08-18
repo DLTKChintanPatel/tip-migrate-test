@@ -22,7 +22,7 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     subscriptionIdentifierMRUValues: any;
     record: GSubscriptionIdent;
     newRecord: GSubscriptionIdent;
@@ -30,13 +30,13 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierFormView', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('subscriptionIdentifierFormView', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierFormViewService = subscriptionIdentifierFormViewService;
         this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.newRecord) {
             this.createNewRecord();

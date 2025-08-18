@@ -18,17 +18,17 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterQuery', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('workCenterQuery', angularDataService, navigationService, workCenterDomain, tipSharedService);
         this.workCenterQueryService = workCenterQueryService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
     }

@@ -47,7 +47,7 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
     userData: any;
 
     constructor(relationService: CaTypeRelFactoryCodeService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caTypeRelFactoryCode", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

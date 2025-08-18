@@ -2,7 +2,10 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -16,7 +19,8 @@ import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCo
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { WOQueryComponent } from "./woQuery.component";
-import { woQueryState } from "./woQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { woQueryState } from ...;
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
@@ -37,12 +41,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                woQueryState
-              ]
-        })
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
     ],
     declarations: [
         WOQueryComponent

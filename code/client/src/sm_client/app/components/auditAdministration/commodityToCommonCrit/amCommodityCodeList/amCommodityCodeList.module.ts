@@ -1,20 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { AmCommodityCodeList } from "./amCommodityCodeList.component";
-import { commodityCodeListState } from "./amCommodityCodeList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { commodityCodeListState } from ...;
 
 @NgModule({
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [ commodityCodeListState ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ AmCommodityCodeList ]
 })
 class AmCommodityCodeListModule { }
 
-export { AmCommodityCodeListModule };

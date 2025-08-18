@@ -1,10 +1,12 @@
 import { RiCommonCriteriaQuery } from './riCommonCriteriaQuery.component';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { riCommonCriteriaQueryState } from "./riCommonCriteriaQuery.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riCommonCriteriaQueryState } from ...;
 import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
@@ -25,15 +27,10 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     CriteriaClassCodeFindFormModule,
     DxCheckBoxModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-        states: [
-        riCommonCriteriaQueryState
-        ]
-    }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RiCommonCriteriaQuery ],
   })
 
 class RiCommonCriteriaQueryModule { }
 
-export { RiCommonCriteriaQueryModule };

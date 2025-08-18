@@ -26,7 +26,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     vari: any[];
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -41,7 +41,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
         this.angularDataService = angularDataService;
         this.domain = defectLocationToDefectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

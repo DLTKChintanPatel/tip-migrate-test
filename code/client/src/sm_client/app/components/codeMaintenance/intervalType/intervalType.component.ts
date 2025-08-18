@@ -22,13 +22,13 @@ export class IntervalType extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: IntervalTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(intervalTypeService: IntervalTypeService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("intervalType", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
+        super("intervalType", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
 
         this.domain = intervalTypeDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class IntervalType extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.intervalTypeService = intervalTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

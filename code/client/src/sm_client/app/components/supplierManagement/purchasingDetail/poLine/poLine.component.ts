@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -39,7 +41,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     poLineNoteAttachSettings: TipAttachmentSettings;
@@ -89,14 +91,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("poLine", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("poLine", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;

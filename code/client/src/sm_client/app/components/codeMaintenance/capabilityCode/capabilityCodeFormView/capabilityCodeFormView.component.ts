@@ -22,7 +22,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCapabilityCodeRecord: any;
     record: any;
     vari: any[];
@@ -32,8 +32,8 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     constructor(capabilityCodeFormViewService: CapabilityCodeFormViewService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeFormView", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("capabilityCodeFormView", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
 
         this.capabilityCodeFormViewService = capabilityCodeFormViewService;
         this.domain = capabilityCodeDomain;

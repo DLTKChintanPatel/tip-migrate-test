@@ -26,7 +26,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
     caProcessReportTypeListService: CaProcessReportTypeListService;
     domain: CaProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -45,7 +45,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
         this.angularDataService = angularDataService;
         this.domain = caProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     

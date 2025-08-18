@@ -17,18 +17,18 @@ export class StandardDisposition extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     vari: any[];
     domain: StandardDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private standardDispositionService: StandardDispositionService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardDisposition", angularDataService, uiRouter, standardDispositionDomain, tipSharedService);
+        super("standardDisposition", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
         this.domain = standardDispositionDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -16,8 +16,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    	super("genericCodeMaintenanceTabs", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService);
   	}
 
 	ngOnInit(): void {

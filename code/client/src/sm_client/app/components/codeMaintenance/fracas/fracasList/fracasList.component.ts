@@ -25,7 +25,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -37,7 +37,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
 
     constructor(fracasListService: FracasListService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracasList", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasList", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 

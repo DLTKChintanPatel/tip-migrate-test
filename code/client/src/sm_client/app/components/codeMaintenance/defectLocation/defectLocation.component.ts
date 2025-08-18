@@ -23,20 +23,20 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
 
     constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocation", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocation", angularDataService, navigationService, defectLocationDomain, tipSharedService);
         this.domain = defectLocationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationService = defectLocationService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectlocation")) {
             this.domain.clear();

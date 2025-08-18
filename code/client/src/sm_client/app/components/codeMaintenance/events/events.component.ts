@@ -26,7 +26,7 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
     vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(eventsService: EventsService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {

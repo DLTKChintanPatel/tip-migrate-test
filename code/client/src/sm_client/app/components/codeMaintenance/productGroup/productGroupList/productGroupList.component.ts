@@ -38,9 +38,9 @@ export class ProductGroupList extends ProductGroupCommonController implements On
     
     
 
-    constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
         
-        super('productGroupList', angularDataService, uiRouter, productgroupdomain, tipSharedService);
+        super('productGroupList', angularDataService, navigationService, productgroupdomain, tipSharedService);
         
         this.productGroupListService = productGroupListService;
 

@@ -20,7 +20,7 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
     angularDataService: AngularDataService;
     vari: any[];
     domain: RepairOrderDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private repairOrderService: RepairOrderService, repairOrderDomain: RepairOrderDomain, private messageDialogBoxService: MessageDialogBoxService,

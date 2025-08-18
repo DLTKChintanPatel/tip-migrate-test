@@ -23,13 +23,13 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: SampleMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sampleMethodService: SampleMethodService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleMethod", angularDataService, uiRouter, sampleMethodDomain, tipSharedService);
+        super("sampleMethod", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
 
         this.domain = sampleMethodDomain;
         this.angularDataService = angularDataService;

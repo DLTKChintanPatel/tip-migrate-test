@@ -34,7 +34,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     record: any;
     angularDataService: AngularDataService;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     customerNumberMRUValues: string[];
@@ -53,15 +53,15 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     fromInComments: any;
     updateComments: string;
 
-    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactionformview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactionformview", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionFormViewService = assetTransactionFormViewService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.assetTransactionComponent = assetTransactionComponent;
         this.warningMessOkClickAction = null;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -22,13 +22,13 @@ export class RiPriorityByPartNumber extends BaseComponentController implements O
     vari: any[];
     domain: RiPriorityByPartNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riPriorityByPartNumberService: RiPriorityByPartNumberService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumber", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        super("riPriorityByPartNumber", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService);
 
         this.domain = riPriorityByPartNumberDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class RiPriorityByPartNumber extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPartNumberService = riPriorityByPartNumberService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

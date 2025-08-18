@@ -81,7 +81,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     originalCommentAttachmentGrpAppr: number;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        super("mdManufacturingPlanApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';

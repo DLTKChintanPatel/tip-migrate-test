@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from "../../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NotificationTemplateFindFormModule } from "../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
-import { caEscalationState } from "./escalation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caEscalationState } from ...;
 import { CaEscalation } from "./escalation.component";
 
 @NgModule({
@@ -15,12 +18,8 @@ import { CaEscalation } from "./escalation.component";
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     NotificationTemplateFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caEscalationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [CaEscalation]
 })
 class CaEscalationModule { }

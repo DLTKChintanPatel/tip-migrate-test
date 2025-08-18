@@ -18,7 +18,7 @@ import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolC
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: AssetClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtToolClass;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class AssetClassificationFormView extends BaseComponentController impleme
 
     constructor(private assetClassificationFormViewService: AssetClassificationFormViewService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassificationFormView", angularDataService, uiRouter, assetClassificationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetClassificationFormView", angularDataService, navigationService, assetClassificationDomain, tipSharedService)
 
         this.domain = assetClassificationDomain;
         this.angularDataService = angularDataService;

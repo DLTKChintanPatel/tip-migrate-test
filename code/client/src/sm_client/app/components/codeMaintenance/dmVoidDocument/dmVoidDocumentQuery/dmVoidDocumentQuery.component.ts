@@ -31,7 +31,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     assigned: string;
     
     dmNumberMRUValues: string[];
@@ -46,13 +46,13 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
 
     constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, angularDataService: AngularDataService, 
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentQuery", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocumentQuery", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
         
         this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmVoidDocumentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];

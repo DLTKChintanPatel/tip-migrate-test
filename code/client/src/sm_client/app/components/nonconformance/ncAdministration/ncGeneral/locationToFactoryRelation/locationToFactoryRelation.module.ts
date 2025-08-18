@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { locationToFactoryRelationState } from "./locationToFactoryRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { locationToFactoryRelationState } from ...;
 import { LocationToFactoryRelationComponent } from "./locationToFactoryRelation.component";
 import { LocationToFactoryRelationQueryModule } from "./locationToFactoryRelationQuery/locationToFactoryRelationQuery.module";
 import { LocationToFactoryRelationListModule } from "./locationToFactoryRelationList/locationToFactoryRelationList.module";
@@ -19,9 +22,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
-    UIRouterModule.forChild({
-      states: [locationToFactoryRelationState]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [LocationToFactoryRelationComponent],
 })

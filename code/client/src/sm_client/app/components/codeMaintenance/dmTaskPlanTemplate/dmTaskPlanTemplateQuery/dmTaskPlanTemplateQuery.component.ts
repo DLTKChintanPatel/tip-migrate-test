@@ -29,7 +29,7 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
     constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("dmTaskPlanTemplateQuery", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplateQuery", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmTaskPlanTemplateDomain;

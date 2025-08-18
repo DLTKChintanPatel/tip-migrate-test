@@ -26,7 +26,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     partCriticalityCodeRowData: any;
@@ -40,14 +40,14 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, 
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeList", angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("partCriticalityCodeList", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeListService = partCriticalityCodeListService;
         this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.partCriticalityCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_CRITICALITY_CODE_GRID_CONTAINER;

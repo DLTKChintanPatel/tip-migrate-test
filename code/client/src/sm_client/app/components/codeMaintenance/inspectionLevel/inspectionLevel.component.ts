@@ -23,13 +23,13 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(inspectionLevelService: InspectionLevelService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevel", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        super("inspectionLevel", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
 
         this.domain = inspectionLevelDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.inspectionLevelService = inspectionLevelService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

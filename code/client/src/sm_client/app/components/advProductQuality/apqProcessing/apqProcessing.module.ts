@@ -1,6 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -11,7 +13,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { ApqProcessingComponent } from "./apqProcessing.component";
-import { apqProcessingState } from "./apqProcessing.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { apqProcessingState } from ...;
 
 @NgModule({
     imports: [
@@ -24,12 +27,8 @@ import { apqProcessingState } from "./apqProcessing.state";
         TipValidationTypeInfoModule,
         TipAdminUiDrawerModule,
         ReassigneeFindFormModule,
-        UIRouterModule.forChild({
-          states: [
-            apqProcessingState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         ApqProcessingComponent
     ],

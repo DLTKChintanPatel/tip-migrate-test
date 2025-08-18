@@ -26,7 +26,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     commentsForType: string;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 

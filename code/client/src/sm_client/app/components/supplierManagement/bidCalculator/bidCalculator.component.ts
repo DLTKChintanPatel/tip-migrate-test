@@ -3,7 +3,9 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
@@ -43,7 +45,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     supplierBidsAndData: BidCalculatorDTO[];
     supplierBidsGenericName: string;
     supplierList: any[];
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

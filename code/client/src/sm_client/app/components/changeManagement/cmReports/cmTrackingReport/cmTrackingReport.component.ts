@@ -1,6 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { CmTrackingReportService } from "./cmTrackingReport.service";
 import { CmReportsDomain } from "../cmReports.domain";
 import { CmReportsCommonController } from "../cmReportsCommon.controller";
@@ -139,8 +141,8 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
     }
 
     constructor(private cmTrackingReportService: CmTrackingReportService, cmReportsService: CmReportsService,
-                cmReportsDomain: CmReportsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmTrackingReport", cmReportsService, uiRouter, cmReportsDomain, tipSharedService);
+                cmReportsDomain: CmReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("cmTrackingReport", cmReportsService, navigationService, cmReportsDomain, tipSharedService);
 
         this.domain = cmReportsDomain;
     }

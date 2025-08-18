@@ -4,8 +4,12 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { gtProcessListState } from "./gtProcessList.state";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtProcessListState } from ...;
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GtProcessListComponent } from "./gtProcessList.component";
 
 @NgModule ({
@@ -15,12 +19,8 @@ import { GtProcessListComponent } from "./gtProcessList.component";
         FormsModule,
         QueryBuilderModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                gtProcessListState
-            ],
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [GtProcessListComponent]
 })
 

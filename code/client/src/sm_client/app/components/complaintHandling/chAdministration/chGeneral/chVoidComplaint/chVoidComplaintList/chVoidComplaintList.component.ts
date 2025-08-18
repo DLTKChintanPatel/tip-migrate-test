@@ -30,7 +30,7 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
     constructor(chVoidComplaintListService: ChVoidComplaintListService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintList", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaintList", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 
         this.chVoidComplaintListService = chVoidComplaintListService;
 

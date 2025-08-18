@@ -42,7 +42,7 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
     @ViewChild("tempEmptyRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: TempEmptyRelationService, tempEmptyParentDomain: TempEmptyParentDomain,
-        tempEmptyParentService: TempEmptyParentService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        tempEmptyParentService: TempEmptyParentService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("tempEmptyRelation", tempEmptyParentService, tempEmptyParentDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;

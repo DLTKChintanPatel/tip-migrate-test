@@ -24,13 +24,13 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
     vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(caHumanFactoryCategoryService: CaHumanFactoryCategoryService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategory", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        super("caHumanFactoryCategory", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService);
 
         this.domain = caHumanFactoryCategoryDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +38,7 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.caHumanFactoryCategoryService = caHumanFactoryCategoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

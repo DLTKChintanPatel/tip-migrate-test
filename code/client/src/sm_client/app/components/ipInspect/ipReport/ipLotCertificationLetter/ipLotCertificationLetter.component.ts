@@ -26,7 +26,7 @@ export class IpLotCertificationLetter extends BaseComponentController implements
 
     constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, angularDataService: AngularDataService, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("iplotcertificationletter", angularDataService, uiRouter, null, tipSharedService);
+        super("iplotcertificationletter", angularDataService, navigationService, null, tipSharedService);
           
         this.angularDataService = angularDataService;
         this.ipLotCertificationLetterService = ipLotCertificationLetterService;

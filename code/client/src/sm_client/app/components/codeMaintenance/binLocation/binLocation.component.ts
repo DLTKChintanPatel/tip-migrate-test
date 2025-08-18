@@ -22,12 +22,12 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     binLocationService: BinLocationService;
     
-    constructor(binlocationservice: BinLocationService, angularDataService: AngularDataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('binLocation', angularDataService, uiRouter, binlocationDomain, tipSharedService);
+    constructor(binlocationservice: BinLocationService, angularDataService: AngularDataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('binLocation', angularDataService, navigationService, binlocationDomain, tipSharedService);
         this.domain = binlocationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

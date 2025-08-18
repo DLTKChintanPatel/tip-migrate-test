@@ -36,7 +36,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
     findingCodeListGridConfig: TipGridConfig<any>;
     findingCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService,
@@ -48,7 +48,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
         this.findingCodeListService = findingCodeListService;
         this.originalGridData = [];
         this.domain = findingCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
 

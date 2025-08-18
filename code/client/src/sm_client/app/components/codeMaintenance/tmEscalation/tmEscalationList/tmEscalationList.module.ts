@@ -1,19 +1,19 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { tmEscalationListState } from './tmEscalationList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmEscalationListState } from ...;
 import { TmEscalationList } from './tmEscalationList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        tmEscalationListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [TmEscalationList]
 })
 class TmEscalationListModule { }

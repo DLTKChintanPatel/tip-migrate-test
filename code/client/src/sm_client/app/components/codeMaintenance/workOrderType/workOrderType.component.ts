@@ -21,11 +21,11 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('workOrderType', angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+        super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeService = workOrderTypeService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;

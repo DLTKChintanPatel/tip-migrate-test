@@ -20,13 +20,13 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelation", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelation", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = projectToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -34,7 +34,7 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToPlanApprovalRelationService = projectToPlanApprovalRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

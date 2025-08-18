@@ -35,7 +35,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     angularDataService: AngularDataService;
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridListContainer: string;
     gridListGenericName: string;
@@ -58,7 +58,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     constructor(defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
         super("defectLocationToDefectRelationDefectCode", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
 

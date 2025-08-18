@@ -23,20 +23,20 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, angularDataService: AngularDataService, 
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationQuery", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        super("federalSupplyClassificationQuery", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
         
         this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

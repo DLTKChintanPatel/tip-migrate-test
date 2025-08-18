@@ -24,7 +24,7 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
     angularDataService: AngularDataService;
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiMaintainLocByInspectionRecord: any;
     record: any;
     vari: any[];
@@ -39,8 +39,8 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
 
     constructor(riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionFormView", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riMaintainLocByInspectionFormView", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.riMaintainLocByInspectionFormViewService = riMaintainLocByInspectionFormViewService;
         this.domain = riMaintainLocByInspectionDomain;

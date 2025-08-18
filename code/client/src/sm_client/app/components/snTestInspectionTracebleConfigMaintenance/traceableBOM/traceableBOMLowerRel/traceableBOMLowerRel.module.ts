@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {  TraceableBOMLowerRelComponent } from "./traceableBOMLowerRel.component";
-import { traceableBOMLowerRelState } from "./traceableBOMLowerRel.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { traceableBOMLowerRelState } from ...;
 
 @NgModule({
     imports: [
@@ -18,12 +21,8 @@ import { traceableBOMLowerRelState } from "./traceableBOMLowerRel.state";
         PartNumberFindFormModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-            states: [
-                traceableBOMLowerRelState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TraceableBOMLowerRelComponent]
 })
 

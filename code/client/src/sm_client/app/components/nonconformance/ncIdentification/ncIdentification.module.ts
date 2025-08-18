@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { BinLocationFindFormModule } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -33,7 +35,8 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcIdentificationComponent } from "./ncIdentification.component";
-import { ncIdentificationState } from "./ncIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncIdentificationState } from ...;
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -78,11 +81,8 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         TipAttributeDirectivesModule,
         ProcedureCodeFindFormModule,
         NcTypeListModalModule,
-        UIRouterModule.forChild({
-            states: [
-                ncIdentificationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         AssetNumberFindFormModule,
     ],
     declarations: [

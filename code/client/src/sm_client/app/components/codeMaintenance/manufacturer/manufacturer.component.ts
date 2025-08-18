@@ -23,19 +23,19 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('manufacturer', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('manufacturer', angularDataService, navigationService, manufacturerDomain, tipSharedService);
 
             this.manufacturerService = manufacturerService;
             this.angularDataService = angularDataService;
             this.domain = manufacturerDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");

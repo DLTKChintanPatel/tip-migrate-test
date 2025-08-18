@@ -1,6 +1,8 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
  import { findingCodeQueryState } from './findingCodeQuery.state';
  import { FindingCodeQuery } from './findingCodeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -15,11 +17,8 @@ import { CommonModule } from '@angular/common';
     DxCheckBoxModule,
     CommonModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        findingCodeQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [FindingCodeQuery]
 })

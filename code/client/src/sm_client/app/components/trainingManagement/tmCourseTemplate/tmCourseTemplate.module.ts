@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TmCourseTemplate } from "./tmCourseTemplate.component";
-import { tmCourseTemplateState } from "./tmCourseTemplate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmCourseTemplateState } from ...;
 import { TmCourseTemplateListModule } from "./tmCourseTemplateList/tmCourseTemplateList.module";
 import { TmCourseTemplateCourseModule } from "./tmCourseTemplateCourse/tmCourseTemplateCourse.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -11,11 +14,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     imports: [
         CommonModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TmCourseTemplateListModule,
         TmCourseTemplateCourseModule,
     ],

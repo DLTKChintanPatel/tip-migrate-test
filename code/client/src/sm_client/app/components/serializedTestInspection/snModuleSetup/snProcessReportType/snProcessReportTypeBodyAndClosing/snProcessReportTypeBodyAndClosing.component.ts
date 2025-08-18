@@ -24,14 +24,14 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
     angularDataService: AngularDataService;
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("snProcessReportTypeBodyAndClosing", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.snProcessReportTypeBodyAndClosingService = snProcessReportTypeBodyAndClosingService;

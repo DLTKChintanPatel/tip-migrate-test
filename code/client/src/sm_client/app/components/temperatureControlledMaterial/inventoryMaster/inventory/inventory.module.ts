@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { InventoryComponent } from "./inventory.component";
-import { inventoryState } from "./inventory.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { inventoryState } from ...;
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { ReceiverFindFormModule } from "../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
@@ -22,9 +25,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [inventoryState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         AssetNumberFindFormModule,
         PoNumberFindFormModule,
         ReceiverFindFormModule,

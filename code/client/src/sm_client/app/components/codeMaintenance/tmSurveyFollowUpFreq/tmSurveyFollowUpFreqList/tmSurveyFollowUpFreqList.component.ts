@@ -31,7 +31,7 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
     constructor(tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqList", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
+        super("tmSurveyFollowUpFreqList", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.tmSurveyFollowUpFreqListService = tmSurveyFollowUpFreqListService;
 

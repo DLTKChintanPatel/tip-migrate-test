@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {UIRouterModule} from "@uirouter/angular";
-import {globalProductParametersState} from "./globalProductParameters.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import {globalProductParametersState} from "./globalProductParameters.state";
 import {GlobalProductParametersComponent} from "./globalProductParameters.component";
 import {
     GenericCodeMaintenanceTabsModule
@@ -35,11 +38,8 @@ import { GlobalProductParametersDmViewerListModule } from "./globalProductParame
         GlobalProductParametersCompanySetupModule,
         GlobalProductParametersPasswordRequirementsModule,
         GlobalProductParametersDmViewerListModule,
-        UIRouterModule.forChild({
-            states: [
-                globalProductParametersState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GenericCodeMaintenanceTabsModule,
         DownloadModuleTypeSettingsModule,
     ],

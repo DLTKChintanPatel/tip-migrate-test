@@ -1,11 +1,13 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { riSpecificCriteriaReviewState } from './riSpecificCriteriaReview.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riSpecificCriteriaReviewState } from ...;
 import { RiSpecificCriteriaReview } from './riSpecificCriteriaReview.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
   imports: [
@@ -13,12 +15,8 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        riSpecificCriteriaReviewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RiSpecificCriteriaReview]
 })
 class RiSpecificCriteriaReviewModule { }

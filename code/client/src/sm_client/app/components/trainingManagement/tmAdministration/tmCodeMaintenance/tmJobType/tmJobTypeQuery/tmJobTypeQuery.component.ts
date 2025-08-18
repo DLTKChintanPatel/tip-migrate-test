@@ -20,7 +20,7 @@ import $log from 'hlog';
     vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
@@ -28,7 +28,7 @@ import $log from 'hlog';
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }

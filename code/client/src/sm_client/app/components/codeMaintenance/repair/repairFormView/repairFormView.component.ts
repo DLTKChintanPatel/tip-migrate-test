@@ -21,7 +21,7 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRepairRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
 
     constructor(repairFormViewService: RepairFormViewService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("repairFormView", angularDataService, uiRouter, repairDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("repairFormView", angularDataService, navigationService, repairDomain, tipSharedService);
 
         this.repairFormViewService = repairFormViewService;
         this.domain = repairDomain;

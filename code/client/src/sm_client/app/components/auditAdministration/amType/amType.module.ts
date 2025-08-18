@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
-import { amTypeState } from './amType.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypeState } from ...;
 import { AmTypeListModule } from "./amTypeList/amTypeList.module";
 import { AmTypeComponent } from './amType.component';
 import { AmTypeActivationModule } from "./amTypeActivation/amTypeActivation.module";
@@ -14,16 +17,12 @@ import { AmTypeCommentsModule } from "./amTypeComments/amTypeComments.module";
 import { AmTypeRelationsModule } from "./amTypeRelations/amTypeRelations.module";
 import { AmTypeUiConfigModule } from "./amTypeUiConfig/amTypeUiConfig.module";
 import { FormsModule } from "@angular/forms";
-
 @NgModule({
     imports: [ 
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypeState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         AmTypeListModule,
         AmTypeActivationModule,
         AmTypeIntegrationModule,
@@ -38,4 +37,3 @@ import { FormsModule } from "@angular/forms";
     declarations: [AmTypeComponent]
 })
 class AmTypeModule { }
-export { AmTypeModule };

@@ -22,7 +22,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
     tmJobTypeFormViewService: TmJobTypeFormViewService;
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmJobCode;
     vari: any[];
     readOnly: boolean;
@@ -31,7 +31,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
     dataChanged: boolean;
     constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;

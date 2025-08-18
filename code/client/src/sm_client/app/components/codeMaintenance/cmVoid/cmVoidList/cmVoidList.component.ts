@@ -31,7 +31,7 @@ export class CmVoidList extends BaseComponentController implements OnInit, OnDes
     constructor(cmVoidListService: CmVoidListService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidList", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoidList", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.cmVoidListService = cmVoidListService;
 

@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { locationToFactoryRelationResultState } from "./locationToFactoryRelationResult.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { locationToFactoryRelationResultState } from ...;
 import { LocationToFactoryRelationResultComponent } from "./locationToFactoryRelationResult.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
@@ -15,9 +18,8 @@ import { DxTextBoxModule } from "devextreme-angular";
     GridModule,
     DxTextBoxModule,
     FactoryFindFormModule,
-    UIRouterModule.forChild({
-      states: [locationToFactoryRelationResultState]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [LocationToFactoryRelationResultComponent],
 })

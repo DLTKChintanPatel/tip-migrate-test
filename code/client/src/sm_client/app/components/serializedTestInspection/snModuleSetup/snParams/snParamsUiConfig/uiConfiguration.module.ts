@@ -1,11 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { UiConfiguration } from "./uiConfiguration.component";
-import { UiConfigurationState } from "./uiConfiguration.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { UiConfigurationState } from ...;
 import { UiConfigTcDetailModule } from "./uiConfigTcDetail/uiConfigTcDetail.module";
 
 
@@ -14,12 +16,8 @@ import { UiConfigTcDetailModule } from "./uiConfigTcDetail/uiConfigTcDetail.modu
     CommonModule,
     FormsModule,
     LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        UiConfigurationState
-      ]
-    }),
-    UiConfigTcDetailModule, 
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    UiConfigTcDetailModule, 
   ],
   declarations: [ UiConfiguration ],
   

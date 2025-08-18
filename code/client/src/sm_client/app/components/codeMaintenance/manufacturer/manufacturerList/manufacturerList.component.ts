@@ -26,7 +26,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     manufacturerGridContainer: string;
     manufacturerGridGenericName: string;
@@ -37,14 +37,14 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(manufacturerListService: ManufacturerListService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('manufacturerList', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('manufacturerList', angularDataService, navigationService, manufacturerDomain, tipSharedService);
         
         this.manufacturerListService = manufacturerListService;
         this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.manufacturerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_CONTAINER;

@@ -23,7 +23,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     planningTypeFormViewService: PlanningTypeFormViewService;
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -33,7 +33,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     isDefault: boolean;
     constructor(planningTypeFormViewService: PlanningTypeFormViewService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("planningTypeFormView",planningTypeFormViewService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeFormViewService = planningTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,9 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {internalCustSerialNumRelQueryState} from "./internalCustSerialNumRelQuery.state";
+import { RouterModule } from "@angular/router";import {internalCustSerialNumRelQueryState} from "./internalCustSerialNumRelQuery.state";
 import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {InternalCustSerialNumRelQuery} from "./internalCustSerialNumRelQuery.component";
 import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -24,11 +25,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                internalCustSerialNumRelQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
         WorkOrderFindFormModule,

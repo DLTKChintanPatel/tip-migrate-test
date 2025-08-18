@@ -1,5 +1,5 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {ReceivingQuality} from "./receivingQuality.component";
 import {ReceivingQualityState} from "./receivingQuality.state";
@@ -11,13 +11,9 @@ import {CommonModule} from "@angular/common";
     imports: [
         FormsModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                ReceivingQualityState
-            ]
-        }),
-        GridModule,
-        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        GridModule,
+        TipAttributeDirectivesModule
     ],
     declarations: [ReceivingQuality]
 })

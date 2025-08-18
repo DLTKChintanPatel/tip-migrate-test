@@ -54,7 +54,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: QueryValues;
     caTypes: string[];
     caStatusList: (CaStatus) [];

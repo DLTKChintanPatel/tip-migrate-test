@@ -22,7 +22,7 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
     vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

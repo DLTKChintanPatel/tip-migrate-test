@@ -2,7 +2,10 @@
 // Generic
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';''
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -10,7 +13,8 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 // Module
 import { WorkInstructionController } from "./workInstruction.component";
-import { workInstructionState } from "./workInstruction.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { workInstructionState } from ...;
 import { WorkInstructionQueryModule } from "./workInstructionQuery/workInstructionQuery.module";
 import { WorkInstructionListModule } from "./workInstructionList/workInstructionList.module";
 import { WorkInstructionSpecificCriteriaModule } from "./workInstructionSpecificCriteria/workInstructionSpecificCriteria.module";
@@ -56,12 +60,8 @@ import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm
       DxHtmlEditorModule,
       TipAttachmentBarModule,
       TipZoomMemoFormModule,
-      UIRouterModule.forChild({
-        states: [
-            workInstructionState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [WorkInstructionController]
   })
 

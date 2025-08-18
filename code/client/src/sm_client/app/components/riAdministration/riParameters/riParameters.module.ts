@@ -1,8 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { RiParameters }  from './riParameters.component';
-import { riParametersState } from './riParameters.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riParametersState } from ...;
 import { FormsModule } from "@angular/forms";
 import { ActivationModule } from "./activation/activation.module";
 import { CodeusageModule } from "./codeUsage/codeUsage.module";
@@ -34,12 +36,8 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
     RevisionHistoryModule,
     UiConfigurationModule,
     DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        riParametersState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ RiParameters ],
   
 })

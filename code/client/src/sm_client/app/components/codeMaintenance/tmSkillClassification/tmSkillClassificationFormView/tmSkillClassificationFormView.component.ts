@@ -25,7 +25,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
     angularDataService: AngularDataService;
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTmSkillClassificationRecord: any;
     record: GInspSkillClass;
     vari: any[];
@@ -35,8 +35,8 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     constructor(tmSkillClassificationFormViewService: TmSkillClassificationFormViewService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassificationFormView", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("tmSkillClassificationFormView", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService)
 
         this.tmSkillClassificationFormViewService = tmSkillClassificationFormViewService;
         this.domain = tmSkillClassificationDomain;

@@ -18,7 +18,7 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
 export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: DispositionCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GDispCodes;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class DispositionCodeFormView extends BaseComponentController implements 
 
     constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeFormView", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dispositionCodeFormView", angularDataService, navigationService, dispositionCodeDomain, tipSharedService)
 
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;

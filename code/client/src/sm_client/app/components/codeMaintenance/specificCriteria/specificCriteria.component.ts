@@ -39,7 +39,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     vari: any[];
     domain: SpecificCriteriaDomain;
     specificCriteriaService: SpecificCriteriaService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

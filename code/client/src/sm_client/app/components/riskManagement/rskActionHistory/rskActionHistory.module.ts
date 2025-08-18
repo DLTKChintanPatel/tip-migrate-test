@@ -1,13 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { RskActionHistoryComponent } from "./rskActionHistory.component";
-import { rskActionHistoryState } from "./rskActionHistory.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskActionHistoryState } from ...;
 
 @NgModule({
     imports: [
@@ -17,11 +19,8 @@ import { rskActionHistoryState } from "./rskActionHistory.state";
         TipInfoDrilldownModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-          states: [ rskActionHistoryState ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RskActionHistoryComponent ],
     exports: []
 })
-export class RskActionHistoryModule {}

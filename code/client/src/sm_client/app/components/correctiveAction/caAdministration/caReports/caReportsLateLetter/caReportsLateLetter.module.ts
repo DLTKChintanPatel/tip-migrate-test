@@ -3,7 +3,9 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
@@ -15,7 +17,8 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { CaReportsLateLetter } from "./caReportsLateLetter.component";
-import { caReportsLateLetterState } from "./caReportsLateLetter.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caReportsLateLetterState } from ...;
 
 @NgModule({
   imports: [
@@ -33,12 +36,8 @@ import { caReportsLateLetterState } from "./caReportsLateLetter.state";
     ReassigneeFindFormModule,
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        caReportsLateLetterState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaReportsLateLetter ],
   
 })

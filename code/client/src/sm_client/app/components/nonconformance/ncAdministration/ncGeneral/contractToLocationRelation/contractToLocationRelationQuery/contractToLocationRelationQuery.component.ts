@@ -26,7 +26,7 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -41,7 +41,7 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
         this.angularDataService = angularDataService;
         this.domain = contractToLocationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

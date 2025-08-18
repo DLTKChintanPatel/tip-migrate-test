@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { TaskCodeFormViewState } from './taskCodeFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { TaskCodeFormViewState } from ...;
 import { TaskCodeFormView } from './taskCodeFormView.component';
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
@@ -21,11 +24,8 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
     TipAttributeDirectivesModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        TaskCodeFormViewState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [TaskCodeFormView]
 })

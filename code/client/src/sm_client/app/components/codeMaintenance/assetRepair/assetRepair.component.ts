@@ -25,19 +25,19 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetRepairService: AssetRepairService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetRepair', angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+        super('assetRepair', angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetRepairService = assetRepairService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.assetrepair")) {
             this.domain.clear();
         }

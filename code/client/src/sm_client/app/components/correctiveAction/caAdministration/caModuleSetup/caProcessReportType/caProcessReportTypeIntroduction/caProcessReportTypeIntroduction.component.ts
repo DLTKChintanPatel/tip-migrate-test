@@ -28,7 +28,7 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
     vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -42,7 +42,7 @@ export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonCo
         this.angularDataService = angularDataService;
         this.domain = caProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

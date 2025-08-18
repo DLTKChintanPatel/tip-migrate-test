@@ -1,12 +1,14 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { amSpecificCriteriaQueryState } from './amSpecificCriteriaQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amSpecificCriteriaQueryState } from ...;
 import { AmSpecificCriteriaQuery } from './amSpecificCriteriaQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { DxCheckBoxModule } from "devextreme-angular";
+import { RouterModule } from "@angular/router";import { DxCheckBoxModule } from "devextreme-angular";
 import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { AuditTypeFindFormModule } from "../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
@@ -29,11 +31,8 @@ import { ProcessFindFormModule } from "../../../common/findFormAngular/processFi
     SupplierFindFormModule,
     PartNumberFindFormModule,
     ProcessFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        amSpecificCriteriaQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [AmSpecificCriteriaQuery]
 })

@@ -24,7 +24,7 @@ export class StockroomFormView extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newStockroomRecord: any;
     record: GtStockRoomResponseDTO;
     vari: any[];
@@ -34,8 +34,8 @@ export class StockroomFormView extends BaseComponentController implements OnInit
 
     constructor(stockroomFormViewService: StockroomFormViewService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("stockroomFormView", angularDataService, uiRouter, stockroomDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("stockroomFormView", angularDataService, navigationService, stockroomDomain, tipSharedService);
 
         this.stockroomFormViewService = stockroomFormViewService;
         this.domain = stockroomDomain;

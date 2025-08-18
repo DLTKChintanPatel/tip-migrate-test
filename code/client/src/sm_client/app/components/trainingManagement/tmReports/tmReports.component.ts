@@ -20,7 +20,7 @@ export class TmReports extends TmReportsCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmReportsService: TmReportsService,

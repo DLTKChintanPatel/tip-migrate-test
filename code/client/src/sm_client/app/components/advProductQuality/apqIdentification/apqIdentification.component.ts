@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import lodash from "lodash";
 import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -124,11 +126,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
         }
     }
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqIdentification', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
 
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("apqsn"))  {

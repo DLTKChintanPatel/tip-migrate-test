@@ -39,8 +39,8 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResults", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsService = spcPastResultsService;
         this.angularDataService = angularDataService;

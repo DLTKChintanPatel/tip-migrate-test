@@ -42,8 +42,8 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
-        super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+        super("operationCodeDefectRelation", angularDataService, navigationService, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
         this.domain = operationcodedomain;

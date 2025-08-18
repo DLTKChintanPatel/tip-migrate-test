@@ -22,7 +22,7 @@ export class NcEscalation extends BaseComponentController implements OnInit, OnD
     constructor(private ncEscalationService: NcEscalationService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalation", angularDataService, uiRouter, ncEscalationDomain, tipSharedService);
+        super("ncEscalation", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
         this.domain = ncEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

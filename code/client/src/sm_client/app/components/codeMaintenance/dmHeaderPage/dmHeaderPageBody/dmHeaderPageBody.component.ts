@@ -23,7 +23,7 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     pageFooterLoading: boolean;
 
@@ -31,8 +31,8 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(dmHeaderPageBodyService: DmHeaderPageBodyService, angularDataService: AngularDataService,
                 dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageBody", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmHeaderPageBody", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageBodyService = dmHeaderPageBodyService;
         this.domain = dmHeaderPageDomain;

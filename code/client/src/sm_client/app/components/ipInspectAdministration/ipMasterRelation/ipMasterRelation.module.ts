@@ -1,12 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { IpMasterRelationQueryModule } from './ipMasterRelationQuery/ipMasterRelationQuery.module';
 import { IpMasterRelationListModule } from './ipMasterRelationList/ipMasterRelationList.module';
 import { IpMasterRelation }  from './ipMasterRelation.component';
-import { ipMasterRelationState } from './ipMasterRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipMasterRelationState } from ...;
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -20,12 +23,8 @@ import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMas
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
-    UIRouterModule.forChild({
-      states: [
-        ipMasterRelationState
-      ]
-    }),
-    TipInfoDrilldownModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    TipInfoDrilldownModule,
     PartNumberFindFormModule,
     OperationFindFormModule,
     IpMasterRelationQueryModule,

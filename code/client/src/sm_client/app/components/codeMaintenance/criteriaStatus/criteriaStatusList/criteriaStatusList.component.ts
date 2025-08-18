@@ -33,14 +33,14 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
     criteriaStatusGridConfig: TipGridConfig<any>;
     criteriaStatusGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(criteriaStatusListService: CriteriaStatusListService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatusList", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusList", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusListService = criteriaStatusListService;
         this.criteriaStatusService = criteriaStatusService;
@@ -50,7 +50,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
 
         this.domain = criteriaStatusDomain;
         this.criteriaStatusGridData = [];
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
 
         this.vari = this.angularDataService.languageObject;

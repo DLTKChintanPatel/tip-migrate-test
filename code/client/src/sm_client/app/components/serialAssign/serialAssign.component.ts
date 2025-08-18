@@ -49,7 +49,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     reassignCount: number;
     userCanEdit: boolean;
     canEditThisPage: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     canCreateConfig: boolean;
     canAutoAssign: boolean;
     canUnAssign: boolean;
@@ -165,8 +165,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
     lookupParams: any;
     disOkRemoveSerialBtn: boolean;
    
-    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("serialAssign", angularDataService, navigationService, serialAssignDomain,  tipSharedService);
    
        // this.fromState = $stateParams.fromState;
         this.domain = serialAssignDomain;
@@ -178,7 +178,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.seeAutoCustAssign = false;
         this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     
 
         let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ?

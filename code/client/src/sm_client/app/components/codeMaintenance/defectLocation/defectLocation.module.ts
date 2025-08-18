@@ -1,21 +1,20 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { DefectLocationQueryModule } from './defectLocationQuery/defectLocationQuery.module';
 import { DefectLocationListModule } from './defectLocationList/defectLocationList.module';
 import { DefectLocationFormViewModule } from './defectLocationFormView/defectLocationFormView.module';
 import { DefectLocation }  from './defectLocation.component';
-import { defectLocationState } from './defectLocation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectLocationState } from ...;
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        defectLocationState
-      ]
-    }),
-    DefectLocationQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    DefectLocationQueryModule,
     DefectLocationListModule,
     DefectLocationFormViewModule
   ],

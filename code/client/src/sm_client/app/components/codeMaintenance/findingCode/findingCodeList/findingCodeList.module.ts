@@ -1,18 +1,18 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { findingCodeListState } from './findingCodeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { findingCodeListState } from ...;
 import { FindingCodeList } from './findingCodeList.component';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
   imports: [
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        findingCodeListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [FindingCodeList]
 })

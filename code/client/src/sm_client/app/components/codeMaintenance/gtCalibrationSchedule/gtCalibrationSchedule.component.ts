@@ -94,7 +94,7 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
 
     constructor(private gtCalibrationScheduleService: GtCalibrationScheduleService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCalibrationSchedule", angularDataService, uiRouter, null, tipSharedService);
+        super("gtCalibrationSchedule", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

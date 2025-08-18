@@ -24,7 +24,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(planningTypeQueryService: PlanningTypeQueryService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
@@ -32,7 +32,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }

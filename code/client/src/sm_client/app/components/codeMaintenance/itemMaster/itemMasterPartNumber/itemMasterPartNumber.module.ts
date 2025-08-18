@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {ItemMasterPartNumber} from "./itemMasterPartNumber.component";
-import {ItemMasterPartNumberState} from "./itemMasterPartNumber.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {ItemMasterPartNumberState} from "./itemMasterPartNumber.state";
 import {TipAdminUiDrawerModule} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import {TipUiSortableModule} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -29,13 +32,10 @@ import {CommonModule} from "@angular/common";
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterPartNumberState
-            ]
-        }),
-        TipAdminUiDrawerModule,
-        TipUiSortableModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipAdminUiDrawerModule,TipUiSortableModule,
         TipQaUiModule,
         ProductGroupFindFormModule,
         ProductSubGroupFindFormModule,

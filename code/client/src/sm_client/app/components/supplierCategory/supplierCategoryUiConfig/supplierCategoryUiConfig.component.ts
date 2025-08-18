@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierCategoryDomain } from "../supplierCategory.domain";
 import { SupplierCategoryService } from "../supplierCategory.service";
@@ -12,7 +14,7 @@ import { SupplierCategoryCommonController } from "../supplierCategoryCommon.cont
 export class SupplierCategoryUiConfigComponent extends SupplierCategoryCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(supplierCategoryService: SupplierCategoryService, supplierCategoryDomain: SupplierCategoryDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("supplierCategoryUiConfig", supplierCategoryDomain, supplierCategoryService, tipSharedService);
     }
 

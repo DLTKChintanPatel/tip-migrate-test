@@ -45,8 +45,8 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
     
-    constructor(acSecurityGroupDmTypeRelService : AcSecurityGroupDmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupDmTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupDmTypeRelService : AcSecurityGroupDmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupDmTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDmTypeRelService = acSecurityGroupDmTypeRelService;

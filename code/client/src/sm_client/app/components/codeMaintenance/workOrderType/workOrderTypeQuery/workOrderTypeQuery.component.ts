@@ -22,16 +22,16 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeQuery", angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+        super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeQueryService = workOrderTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject
     }
 

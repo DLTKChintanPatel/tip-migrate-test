@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 // LINT_TAG E607099073EE736F443F944CFEC1771C309029F8FD9A1BF03FD1AE8671C664FB
 'use strict';
 
@@ -11,3 +16,6 @@ export const assetTransactionFromViewState: Ng2StateDeclaration = {
 };
 
 
+*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

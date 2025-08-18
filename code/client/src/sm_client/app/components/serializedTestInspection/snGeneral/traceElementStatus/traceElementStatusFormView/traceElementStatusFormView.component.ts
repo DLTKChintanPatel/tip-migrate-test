@@ -36,7 +36,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     historyListGridContainer: string;

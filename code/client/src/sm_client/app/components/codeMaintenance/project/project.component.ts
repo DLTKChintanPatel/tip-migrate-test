@@ -22,7 +22,7 @@ import $log from 'hlog';
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(projectService: ProjectService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,

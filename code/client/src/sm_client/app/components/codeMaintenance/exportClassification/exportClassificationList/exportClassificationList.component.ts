@@ -25,7 +25,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -36,7 +36,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     exportClassificationGridDataSource: TipGridDataSource<any>;
     constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationList", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationList", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationListService = exportClassificationListService;
         this.domain = exportClassificationDomain;

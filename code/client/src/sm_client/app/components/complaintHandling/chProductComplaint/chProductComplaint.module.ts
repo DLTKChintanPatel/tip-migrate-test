@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
@@ -24,7 +26,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { ChProductComplaintComponent } from "./chProductComplaint.component";
-import { chProductComplaintState } from "./chProductComplaint.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chProductComplaintState } from ...;
 import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
 
 @NgModule({
@@ -52,12 +55,8 @@ import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
         ManufacturerFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-          states: [
-            chProductComplaintState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         ChProductComplaintComponent
     ],

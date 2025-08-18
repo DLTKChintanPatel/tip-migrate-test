@@ -24,7 +24,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
             super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
@@ -32,7 +32,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
             this.angularDataService = angularDataService;
             this.domain = projectDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
     }
 

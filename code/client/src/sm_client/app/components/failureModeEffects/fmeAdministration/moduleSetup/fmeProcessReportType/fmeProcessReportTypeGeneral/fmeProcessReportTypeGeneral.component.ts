@@ -17,13 +17,13 @@ export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonContr
     fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService;
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("fmeProcessReportTypeGeneral", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.fmeProcessReportTypeGeneralService = fmeProcessReportTypeGeneralService;

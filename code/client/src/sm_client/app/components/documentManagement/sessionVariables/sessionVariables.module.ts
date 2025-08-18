@@ -3,12 +3,16 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DmTypeFindFormModule } from "../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.module";
 import { SessionVariables } from "./sessionVariables.component";
-import { sessionVariablesState } from "./sessionVariables.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sessionVariablesState } from ...;
 
 
 @NgModule({
@@ -20,12 +24,8 @@ import { sessionVariablesState } from "./sessionVariables.state";
     DxHtmlEditorModule,
     TipAttributeDirectivesModule,
     DmTypeFindFormModule,
-    UIRouterModule.forChild({
-        states: [
-           sessionVariablesState
-        ]
-      }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ SessionVariables ],
   
 })

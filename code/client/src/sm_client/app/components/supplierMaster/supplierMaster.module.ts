@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -23,7 +25,8 @@ import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
 import { SmSurveyResultsModule } from "./smSurveyResults/smSurveyResults.module";
 import { SmSupplierRecoveryModule } from "./smSupplierRecovery/smSupplierRecovery.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
-import { supplierMasterState } from "./supplierMaster.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { supplierMasterState } from ...;
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
 import { SmRatingHistoryModule } from "./smRatingHistory/smRatingHistory.module";
 import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/SupplierMasterAuditTrail.module";
@@ -57,12 +60,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
         TipNavigationBarModule,
-        UIRouterModule.forChild({
-            states: [
-              supplierMasterState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SupplierMasterComponent],
 })
 

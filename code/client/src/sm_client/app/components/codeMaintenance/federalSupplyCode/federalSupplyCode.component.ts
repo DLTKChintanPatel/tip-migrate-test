@@ -17,18 +17,18 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private federalSupplyCodeService: FederalSupplyCodeService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCode", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
+        super("federalSupplyCode", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
         this.domain = federalSupplyCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

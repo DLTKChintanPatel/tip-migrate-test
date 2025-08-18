@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -94,7 +96,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         }
     }
 
-    constructor(chParetoService: ChParetoService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+    constructor(chParetoService: ChParetoService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,chReportsService: ChReportsService, tipSharedService: TipSharedService) {
         super('chPareto', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chParetoService = chParetoService;

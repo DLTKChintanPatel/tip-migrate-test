@@ -25,20 +25,20 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: GDesignAuthority;
     newRecord: GDesignAuthority;
     readOnly: boolean;
 
-    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityFormView', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('designAuthorityFormView', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityFormViewService = designAuthorityFormViewService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.setCurrentRecord();

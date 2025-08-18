@@ -39,7 +39,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     queryButton: boolean;
     partGroupToCommonCriteriaGridContainer : string;;
     partGroupToCommonCriteriaGenericName : string;
@@ -69,8 +69,8 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
         partgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCriteria", angularDataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("partGroupToCommonCriteria", angularDataService, navigationService, partgrouptocommonrelationdomain, tipSharedService);
 
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;

@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import {sfeTcManageIndentureState} from "./sfeTcManageIndenture.state";
 import {DxCheckBoxModule} from "devextreme-angular";
 import {TipTreeListModule} from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
@@ -30,11 +31,6 @@ import {SfeTcManageIndentureTiModule} from "./sfeTcManageIndentureTi/sfeTcManage
         SfeTcManageIndentureRiModule,
         SfeTcManageIndentureRoutingModule,
         SfeTcManageIndentureTiModule,
-        UIRouterModule.forChild({
-          states: [
-              sfeTcManageIndentureState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeTcManageIndentureModule {}

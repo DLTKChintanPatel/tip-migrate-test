@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { auditIdentificationState } from "./auditIdentification.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { auditIdentificationState } from ...;
 import { AuditIdentificationComponent } from "./auditIdentification.component";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
@@ -33,11 +37,10 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
 		TipTrimSpaceModule,
 		TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [auditIdentificationState]
-        }),
-        TipAdminUiDrawerModule,
-        TipUiSortableModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipAdminUiDrawerModule,TipUiSortableModule,
         GridModule,
         MemoTextFindFormModule,
         CommodityFindFormModule,

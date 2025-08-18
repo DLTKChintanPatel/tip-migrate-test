@@ -22,7 +22,7 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
     angularDataService: AngularDataService;
     vari: any[];
     domain: ExportLicenseDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(exportLicenseService: ExportLicenseService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {

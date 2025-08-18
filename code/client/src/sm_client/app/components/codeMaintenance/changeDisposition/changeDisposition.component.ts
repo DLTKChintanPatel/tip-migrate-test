@@ -18,18 +18,18 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private changeDispositionService: ChangeDispositionService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDisposition", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
+        super("changeDisposition", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
         this.domain = changeDispositionDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

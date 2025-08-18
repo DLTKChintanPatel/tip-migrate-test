@@ -23,20 +23,20 @@ export class ManufacturerSiteQuery extends BaseComponentController implements On
     vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(manufacturerSiteQueryService: ManufacturerSiteQueryService, angularDataService: AngularDataService, 
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteQuery", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        super("manufacturerSiteQuery", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
         
         this.manufacturerSiteQueryService = manufacturerSiteQueryService;
         this.angularDataService = angularDataService;
         this.domain = manufacturerSiteDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

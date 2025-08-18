@@ -27,7 +27,7 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
     constructor(assetCategoryListService: AssetCategoryListService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryList", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
+        super("assetCategoryList", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
 
         this.assetCategoryListService = assetCategoryListService;
 

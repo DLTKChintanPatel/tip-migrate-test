@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -25,7 +27,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     partNumber: any;
     supplierCategoryList: SrCategoryDTO[];
@@ -45,14 +47,14 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     }
 
     constructor(vmrQueryBuildService: VmrQueryBuildService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
         super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, uiRouter, tipSharedService)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 

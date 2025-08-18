@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import {Ng2StateDeclaration} from "@uirouter/angular";
 import {IpInspectResultComponent} from "./ipInspectResult.component";
 
@@ -12,3 +17,6 @@ export const IpInspectResultState: Ng2StateDeclaration = { // declares that 'con
       "isHistoryModalOpen": false
     }
 };
+*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

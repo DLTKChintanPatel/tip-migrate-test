@@ -3,7 +3,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommodityFindFormModule } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -29,7 +31,8 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { IpMainIdentComponent } from "./ipMainIdent.component";
-import { ipMainIdentState } from "./ipMainIdent.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipMainIdentState } from ...;
 import { FactoryFindFormModule } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 
@@ -64,12 +67,8 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
         TipAuditTrailModule,
         LocationFindFormModule,
         FactoryFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                ipMainIdentState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ IpMainIdentComponent ]
 })
 

@@ -1,24 +1,24 @@
 import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
 
 import { CustomerTypeQueryModule } from './customerTypeQuery/customerTypeQuery.module';
 import { CustomerTypeFormViewModule } from './customerTypeFormView/customerTypeFormView.module';
 import { CustomerTypeListModule } from './customerTypeList/customerTypeList.module';
 import { CustomerType } from './customerType.component';
-import { customerTypeState } from './customerType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { customerTypeState } from ...;
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                customerTypeState,
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         CustomerTypeQueryModule,
         CustomerTypeFormViewModule,
-        CustomerTypeListModule,
+        CustomerTypeListModule
     ],
     declarations: [CustomerType],
     

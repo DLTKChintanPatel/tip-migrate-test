@@ -3,7 +3,9 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
@@ -12,7 +14,8 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { ChPareto } from "./chPareto.component";
-import { chParetoState } from "./chPareto.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chParetoState } from ...;
 
 @NgModule({
   imports: [
@@ -27,12 +30,8 @@ import { chParetoState } from "./chPareto.state";
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        chParetoState,
-      ]
-    }),
-  
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  
   ],
   declarations: [ ChPareto],
   

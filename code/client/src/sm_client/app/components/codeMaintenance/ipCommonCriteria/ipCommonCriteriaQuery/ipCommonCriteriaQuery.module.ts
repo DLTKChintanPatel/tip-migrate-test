@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { ipCommonCriteriaQueryState } from './ipCommonCriteriaQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipCommonCriteriaQueryState } from ...;
 import { IpCommonCriteriaQuery } from './ipCommonCriteriaQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -27,12 +30,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     CriteriaClassCodeFindFormModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        ipCommonCriteriaQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpCommonCriteriaQuery]
 })
 class IpCommonCriteriaQueryModule { }

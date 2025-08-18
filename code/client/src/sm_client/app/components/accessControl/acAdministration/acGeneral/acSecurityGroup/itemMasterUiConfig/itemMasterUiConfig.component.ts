@@ -25,8 +25,8 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
-        super("acSecurityGroupItemMaster", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
+        super("acSecurityGroupItemMaster", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDomain = acSecurityGroupDomain;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;

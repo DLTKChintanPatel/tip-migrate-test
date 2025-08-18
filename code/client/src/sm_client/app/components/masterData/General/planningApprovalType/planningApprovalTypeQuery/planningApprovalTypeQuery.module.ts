@@ -1,7 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { PlanningApprovalTypeQueryState } from './planningApprovalTypeQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { PlanningApprovalTypeQueryState } from ...;
 import { PlanningApprovalTypeQueryComponent } from './planningApprovalTypeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from "@angular/forms";
@@ -15,12 +19,8 @@ import { CommonModule } from "@angular/common";
 		TipTrimSpaceModule,
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        PlanningApprovalTypeQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [PlanningApprovalTypeQueryComponent]
 })
 class PlanningApprovalTypeQueryModule { }

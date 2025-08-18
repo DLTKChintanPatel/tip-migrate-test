@@ -1,18 +1,18 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { sampleAdjustListState } from './sampleAdjustList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sampleAdjustListState } from ...;
 import { SampleAdjustList } from './sampleAdjustList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        sampleAdjustListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [SampleAdjustList]
 })

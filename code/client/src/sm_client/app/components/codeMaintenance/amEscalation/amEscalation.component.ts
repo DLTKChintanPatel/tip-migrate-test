@@ -21,13 +21,13 @@ export class AmEscalation extends BaseComponentController implements OnInit, OnD
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amEscalationService: AmEscalationService, angularDataService: AngularDataService,
         amEscalationDomain: AmEscalationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amEscalation", angularDataService, uiRouter, amEscalationDomain, tipSharedService);
+        super("amEscalation", angularDataService, navigationService, amEscalationDomain, tipSharedService);
 
         this.domain = amEscalationDomain;
         this.angularDataService = angularDataService;

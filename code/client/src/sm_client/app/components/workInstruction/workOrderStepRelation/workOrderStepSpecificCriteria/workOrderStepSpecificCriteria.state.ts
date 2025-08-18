@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCriteria } from '../../../codeMaintenance/specificCriteria/specificCriteria.component';
 
@@ -6,3 +11,6 @@ export const WorkOrderStepSpecificCriteriaState: Ng2StateDeclaration = {
   url: "/workorderstepspecificcriteria",
   component: SpecificCriteria,
 };
+*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

@@ -32,7 +32,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     angularDataService: AngularDataService;
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFactoryToOperationRelationRecord: FactoryOperationRelDTO;
     record: any;
     vari: any[];
@@ -63,8 +63,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     constructor(factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationFormView", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("factoryToOperationRelationFormView", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
 
         this.factoryToOperationRelationOperationCodeService = factoryToOperationRelationOperationCodeService;
         this.domain = factoryToOperationRelationDomain;

@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import {FormsModule} from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { DmHeaderPageListState } from './dmHeaderPageList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { DmHeaderPageListState } from ...;
 import { DmHeaderPageList } from './dmHeaderPageList.component';
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 
@@ -11,11 +14,8 @@ import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
     FormsModule,
     CommonModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        DmHeaderPageListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [DmHeaderPageList]
 })

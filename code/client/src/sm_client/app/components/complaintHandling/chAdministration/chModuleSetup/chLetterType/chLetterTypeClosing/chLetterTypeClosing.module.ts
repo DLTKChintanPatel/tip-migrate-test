@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { chLetterTypeClosingState } from "./chLetterTypeClosing.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chLetterTypeClosingState } from ...;
 import { ChLetterTypeClosing } from "./chLetterTypeClosing.component";
 import { FormsModule } from "@angular/forms";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
@@ -15,12 +18,8 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
         CommonModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
-        UIRouterModule.forChild({
-            states: [
-                chLetterTypeClosingState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ ChLetterTypeClosing ]
 })
 

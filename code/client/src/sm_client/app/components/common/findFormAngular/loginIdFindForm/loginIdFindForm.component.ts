@@ -38,7 +38,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     forceCloseOperationWhenNoData: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
+	    super("loginIdFindForm", angularDataService, navigationService, null, tipSharedService);
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

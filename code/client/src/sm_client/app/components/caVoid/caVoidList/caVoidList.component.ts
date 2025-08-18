@@ -30,7 +30,7 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
     constructor(caVoidListService: CaVoidListService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidList", angularDataService, uiRouter, caVoidDomain, tipSharedService);
+        super("caVoidList", angularDataService, navigationService, caVoidDomain, tipSharedService);
 
         this.caVoidListService = caVoidListService;
 

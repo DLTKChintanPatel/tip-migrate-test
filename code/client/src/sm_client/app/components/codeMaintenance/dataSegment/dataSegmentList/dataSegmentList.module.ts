@@ -1,18 +1,19 @@
 import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
 import { DataSegmentList } from "./dataSegmentList.component";
-import { dataSegmentListState } from "./dataSegmentList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dataSegmentListState } from ...;
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [ dataSegmentListState ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ DataSegmentList ],
     
 })

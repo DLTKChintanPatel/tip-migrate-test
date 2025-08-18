@@ -23,13 +23,13 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetFamilyService: AssetFamilyService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamily", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        super("assetFamily", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
 
         this.domain = assetFamilyDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetFamilyService = assetFamilyService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

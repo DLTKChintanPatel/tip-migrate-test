@@ -1,24 +1,23 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { CaProcessReportTypeIntroductionModule } from './caProcessReportTypeIntroduction/caProcessReportTypeIntroduction.module';
 import { CaProcessReportTypeListModule } from './caProcessReportTypeList/caProcessReportTypeList.module';
 import { CaProcessReportTypeGeneralModule } from './caProcessReportTypeGeneral/caProcessReportTypeGeneral.module';
 import { CaProcessReportType }  from './caProcessReportType.component';
-import { caProcessReportTypeState } from './caProcessReportType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caProcessReportTypeState } from ...;
 import {CaProcessReportTypeBodyAndClosingModule} from "./caProcessReportTypeBodyAndClosing/caProcessReportTypeBodyAndClosing.module";
 import {FormsModule} from "@angular/forms";
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caProcessReportTypeState
-      ]
-    }),
-    CaProcessReportTypeIntroductionModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    CaProcessReportTypeIntroductionModule,
     CaProcessReportTypeListModule,
     CaProcessReportTypeGeneralModule,
     CaProcessReportTypeBodyAndClosingModule

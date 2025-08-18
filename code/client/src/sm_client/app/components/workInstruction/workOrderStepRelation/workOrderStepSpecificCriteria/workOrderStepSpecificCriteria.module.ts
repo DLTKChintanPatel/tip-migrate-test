@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { WorkOrderStepSpecificCriteriaState } from "./workOrderStepSpecificCriteria.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { WorkOrderStepSpecificCriteriaState } from ...;
 import { WorkOrderStepSpecCritDetailModule } from "./workOrderStepSpecCritDetail/workOrderStepSpecCritDetail.module";
 import { WorkOrderStepSpecCritListModule } from "./workOrderStepSpecCritList/workOrderStepSpecCritList.module";
 import { WorkOrderStepSpecCritReviewModule } from "./workOrderStepSpecCritReview/workOrderStepSpecCritReview.module";
@@ -15,12 +19,8 @@ import { WorkOrderStepSpecCritUsageModule } from "./workOrderStepSpecCritUsage/w
       WorkOrderStepSpecCritListModule, 
       WorkOrderStepSpecCritReviewModule,
       WorkOrderStepSpecCritUsageModule,
-      UIRouterModule.forChild({
-        states: [
-            WorkOrderStepSpecificCriteriaState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
   })
   class WorkOrderStepSpecificCriteriaModule { }
   

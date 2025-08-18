@@ -28,7 +28,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         workOrder?: boolean,
     } = {};
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
    // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -50,7 +50,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncWorkOrderSpecificRouterService = ncWorkOrderSpecificRouterService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
     }
 

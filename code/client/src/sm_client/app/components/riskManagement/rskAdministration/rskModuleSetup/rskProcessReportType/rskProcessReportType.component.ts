@@ -23,7 +23,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
@@ -38,7 +38,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.rskProcessReportTypeService = rskProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

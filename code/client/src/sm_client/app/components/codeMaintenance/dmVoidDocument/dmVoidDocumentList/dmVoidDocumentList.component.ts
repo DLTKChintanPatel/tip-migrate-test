@@ -30,7 +30,7 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
     constructor(dmVoidDocumentListService: DmVoidDocumentListService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentList", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocumentList", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
 
         this.dmVoidDocumentListService = dmVoidDocumentListService;
 

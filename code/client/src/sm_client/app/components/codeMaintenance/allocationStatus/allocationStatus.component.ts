@@ -24,13 +24,13 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AllocationStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(allocationStatusService: AllocationStatusService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatus", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
+        super("allocationStatus", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
 
         this.domain = allocationStatusDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +38,7 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.allocationStatusService = allocationStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

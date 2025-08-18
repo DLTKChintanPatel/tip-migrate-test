@@ -30,7 +30,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newConsumableItemRecord: any;
     record?: any;
     vari: any[];
@@ -49,8 +49,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemFormView", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("consumableItemFormView", angularDataService, navigationService, consumableItemDomain, tipSharedService);
 
         this.consumableItemFormViewService = consumableItemFormViewService;
         this.domain = consumableItemDomain;

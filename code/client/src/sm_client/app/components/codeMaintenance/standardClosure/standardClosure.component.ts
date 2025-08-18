@@ -17,18 +17,18 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     vari: any[];
     domain: StandardClosureDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private standardClosureService: StandardClosureService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosure", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
+        super("standardClosure", angularDataService, navigationService, standardClosureDomain, tipSharedService);
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

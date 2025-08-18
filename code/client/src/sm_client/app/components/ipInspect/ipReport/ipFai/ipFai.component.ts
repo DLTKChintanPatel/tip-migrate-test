@@ -27,7 +27,7 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
   constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("ipfai", angularDataService, uiRouter, null, tipSharedService);
+    super("ipfai", angularDataService, navigationService, null, tipSharedService);
   }
 
   ngOnInit(): void {

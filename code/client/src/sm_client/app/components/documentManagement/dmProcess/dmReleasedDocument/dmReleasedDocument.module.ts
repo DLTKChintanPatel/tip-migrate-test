@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DmReleasedDocumentComponent } from "./dmReleasedDocument.component";
-import { dmReleasedDocumentState } from "./dmReleasedDocument.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmReleasedDocumentState } from ...;
 import { TipTreeListModule } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipNodeViewModule } from "../../../tipBasicComponents/tip-node-view/tip-node-view.module";
@@ -15,12 +19,8 @@ import { TipNodeViewModule } from "../../../tipBasicComponents/tip-node-view/tip
     TipTreeListModule,
     TipDownloadFileModule,
     TipNodeViewModule,
-    UIRouterModule.forChild({
-      states: [
-        dmReleasedDocumentState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DmReleasedDocumentComponent],
   
 })

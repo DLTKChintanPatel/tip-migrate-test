@@ -26,7 +26,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
     apqProcessReportTypeListService: ApqProcessReportTypeListService;
     domain: ApqProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -45,7 +45,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
         this.angularDataService = angularDataService;
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER;

@@ -31,7 +31,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectPartNumberFindForm: boolean;
     partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;

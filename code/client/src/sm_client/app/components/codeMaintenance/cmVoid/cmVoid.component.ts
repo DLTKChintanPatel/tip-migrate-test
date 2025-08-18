@@ -22,13 +22,13 @@ export class CmVoid extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(cmVoidService: CmVoidService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoid", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoid", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.domain = cmVoidDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class CmVoid extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmVoidService = cmVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

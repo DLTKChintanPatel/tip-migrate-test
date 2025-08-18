@@ -27,7 +27,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationFormView", angularDataService, uiRouter, binLocationDomain, tipSharedService);
+        super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;

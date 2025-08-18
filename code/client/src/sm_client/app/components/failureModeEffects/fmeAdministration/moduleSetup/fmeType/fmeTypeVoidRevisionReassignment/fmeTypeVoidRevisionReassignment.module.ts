@@ -1,8 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { fmeTypeVoidRevisionReassignmentState } from "./fmeTypeVoidRevisionReassignment.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeTypeVoidRevisionReassignmentState } from ...;
 import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionReassignment.component";
 import { CommonModule } from "@angular/common";
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -13,12 +16,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         FormsModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                fmeTypeVoidRevisionReassignmentState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [FmeTypeVoidRevisionReassignmentComponent],
 })
 class FmeTypeVoidRevisionReassignmentModule {};

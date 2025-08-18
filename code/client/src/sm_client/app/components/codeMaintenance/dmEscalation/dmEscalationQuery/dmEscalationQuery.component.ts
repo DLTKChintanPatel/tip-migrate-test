@@ -26,7 +26,7 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     dmNumberMRUValues: string[];
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -37,13 +37,13 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
 
     constructor(dmEscalationQueryService: DmEscalationQueryService, angularDataService: AngularDataService, 
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationQuery", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        super("dmEscalationQuery", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
         
         this.dmEscalationQueryService = dmEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.dmNumberMRUValues = this.dmEscalationQueryService.getMRUList("dmNumberMRU", angularDataService);
 

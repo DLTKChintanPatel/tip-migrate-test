@@ -23,12 +23,12 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftFormView", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+        super("workShiftFormView", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftFormViewService = workShiftFormViewService;
         this.domain = workShiftDomain;
         this.angularDataService = angularDataService;

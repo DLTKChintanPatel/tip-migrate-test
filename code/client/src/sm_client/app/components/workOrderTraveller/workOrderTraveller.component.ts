@@ -67,7 +67,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     }
 
     constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
-        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
+        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.navigationService, null/* no domain */, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

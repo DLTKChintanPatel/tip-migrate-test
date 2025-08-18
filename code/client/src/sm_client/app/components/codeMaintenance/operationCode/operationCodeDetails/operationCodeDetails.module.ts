@@ -3,13 +3,17 @@
 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationCodeDetailsComponent } from "./operationCodeDetails.component";
-import { operationCodeDetailsState } from "./operationCodeDetails.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { operationCodeDetailsState } from ...;
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
@@ -34,12 +38,8 @@ import { DevExtremeModule } from "devextreme-angular";
       NotificationTemplateFindFormModule,
       TipAttachmentBarModule,
       TipOperationUpdateFormModule,
-      UIRouterModule.forChild({
-        states: [
-            operationCodeDetailsState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [OperationCodeDetailsComponent]
   })
 

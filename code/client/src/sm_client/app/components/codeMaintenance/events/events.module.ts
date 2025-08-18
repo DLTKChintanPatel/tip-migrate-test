@@ -1,12 +1,16 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { EventsQueryModule } from './eventsQuery/eventsQuery.module';
 import { EventsListModule } from './eventsList/eventsList.module';
 import { EventsFormViewModule } from './eventsFormView/eventsFormView.module';
 import { EventsComponent }  from './events.component';
-import { eventsState } from './events.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { eventsState } from ...;
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -16,13 +20,10 @@ import {EventsUiConfigModule} from "./eventsUiConfig/eventsUiConfig.module";
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                eventsState
-            ]
-        }),
-        EventsQueryModule,
-        EventsListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        EventsQueryModule,EventsListModule,
         EventsFormViewModule,
         EventsSegmentRelationModule,
         EventsPartNumberRelationModule,

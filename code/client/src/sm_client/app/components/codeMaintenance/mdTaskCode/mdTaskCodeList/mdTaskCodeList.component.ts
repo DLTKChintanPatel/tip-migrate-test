@@ -32,7 +32,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeList", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCodeList", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 
         this.mdTaskCodeListService = mdTaskCodeListService;
 

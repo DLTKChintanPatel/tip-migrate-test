@@ -21,7 +21,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from '
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: NcEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: Nonconform;
     vari: any[];
     readOnly: boolean;
@@ -31,8 +31,8 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
 
     constructor(private ncEscalationFormViewService: NcEscalationFormViewService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationFormView", angularDataService, uiRouter, ncEscalationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncEscalationFormView", angularDataService, navigationService, ncEscalationDomain, tipSharedService)
 
         this.domain = ncEscalationDomain;
         this.angularDataService = angularDataService;

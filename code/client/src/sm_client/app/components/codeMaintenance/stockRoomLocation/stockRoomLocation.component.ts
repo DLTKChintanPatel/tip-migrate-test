@@ -24,13 +24,13 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(stockRoomLocationService: StockRoomLocationService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocation", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocation", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
 
         this.domain = stockRoomLocationDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +38,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.stockRoomLocationService = stockRoomLocationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

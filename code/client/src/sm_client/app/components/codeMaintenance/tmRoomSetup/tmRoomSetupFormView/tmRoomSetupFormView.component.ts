@@ -23,7 +23,7 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTmRoomSetupRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
 
     constructor(tmRoomSetupFormViewService: TmRoomSetupFormViewService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetupFormView", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("tmRoomSetupFormView", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 
         this.tmRoomSetupFormViewService = tmRoomSetupFormViewService;
         this.domain = tmRoomSetupDomain;

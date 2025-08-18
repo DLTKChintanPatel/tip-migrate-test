@@ -42,7 +42,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     count: number;
     currentActionHistoryComments: string;
     screenIsViewOnly: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     chActionHistoryGridConfig: TipGridConfig<ChAging>;
     chActionHistoryGridHelper: TipPivotGridHelper;
     commentsAttachSettings: TipAttachmentSettings;

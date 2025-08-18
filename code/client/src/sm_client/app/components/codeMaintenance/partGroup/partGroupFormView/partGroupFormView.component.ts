@@ -26,7 +26,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPartGroupRecord: any;
     record: PartGroupDTO;
     vari: any[];

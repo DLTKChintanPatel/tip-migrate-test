@@ -22,13 +22,13 @@ export class RiPriorityByProject extends BaseComponentController implements OnIn
     vari: any[];
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riPriorityByProjectService: RiPriorityByProjectService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProject", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        super("riPriorityByProject", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
 
         this.domain = riPriorityByProjectDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class RiPriorityByProject extends BaseComponentController implements OnIn
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByProjectService = riPriorityByProjectService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

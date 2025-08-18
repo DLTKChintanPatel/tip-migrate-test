@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { defectToFactoryRelationQueryState } from './defectToFactoryRelationQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectToFactoryRelationQueryState } from ...;
 import { DefectToFactoryRelationQuery } from './defectToFactoryRelationQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -20,12 +23,8 @@ import { DefectCodeFindFormModule } from "../../../../../../../app/components/co
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
     DefectCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        defectToFactoryRelationQueryState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DefectToFactoryRelationQuery]
 })
 class DefectToFactoryRelationQueryModule { }

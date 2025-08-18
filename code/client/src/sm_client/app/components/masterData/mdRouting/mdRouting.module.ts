@@ -3,11 +3,15 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { MdRoutingComponent } from "./mdRouting.component";
-import { mdRoutingState } from "./mdRouting.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { mdRoutingState } from ...;
 import { MdRoutingListModule } from "./mdRoutingList/mdRoutingList.module";
 import { MdRoutingOpStepModule } from "./mdRoutingOpStep/mdRoutingOpStep.module";
 import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
@@ -24,12 +28,8 @@ import { MdRoutingRouteModule } from "./mdRoutingRoute/mdRoutingRoute.module";
       MdRoutingOpStepModule,
       MdRoutingQueryModule,
       MdRoutingRouteModule,
-      UIRouterModule.forChild({
-        states: [
-          mdRoutingState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [MdRoutingComponent]
   })
 

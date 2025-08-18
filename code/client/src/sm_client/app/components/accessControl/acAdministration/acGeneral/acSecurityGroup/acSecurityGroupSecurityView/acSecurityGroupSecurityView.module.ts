@@ -3,9 +3,12 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AcSecurityGroupSecurityViewComponent } from "./acSecurityGroupSecurityView.component";
-import { acSecurityGroupSecurityViewState } from "./acSecurityGroupSecurityView.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { acSecurityGroupSecurityViewState } from ...;
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -14,12 +17,8 @@ import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttrib
       FormsModule,
 		  TipTrimSpaceModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            acSecurityGroupSecurityViewState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AcSecurityGroupSecurityViewComponent]
   })
 

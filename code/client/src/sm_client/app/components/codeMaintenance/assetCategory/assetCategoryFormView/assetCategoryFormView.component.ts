@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: AssetCategoryDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtCategoryResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class AssetCategoryFormView extends BaseComponentController implements On
 
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryFormView", angularDataService, uiRouter, assetCategoryDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("assetCategoryFormView", angularDataService, navigationService, assetCategoryDomain, tipSharedService)
 
         this.domain = assetCategoryDomain;
         this.angularDataService = angularDataService;

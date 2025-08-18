@@ -31,7 +31,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidList", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidListService = fmeVoidListService;
 

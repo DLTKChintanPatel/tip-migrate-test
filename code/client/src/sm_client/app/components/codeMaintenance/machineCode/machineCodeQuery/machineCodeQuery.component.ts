@@ -24,18 +24,18 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService,
         machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('machineCodeQuery', angularDataService, uiRouter, machineCodeQueryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);
 
         this.machineCodeQueryService = machineCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = machineCodeQueryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.machinecode')) {

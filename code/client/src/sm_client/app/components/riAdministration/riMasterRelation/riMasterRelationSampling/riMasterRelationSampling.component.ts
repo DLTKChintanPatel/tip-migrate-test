@@ -34,7 +34,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('samplingDataGrid') dataGrid: GridComponent;

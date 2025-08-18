@@ -22,20 +22,20 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController implement
     vari: any[];
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService, angularDataService: AngularDataService, 
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqQuery", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
+        super("tmSurveyFollowUpFreqQuery", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
         
         this.tmSurveyFollowUpFreqQueryService = tmSurveyFollowUpFreqQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmSurveyFollowUpFreqDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

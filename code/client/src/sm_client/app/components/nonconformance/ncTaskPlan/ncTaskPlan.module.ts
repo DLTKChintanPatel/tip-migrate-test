@@ -1,14 +1,17 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule, DxNumberBoxModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcTaskPlanComponent } from "./ncTaskPlan.component";
-import { NcTaskPlanState } from "./ncTaskPlan.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { NcTaskPlanState } from ...;
 import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
@@ -23,12 +26,8 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
         DxTextBoxModule,
         DxNumberBoxModule,
         TipTaskPlanCommonModule,
-        UIRouterModule.forChild({
-          states: [
-            NcTaskPlanState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         NcTaskPlanComponent
     ],

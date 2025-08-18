@@ -53,7 +53,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     angularDataService: AngularDataService;
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     charManagementDomain: CharManagementDomain;

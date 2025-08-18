@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { amToCaRelationReportState } from './amToCaRelationReport.state';
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amToCaRelationReportState } from ...;
 import { AmToCaRelationReport } from "./amToCaRelationReport.component";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
@@ -30,15 +32,11 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         ProcessFindFormModule,
         ProgramFindFormModule,
         ReassigneeFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                amToCaRelationReportState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipDateFieldModule,
         TipDownloadFileModule,
     ],
     declarations: [ AmToCaRelationReport ]
 })
 
-export class AmToCaRelationReportModule {};

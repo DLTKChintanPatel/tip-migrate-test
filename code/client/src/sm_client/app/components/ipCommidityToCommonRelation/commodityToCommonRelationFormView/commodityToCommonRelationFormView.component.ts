@@ -31,7 +31,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
     angularDataService: AngularDataService;
     domain: IpCommodityToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[];
     selectedRelation: IpCommodityToCommonCritResponseDTO;
@@ -57,7 +57,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
         super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;

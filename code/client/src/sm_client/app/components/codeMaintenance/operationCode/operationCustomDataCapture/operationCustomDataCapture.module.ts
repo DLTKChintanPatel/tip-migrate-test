@@ -2,13 +2,17 @@
 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationCustomDataCaptureComponent } from "./operationCustomDataCapture.component";
-import { operationCustomDataCaptureState } from "./operationCustomDataCapture.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { operationCustomDataCaptureState } from ...;
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
@@ -30,13 +34,10 @@ import {DxTextBoxModule} from "devextreme-angular";
         AssetFamilyFindFormModule,
         TipUiSortableModule,
         TipOperationUpdateFormModule,
-        UIRouterModule.forChild({
-            states: [
-                operationCustomDataCaptureState
-            ]
-        }),
-        DxTextBoxModule,
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        DxTextBoxModule,],
     declarations: [OperationCustomDataCaptureComponent]
   })
 

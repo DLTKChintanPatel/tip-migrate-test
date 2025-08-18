@@ -20,7 +20,7 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild('downloadCommentsModel', { static: false }) downloadCommentsModel: ElementRef;
 
     constructor(caReportsService: CaReportsService, angularDataService: AngularDataService,
@@ -34,7 +34,7 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsService = caReportsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }
 

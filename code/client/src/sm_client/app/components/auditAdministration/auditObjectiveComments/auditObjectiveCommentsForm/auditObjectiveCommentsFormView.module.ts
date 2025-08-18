@@ -1,8 +1,10 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { auditObjectiveCommentsFormViewState } from './auditObjectiveCommentsFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { auditObjectiveCommentsFormViewState } from ...;
 import { AuditObjectiveCommentsFormView } from './auditObjectiveCommentsFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module'; 
@@ -17,11 +19,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GenericCodeMaintenanceFormViewModule,
     DxHtmlEditorModule,
     TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        auditObjectiveCommentsFormViewState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [AuditObjectiveCommentsFormView]
 })

@@ -22,18 +22,18 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('processCode', angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('processCode', angularDataService, navigationService, processCodeDomain, tipSharedService);
 
             this.processCodeService = processCodeService;
             this.angularDataService = angularDataService;
             this.domain = processCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");

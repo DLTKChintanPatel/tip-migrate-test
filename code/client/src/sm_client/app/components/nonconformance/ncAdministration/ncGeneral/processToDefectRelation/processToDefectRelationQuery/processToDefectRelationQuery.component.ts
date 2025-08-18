@@ -27,7 +27,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     vari: any[];
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
@@ -42,7 +42,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
         this.angularDataService = angularDataService;
         this.domain = processToDefectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

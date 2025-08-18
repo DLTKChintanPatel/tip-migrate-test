@@ -1,18 +1,14 @@
 import {NgModule} from "@angular/core";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {exportClassificationListState} from "./exportClassificationList.state";
 import {ExportClassificationList} from "./exportClassificationList.component";
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                exportClassificationListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ExportClassificationList]
 })
 class ExportClassificationListModule { }

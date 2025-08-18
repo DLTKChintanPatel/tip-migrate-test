@@ -22,8 +22,8 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupQuery', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('productGroupQuery', angularDataService, navigationService, productGroupDomain, tipSharedService);
 
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;

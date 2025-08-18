@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 
 import { SecurityGroupList }  from './securityGroupList.component';
-import { securityGroupListState } from './securityGroupList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { securityGroupListState } from ...;
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
@@ -14,11 +17,8 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
     FormsModule,
     GridModule,
     DownloadModuleTypeSettingsModule,
-    UIRouterModule.forChild({
-      states: [
-        securityGroupListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ SecurityGroupList ],
   

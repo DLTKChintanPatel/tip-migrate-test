@@ -32,7 +32,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     operationStepsGridContainer: string;
@@ -45,12 +45,12 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
         super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService, notificationService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
             this.angularDataService = angularDataService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.tipSharedService = tipSharedService;
             this.domain = specificInstructionDomain;
             this.domain.saveDataDisable = true;

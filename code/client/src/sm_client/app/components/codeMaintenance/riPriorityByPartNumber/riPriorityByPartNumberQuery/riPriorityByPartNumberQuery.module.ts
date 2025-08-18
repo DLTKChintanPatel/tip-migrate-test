@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { riPriorityByPartNumberQueryState } from './riPriorityByPartNumberQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riPriorityByPartNumberQueryState } from ...;
 import { RiPriorityByPartNumberQuery } from './riPriorityByPartNumberQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -19,11 +22,8 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
     GenericCodeMaintenanceQueryModule,
     PartNumberFindFormModule,
     GenericCodeMaintenanceQueryButtonRowModule,
-    UIRouterModule.forChild({
-      states: [
-        riPriorityByPartNumberQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [RiPriorityByPartNumberQuery]
 })

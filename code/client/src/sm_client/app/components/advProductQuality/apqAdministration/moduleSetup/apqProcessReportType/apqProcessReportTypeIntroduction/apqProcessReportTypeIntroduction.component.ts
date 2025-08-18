@@ -27,7 +27,7 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -41,7 +41,7 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
         this.angularDataService = angularDataService;
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

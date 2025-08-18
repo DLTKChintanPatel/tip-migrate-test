@@ -1,8 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {ProgramFindFormModule} from "../../../common/findFormAngular/programFindForm/programFindForm.module";
 import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -31,7 +32,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { sfeIpInspectIdentState } from "./sfeIpInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeIpInspectIdentState } from ...;
 
 
 
@@ -41,11 +43,8 @@ import { sfeIpInspectIdentState } from "./sfeIpInspect.state";
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeIpInspectIdentState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipInfoDrilldownModule,
         ProgramFindFormModule,
         LoginIdFindFormModule,

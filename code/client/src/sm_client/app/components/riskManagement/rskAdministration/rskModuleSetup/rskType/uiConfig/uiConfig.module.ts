@@ -1,10 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
 import { RskTypeUiConfigComponent } from "./uiConfig.component";
-import { rskTypeUiConfigState } from "./uiConfig.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskTypeUiConfigState } from ...;
 import { RskTypeUiConfigRskClosureModule } from "./uiConfigRskClosure/uiConfigRskClosure.module";
 import { RskTypeUiConfigRskIdentificationModule } from "./uiConfigRskIdentification/uiConfigRskIdentification.module";
 import { RskTypeUiConfigRskProcessingModule } from "./uiConfigRskProcessing/uiConfigRskProcessing.module";
@@ -17,9 +19,8 @@ import { RskTypeUiConfigRskProcessingModule } from "./uiConfigRskProcessing/uiCo
     RskTypeUiConfigRskIdentificationModule,
     RskTypeUiConfigRskProcessingModule,
     RskTypeUiConfigRskClosureModule,
-    UIRouterModule.forChild({
-      states: [ rskTypeUiConfigState ],
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ RskTypeUiConfigComponent ],
 })

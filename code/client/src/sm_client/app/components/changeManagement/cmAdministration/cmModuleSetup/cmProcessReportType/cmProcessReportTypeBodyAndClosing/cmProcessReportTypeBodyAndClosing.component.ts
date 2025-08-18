@@ -24,7 +24,7 @@ export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommon
     angularDataService: AngularDataService;
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -33,7 +33,7 @@ export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("cmProcessReportTypeBodyAndClosing", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.cmProcessReportTypeBodyAndClosingService = cmProcessReportTypeBodyAndClosingService;

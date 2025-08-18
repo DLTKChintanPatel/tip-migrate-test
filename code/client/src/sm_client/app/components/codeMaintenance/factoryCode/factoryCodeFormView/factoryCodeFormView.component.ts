@@ -24,20 +24,20 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     warningMessOkClickAction: any;
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("factoryCodeFormViewService", angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+        super("factoryCodeFormViewService", angularDataService, navigationService, factoryCodeDomain, tipSharedService);
     
         this.factoryCodeFormViewService = factoryCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         this.warningMessOkClickAction = null;

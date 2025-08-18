@@ -19,16 +19,16 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, angularDataService: AngularDataService, 
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionQuery", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
+        super("changeDispositionQuery", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = changeDispositionDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

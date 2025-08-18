@@ -27,7 +27,7 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -37,13 +37,13 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     toggleBtn?: string;
     constructor(rskEscalationQueryService: RskEscalationQueryService, angularDataService: AngularDataService, 
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationQuery", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalationQuery", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
         
         this.rskEscalationQueryService = rskEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = rskEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.toggleBtn = this.vari[0].CLEAR;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];

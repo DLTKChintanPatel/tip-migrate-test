@@ -2,10 +2,13 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { IpGlobalParamsValidation } from "./ipGlobalParamsValidation.component";
-import { ipGlobalParamsValidationState } from "./ipGlobalParamsValidation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipGlobalParamsValidationState } from ...;
 
 
 @NgModule({
@@ -14,12 +17,8 @@ import { ipGlobalParamsValidationState } from "./ipGlobalParamsValidation.state"
        FormsModule,
 		TipTrimSpaceModule,
        TipAttributeDirectivesModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsValidationState    
-        ]
-    })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IpGlobalParamsValidation]
    
 })

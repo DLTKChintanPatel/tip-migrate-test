@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { EndUsePartModelListState } from './endUsePartModelList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { EndUsePartModelListState } from ...;
 import { EndUsePartModelList } from './endUsePartModelList.component';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
@@ -15,11 +18,8 @@ import { CommonModule } from "@angular/common";
 		TipTrimSpaceModule,
     GridModule,
     LoginIdFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        EndUsePartModelListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [EndUsePartModelList]
 })

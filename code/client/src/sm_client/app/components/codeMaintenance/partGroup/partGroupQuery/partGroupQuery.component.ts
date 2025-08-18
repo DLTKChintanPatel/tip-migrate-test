@@ -24,7 +24,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 

@@ -1,20 +1,19 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { LogEventsLogEvent } from "./logEventsLogEvent.component";
-import { logEventsLogEventState } from "./logEventsLogEvent.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { logEventsLogEventState } from ...;
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-            states: [
-                logEventsLogEventState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
     ],
     exports: [
@@ -24,4 +23,3 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 })
 
 class LogEventsLogEventModule { }
-export { LogEventsLogEventModule }

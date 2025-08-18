@@ -1,8 +1,10 @@
-import {UIRouterModule} from "@uirouter/angular";
-import {CommonModule} from "@angular/common";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {NgModule} from "@angular/core";
-import {operationToCommonListState} from "./operationToCommonList.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {operationToCommonListState} from "./operationToCommonList.state";
 import {OperationToCommonList} from "./operationToCommonList.component";
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 
@@ -10,11 +12,8 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                operationToCommonListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
 
     ],

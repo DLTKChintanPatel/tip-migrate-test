@@ -34,7 +34,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
     constructor(inventoryStatusListService: InventoryStatusListService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inventoryStatusList", angularDataService, uiRouter, inventoryStatusDomain, tipSharedService);
+        super("inventoryStatusList", angularDataService, navigationService, inventoryStatusDomain, tipSharedService);
 
         this.inventoryStatusListService = inventoryStatusListService;
 

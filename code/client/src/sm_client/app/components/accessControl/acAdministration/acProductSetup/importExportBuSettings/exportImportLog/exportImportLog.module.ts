@@ -1,6 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ExportImportLogComponent } from "./exportImportLog.component";
 
@@ -8,10 +10,8 @@ import { ExportImportLogComponent } from "./exportImportLog.component";
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: []
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ExportImportLogComponent],
     exports: [ExportImportLogComponent]
 })

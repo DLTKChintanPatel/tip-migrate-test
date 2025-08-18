@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -37,8 +39,8 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaList", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
+        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDomain =  ipCommonCriteriaDomain;
         this.ipCommonCriteriaListService = ipCommonCriterialistService;

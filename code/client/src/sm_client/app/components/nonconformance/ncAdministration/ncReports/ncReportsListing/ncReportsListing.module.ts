@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -22,7 +24,8 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcReportsListing }  from './ncReportsListing.component';
-import { ncReportsListingState } from './ncReportsListing.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncReportsListingState } from ...;
 
 @NgModule({
   imports: [
@@ -46,12 +49,8 @@ import { ncReportsListingState } from './ncReportsListing.state';
     WorkCenterFindFormModule,
     LoginIdFindFormModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ncReportsListingState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ NcReportsListing ],
   
 })

@@ -1,6 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { ipMasterRelationListState } from './ipMasterRelationList.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipMasterRelationListState } from ...;
 import { IpMasterRelationList } from './ipMasterRelationList.component';
 import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
@@ -8,12 +11,8 @@ import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/gener
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        ipMasterRelationListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpMasterRelationList]
 })
 class IpMasterRelationListModule { }

@@ -22,7 +22,7 @@ export class ContractToProgramRelation extends ContractToProgramRelationCommonCo
     vari: any[];
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(contractToProgramRelationService: ContractToProgramRelationService, angularDataService: AngularDataService,
@@ -36,7 +36,7 @@ export class ContractToProgramRelation extends ContractToProgramRelationCommonCo
         this.userData = this.angularDataService.getUser().getUserData();
         this.contractToProgramRelationService = contractToProgramRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

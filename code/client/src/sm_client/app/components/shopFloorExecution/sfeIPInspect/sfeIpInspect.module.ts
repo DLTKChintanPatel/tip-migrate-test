@@ -1,6 +1,7 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
@@ -31,7 +32,8 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { sfeIpInspectState } from "./sfeIpInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeIpInspectState } from ...;
 import { SfeIpInspectIdentModule } from "./sfeIPInspectIdent/sfeIpInspect.module";
 import { SfeIpInspectInspectModule } from "./sfeIPInspectInspect/sfeIpInspectInspect.module";
 import { SfeIpInspectListModule } from "./sfeIPInspectList/sfeIpInspectList.module";
@@ -42,11 +44,8 @@ import { SfeIpInspectResultModule } from "./sfeIPInspectResult/sfeIpInspectResul
         CommonModule,
         FormsModule,
         BrowserModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeIpInspectState
-            ]
-          }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
         PartNumberFindFormModule,
         PartGroupFindFormModule,

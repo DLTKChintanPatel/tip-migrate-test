@@ -24,7 +24,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riskAssessmentLevelGridHelper: GridHelper;
     riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>
@@ -33,13 +33,13 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     mdRiskAssessmentLevelListGridContainer: string;
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelList', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('riskAssessmentLevelList', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelListService = riskAssessmentLevelListService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.mdRiskAssessmentLevelListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RISK_ASSESSMENT_GRID_GENERIC_NAME;
         this.mdRiskAssessmentLevelListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RISK_ASSESSMENT_GRID_CONTAINER;
     }

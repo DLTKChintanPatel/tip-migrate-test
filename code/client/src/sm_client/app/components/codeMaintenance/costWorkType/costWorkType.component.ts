@@ -22,13 +22,13 @@ export class CostWorkType extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(costWorkTypeService: CostWorkTypeService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("costWorkType", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService);
+        super("costWorkType", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
 
         this.domain = costWorkTypeDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class CostWorkType extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.costWorkTypeService = costWorkTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

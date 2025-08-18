@@ -24,20 +24,20 @@ export class TmTrainingTypeQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmTrainingTypeQueryService: TmTrainingTypeQueryService, angularDataService: AngularDataService, 
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingTypeQuery", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        super("tmTrainingTypeQuery", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
         
         this.tmTrainingTypeQueryService = tmTrainingTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmTrainingTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

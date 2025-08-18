@@ -25,19 +25,19 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
     vari: any[];
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService, angularDataService: AngularDataService,
-        auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsQuery", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsQuery", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsQueryService = auditObjectiveCommentsQueryService;
         this.angularDataService = angularDataService;
         this.domain = auditObjectiveCommentsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

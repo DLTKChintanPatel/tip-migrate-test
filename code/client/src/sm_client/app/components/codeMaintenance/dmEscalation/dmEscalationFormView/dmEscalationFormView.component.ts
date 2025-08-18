@@ -25,7 +25,7 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDmEscalationRecord: any;
     record: DmDocument;
     vari: any[];
@@ -37,8 +37,8 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
 
     constructor(dmEscalationFormViewService: DmEscalationFormViewService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationFormView", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmEscalationFormView", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
 
         this.dmEscalationFormViewService = dmEscalationFormViewService;
         this.domain = dmEscalationDomain;

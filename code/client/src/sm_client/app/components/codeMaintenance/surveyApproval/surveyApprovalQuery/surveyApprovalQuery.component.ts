@@ -23,20 +23,20 @@ export class SurveyApprovalQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(surveyApprovalQueryService: SurveyApprovalQueryService, angularDataService: AngularDataService, 
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApprovalQuery", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApprovalQuery", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
         
         this.surveyApprovalQueryService = surveyApprovalQueryService;
         this.angularDataService = angularDataService;
         this.domain = surveyApprovalDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

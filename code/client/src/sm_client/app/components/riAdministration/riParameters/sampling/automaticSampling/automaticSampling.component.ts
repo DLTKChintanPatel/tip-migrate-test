@@ -22,7 +22,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     checkBoxes: string[];
     dispRiNcBthHstOptions: { option: string; label: string; }[];

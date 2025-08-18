@@ -42,7 +42,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     sortOptions: any = null;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
-        super("mdManufacturingPlanList", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanListService = mdManufacturingPlanService;

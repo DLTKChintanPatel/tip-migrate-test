@@ -1,3 +1,8 @@
+// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
+// This state will be converted to Angular Router route configuration
+
+// Original UI-Router state:
+/*
 import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/ncDiscrepancy.component";
 
@@ -10,4 +15,6 @@ export const sfeNcDiscrepancyState: Ng2StateDeclaration = {
     ncsn: null,
     ncData: null
   },
-};
+};*/
+
+// TODO: Convert to Angular Router route in centralized routing configuration

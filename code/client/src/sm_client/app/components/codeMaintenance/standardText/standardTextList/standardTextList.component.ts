@@ -30,7 +30,7 @@ export class StandardTextList extends BaseComponentController implements OnInit,
     constructor(standardTextListService: StandardTextListService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardTextList", angularDataService, uiRouter, standardTextDomain, tipSharedService);
+        super("standardTextList", angularDataService, navigationService, standardTextDomain, tipSharedService);
 
         this.standardTextListService = standardTextListService;
 

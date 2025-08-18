@@ -38,7 +38,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
 
     constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, 
         binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationList", angularDataService, uiRouter, binLocationDomain, tipSharedService);
+        super("binLocationList", angularDataService, navigationService, binLocationDomain, tipSharedService);
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;

@@ -28,20 +28,20 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     apqTypeList: ApqType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(apqEscalationQueryService: ApqEscalationQueryService, angularDataService: AngularDataService, 
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationQuery", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalationQuery", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
         
         this.apqEscalationQueryService = apqEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = apqEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     
     }

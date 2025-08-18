@@ -20,7 +20,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -29,7 +29,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     dataChanged: boolean;
     constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("findingCodeFormView",findingCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
 
         this.angularDataService = angularDataService;

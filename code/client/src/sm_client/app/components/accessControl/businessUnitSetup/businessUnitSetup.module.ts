@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
@@ -11,7 +13,8 @@ import { BusinessUnitIntegrationModule } from "./businessUnitIntegration/busines
 import { BusinessUnitInterfaceModule } from "./businessUnitInterface/businessUnitInterface.module";
 import { BusinessUnitListModule } from "./businessUnitList/businessUnitList.module";
 import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
-import { businessUnitSetupState } from "./businessUnitSetup.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { businessUnitSetupState } from ...;
 import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/businessUnitSetupDetails.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
@@ -31,12 +34,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         BusinessUnitCronSchedularModule,
         BusinessUnitInterfaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitSetupState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ BusinessUnitSetupComponent ]
 })
 

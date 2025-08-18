@@ -31,7 +31,7 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
     constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeList", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 
         this.procedureCodeListService = procedureCodeListService;
 

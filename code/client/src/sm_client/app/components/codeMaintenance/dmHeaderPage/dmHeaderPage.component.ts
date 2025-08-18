@@ -22,13 +22,13 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
                 dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPage", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageService = dmHeaderPageService;
         this.angularDataService = angularDataService;

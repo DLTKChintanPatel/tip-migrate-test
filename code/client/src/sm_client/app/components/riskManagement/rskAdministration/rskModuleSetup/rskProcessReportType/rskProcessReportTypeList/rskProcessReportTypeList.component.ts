@@ -26,7 +26,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
     rskProcessReportTypeListService: RskProcessReportTypeListService;
     domain: RskProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -45,7 +45,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
         this.angularDataService = angularDataService;
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;

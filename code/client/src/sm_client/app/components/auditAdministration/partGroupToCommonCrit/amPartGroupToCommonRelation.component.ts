@@ -18,13 +18,13 @@ export class PartGroupToCommonCrit extends BaseComponentController implements On
     angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupToCommonCritDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupToCommonCritService: PartGroupToCommonCritService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCrit", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("partGroupToCommonCrit", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 
         this.domain = partGroupToCommonCritDomain;
         this.angularDataService = angularDataService;

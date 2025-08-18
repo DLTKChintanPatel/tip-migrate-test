@@ -19,16 +19,16 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
     angularDataService: AngularDataService;
     vari: any[];
     domain: IndustrialSecurityClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, angularDataService: AngularDataService, 
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationQuery", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        super("industrialSecurityClassificationQuery", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = industrialSecurityClassificationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

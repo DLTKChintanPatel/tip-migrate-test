@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';;
 import {IpInspectResultComponent} from "./ipInspectResult.component";
-import {IpInspectResultState} from "./ipInspectResult.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {IpInspectResultState} from "./ipInspectResult.state";
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
@@ -24,13 +28,10 @@ import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectResultState
-            ]
-        }),
-        GridModule,
-        TipInfoDrilldownModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        GridModule,TipInfoDrilldownModule,
         MemoTextFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,

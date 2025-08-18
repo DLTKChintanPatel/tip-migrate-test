@@ -54,7 +54,7 @@ export class PurchasingDetailService {
     warningMessage: string;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     riSetupData : RiSetup;
     canEditAndIsActivePO: boolean;
     userCanEdit: boolean;
@@ -82,11 +82,11 @@ export class PurchasingDetailService {
     newPlanningStatus: any;
     poLineNoteAttachment: TipAttachmentBarComponent; 
   
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
            this.angularDataService = angularDataService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = uiRouter;
         this.purchaseData = {};
         this.origPoLine = {};
         this.resetPurchaseDataFilters();
@@ -177,7 +177,7 @@ export class PurchasingDetailService {
                     if (data.message) {
                         
                         let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.uiRouter.stateService.go('error', { "data": message });
+                        this.navigationService.stateService.go('error', { "data": message });
                     } else {
                         this.riPwAdmin = data.riPwAdmin;
                     }
@@ -195,7 +195,7 @@ export class PurchasingDetailService {
             .subscribe(result => {
                 $log.info('Received: ', result);
                 if (result.message) {
-                    this.uiRouter.stateService.go('error', { "data": result.message });
+                    this.navigationService.stateService.go('error', { "data": result.message });
                 } else {
                     this.riSetupData = result.riSetup;
                 }
@@ -721,7 +721,7 @@ export class PurchasingDetailService {
     }
 
     navigateToGridView() {
-        this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
+        this.navigationService.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
     }
 
     getPoAuditTrailListGridColumns(lang) {

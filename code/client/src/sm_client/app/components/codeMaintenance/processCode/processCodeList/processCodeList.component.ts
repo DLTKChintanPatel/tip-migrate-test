@@ -26,7 +26,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     processCodeGridContainer: string;
     processCodeGridGenericName: string;
@@ -37,14 +37,14 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(processCodeListService: ProcessCodeListService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('processCodeList', angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('processCodeList', angularDataService, navigationService, processCodeDomain, tipSharedService);
         
         this.processCodeListService = processCodeListService;
         this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.processCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_CONTAINER;

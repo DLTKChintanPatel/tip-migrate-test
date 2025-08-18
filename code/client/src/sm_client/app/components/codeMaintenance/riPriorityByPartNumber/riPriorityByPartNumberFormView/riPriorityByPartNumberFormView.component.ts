@@ -25,7 +25,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: RiPriorityByPartNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiPriorityByPartNumberRecord: any;
     record: RiPriorityWithNamesDTO;
     vari: any[];
@@ -39,8 +39,8 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
     constructor(riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumberFormView", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riPriorityByPartNumberFormView", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService);
 
         this.riPriorityByPartNumberFormViewService = riPriorityByPartNumberFormViewService;
         this.domain = riPriorityByPartNumberDomain;

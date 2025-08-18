@@ -49,7 +49,7 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(relationService: ApqTypeRelApprovalGroupService, apqTypeDomain: ApqTypeDomain,
-        apqTypeService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqTypeRelApprovalGroup", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = apqTypeDomain;

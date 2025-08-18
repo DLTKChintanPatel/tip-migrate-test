@@ -32,7 +32,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     angularDataService: AngularDataService;
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newMdTaskCodeRecord: any;
     record: GTaskCode;
     vari: any[];
@@ -51,8 +51,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     commentChanged: boolean;
     constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeFormView", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("mdTaskCodeFormView", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService)
 
         this.mdTaskCodeFormViewService = mdTaskCodeFormViewService;
         this.domain = mdTaskCodeDomain;

@@ -30,7 +30,7 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
     constructor(caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryList", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        super("caHumanFactoryCategoryList", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService);
 
         this.caHumanFactoryCategoryListService = caHumanFactoryCategoryListService;
 

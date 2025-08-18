@@ -1,8 +1,11 @@
 import {NgModule} from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import {GlobalProductParametersCompanySetupComponent} from "./globalProductParametersCompanySetup.component";
-import {globalProductParametersCompanySetupState} from "./globalProductParametersCompanySetup.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import {globalProductParametersCompanySetupState} from "./globalProductParametersCompanySetup.state";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {
@@ -15,11 +18,8 @@ import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                globalProductParametersCompanySetupState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAttributeDirectivesModule,
         GridModule,
     ],

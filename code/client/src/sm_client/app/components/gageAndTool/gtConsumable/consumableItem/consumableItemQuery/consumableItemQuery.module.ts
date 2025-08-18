@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { consumableItemQueryState } from './consumableItemQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { consumableItemQueryState } from ...;
 import { ConsumableItemQuery } from './consumableItemQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -21,11 +24,8 @@ import { ManufacturerFindFormModule } from "../../../../common/findFormAngular/m
     GenericCodeMaintenanceQueryButtonRowModule,
     AssetCategoryFindFormModule,
     ManufacturerFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        consumableItemQueryState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ConsumableItemQuery]
 })

@@ -27,7 +27,7 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
     vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -41,7 +41,7 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
         this.angularDataService = angularDataService;
         this.domain = ncProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

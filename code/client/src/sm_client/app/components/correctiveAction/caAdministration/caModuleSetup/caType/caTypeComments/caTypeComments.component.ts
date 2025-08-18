@@ -30,7 +30,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	vari: any;
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("catypecomments", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeCommentsService = caTypeCommentsService;
 		this.angularDataService = tipSharedService.angularDataService;

@@ -43,7 +43,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     @ViewChild("apqTypeRelProcessReportGrid") dataGrid: GridComponent;
 
     constructor(relationService: ApqTypeRelProcessReportService, apqTypeDomain: ApqTypeDomain,
-        apqTypeService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = apqTypeDomain;

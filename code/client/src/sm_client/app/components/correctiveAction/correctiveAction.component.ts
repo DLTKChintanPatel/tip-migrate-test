@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../services/navigation.service";
 import $log from 'hlog';
 import lodash from "lodash";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
@@ -143,7 +145,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.tipPopupComponent.componentSetter(element);
     }
 
-	constructor(public uiRouter: UIRouter,
+	constructor(public navigationService: NavigationService,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
 		public correctiveActionService: CorrectiveActionService) {

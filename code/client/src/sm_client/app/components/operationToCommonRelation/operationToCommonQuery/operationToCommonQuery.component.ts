@@ -22,7 +22,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
     angularDataService: AngularDataService;
     operationToCommonRelationService
     domain: OperationToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     tipSharedService: TipSharedService;
     operationToCommonQueryService: OperationToCommonQueryService;
     operationDesc: string;

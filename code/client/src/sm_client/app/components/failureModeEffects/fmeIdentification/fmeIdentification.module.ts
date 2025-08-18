@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { fmeIdentificationState } from "./fmeIdentification.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeIdentificationState } from ...;
 import { FmeIdentificationComponent } from "./fmeIdentification.component";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -34,10 +37,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     imports: [
         CommonModule, 
         FormsModule,
-        UIRouterModule.forChild({
-            states: [fmeIdentificationState]
-        }),
-        TipZoomMemoFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        TipZoomMemoFormModule,
         DataSegmentFindFormModule,
         PoNumberFindFormModule,
         SupplierFindFormModule,
@@ -53,7 +54,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule
     ],
     declarations: [FmeIdentificationComponent]
 })

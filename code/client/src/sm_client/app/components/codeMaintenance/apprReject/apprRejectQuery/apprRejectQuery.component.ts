@@ -22,8 +22,8 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectQuery', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('apprRejectQuery', angularDataService, navigationService, apprRejectDomain, tipSharedService);
 
         this.apprRejectQueryService = apprRejectQueryService;
         this.domain = apprRejectDomain;

@@ -21,20 +21,20 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(assetInventoryService: AssetInventoryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetInventory', angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super('assetInventory', angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetInventoryService = assetInventoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;     
+        this.navigationService = navigationService;     
         super.activate();
     }
 

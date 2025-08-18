@@ -1,6 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { EndUsePartModelLoginIdRelationState } from './endUsePartModelLoginIdRelation.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { EndUsePartModelLoginIdRelationState } from ...;
 import { EndUsePartModelLoginIdRelation } from './endUsePartModelLoginIdRelation.component';
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -17,11 +20,8 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
     CommonModule,
     DxTextBoxModule,
     LoginIdFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        EndUsePartModelLoginIdRelationState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [EndUsePartModelLoginIdRelation]
 })

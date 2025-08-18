@@ -30,7 +30,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     constructor(amAuditTypeListService: AmAuditTypeListService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeList", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeList", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.amAuditTypeListService = amAuditTypeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_CONTAINER;

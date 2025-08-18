@@ -27,7 +27,7 @@ export class AssetClassificationList extends BaseComponentController implements 
     constructor(assetClassificationListService: AssetClassificationListService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassificationList", angularDataService, uiRouter, assetClassificationDomain, tipSharedService);
+        super("assetClassificationList", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
 
         this.assetClassificationListService = assetClassificationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;

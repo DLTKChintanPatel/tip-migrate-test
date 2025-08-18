@@ -19,16 +19,16 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCategoryDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCategoryQueryService: AssetCategoryQueryService, angularDataService: AngularDataService, 
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryQuery", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
+        super("assetCategoryQuery", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = assetCategoryDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -25,7 +25,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     angularDataService: AngularDataService;
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiPriorityByProjectRecord: any;
     record: RiPriorityWithNamesDTO;
     vari: any[];
@@ -38,8 +38,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
 
     constructor(riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectFormView", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riPriorityByProjectFormView", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
 
         this.riPriorityByProjectFormViewService = riPriorityByProjectFormViewService;
         this.domain = riPriorityByProjectDomain;

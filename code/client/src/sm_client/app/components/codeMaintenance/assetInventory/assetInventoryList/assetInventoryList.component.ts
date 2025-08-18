@@ -47,7 +47,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     
     constructor(assetInventoryListService: AssetInventoryListService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetInventoryList", angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super("assetInventoryList", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetInventoryListService = assetInventoryListService;
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;

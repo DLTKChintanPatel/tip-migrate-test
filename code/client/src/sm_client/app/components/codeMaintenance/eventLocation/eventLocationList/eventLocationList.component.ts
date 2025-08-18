@@ -30,7 +30,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
     constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationList", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService);
 
         this.eventLocationListService = eventLocationListService;
 

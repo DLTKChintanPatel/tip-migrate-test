@@ -27,7 +27,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     angularDataService: AngularDataService;
     domain: TmReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmSkillsReportRequestDTO;
     vari: any[];
     readOnly: boolean;
@@ -42,7 +42,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
 
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;

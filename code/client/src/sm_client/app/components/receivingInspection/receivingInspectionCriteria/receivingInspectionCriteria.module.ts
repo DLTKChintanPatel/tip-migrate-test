@@ -1,9 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {ReceivingInspectionCriteriaState} from "./receivingInspectionCriteria.state";
 import {ReceivingInspectionCriteria} from "./receivingInspectionCriteria.component";
@@ -25,11 +26,8 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         FormsModule,
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                ReceivingInspectionCriteriaState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipSkillLevelOverrideModule,
         AssetNumberFindFormModule,
         TipSkillValidationModule,

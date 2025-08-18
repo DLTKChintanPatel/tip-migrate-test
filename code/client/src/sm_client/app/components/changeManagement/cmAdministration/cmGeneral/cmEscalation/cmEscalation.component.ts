@@ -22,7 +22,7 @@ export class CmEscalation extends BaseComponentController implements OnInit, OnD
     constructor(private cmEscalationService: CmEscalationService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalation", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+        super("cmEscalation", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

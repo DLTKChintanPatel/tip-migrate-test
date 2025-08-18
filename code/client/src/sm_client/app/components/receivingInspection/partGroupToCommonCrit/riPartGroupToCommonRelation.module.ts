@@ -1,9 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-
+import { RouterModule } from "@angular/router";
 
 import {riPartGroupToCommonRelationState} from "./riPartGroupToCommonRelationState";
 import {PartGroupToCommonRelation} from "./riPartGroupToCommonRelation.component";
@@ -23,11 +24,8 @@ import {RiPartGroupToCommonCritModule} from "./riPartGroupToCommonCrit/riPartGro
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        UIRouterModule.forChild({
-            states: [
-                riPartGroupToCommonRelationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         RiPartGroupListModule,
         RiPartGroupQueryModule,
         RiPartGroupToCommonCritModule

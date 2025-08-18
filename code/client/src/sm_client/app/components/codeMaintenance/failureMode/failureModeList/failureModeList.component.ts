@@ -30,7 +30,7 @@ export class FailureModeList extends BaseComponentController implements OnInit, 
     constructor(failureModeListService: FailureModeListService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeList", angularDataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureModeList", angularDataService, navigationService, failureModeDomain, tipSharedService);
 
         this.failureModeListService = failureModeListService;
 

@@ -30,7 +30,7 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
     constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationList", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        super("federalSupplyClassificationList", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
 
         this.federalSupplyClassificationListService = federalSupplyClassificationListService;
 

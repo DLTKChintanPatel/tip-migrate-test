@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeState } from "./caType.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTypeState } from ...;
 import { CaType } from "./caType.component";
 import { CaTypeListModule } from "./caTypeList/caTypeList.module";
 import { CaTypeActivationModule } from "./activation/activation.module";
@@ -20,12 +23,8 @@ import { CaTypeUiConfigModule } from "./caTypeUiConfig/caTypeUiConfig.module";
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeState
-      ]
-    }),
-    CaTypeListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    CaTypeListModule,
     CaTypeActivationModule,
     CaTypeIntegrationModule,
     CaTypeCodeUsageModule,

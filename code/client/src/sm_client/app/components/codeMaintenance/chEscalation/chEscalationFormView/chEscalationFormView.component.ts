@@ -24,7 +24,7 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChEscalationRecord: any;
     record: any;
     vari: any[];
@@ -36,8 +36,8 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
 
     constructor(chEscalationFormViewService: ChEscalationFormViewService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationFormView", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("chEscalationFormView", angularDataService, navigationService, chEscalationDomain, tipSharedService);
 
         this.chEscalationFormViewService = chEscalationFormViewService;
         this.domain = chEscalationDomain;

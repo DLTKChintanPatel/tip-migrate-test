@@ -1,7 +1,10 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
-import {programCodeState} from "./programCode.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {programCodeState} from "./programCode.state";
 import {ProgramCode} from "./programCode.component";
 import {ProgramCodeQueryModule} from "./programCodeQuery/programCodeQuery.module";
 import {ProgramCodeListModule} from "./programCodeList/programCodeList.module";
@@ -10,13 +13,10 @@ import {ProgramCodeFormViewModule} from "./programCodeFormView/programCodeFormVi
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                programCodeState
-            ]
-        }),
-        ProgramCodeQueryModule,
-        ProgramCodeListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ProgramCodeQueryModule,ProgramCodeListModule,
         ProgramCodeFormViewModule
     ],
     declarations: [ProgramCode],

@@ -25,7 +25,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     revisionHistoryGridContainer: string;
     revisionHistoryGridConfig: TipGridConfig<RiSetupHistDTO>;
     revisionHistoryGenericName: string;

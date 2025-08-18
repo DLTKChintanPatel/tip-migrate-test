@@ -23,13 +23,13 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(capabilityCodeService: CapabilityCodeService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCode", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        super("capabilityCode", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
 
         this.domain = capabilityCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.capabilityCodeService = capabilityCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

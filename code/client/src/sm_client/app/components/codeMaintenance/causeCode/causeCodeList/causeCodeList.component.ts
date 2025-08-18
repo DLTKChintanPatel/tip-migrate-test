@@ -28,7 +28,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     domain: CauseCodeDomain;
     gridListConfig: TipGridConfig<any>;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     causeCodeRowData: any;
     vari: any[];
     causeCodeGridHelper: GridHelper;
@@ -38,7 +38,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     constructor(causeCodeListService: CauseCodeListService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCodeList", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeList", angularDataService, navigationService, causeCodeDomain, tipSharedService);
         
         this.causeCodeListService = causeCodeListService;
         this.domain = causeCodeDomain;

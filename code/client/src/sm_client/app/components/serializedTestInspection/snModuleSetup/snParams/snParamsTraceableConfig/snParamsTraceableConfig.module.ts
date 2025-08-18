@@ -1,8 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { snParamsTraceableConfigState } from "./snParamsTraceableConfig.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { snParamsTraceableConfigState } from ...;
 import { SnParamsTraceableConfig } from "./snParamsTraceableConfig.component";
 import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigDetails/snParamsTraceableConfigDetails.module";
 import { SnParamsTraceableConfigReportModule } from "./snParamsTraceableConfigReport/snParamsTraceableConfigReport.module";
@@ -13,14 +15,9 @@ import { SnParamsTraceableConfigReportModule } from "./snParamsTraceableConfigRe
       FormsModule,
       SnParamsTraceableConfigDetailsModule,
       SnParamsTraceableConfigReportModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsTraceableConfigState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ SnParamsTraceableConfig ],
   })
   class SnParamsTraceableConfigModule { }
   
-  export { SnParamsTraceableConfigModule };

@@ -20,13 +20,13 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
     vari: any[];
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToCommonRelationService: AmProcessToCommonRelationService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelation", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelation", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
 
         this.domain = processToCommonRelationDomain;
         this.angularDataService = angularDataService;
@@ -34,7 +34,7 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
         this.userData = this.angularDataService.getUser().getUserData();
         this.processToCommonRelationService = processToCommonRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

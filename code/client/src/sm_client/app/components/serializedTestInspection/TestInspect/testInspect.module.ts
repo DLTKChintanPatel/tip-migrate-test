@@ -1,10 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TestInspectComponent } from "./testInspect.component";
-import { testInspectState } from "./testInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { testInspectState } from ...;
 import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.module";
 import { TestInspectionNcCreateModule } from "./testInspectNcCreate/testInspectNcCreate.module";
 
@@ -15,14 +17,9 @@ import { TestInspectionNcCreateModule } from "./testInspectNcCreate/testInspectN
       FormsModule,
       TestInspectCreateModule,
       TestInspectionNcCreateModule,
-      UIRouterModule.forChild({
-        states: [
-            testInspectState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ TestInspectComponent ],
     
   })
   export class TestInspectModule { }
-  

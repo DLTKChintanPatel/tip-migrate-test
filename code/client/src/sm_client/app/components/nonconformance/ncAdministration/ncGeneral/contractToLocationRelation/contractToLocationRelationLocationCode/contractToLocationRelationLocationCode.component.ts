@@ -35,7 +35,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     angularDataService: AngularDataService;
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectLocationFindForm: boolean;
     relationDataEdited: boolean;
@@ -61,7 +61,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
         super("contractToLocationRelationLocationCode", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, contractToLocationRelationDomain, tipSharedService);
 

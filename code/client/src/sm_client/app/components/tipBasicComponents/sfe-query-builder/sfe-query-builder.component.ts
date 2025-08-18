@@ -108,7 +108,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("sfeQueryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+        super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
 
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

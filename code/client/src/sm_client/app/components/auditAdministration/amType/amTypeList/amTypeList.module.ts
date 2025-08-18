@@ -1,9 +1,11 @@
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { amTypeListState } from "./amTypeList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { amTypeListState } from ...;
 import { CommonModule } from "@angular/common";
-import { AmTypeListComponent } from './amTypeList.component';
+import { RouterModule } from "@angular/router";import { AmTypeListComponent } from './amTypeList.component';
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
@@ -11,14 +13,9 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         CommonModule,
         GridModule,
         DownloadModuleTypeSettingsModule,
-        UIRouterModule.forChild({
-            states: [
-                amTypeListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [AmTypeListComponent],
     
 })
 class AmTypeListModule {};
-export { AmTypeListModule };

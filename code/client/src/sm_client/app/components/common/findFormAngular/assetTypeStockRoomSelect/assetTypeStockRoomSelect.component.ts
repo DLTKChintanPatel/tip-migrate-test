@@ -27,7 +27,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
     gtStockRoomListWithDups: any[];
@@ -35,10 +35,10 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     selectedRow: any;
     isOKDisabled: boolean;
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
         this.selectedRow = {};
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;

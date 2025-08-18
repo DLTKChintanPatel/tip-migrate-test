@@ -42,7 +42,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
 
     constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelList", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelList", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelListService = endUsePartModelListService;
 

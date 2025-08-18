@@ -24,7 +24,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     domain: DayOfWeekDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
 
@@ -51,14 +51,14 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('dayOfWeek', angularDataService, uiRouter, dayOfWeekDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService){
+            super('dayOfWeek', angularDataService, navigationService, dayOfWeekDomain, tipSharedService);
 
             this.dayOfWeekService = dayOfWeekService;
             this.angularDataService = angularDataService;
             this.domain = dayOfWeekDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");

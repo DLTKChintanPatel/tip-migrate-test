@@ -24,20 +24,20 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillQuery", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillQuery", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
         
         this.tmJobToSkillQueryService = tmJobToSkillQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobToSkillDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

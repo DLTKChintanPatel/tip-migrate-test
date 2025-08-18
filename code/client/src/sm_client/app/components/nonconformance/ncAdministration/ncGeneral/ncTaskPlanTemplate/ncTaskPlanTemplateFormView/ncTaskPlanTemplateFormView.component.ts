@@ -41,7 +41,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
     ncTaskPlanTemplateLowerGridHelper: GridHelper;
@@ -78,8 +78,8 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTaskPlanTemplateFormView", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncTaskPlanTemplateFormView", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
 
         this.ncTaskPlanTemplateFormViewService = ncTaskPlanTemplateFormViewService;
         this.domain = ncTaskPlanTemplateDomain;

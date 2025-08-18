@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { SpecificCriteriaQueryModule } from './specificCriteriaQuery/specificCriteriaQuery.module';
 import { SpecificCriteriaListModule } from './specificCriteriaList/specificCriteriaList.module';
 import { SpecificCriteriaFormViewModule } from './specificCriteriaFormView/specificCriteriaFormView.module';
@@ -9,7 +12,8 @@ import { SpecificCriteria }  from './specificCriteria.component';
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { specificCriteriaState } from "./specificCriteria.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { specificCriteriaState } from ...;
 import { FormsModule } from "@angular/forms";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
@@ -26,13 +30,10 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     FormsModule,
 		TipTrimSpaceModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        specificCriteriaState
-      ]
-    }),
-    SpecificCriteriaQueryModule,
-    SpecificCriteriaListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        SpecificCriteriaQueryModule,SpecificCriteriaListModule,
     SpecificCriteriaFormViewModule,
     SpecificCriteriaReviewModule,
     SpecificCriteriaUsageModule,

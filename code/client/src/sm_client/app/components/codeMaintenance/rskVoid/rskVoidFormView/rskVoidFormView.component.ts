@@ -28,7 +28,7 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRskVoidRecord: any;
     vari: any[];
     readOnly: boolean;
@@ -42,8 +42,8 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
 
     constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidFormView", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("rskVoidFormView", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 
         this.rskVoidFormViewService = rskVoidFormViewService;
         this.domain = rskVoidDomain;

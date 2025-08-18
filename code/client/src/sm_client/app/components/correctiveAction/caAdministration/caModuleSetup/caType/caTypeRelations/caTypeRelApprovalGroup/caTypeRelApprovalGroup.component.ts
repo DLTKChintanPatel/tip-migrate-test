@@ -51,7 +51,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	userData: any;
 
 	constructor(relationService: CaTypeRelApprovalGroupService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("caTypeRelApprovalGroup", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;

@@ -24,7 +24,7 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
     vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(defectToFactoryRelationService: DefectToFactoryRelationService, angularDataService: AngularDataService,
@@ -38,7 +38,7 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -33,7 +33,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
 
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild('skillLevelAuditTrailGrid') skillLevelHistoryDataGrid: GridComponent;
     skillLevelHistoryListGridConfig: TipGridConfig<GInspSkillLevelAudit>;

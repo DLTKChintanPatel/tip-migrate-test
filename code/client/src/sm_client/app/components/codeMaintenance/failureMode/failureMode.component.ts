@@ -23,13 +23,13 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(failureModeService: FailureModeService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("failureMode", angularDataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureMode", angularDataService, navigationService, failureModeDomain, tipSharedService);
 
         this.domain = failureModeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.failureModeService = failureModeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

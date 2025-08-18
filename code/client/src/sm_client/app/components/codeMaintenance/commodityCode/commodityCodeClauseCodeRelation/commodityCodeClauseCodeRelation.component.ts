@@ -33,7 +33,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     angularDataService: AngularDataService;
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GCommCode;
     vari: any[];
     readOnly: boolean;
@@ -64,8 +64,8 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
 
     constructor(commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeClauseCodeRelation", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("commodityCodeClauseCodeRelation", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.commodityCodeClauseCodeRelationService = commodityCodeClauseCodeRelationService;
         this.domain = commodityCodeDomain;

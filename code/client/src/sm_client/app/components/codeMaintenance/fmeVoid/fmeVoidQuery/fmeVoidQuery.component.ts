@@ -24,7 +24,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -34,13 +34,13 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
 
     constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidQuery", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidQuery", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = fmeVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

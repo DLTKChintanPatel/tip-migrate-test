@@ -23,7 +23,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
     vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
@@ -38,7 +38,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.caProcessReportTypeService = caProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -3,7 +3,10 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -13,7 +16,8 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 import { RiMaintenanceComponent } from "./riMaintenance.component";
-import { RiMaintenanceState } from "./riMaintenance.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { RiMaintenanceState } from ...;
 import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
@@ -35,13 +39,10 @@ import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreat
     FormsModule,
 		TipTrimSpaceModule,
     BrowserModule,
-    UIRouterModule.forChild({
-      states: [
-        RiMaintenanceState
-      ]
-    }),
-    RiMaintenanceListModule,
-    RiMaintenanceIdentModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        RiMaintenanceListModule,RiMaintenanceIdentModule,
     RiMaintenanceDateDetailModule,
     RiMaintenanceClauseCodeModule,
     ReceivingInspectionTraceableCodesModule,

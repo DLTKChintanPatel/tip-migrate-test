@@ -1,23 +1,23 @@
 import { CommonModule } from '@angular/common';
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 
 import { ProcessCodeQueryModule } from './processCodeQuery/processCodeQuery.module'
 import { ProcessCodeFormViewModule } from './processCodeFormView/processCodeFormView.module';
 import { ProcessCodeListModule } from './processCodeList/processCodeList.module';
 import { ProcessCode } from './processCode.component';
-import { processCodeState } from './processCode.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { processCodeState } from ...;
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                processCodeState
-            ]
-        }),
-        ProcessCodeQueryModule,
-        ProcessCodeFormViewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ProcessCodeQueryModule,ProcessCodeFormViewModule,
         ProcessCodeListModule,
     ],
     declarations: [ProcessCode],

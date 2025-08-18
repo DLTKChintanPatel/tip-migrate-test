@@ -31,7 +31,7 @@ import lodash from 'lodash';
     domain: TmPersonnelClassDomain;
     tmPersonnelClassListGridConfig: TipGridConfig<any>;
     tmPersonnelClassGridHelper: GridHelper;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmPersonnelClassListService: TmPersonnelClassListService,
@@ -43,7 +43,7 @@ import lodash from 'lodash';
         this.tmPersonnelClassListService = tmPersonnelClassListService;
         this.originalGridData = [];
         this.domain = tmPersonnelClassDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.languageObject;
     }

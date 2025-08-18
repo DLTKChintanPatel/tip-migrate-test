@@ -114,7 +114,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
     domainStandalone: SpcPastResultsCodeDomain;
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
          this.domainStandalone = spcPastResultsCodeDomain;
          this.angularDataService = angularDataService;

@@ -1,7 +1,9 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { viewDpmResultsFormViewState } from './viewDpmResultsFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { viewDpmResultsFormViewState } from ...;
 import { ViewDpmResultsFormView } from './viewDpmResultsFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
@@ -11,12 +13,8 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
     FormsModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        viewDpmResultsFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ViewDpmResultsFormView]
 })
 class ViewDpmResultsFormViewModule { }

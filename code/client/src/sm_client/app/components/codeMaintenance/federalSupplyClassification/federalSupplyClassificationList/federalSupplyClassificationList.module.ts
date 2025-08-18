@@ -1,19 +1,19 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { federalSupplyClassificationListState } from './federalSupplyClassificationList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { federalSupplyClassificationListState } from ...;
 import { FederalSupplyClassificationList } from './federalSupplyClassificationList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        federalSupplyClassificationListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [FederalSupplyClassificationList]
 })
 class FederalSupplyClassificationListModule { }

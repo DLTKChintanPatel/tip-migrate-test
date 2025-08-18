@@ -1,7 +1,10 @@
 import {FormsModule} from '@angular/forms';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {commentsState} from './comments.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {commentsState} from './comments.state';
+import { RouterModule } from "@angular/router";
 import {Comments} from './comments.component';
 import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
@@ -13,11 +16,10 @@ import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment
         FormsModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                commentsState
-            ]
-        }),
+        // MIGRATION: UI-Router state disabled during Angular Router migration
+        // UIRouterModule.forChild({ states: [commentsState] }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),
         DxHtmlEditorModule,
         TipAttachmentBarModule,
     ],

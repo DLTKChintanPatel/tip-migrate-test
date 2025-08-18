@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { NcNcToChRelation }  from './ncNcToChRelation.component';
-import { ncNcToChRelationState } from './ncNcToChRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncNcToChRelationState } from ...;
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { FormsModule } from "@angular/forms";
@@ -12,12 +15,9 @@ import { FormsModule } from "@angular/forms";
     FormsModule,
 		TipTrimSpaceModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        ncNcToChRelationState
-      ]
-    }),
-    LocationFindFormModule
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        LocationFindFormModule
   ],
   declarations: [ NcNcToChRelation ],
   

@@ -31,7 +31,7 @@ export class AmPartGroupList extends BaseComponentController implements OnInit, 
     constructor(amPartGroupListService: AmPartGroupListService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPartGroupList", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("amPartGroupList", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 
         this.amPartGroupListService = amPartGroupListService;
 

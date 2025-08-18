@@ -21,7 +21,7 @@ export class AssetLimitationFormView extends BaseComponentController implements 
     angularDataService: AngularDataService;
     domain: AssetLimitationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetLimitationRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
     constructor(assetLimitationFormViewService: AssetLimitationFormViewService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("assetLimitationFormView", angularDataService, uiRouter, assetLimitationDomain, tipSharedService)
+        navigationService: NavigationService,  tipSharedService: TipSharedService) {
+        super("assetLimitationFormView", angularDataService, navigationService, assetLimitationDomain, tipSharedService)
 
         this.assetLimitationFormViewService = assetLimitationFormViewService;
         this.domain = assetLimitationDomain;

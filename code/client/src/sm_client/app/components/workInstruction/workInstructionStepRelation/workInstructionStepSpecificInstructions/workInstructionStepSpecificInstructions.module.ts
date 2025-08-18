@@ -1,8 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { WorkInstructionStepSpecificInstructionsState } from "./workInstructionStepSpecificInstructions.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { WorkInstructionStepSpecificInstructionsState } from ...;
 import { WorkInstructionSpecificInstructionsListModule } from "./workInstructionStepSpecificInstructionsList/workInstructionStepSpecificInstructionsList.module"
 import { WorkInstructionSpecificInstructionsDataModule } from "./workInstructionStepSpecificInstructionsData/workInstructionStepSpecificInstructionsData.module"
 
@@ -12,12 +16,8 @@ import { WorkInstructionSpecificInstructionsDataModule } from "./workInstruction
       FormsModule,
       WorkInstructionSpecificInstructionsListModule,
       WorkInstructionSpecificInstructionsDataModule,
-      UIRouterModule.forChild({
-        states: [
-            WorkInstructionStepSpecificInstructionsState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
   })
   class WorkInstructionStepSpecificInstructionsModule { }
   

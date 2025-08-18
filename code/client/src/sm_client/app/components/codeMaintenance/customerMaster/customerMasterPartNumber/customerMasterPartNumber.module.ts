@@ -1,9 +1,12 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {CustomerMasterPartNumber} from "./customerMasterPartNumber.component";
-import {CustomerMasterPartNumberState} from "./customerMasterPartNumber.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {CustomerMasterPartNumberState} from "./customerMasterPartNumber.state";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {PartFamilyFindFormModule} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
@@ -15,11 +18,8 @@ import {CommonModule} from "@angular/common";
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterPartNumberState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
         PartNumberFindFormModule,
         PartFamilyFindFormModule,

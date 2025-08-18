@@ -23,13 +23,13 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riClauseService: RiClauseService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClause", angularDataService, uiRouter, riClauseDomain, tipSharedService);
+        super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService);
 
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
         this.userData = this.angularDataService.getUser().getUserData();
         this.riClauseService = riClauseService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

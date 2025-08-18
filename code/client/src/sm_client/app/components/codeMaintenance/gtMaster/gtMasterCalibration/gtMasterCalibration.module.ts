@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { gtMasterCalibrationState } from "./gtMasterCalibration.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtMasterCalibrationState } from ...;
 import { GtMasterCalibrationComponent } from "./gtMasterCalibration.component";
 import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
@@ -35,12 +38,11 @@ import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMe
         TipInfoDrilldownModule,
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
-        UIRouterModule.forChild({
-            states: [gtMasterCalibrationState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxCheckBoxModule,
         AssetNumberFindFormModule,
-        TipZoomMemoFormModule,
+        TipZoomMemoFormModule
     ],
     declarations: [GtMasterCalibrationComponent],
 })

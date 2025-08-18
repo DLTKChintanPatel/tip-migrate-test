@@ -22,7 +22,7 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     thisContext: Criteria;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     checkBoxes: string[];

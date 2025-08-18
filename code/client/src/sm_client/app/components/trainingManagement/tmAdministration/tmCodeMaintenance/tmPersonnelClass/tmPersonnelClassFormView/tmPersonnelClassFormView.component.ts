@@ -19,7 +19,7 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmPersonnelClass;
     vari: any[];
     readOnly: boolean;
@@ -28,7 +28,7 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
     dataChanged: boolean;
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
         this.angularDataService = tipSharedService.angularDataService;

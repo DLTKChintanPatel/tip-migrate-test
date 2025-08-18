@@ -1,6 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { ExportLicenseQueryModule } from './exportLicenseQuery/exportLicenseQuery.module';
 import { ExportLicenseListModule } from './exportLicenseList/exportLicenseList.module';
 import { ExportLicenseFormViewModule } from './exportLicenseFormView/exportLicenseFormView.module';
@@ -8,7 +11,8 @@ import { ExportLicense }  from './exportLicense.component';
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { exportLicenseState } from "./exportLicense.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { exportLicenseState } from ...;
 import { FormsModule } from "@angular/forms";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -20,13 +24,10 @@ import { ExportLicenseCountryCodeRelModule } from "./exportLicenseCountryCodeRel
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        exportLicenseState
-      ]
-    }),
-    ExportLicenseQueryModule,
-    ExportLicenseListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ExportLicenseQueryModule,ExportLicenseListModule,
     ExportLicenseFormViewModule,
     ExportLicensePartNumberRelModule,
     ExportLicenseLoginIdRelModule,

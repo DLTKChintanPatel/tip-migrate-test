@@ -24,20 +24,20 @@ export class AssetStatusQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusQuery", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        super("assetStatusQuery", angularDataService, navigationService, assetStatusDomain, tipSharedService);
         
         this.assetStatusQueryService = assetStatusQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

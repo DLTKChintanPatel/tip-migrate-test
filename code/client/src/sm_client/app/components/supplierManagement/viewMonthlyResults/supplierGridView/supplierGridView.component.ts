@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -23,7 +25,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
 
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -35,13 +37,13 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     fromName: string;
 
     constructor(supplierGridViewService: SupplierGridViewService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                uiRouter: UIRouter, tipSharedService: TipSharedService, 
+                navigationService: NavigationService, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("supplierGridView", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+        super("supplierGridView", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.supplierGridViewService = supplierGridViewService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 

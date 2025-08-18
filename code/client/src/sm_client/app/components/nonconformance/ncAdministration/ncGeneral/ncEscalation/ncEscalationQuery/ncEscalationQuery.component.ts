@@ -23,18 +23,18 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     vari: any[];
     domain: NcEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
     ncNumberMRUValues: any[];
 
     constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, 
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationQuery", angularDataService, uiRouter, ncEscalationDomain, tipSharedService);
+        super("ncEscalationQuery", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = ncEscalationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];

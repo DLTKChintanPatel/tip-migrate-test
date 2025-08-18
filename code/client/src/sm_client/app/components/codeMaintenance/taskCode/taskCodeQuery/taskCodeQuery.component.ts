@@ -23,8 +23,8 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     
 
-    constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('taskCodeQuery', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('taskCodeQuery', angularDataService, navigationService, taskCodeDomain, tipSharedService);
 
         this.taskCodeQueryService = taskCodeQueryService;
         this.domain = taskCodeDomain;

@@ -27,7 +27,7 @@ export class GtEscalationList extends BaseComponentController implements OnInit,
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationList", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
 
         this.gtEscalationListService = gtEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ESCALATION_GRID_CONTAINER;

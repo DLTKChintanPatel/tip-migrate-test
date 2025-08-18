@@ -17,7 +17,7 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
 
     chReportsService: ChReportsService;
 
-    constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
+    constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
         super("chReports", angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chReportsService = chReportsService;

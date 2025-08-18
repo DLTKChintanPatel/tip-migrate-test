@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {IpInspectInspectState} from "./ipInspectInspect.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {IpInspectInspectState} from "./ipInspectInspect.state";
 import {IpInspectInspect} from "./ipInspectInspect.component";
 import {TipSkillLevelOverrideModule} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -27,13 +31,10 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         FormsModule,
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectInspectState
-            ]
-        }),
-        TipSkillLevelOverrideModule,
-        AssetNumberFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipSkillLevelOverrideModule,AssetNumberFindFormModule,
         TipSkillValidationModule,
         TipInfoDrilldownModule,
         MemoTextFindFormModule,

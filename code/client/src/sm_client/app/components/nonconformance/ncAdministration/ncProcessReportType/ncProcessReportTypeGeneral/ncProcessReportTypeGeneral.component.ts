@@ -17,13 +17,13 @@ export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonControl
     ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService;
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
 
     constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncProcessReportTypeGeneral", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.ncProcessReportTypeGeneralService = ncProcessReportTypeGeneralService;

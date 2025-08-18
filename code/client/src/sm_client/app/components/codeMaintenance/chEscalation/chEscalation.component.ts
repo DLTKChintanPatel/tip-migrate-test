@@ -22,13 +22,13 @@ export class ChEscalation extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(chEscalationService: ChEscalationService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalation", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalation", angularDataService, navigationService, chEscalationDomain, tipSharedService);
 
         this.domain = chEscalationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class ChEscalation extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.chEscalationService = chEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

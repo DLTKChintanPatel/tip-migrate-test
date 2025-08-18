@@ -35,7 +35,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newClauseToCommonCritRecord: RiClauseToCommonCrit;
     record: GClauseCode;
     vari: any[];

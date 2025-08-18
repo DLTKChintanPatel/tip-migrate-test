@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
 
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -10,16 +11,13 @@ import { AmPartGroupListModule } from "./amPartGroupList/amPartGroupList.module"
 import { PartGroupToCommonCritQueryModule } from "./amPartGroupQuery/amPartGroupQuery.module";
 import { PartGroupToCommonCritFormViewModule } from "./amPartGroupToCommonCrit/amPartGroupToCommonCrit.module";
 import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
-import { partGroupToCommonCritState } from "./amPartGroupToCommonRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { partGroupToCommonCritState } from ...;
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        partGroupToCommonCritState
-      ]
-    }),
-    PartGroupToCommonCritQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    PartGroupToCommonCritQueryModule,
     AmPartGroupListModule,
     PartGroupToCommonCritFormViewModule,
     GenericCodeMaintenanceModule,

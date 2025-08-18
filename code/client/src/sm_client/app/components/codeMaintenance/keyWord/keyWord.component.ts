@@ -23,13 +23,13 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
     vari: any[];
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(keyWordService: KeyWordService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("keyWord", angularDataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWord", angularDataService, navigationService, keyWordDomain, tipSharedService);
 
         this.domain = keyWordDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class KeyWord extends BaseComponentController implements OnInit, OnDestro
         this.userData = this.angularDataService.getUser().getUserData();
         this.keyWordService = keyWordService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

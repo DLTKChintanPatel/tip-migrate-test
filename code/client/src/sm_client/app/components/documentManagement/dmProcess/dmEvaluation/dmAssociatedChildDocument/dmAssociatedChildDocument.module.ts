@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 
 import { DmAssociatedChildDocument } from './dmAssociatedChildDocument.component';
-import { dmAssociatedChildDocumentState } from './dmAssociatedChildDocument.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmAssociatedChildDocumentState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DmNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -20,12 +24,8 @@ import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComp
     DmNumberFindFormModule,
     TipAttributeDirectivesModule,
     TipAuditTrailModule,
-    UIRouterModule.forChild({
-      states: [
-        dmAssociatedChildDocumentState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [DmAssociatedChildDocument],
   
 })

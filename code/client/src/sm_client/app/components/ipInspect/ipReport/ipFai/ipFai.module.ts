@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { IpFai } from './ipFai.component';
-import { UIRouterModule } from '@uirouter/angular';
-import { ipFaiState } from './ipFai.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipFaiState } from ...;
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
 import { WorkOrderFindFormModule } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 import { FormsModule } from '@angular/forms';
@@ -23,12 +26,8 @@ import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-
     TipDateFieldModule,
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        ipFaiState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [IpFai]
 
 })

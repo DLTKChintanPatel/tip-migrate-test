@@ -23,13 +23,13 @@ export class AuditObjectiveComments extends BaseComponentController implements O
     vari: any[];
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(auditObjectiveCommentsService: AuditObjectiveCommentsService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveComments", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        super("auditObjectiveComments", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
 
         this.domain = auditObjectiveCommentsDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class AuditObjectiveComments extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.auditObjectiveCommentsService = auditObjectiveCommentsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -23,7 +23,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     angularDataService: AngularDataService;
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFailureModeRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
 
     constructor(failureModeFormViewService: FailureModeFormViewService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeFormView", angularDataService, uiRouter, failureModeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("failureModeFormView", angularDataService, navigationService, failureModeDomain, tipSharedService);
 
         this.failureModeFormViewService = failureModeFormViewService;
         this.domain = failureModeDomain;

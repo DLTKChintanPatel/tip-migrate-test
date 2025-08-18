@@ -19,12 +19,12 @@ export class DepartmentFormView extends DepartmentCommonController implements On
     angularDataService: AngularDataService;
     domain: DepartmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentformview", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("departmentformview", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentFormViewService = departmentFormViewService;
         this.domain = departmentDomain;
         this.angularDataService = angularDataService;

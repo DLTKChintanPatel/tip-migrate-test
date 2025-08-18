@@ -14,12 +14,38 @@ const routes: Routes = [
     path: '',
     component: AppShellComponent,
     children: [
-      // Child routes will be added here as modules are migrated
-      // Example structure for future migration:
-      // {
-      //   path: 'code-maintenance',
-      //   loadChildren: () => import('../components/codeMaintenance/codeMaintenance.module').then(m => m.CodeMaintenanceModule)
-      // }
+      // Core application routes (Phase 2C - Basic routing structure)
+      {
+        path: 'dashboard',
+        loadChildren: () => import('../components/dashboard/dashboard.module').then(m => m.DashboardModule)
+      },
+      
+      // Transfer and Shop Floor Execution
+      {
+        path: 'transfer',
+        loadChildren: () => import('../components/transfer/transfer.module').then(m => m.TransferModule)
+      },
+      
+      // Work Order Status
+      {
+        path: 'work-order-status',
+        redirectTo: 'transfer',  // Temporary redirect during migration
+        pathMatch: 'full'
+      },
+      
+      // Default route redirect
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      
+      // Future module routes will be added here as migration progresses
+      // For now, unmigrated routes will fallback to dashboard
+      {
+        path: '**',
+        redirectTo: 'dashboard'
+      }
     ]
   }
 ];

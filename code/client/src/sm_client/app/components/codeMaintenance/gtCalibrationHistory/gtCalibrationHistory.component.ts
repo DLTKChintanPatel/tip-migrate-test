@@ -113,7 +113,7 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
 
     constructor(private gtCalibrationHistoryService: GtCalibrationHistoryService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCalibrationHistory", angularDataService, uiRouter, null, tipSharedService);
+        super("gtCalibrationHistory", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

@@ -1,7 +1,10 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
-import {ItemMasterQueryState} from "./itemMasterQuery.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {ItemMasterQueryState} from "./itemMasterQuery.state";
 import {ItemMasterQuery} from "./itemMasterQuery.component";
 import {
     ProductGroupFindFormModule
@@ -32,13 +35,10 @@ import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMe
     imports: [
         FormsModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterQueryState
-            ]
-        }),
-        ProductGroupFindFormModule,
-        ProductSubGroupFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        ProductGroupFindFormModule,ProductSubGroupFindFormModule,
         PartNumberFindFormModule,
         RouteCodeFindFormModule,
         PartGroupFindFormModule,

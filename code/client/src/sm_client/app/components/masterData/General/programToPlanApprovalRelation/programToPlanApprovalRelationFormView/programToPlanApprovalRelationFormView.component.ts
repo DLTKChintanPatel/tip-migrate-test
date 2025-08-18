@@ -31,7 +31,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectFormViewFindForm: boolean;
     relationDataEdited: boolean;
@@ -53,8 +53,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationFormView", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("programToPlanApprovalRelationFormView", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;

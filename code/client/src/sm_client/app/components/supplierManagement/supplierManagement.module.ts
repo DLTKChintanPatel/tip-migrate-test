@@ -5,8 +5,12 @@ import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResult
 import { PurchasingDetailModule } from "./purchasingDetail/purchasingDetail.module";
 import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.module";
 import { BidCalculatorModule } from "./bidCalculator/bidCalculator.module";
-import { supplierManagementState } from "./supplierManagement.state";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { supplierManagementState } from ...;
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { SupplierManagementComponent } from "./supplierManagement.component";
 
 @NgModule({
@@ -17,12 +21,8 @@ import { SupplierManagementComponent } from "./supplierManagement.component";
         PurchasingDetailModule,
         SupplierRecoveryModule,
         BidCalculatorModule,
-        UIRouterModule.forChild({
-          states: [
-              supplierManagementState
-          ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     
     declarations: [SupplierManagementComponent]
 })

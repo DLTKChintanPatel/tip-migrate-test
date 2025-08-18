@@ -23,7 +23,7 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
     angularDataService: AngularDataService;
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmSurveyFreq;
     vari: any[];
     readOnly: boolean;
@@ -32,8 +32,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     constructor(tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqFormView", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService)
+        navigationService: NavigationService,tipSharedService: TipSharedService) {
+        super("tmSurveyFollowUpFreqFormView", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService)
 
         this.tmSurveyFollowUpFreqFormViewService = tmSurveyFollowUpFreqFormViewService;
         this.domain = tmSurveyFollowUpFreqDomain;

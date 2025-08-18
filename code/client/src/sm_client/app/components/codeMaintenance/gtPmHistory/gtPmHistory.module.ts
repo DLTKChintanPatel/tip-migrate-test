@@ -3,7 +3,9 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
@@ -16,7 +18,8 @@ import { StockRoomFindFormModule } from "../../common/findFormAngular/stockRoomF
 import { StockRoomLocFindFormModule } from "../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
 import { ToolTypeFindFormModule } from "../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import { GtPmHistory }  from './gtPmHistory.component';
-import { gtPmHistoryState } from './gtPmHistory.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtPmHistoryState } from ...;
 
 @NgModule({
   imports: [
@@ -35,11 +38,8 @@ import { gtPmHistoryState } from './gtPmHistory.state';
     TipAttributeDirectivesModule,    
     AssetStatusFindFormModule,
     AssetCategoryFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        gtPmHistoryState
-      ]
-    })
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ GtPmHistory ],
   

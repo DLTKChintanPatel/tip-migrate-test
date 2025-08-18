@@ -1,5 +1,5 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import {} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {ThreeMonthState} from "./threeMonth.state";
 import {ThreeMonth} from "./threeMonth.component";
@@ -7,12 +7,8 @@ import {ThreeMonth} from "./threeMonth.component";
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ThreeMonthState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ThreeMonth]
 })
 class ThreeMonthModule {

@@ -30,7 +30,7 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
     constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetupList", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        super("tmRoomSetupList", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 
         this.tmRoomSetupListService = tmRoomSetupListService;
 

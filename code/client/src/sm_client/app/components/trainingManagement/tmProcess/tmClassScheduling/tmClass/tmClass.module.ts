@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { tmClassState } from "./tmClass.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmClassState } from ...;
 import { TmClassComponent } from "./tmClass.component";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
@@ -27,10 +30,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-          states: [tmClassState]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [TmClassComponent],
 })
 export class TmClassModule {}

@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DmHeaderPage } from "./dmHeaderPage.component";
-import { DmHeaderPageState } from "./dmHeaderPage.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { DmHeaderPageState } from ...;
 import { DmHeaderPageBodyModule } from "./dmHeaderPageBody/dmHeaderPageBody.module";
 import { DmHeaderPageGeneralModule } from "./dmHeaderPageGeneral/dmHeaderPageGeneral.module";
 import { DmHeaderPageListModule } from "./dmHeaderPageList/dmHeaderPageList.module";
@@ -12,12 +15,8 @@ import { DmHeaderPageListModule } from "./dmHeaderPageList/dmHeaderPageList.modu
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        DmHeaderPageState
-      ]
-    }),
-    DmHeaderPageBodyModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    DmHeaderPageBodyModule,
     DmHeaderPageGeneralModule,
     DmHeaderPageListModule
   ],

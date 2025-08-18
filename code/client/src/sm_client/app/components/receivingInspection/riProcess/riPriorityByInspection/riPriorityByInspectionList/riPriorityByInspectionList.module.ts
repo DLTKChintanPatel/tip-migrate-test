@@ -1,19 +1,17 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 
-import { riPriorityByInspectionListState } from './riPriorityByInspectionList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riPriorityByInspectionListState } from ...;
 import { RiPriorityByInspectionList } from './riPriorityByInspectionList.component';
 import { GenericCodeMaintenanceListModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        riPriorityByInspectionListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [RiPriorityByInspectionList]
 })
 class RiPriorityByInspectionListModule { }

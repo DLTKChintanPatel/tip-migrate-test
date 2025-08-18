@@ -2,11 +2,14 @@
 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { SpecificInstructionComponent } from "./specificInstruction.component";
-import { specificInstructionState } from "./specificInstruction.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { specificInstructionState } from ...;
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule } from "devextreme-angular";
@@ -42,12 +45,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       SpecificInstructionListModule,
       SpecificInstructionApprovalsModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            specificInstructionState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SpecificInstructionComponent],
     exports: [
       SpecificInstructionComponent

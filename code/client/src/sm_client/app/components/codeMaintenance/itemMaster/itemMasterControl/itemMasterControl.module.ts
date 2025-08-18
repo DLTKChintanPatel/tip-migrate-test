@@ -1,7 +1,10 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
-import {ItemMasterControlState} from "./itemMasterControl.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {ItemMasterControlState} from "./itemMasterControl.state";
 import {ItemMasterControl} from "./itemMasterControl.component";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -13,13 +16,10 @@ import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDr
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterControlState
-            ]
-        }),
-        TipAttributeDirectivesModule,
-        TipAttachmentBarModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipAttributeDirectivesModule,TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
         CommonModule,

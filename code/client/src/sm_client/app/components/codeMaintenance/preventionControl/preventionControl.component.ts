@@ -23,13 +23,13 @@ export class PreventionControl extends BaseComponentController implements OnInit
     vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(preventionControlService: PreventionControlService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControl", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
+        super("preventionControl", angularDataService, navigationService, preventionControlDomain, tipSharedService);
 
         this.domain = preventionControlDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.preventionControlService = preventionControlService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -24,13 +24,13 @@ export class EventLocation extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(eventLocationService: EventLocationService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocation", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocation", angularDataService, navigationService, eventLocationDomain, tipSharedService);
 
         this.domain = eventLocationDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +38,7 @@ export class EventLocation extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.eventLocationService = eventLocationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

@@ -21,12 +21,12 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationFormView", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationFormView", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationFormViewService = exportClassificationFormViewService;
         this.domain = exportClassificationDomain;

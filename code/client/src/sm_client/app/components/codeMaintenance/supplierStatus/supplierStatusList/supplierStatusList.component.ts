@@ -30,7 +30,7 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
     constructor(supplierStatusListService: SupplierStatusListService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusList", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatusList", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
 
         this.supplierStatusListService = supplierStatusListService;
 

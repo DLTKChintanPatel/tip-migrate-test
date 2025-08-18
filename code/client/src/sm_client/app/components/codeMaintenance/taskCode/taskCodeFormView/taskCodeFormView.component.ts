@@ -41,7 +41,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     
 
     constructor(taskCodeFormViewService: TaskCodeFormViewService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('taskCodeFormView', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+        super('taskCodeFormView', angularDataService, navigationService, taskCodeDomain, tipSharedService);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
         this.domain = taskCodeDomain;

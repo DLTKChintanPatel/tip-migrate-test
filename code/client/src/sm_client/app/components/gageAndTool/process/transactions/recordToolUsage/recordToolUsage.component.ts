@@ -57,7 +57,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
 
     constructor(recordToolUsageService: RecordToolUsageService, angularDataService: AngularDataService, recordToolUsageDomain: RecordToolUsageDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("recordToolUsage", angularDataService, uiRouter, recordToolUsageDomain, tipSharedService);
+        super("recordToolUsage", angularDataService, navigationService, recordToolUsageDomain, tipSharedService);
         this.domain = recordToolUsageDomain;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;

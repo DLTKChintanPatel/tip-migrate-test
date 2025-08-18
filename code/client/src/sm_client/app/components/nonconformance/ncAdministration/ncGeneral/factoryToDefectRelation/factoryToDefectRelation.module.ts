@@ -1,11 +1,14 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { FactoryToDefectRelationQueryModule } from './factoryToDefectRelationQuery/factoryToDefectRelationQuery.module';
 import { FactoryToDefectRelationListModule } from './factoryToDefectRelationList/factoryToDefectRelationList.module';
 import { FactoryToDefectRelationDefectCodeModule } from './factoryToDefectRelationDefectCode/factoryToDefectRelationDefectCode.module';
 import { FactoryToDefectRelation }  from './factoryToDefectRelation.component';
-import { factoryToDefectRelationState } from './factoryToDefectRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { factoryToDefectRelationState } from ...;
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -14,12 +17,9 @@ import { FormsModule } from "@angular/forms";
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        factoryToDefectRelationState
-      ]
-    }),
-    FactoryToDefectRelationQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        FactoryToDefectRelationQueryModule,
     FactoryToDefectRelationListModule,
     FactoryToDefectRelationDefectCodeModule,
     GenericCodeMaintenanceModule,

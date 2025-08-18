@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { ipTypeParamsUiConfigState } from './ipTypeParamsUiConfig.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipTypeParamsUiConfigState } from ...;
 import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { IpTypeParamsUiConfigCreateModule } from './ipTypeParamsUiConfigCreate/ipTypeParamsUiConfigCreate.module';
@@ -14,12 +17,8 @@ import { IpTypeParamsUiConfigIdentModule } from './IpTypeParamsUiConfigIdent/IpT
     CommonModule,
     FormsModule,
     LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsUiConfigState
-      ]
-    }),
-    IpTypeParamsUiConfigCreateModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    IpTypeParamsUiConfigCreateModule,
     IpTypeParamsUiConfigIdentModule
   ],
   declarations: [ IpTypeParamsUiConfig ],

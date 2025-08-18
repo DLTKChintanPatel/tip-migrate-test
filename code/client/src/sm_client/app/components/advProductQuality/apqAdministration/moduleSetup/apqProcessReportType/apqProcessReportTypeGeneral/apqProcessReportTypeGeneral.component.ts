@@ -17,14 +17,14 @@ export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonContr
     apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService;
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newApqProcessReportTypeRecord: any;
     record: any;
     vari: any[];
 
     constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqProcessReportTypeGeneral", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.apqProcessReportTypeGeneralService = apqProcessReportTypeGeneralService;

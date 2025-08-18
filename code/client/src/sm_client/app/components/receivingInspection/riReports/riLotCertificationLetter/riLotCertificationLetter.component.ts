@@ -23,7 +23,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     lotCertLetterReportParam: RiRecordRequestDTO;
     receiverNumberMRUValues: string[];
@@ -34,13 +34,13 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     constructor(riLotCertificationLetterService: RiLotCertificationLetterService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riLotCertificationLetter", angularDataService, uiRouter, null, tipSharedService);
+        super("riLotCertificationLetter", angularDataService, navigationService, null, tipSharedService);
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riLotCertificationLetterService = riLotCertificationLetterService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

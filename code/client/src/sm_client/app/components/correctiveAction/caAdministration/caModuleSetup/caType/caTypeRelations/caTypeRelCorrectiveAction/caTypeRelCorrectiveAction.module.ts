@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
-import { caTypeRelCorrectiveActionState } from "./caTypeRelCorrectiveAction.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTypeRelCorrectiveActionState } from ...;
 import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component";
 import { CaCodeFindFormModule } from "../../../../../../common/findFormAngular/caCodeFindForm/caCodeFindForm.module";
 
@@ -15,12 +18,8 @@ import { CaCodeFindFormModule } from "../../../../../../common/findFormAngular/c
     DevExtremeModule,
     GridModule,
     CaCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeRelCorrectiveActionState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaTypeRelCorrectiveAction ],
   
 })

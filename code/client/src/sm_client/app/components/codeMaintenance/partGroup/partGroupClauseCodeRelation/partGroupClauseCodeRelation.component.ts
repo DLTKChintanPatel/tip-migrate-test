@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -32,7 +34,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridCanEdit: boolean;
     clauseCodeAttachmentSettings: TipAttachmentSettings;
@@ -59,13 +61,13 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     @ViewChild("clauseCodeNotesContainer") clauseCodeNotesContainer: DxHtmlEditorComponent;
 
     constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, angularDataService: AngularDataService, partGroupDomain: PartGroupDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupClauseCodeRelation", angularDataService, uiRouter, partGroupDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("partGroupClauseCodeRelation", angularDataService, navigationService, partGroupDomain, tipSharedService);
         this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
         this.angularDataService = angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.warningMessage = "";
         this.partGroupClauseCodeRelationListData = [];

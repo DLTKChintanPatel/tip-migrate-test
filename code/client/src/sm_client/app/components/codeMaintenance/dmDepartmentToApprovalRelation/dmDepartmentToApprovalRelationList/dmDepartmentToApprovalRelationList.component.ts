@@ -30,7 +30,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationListService = dmDepartmentToApprovalRelationListService;
 

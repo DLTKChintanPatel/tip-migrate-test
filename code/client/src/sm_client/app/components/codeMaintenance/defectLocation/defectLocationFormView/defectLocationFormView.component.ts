@@ -21,16 +21,16 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
     angularDataService: AngularDataService;
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDefectLocationRecord: any;
     record: any;
     vari: any[];
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
 
-        super("defectLocationFormView", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationFormView", angularDataService, navigationService, defectLocationDomain, tipSharedService);
         
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;

@@ -25,7 +25,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,

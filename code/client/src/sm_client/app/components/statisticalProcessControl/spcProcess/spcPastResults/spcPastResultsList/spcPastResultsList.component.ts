@@ -28,8 +28,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridHelper : GridHelper;
     spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsList", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResultsList", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsListService = spcPastResultsListService;
         this.domain = spcPastResultsDomain;

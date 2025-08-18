@@ -30,7 +30,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
     lookupParams: any;
 

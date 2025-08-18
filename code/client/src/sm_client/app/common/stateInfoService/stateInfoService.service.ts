@@ -16,7 +16,7 @@ export type StateInfo = {
 export class StateInfoService {
     stateInfo : StateInfo;
     deregisterTransitionOnSuccess: Function;
-    constructor(private uiRouter: UIRouter, private angularDataService: AngularDataService) {
+    constructor(private navigationService: NavigationService, private angularDataService: AngularDataService) {
         this.registerDefaultTransitionSuccess();
     }
 
@@ -29,7 +29,7 @@ export class StateInfoService {
     }
 
     registerDefaultTransitionSuccess() {
-        this.deregisterTransitionOnSuccess = this.uiRouter.transitionService.onSuccess({to: "**"}, (transition) => {
+        this.deregisterTransitionOnSuccess = this.navigationService.transitionService.onSuccess({to: "**"}, (transition) => {
             let stateTransitionInfoOnSuccess: StateInfo;
             stateTransitionInfoOnSuccess = {
                 currentState: transition.to().name,

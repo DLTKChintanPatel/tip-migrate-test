@@ -1,14 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { RiFaiInspect } from "./riFaiInspect.component";
-import { riFaiInspectState } from "./riFaiInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { riFaiInspectState } from ...;
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
@@ -21,14 +23,9 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
       DxHtmlEditorModule,
       TipAttachmentBarModule,
       TipDateFieldModule,
-      UIRouterModule.forChild({
-          states: [
-            riFaiInspectState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ RiFaiInspect ],
   })
   class RiFaiInspectModule { }
   
-  export { RiFaiInspectModule };

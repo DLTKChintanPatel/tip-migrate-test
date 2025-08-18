@@ -27,16 +27,16 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRecord: any;
     readOnly: boolean;
 
-    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericCodeMaintenanceFormView", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("genericCodeMaintenanceFormView", angularDataService, navigationService, tipSharedService);
 
         this.angularDataService = angularDataService;
 
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
 
     }

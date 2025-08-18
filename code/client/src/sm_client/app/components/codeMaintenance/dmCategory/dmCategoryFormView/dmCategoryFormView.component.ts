@@ -34,7 +34,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     angularDataService: AngularDataService;
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
     dmCategoryApprovalGridHelper: GridHelper;
@@ -55,8 +55,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryFormView", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmCategoryFormView", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
 
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.domain = dmCategoryDomain;

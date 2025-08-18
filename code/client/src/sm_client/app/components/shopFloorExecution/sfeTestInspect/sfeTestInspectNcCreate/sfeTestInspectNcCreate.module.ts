@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.component";
-import { sfeTestInspectNcCreateState } from "./sfeTestInspectNcCreate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeTestInspectNcCreateState } from ...;
 
 @NgModule({
     imports: [
@@ -13,13 +15,8 @@ import { sfeTestInspectNcCreateState } from "./sfeTestInspectNcCreate.state";
         FormsModule,
         BrowserModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeTestInspectNcCreateState
-            ]
-          }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [SfeTestInspectNcCreateComponent],
 })
 
-export class SfeTestInspectNcCreateModule {};

@@ -2,7 +2,9 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../../services/navigation.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -33,7 +35,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
     constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, 
-        public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
+        public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
         super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
         

@@ -30,7 +30,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
     constructor(ncTaskPlanTemplateListService: NcTaskPlanTemplateListService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncTaskPlanTemplateList", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        super("ncTaskPlanTemplateList", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
 
         this.ncTaskPlanTemplateListService = ncTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

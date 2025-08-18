@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GtTypeComments } from "./gtTypeComments.component";
-import { gtTypeCommentsState } from "./gtTypeComments.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtTypeCommentsState } from ...;
 
 @NgModule({
     imports: [
@@ -13,12 +17,8 @@ import { gtTypeCommentsState } from "./gtTypeComments.state";
       FormsModule,
       TipAttachmentBarModule,
       DxHtmlEditorModule,
-      UIRouterModule.forChild({
-        states: [
-            gtTypeCommentsState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ GtTypeComments ],
   })
   class GtTypeCommentsModule { }

@@ -23,20 +23,20 @@ export class SourceCodeQuery extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeQuery", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
+        super("sourceCodeQuery", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
         
         this.sourceCodeQueryService = sourceCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = sourceCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

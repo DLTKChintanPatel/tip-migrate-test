@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
-import { fmeTypeRelCaTypeState } from './fmeTypeRelCaType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeTypeRelCaTypeState } from ...;
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
@@ -14,12 +17,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     FormsModule,
     DevExtremeModule,
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeTypeRelCaTypeState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [FmeTypeRelCaTypeComponent],
   
 })

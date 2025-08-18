@@ -23,20 +23,20 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
     vari: any[];
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, angularDataService: AngularDataService, 
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactQuery", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpactQuery", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
         
         this.potentialAreasOfImpactQueryService = potentialAreasOfImpactQueryService;
         this.angularDataService = angularDataService;
         this.domain = potentialAreasOfImpactDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

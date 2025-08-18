@@ -2,7 +2,10 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -29,7 +32,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
-import { RiMaintenanceIdentificationState } from "./riMaintenanceIdentification.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { RiMaintenanceIdentificationState } from ...;
 import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 
 
@@ -38,14 +42,10 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
     CommonModule,
     FormsModule,
     BrowserModule,
-    UIRouterModule.forChild({
-      states: [
-        RiMaintenanceIdentificationState
-      ]
-    }),
-   
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        DxHtmlEditorModule,TipAttachmentBarModule,
     WarehouseFindFormModule,
     PartNumberFindFormModule,
     PartGroupFindFormModule,

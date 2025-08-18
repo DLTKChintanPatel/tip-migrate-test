@@ -33,7 +33,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     angularDataService: AngularDataService;
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCriteriaStatusRecord: any;
     record: GOperationStatus;
     vari: any[];
@@ -49,9 +49,9 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
 
-        super("criteriaStatusFormView", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusFormView", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
         
         this.criteriaStatusFormViewService = criteriaStatusFormViewService;
         this.criteriaStatusService = criteriaStatusService;

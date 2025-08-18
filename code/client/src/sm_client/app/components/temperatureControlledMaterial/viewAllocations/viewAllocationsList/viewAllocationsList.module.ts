@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { viewAllocationsListState } from './viewAllocationsList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { viewAllocationsListState } from ...;
 import { ViewAllocationsList } from './viewAllocationsList.component';
 import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
@@ -30,11 +33,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     TipDownloadFileModule,
     TipConditionFormatModule,
     DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        viewAllocationsListState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ViewAllocationsList]
 })

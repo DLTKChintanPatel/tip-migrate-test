@@ -1,8 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import { RouterModule } from "@angular/router";import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
@@ -13,18 +14,16 @@ import { TipSfeClockModule } from "../../../common/tipSfeClockAngular/tipSfeCloc
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipUidFormModule } from "../../../common/uidForm/tipUidForm.module";
-import { sfeIpInspectResultState } from "./sfeIpInspectResult.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeIpInspectResultState } from ...;
 
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeIpInspectResultState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
         TipInfoDrilldownModule,
         MemoTextFindFormModule,

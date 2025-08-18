@@ -46,11 +46,11 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     clickTimer: any;
     pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
-    constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService) {
-        super( 'apqList', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
 
     
 

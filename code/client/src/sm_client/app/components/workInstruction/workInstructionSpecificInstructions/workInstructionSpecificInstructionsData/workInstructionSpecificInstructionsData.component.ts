@@ -110,7 +110,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
         private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
-        super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
+        super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

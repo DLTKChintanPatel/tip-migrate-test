@@ -1,19 +1,18 @@
 import {NgModule} from "@angular/core";
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {UIRouterModule} from "@uirouter/angular";
-import {tcManageIndentureViewEventState} from "./tcManageIndentureViewEvent.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {tcManageIndentureViewEventState} from "./tcManageIndentureViewEvent.state";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureViewEventState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     
 })
 

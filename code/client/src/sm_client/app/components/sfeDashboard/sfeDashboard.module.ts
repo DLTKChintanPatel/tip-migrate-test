@@ -1,8 +1,10 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { sfeDashboardState } from './sfeDashboard.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeDashboardState } from ...;
 import { SfeDashboard } from "./sfeDashboard.component";
 import { SkillPersonnelFindFormModule } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -18,14 +20,9 @@ import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm
         TipInfoDrilldownModule,
         GridModule,
         LoginIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeDashboardState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     exports: [SfeDashboard],
     declarations: [ SfeDashboard ]
 })
 
-export class SfeDashboardModule {};

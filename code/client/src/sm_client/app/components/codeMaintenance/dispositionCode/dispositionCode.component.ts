@@ -17,18 +17,18 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
     angularDataService: AngularDataService;
     vari: any[];
     domain: DispositionCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private dispositionCodeService: DispositionCodeService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCode", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        super("dispositionCode", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

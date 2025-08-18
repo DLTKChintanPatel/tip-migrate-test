@@ -2,7 +2,9 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { InventoryItemNumberFindFormModule } from "../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
@@ -13,7 +15,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { MaterialAllocation } from "./materialAllocation.component";
-import { materialAllocationState } from "./materialAllocation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { materialAllocationState } from ...;
 
 @NgModule({
     imports: [
@@ -29,12 +32,8 @@ import { materialAllocationState } from "./materialAllocation.state";
       TipAttributeDirectivesModule,
       TipInfoDrilldownModule,
       TipDownloadFileModule,
-      UIRouterModule.forChild({
-        states: [
-          materialAllocationState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ MaterialAllocation ],
   })
 export class MaterialAllocationModule { }

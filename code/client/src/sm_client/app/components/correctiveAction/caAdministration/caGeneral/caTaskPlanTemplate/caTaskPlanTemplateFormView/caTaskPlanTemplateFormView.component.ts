@@ -43,7 +43,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     relationDataEdited: boolean;
     caTaskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLowerDTO>;
@@ -81,8 +81,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateFormView", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("caTaskPlanTemplateFormView", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
 
         this.caTaskPlanTemplateFormViewService = caTaskPlanTemplateFormViewService;
         this.domain = caTaskPlanTemplateDomain;

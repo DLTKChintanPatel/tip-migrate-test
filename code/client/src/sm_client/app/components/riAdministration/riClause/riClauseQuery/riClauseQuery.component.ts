@@ -23,20 +23,20 @@ export class RiClauseQuery extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseQuery", angularDataService, uiRouter, riClauseDomain, tipSharedService);
+        super("riClauseQuery", angularDataService, navigationService, riClauseDomain, tipSharedService);
         
         this.riClauseQueryService = riClauseQueryService;
         this.angularDataService = angularDataService;
         this.domain = riClauseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

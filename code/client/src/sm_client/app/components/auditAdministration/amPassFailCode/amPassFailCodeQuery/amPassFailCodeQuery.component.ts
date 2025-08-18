@@ -24,20 +24,20 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, angularDataService: AngularDataService, 
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeQuery", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCodeQuery", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = amPassFailCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

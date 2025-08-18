@@ -1,7 +1,11 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { specificCriteriaReviewState } from './specificCriteriaReview.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { specificCriteriaReviewState } from ...;
 import { SpecificCriteriaReview } from './specificCriteriaReview.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
@@ -15,12 +19,8 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
     GenericCodeMaintenanceFormViewModule,
     CommonModule,
     DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        specificCriteriaReviewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [SpecificCriteriaReview]
 })
 class SpecificCriteriaReviewModule { }

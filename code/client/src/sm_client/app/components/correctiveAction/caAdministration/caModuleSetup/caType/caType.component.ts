@@ -22,14 +22,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeService: CaTypeService;
     caTypeDomain: CaTypeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: CaTypeDomain;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caType", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;

@@ -6,8 +6,12 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { gtProcessPmResultsState } from "./gtProcessPmResults.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtProcessPmResultsState } from ...;
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { StandardTextFindFormModule } from "../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -27,13 +31,10 @@ import { MaintenanceDetailsModule } from "../../../gageAndTool/common/maintenanc
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-            states: [
-                gtProcessPmResultsState,
-            ],
-        }),
-        LinkedNcCreationPromptModule,
-        StandardTextFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        LinkedNcCreationPromptModule,StandardTextFindFormModule,
         AssetNumberFindFormModule,
         LocationFindFormModule,
         SupplierFindFormModule,

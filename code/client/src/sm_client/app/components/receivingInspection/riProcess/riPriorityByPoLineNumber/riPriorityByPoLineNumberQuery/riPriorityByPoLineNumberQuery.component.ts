@@ -24,7 +24,7 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -34,13 +34,13 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     priorityComboList?: string[];
     constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, angularDataService: AngularDataService, 
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberQuery", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        super("riPriorityByPoLineNumberQuery", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
         
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
         this.angularDataService = angularDataService;
         this.domain = riPriorityByPoLineNumberDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');

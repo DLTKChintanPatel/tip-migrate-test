@@ -22,14 +22,14 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(repairService: RepairService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repair", angularDataService, uiRouter, repairDomain, tipSharedService);
+        super("repair", angularDataService, navigationService, repairDomain, tipSharedService);
 
         this.domain = repairDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.repairService = repairService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.statusFieldName = "status";
     }
 

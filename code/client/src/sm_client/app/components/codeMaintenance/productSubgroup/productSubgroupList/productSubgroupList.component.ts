@@ -25,7 +25,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -36,13 +36,13 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     productSubgroupGridDataSource: TipGridDataSource<any>;
     constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupList', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        super('productSubgroupList', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
         this.productSubgroupListService = productSubgroupListService;
         this.angularDataService = angularDataService;
         this.domain = productSubgroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GENERIC_NAME;

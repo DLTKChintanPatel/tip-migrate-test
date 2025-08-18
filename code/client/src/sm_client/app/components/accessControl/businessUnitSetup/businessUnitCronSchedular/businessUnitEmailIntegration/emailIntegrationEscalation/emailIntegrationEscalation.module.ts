@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { EmailIntegrationEscalationComponent } from "./emailIntegrationEscalation.component";
-import { emailIntegrationEscalationState } from "./emailIntegrationEscalation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { emailIntegrationEscalationState } from ...;
 import { ScheduleModule } from "./schedule/schedule.module";
 
 
@@ -15,12 +18,8 @@ import { ScheduleModule } from "./schedule/schedule.module";
         FormsModule,
         AgentLogModule,
         ScheduleModule,
-        UIRouterModule.forChild({
-            states: [
-                emailIntegrationEscalationState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ EmailIntegrationEscalationComponent ]
 })
 

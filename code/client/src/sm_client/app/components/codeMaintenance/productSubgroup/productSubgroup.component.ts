@@ -21,11 +21,11 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
     angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupQuery', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
         this.domain = productSubgroupDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

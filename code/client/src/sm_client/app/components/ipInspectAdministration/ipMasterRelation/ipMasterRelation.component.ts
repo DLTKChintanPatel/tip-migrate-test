@@ -27,7 +27,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     statusFieldName: string;
     

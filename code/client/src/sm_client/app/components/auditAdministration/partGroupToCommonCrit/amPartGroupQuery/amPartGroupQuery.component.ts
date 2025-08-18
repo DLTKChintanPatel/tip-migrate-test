@@ -26,7 +26,7 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
     vari: any[];
     domain: PartGroupToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -37,13 +37,13 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
 
     constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, angularDataService: AngularDataService, 
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCritQuery", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("partGroupToCommonCritQuery", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
         
         this.partGroupToCommonCritQueryService = partGroupToCommonCritQueryService;
         this.angularDataService = angularDataService;
         this.domain = partGroupToCommonCritDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

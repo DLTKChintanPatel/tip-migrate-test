@@ -77,7 +77,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     isStatusViewOnly: boolean;
     selectedRowData: ChAppr;
     chRowData: ChAppr;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     descriptionText: string;
     nextStatusAssignee: string;
     loginIdGridData: GApprGroupsToLoginRel[];

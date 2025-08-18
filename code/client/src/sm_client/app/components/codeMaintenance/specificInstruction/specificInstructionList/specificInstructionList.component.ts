@@ -32,7 +32,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     specificInstructionListGridContainer: string;
     specificInstructionListGenericName: string;
     specificInstructionRecord: any;
@@ -46,7 +46,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
     
-    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, public notificationService: NotificationService) {
+    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService) {
         super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
@@ -54,7 +54,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.domain = specificInstructionDomain;
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.saveDataDisable = true;

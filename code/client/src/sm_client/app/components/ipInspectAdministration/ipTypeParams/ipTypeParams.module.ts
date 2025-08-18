@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { IpTypeParams }  from './ipTypeParams.component';
-import { ipTypeParamsState } from './ipTypeParams.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ipTypeParamsState } from ...;
 import { IpTypeParamsListModule } from './ipTypeParamsList/ipTypeParamsList.module';
 import { IpTypeParamsActivationModule } from './ipTypeParamsActivation/ipTypeParamsActivation.module';
 import { IpTypeParamsIntegrationModule } from './ipTypeParamsIntegration/ipTypeParamsIntegration.module';
@@ -20,12 +23,8 @@ import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsU
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ipTypeParamsState
-      ]
-    }),
-    IpTypeParamsListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    IpTypeParamsListModule,
     IpTypeParamsActivationModule,
     IpTypeParamsIntegrationModule,
     IpTypeParamsCodeUsageModule,

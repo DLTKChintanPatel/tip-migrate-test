@@ -30,7 +30,7 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("environmentList", angularDataService, uiRouter, environmentDomain, tipSharedService);
+        super("environmentList", angularDataService, navigationService, environmentDomain, tipSharedService);
 
         this.environmentListService = environmentListService;
 

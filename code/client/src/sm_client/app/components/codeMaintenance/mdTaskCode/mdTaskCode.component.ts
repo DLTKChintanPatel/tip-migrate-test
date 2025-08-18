@@ -23,13 +23,13 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(mdTaskCodeService: MdTaskCodeService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCode", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCode", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 
         this.domain = mdTaskCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdTaskCodeService = mdTaskCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

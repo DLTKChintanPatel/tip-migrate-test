@@ -35,7 +35,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     angularDataService: AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     intervalControlListGridContainer: string;
     intervalControlListGridGenericName: string;

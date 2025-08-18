@@ -52,7 +52,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     originalTimeLapseEvents: any[];
     displaySpecInstHeader: boolean;
     stateParams: any;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     recordAssetGroupsGridContainer: string;
     recordAssetGroupsGridConfig: any;
     expanded: boolean;
@@ -145,7 +145,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
-constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService) {
         super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
@@ -157,7 +157,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.reactivateDisable = false;
         this.domain.screenIsViewOnly = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.renderer = renderer;

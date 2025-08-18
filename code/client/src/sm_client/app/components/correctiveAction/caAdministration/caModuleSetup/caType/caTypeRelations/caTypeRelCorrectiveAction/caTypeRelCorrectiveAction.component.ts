@@ -47,7 +47,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	userData: any;
 
 	constructor(relationService: CaTypeRelCorrectiveActionService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
 		super("caTypeRelCorrectiveAction", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.relationService = relationService;
 		this.domain = caTypeDomain;

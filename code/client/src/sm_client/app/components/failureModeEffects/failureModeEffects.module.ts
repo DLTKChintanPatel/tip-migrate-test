@@ -2,8 +2,11 @@ import { FmeActionHistoryModule } from './fmeActionHistory/fmeActionHistory.modu
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FmeReportsModule } from "./fmeReports/fmeReports.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { failureModeEffectsState } from "./failureModeEffects.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { failureModeEffectsState } from ...;
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FormsModule } from "@angular/forms";
@@ -28,10 +31,8 @@ import { FmeNotificationTemplateModule } from './fmeAdministration/moduleSetup/f
         CommonModule,
         FormsModule,
         FmeReportsModule,
-        UIRouterModule.forChild({
-            states: [failureModeEffectsState]
-        }),
-        TipInfoDrilldownModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule        TipInfoDrilldownModule,
         TipAuditTrailModule,
         ReassigneeFindFormModule,
         GridModule,

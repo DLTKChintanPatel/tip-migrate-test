@@ -23,13 +23,13 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(manufacturerSiteService: ManufacturerSiteService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSite", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        super("manufacturerSite", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
 
         this.domain = manufacturerSiteDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.manufacturerSiteService = manufacturerSiteService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

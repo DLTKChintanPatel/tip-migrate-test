@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { CharManagementQueryModule } from './charManagementQuery/charManagementQuery.module';
 import { CharManagementListModule } from './charManagementList/charManagementList.module';
 import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
 import { CharManagement }  from './charManagement.component';
-import { charManagementState } from './charManagement.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { charManagementState } from ...;
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -22,12 +24,8 @@ import { ManufacturerFindFormModule } from "../common/findFormAngular/manufactur
   imports: [
     FormsModule,
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        charManagementState
-      ]
-    }),
-    OperationFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    OperationFindFormModule,
     PartNumberFindFormModule,
     CustomerFindFormModule,
     ProcessFindFormModule,

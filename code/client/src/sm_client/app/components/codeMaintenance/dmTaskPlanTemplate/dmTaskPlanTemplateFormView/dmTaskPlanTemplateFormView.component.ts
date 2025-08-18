@@ -42,7 +42,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     relationDataEdited: boolean;
     dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
@@ -79,8 +79,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateFormView", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("dmTaskPlanTemplateFormView", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
 
         this.dmTaskPlanTemplateFormViewService = dmTaskPlanTemplateFormViewService;
         this.domain = dmTaskPlanTemplateDomain;

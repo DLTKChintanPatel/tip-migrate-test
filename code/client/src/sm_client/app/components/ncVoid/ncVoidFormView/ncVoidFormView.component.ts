@@ -29,7 +29,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newNcVoidRecord: any;
     record: any;
     vari: any[];
@@ -48,8 +48,8 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     attachmentSettings?: TipAttachmentSettings;
     constructor(ncVoidFormViewService: NcVoidFormViewService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidFormView", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncVoidFormView", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 
         this.ncVoidFormViewService = ncVoidFormViewService;
         this.domain = ncVoidDomain;

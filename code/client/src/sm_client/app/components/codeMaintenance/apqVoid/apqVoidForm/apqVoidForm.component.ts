@@ -29,7 +29,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     angularDataService: AngularDataService;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -46,7 +46,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     lookUpUIElementById: any;
     constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqVoidForm",apqVoidFormService, angularDataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidFormService = apqVoidFormService;
         this.angularDataService = angularDataService;

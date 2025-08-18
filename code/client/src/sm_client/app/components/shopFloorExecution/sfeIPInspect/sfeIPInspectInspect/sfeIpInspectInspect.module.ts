@@ -1,8 +1,9 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {TipSkillLevelOverrideModule} from "../../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import {AssetNumberFindFormModule} from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -13,7 +14,8 @@ import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import { CritRecMeasurementPopUpModule } from "../../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
-import { sfeIpInspectInspectState } from "./sfeIpInspectInspect.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeIpInspectInspectState } from ...;
 
 
 
@@ -22,11 +24,8 @@ import { sfeIpInspectInspectState } from "./sfeIpInspectInspect.state";
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                sfeIpInspectInspectState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipSkillLevelOverrideModule,
         AssetNumberFindFormModule,
         TipSkillValidationModule,

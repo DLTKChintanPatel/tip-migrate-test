@@ -28,7 +28,7 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
     constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("dmCategoryQuery", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategoryQuery", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
         this.dmCategoryQueryService = dmCategoryQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmCategoryDomain;

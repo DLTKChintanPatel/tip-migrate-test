@@ -23,7 +23,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
     angularDataService: AngularDataService;
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiPriorityByPoLineNumberRecord: any;
     record: any;
     vari: any[];
@@ -36,8 +36,8 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
     priorityComboList?: string[];
     constructor(riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberFormView", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riPriorityByPoLineNumberFormView", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
 
         this.riPriorityByPoLineNumberFormViewService = riPriorityByPoLineNumberFormViewService;
         this.domain = riPriorityByPoLineNumberDomain;

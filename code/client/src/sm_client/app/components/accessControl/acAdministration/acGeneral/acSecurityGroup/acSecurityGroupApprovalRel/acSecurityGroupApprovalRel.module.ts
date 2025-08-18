@@ -3,7 +3,9 @@
  import { CommonModule } from "@angular/common";
  import { NgModule } from "@angular/core";
  import { FormsModule } from "@angular/forms";
- import { UIRouterModule } from "@uirouter/angular";
+ // MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
  import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
  import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
  import { AcSecurityGroupApprovalRelComponent } from "./acSecurityGroupApprovalRel.component";
@@ -23,12 +25,8 @@ import { DxTextBoxModule } from "devextreme-angular";
        DispositionCodeFindFormModule,
        ReassigneeFindFormModule,
        DxTextBoxModule,
-       UIRouterModule.forChild({
-         states: [
-            acSecurityGroupApprovalRelState
-         ]
-       }),
-     ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule     ],
      declarations: [AcSecurityGroupApprovalRelComponent]
    })
  

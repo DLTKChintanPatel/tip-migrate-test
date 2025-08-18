@@ -24,7 +24,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(apqProcessReportTypeService: ApqProcessReportTypeService, angularDataService: AngularDataService,
         apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -37,7 +37,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqProcessReportTypeService = apqProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

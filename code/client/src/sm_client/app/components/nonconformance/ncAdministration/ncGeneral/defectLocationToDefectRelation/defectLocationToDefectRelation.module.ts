@@ -1,24 +1,24 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
 import { DefectLocationToDefectRelationQueryModule } from './defectLocationToDefectRelationQuery/defectLocationToDefectRelationQuery.module';
 import { DefectLocationToDefectRelationListModule } from './defectLocationToDefectRelationList/defectLocationToDefectRelationList.module';
 import { DefectLocationToDefectRelationDefectCodeModule } from './defectLocationToDefectRelationDefectCode/defectLocationToDefectRelationDefectCode.module';
 import { DefectLocationToDefectRelation }  from './defectLocationToDefectRelation.component';
-import { defectLocationToDefectRelationState } from './defectLocationToDefectRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { defectLocationToDefectRelationState } from ...;
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        defectLocationToDefectRelationState
-      ]
-    }),
-    DefectLocationToDefectRelationQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        DefectLocationToDefectRelationQueryModule,
     DefectLocationToDefectRelationListModule,
     DefectLocationToDefectRelationDefectCodeModule,
     GenericCodeMaintenanceModule,

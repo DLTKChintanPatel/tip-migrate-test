@@ -25,7 +25,7 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -34,13 +34,13 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
 
     constructor(consumableInventoryQueryService: ConsumableInventoryQueryService, angularDataService: AngularDataService, 
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryQuery", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventoryQuery", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
         
         this.consumableInventoryQueryService = consumableInventoryQueryService;
         this.angularDataService = angularDataService;
         this.domain = consumableInventoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -26,7 +26,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     customerTypeListGridContainer: string;
     customerTypeListGridGenericName: string;
@@ -37,14 +37,14 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('customerTypeList', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('customerTypeList', angularDataService, navigationService, customerTypeDomain, tipSharedService);
         
         this.customerTypeListService = customerTypeListService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.customerTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER;

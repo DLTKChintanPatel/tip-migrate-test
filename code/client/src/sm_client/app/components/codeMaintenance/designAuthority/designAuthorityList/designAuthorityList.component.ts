@@ -25,7 +25,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridListGenericName: string;
@@ -35,13 +35,13 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
     designAuthorityGridData: GDesignAuthority [];
 
-    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityList', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('designAuthorityList', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
         this.designAuthorityListService = designAuthorityListService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;

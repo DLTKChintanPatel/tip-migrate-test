@@ -23,20 +23,20 @@ export class CapabilityCodeQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(capabilityCodeQueryService: CapabilityCodeQueryService, angularDataService: AngularDataService, 
         capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeQuery", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        super("capabilityCodeQuery", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
         
         this.capabilityCodeQueryService = capabilityCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = capabilityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

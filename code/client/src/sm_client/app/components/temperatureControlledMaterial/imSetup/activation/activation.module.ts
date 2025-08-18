@@ -1,8 +1,14 @@
 import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {activationState} from './activation.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {revisionHistoryState} from "./revisionHistory.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import {revisionHistoryState} from "./revisionHistory.state";
 import {Activation} from './activation.component';
 import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
@@ -19,11 +25,8 @@ import {CommonModule} from "@angular/common";
 		TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                activationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
         ToolTypeFindFormModule,
         StockRoomFindFormModule,

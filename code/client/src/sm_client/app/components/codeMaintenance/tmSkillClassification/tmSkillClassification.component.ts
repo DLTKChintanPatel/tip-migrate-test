@@ -23,13 +23,13 @@ export class TmSkillClassification extends BaseComponentController implements On
     vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(tmSkillClassificationService: TmSkillClassificationService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassification", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassification", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
 
         this.domain = tmSkillClassificationDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +37,7 @@ export class TmSkillClassification extends BaseComponentController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmSkillClassificationService = tmSkillClassificationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

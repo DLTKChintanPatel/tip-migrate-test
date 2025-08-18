@@ -25,7 +25,7 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -34,13 +34,13 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
 
     constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService, 
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralQuery", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        super("riSkipLotGeneralQuery", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
         
         this.riSkipLotGeneralQueryService = riSkipLotGeneralQueryService;
         this.angularDataService = angularDataService;
         this.domain = riSkipLotGeneralDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

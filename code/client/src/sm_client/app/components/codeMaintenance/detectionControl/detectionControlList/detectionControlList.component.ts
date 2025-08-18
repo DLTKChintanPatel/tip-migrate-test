@@ -30,7 +30,7 @@ export class DetectionControlList extends BaseComponentController implements OnI
     constructor(detectionControlListService: DetectionControlListService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlList", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControlList", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 
         this.detectionControlListService = detectionControlListService;
 

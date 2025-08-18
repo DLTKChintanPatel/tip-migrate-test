@@ -2,13 +2,16 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { CurrentBusinessUnitComponent } from "./currentBusinessUnit.component";
-import { currentBusinessUnitState } from "./currentBusinessUnit.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { currentBusinessUnitState } from ...;
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { WorkShiftFindFormModule } from "../../../common/findFormAngular/workShiftFindForm/workShiftFindForm.module";
@@ -27,11 +30,8 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
         GridModule,
         SupplierFindFormModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                currentBusinessUnitState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DepartmentFindFormModule,
         CustomerFindFormModule,
         WorkShiftFindFormModule,

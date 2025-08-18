@@ -23,20 +23,20 @@ export class KeyWordQuery extends BaseComponentController implements OnInit, OnD
     vari: any[];
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(keyWordQueryService: KeyWordQueryService, angularDataService: AngularDataService, 
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("keyWordQuery", angularDataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWordQuery", angularDataService, navigationService, keyWordDomain, tipSharedService);
         
         this.keyWordQueryService = keyWordQueryService;
         this.angularDataService = angularDataService;
         this.domain = keyWordDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

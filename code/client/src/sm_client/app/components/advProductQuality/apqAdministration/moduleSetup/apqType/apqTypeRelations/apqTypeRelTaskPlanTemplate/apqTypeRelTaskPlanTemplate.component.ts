@@ -45,7 +45,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     @ViewChild(TaskPlanTemplateFindFormComponent) taskPlanTemplateFindForm: TaskPlanTemplateFindFormComponent;
 
     constructor(relationService: ApqTypeRelTaskPlanTemplateService, tempEmptyParentDomain: ApqTypeDomain,
-        tempEmptyParentService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        tempEmptyParentService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, uiRouter, tipSharedService);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;

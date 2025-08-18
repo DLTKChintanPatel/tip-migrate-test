@@ -23,7 +23,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChangePriorityRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +33,8 @@ export class ChangePriorityFormView extends BaseComponentController implements O
 
     constructor(changePriorityFormViewService: ChangePriorityFormViewService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changePriorityFormView", angularDataService, uiRouter, changePriorityDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("changePriorityFormView", angularDataService, navigationService, changePriorityDomain, tipSharedService)
 
         this.changePriorityFormViewService = changePriorityFormViewService;
         this.domain = changePriorityDomain;

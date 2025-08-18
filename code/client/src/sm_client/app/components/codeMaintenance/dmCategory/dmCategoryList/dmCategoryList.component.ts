@@ -30,7 +30,7 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
     constructor(dmCategoryListService: DmCategoryListService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryList", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategoryList", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
 
         this.dmCategoryListService = dmCategoryListService;
         this.messageDialogBoxService = messageDialogBoxService;

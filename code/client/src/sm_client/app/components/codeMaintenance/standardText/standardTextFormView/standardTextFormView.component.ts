@@ -27,7 +27,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
     angularDataService: AngularDataService;
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newStandardTextRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +44,8 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     constructor(standardTextFormViewService: StandardTextFormViewService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardTextFormView", angularDataService, uiRouter, standardTextDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("standardTextFormView", angularDataService, navigationService, standardTextDomain, tipSharedService);
 
         this.standardTextFormViewService = standardTextFormViewService;
         this.domain = standardTextDomain;

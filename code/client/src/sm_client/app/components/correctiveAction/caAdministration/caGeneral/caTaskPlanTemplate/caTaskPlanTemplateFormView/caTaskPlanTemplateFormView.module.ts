@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { DxCheckBoxModule, DxHtmlEditorModule, DxRadioGroupModule, DxTextBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CaTaskPlanTemplateFormView } from "./caTaskPlanTemplateFormView.component";
-import { caTaskPlanTemplateFormViewState } from "./caTaskPlanTemplateFormView.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTaskPlanTemplateFormViewState } from ...;
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
@@ -28,12 +31,8 @@ import { CaCodeFindFormModule } from "src/sm_client/app/components/common/findFo
     ReassigneeFindFormModule,
     DxCheckBoxModule,
     DxRadioGroupModule,
-    UIRouterModule.forChild({
-      states: [
-        caTaskPlanTemplateFormViewState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [CaTaskPlanTemplateFormView]
 })
 class CaTaskPlanTemplateFormViewModule { }

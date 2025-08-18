@@ -21,7 +21,7 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
     angularDataService: AngularDataService;
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProcedureCodeRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
     constructor(procedureCodeFormViewService: ProcedureCodeFormViewService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeFormView", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("procedureCodeFormView", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 
         this.procedureCodeFormViewService = procedureCodeFormViewService;
         this.domain = procedureCodeDomain;

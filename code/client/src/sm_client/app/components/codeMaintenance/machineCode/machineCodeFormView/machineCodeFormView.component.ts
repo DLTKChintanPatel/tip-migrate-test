@@ -22,13 +22,13 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any = {};
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('machineCodeFormView', angularDataService, uiRouter, machineCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('machineCodeFormView', angularDataService, navigationService, machineCodeDomain, tipSharedService);
         
         this.machineCodeFormViewService = machineCodeFormViewService;
         this.domain = machineCodeDomain;
@@ -41,7 +41,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         }
 
         this.vari = this.angularDataService.languageObject;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

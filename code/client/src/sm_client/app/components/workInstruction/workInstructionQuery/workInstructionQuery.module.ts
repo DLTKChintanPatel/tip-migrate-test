@@ -4,7 +4,10 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
@@ -27,7 +30,8 @@ import { SkillLevelFindFormModule  } from "../../common/findFormAngular/skillLev
 import { WorkOrderTypeFindFormModule  } from "../../common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
-import { workInstructionQueryState } from "./workInstructionQuery.state"
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import { workInstructionQueryState } from "./workInstructionQuery.state"
 import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
@@ -57,12 +61,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         WorkOrderTypeFindFormModule,
         TipInfoDrilldownModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                workInstructionQueryState
-              ]
-        })
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
     ],
     declarations: [
         WorkInstructionQueryComponent

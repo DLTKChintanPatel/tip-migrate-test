@@ -28,7 +28,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     angularDataService: AngularDataService;
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newStockRoomLocationRecord: any;
     record: any;
     vari: any[];
@@ -45,8 +45,8 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     openedFindForm?: string;
     constructor(stockRoomLocationFormViewService: StockRoomLocationFormViewService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationFormView", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("stockRoomLocationFormView", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
 
         this.stockRoomLocationFormViewService = stockRoomLocationFormViewService;
         this.domain = stockRoomLocationDomain;

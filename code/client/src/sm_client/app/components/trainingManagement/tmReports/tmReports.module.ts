@@ -1,19 +1,19 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TmReports }  from './tmReports.component';
-import { tmReportsState } from './tmReports.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { tmReportsState } from ...;
 import { TmSkillLevelByPersonnelModule } from "./skillLevelByPersonnel/tmSkillLevelByPersonnel.module";
 import { TmSkillsExpirationModule } from "./skillsExpiration/tmSkillsExpiration.module";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        tmReportsState
-      ]
-    }),
-    TmSkillLevelByPersonnelModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmSkillLevelByPersonnelModule,
     TmSkillsExpirationModule,
   ],
   declarations: [ TmReports ],

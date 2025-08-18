@@ -35,7 +35,7 @@ import lodash from 'lodash';
     domain: TmJobTypeDomain;
     tmJobTypeListGridConfig: TipGridConfig<any>;
     tmJobTypeGridHelper: GridHelper;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
@@ -47,7 +47,7 @@ import lodash from 'lodash';
             this.tmJobTypeListService = tmJobTypeListService;
             this.originalGridData = [];
             this.domain = tmJobTypeDomain;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.angularDataService = tipSharedService.angularDataService;
             this.vari = this.angularDataService.languageObject;
             this.setAccess();

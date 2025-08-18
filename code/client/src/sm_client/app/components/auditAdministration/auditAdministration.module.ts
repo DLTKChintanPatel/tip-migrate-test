@@ -8,8 +8,10 @@ import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport
 import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
 import { AmTypeModule } from "./amType/amType.module";
 import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCommodityToCommonRelation.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { AuditAdministrationState } from "./auditAdministration.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { AuditAdministrationState } from ...;
 import { AuditAdministrationComponent } from "./auditAdministration.component";
 
 
@@ -24,15 +26,11 @@ import { AuditAdministrationComponent } from "./auditAdministration.component";
     AmToCaRelationReportModule,
     AmTypeModule,
     AmCommodityToCommonRealtionModule,
-    UIRouterModule.forChild({
-      states: [
-          AuditAdministrationState
-      ]
-  }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   
   declarations: [AuditAdministrationComponent],
 })
 class AuditAdministrationModule { }
 
-export { AuditAdministrationModule };

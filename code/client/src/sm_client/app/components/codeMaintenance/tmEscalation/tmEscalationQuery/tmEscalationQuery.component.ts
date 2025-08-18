@@ -26,7 +26,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -35,13 +35,13 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     constructor(tmEscalationQueryService: TmEscalationQueryService, angularDataService: AngularDataService, 
         tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalationQuery", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
+        super("tmEscalationQuery", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
         
         this.tmEscalationQueryService = tmEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

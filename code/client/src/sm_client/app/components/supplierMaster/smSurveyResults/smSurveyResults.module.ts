@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { SurveyApprovalFindFormModule } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.module";
@@ -14,7 +16,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { SmSurveyResultsComponent } from "./smSurveyResults.component";
-import { smSurveyResultsState } from "./smSurveyResults.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { smSurveyResultsState } from ...;
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 @NgModule({
@@ -33,12 +36,8 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
         TipInfoDrilldownModule,
         SurveyApprovalFindFormModule,
         LoginIdFindFormModule,
-        UIRouterModule.forChild({
-        states: [
-            smSurveyResultsState
-        ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         SmSurveyResultsComponent
     ],

@@ -45,7 +45,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     record: NcHistoryReportRequestDTO;
     partNumberMRUValues: string[];
@@ -148,7 +148,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsAgingService = ncReportsAgingService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

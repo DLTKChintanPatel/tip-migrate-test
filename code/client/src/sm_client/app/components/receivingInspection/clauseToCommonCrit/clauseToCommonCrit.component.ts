@@ -21,7 +21,7 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
     vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(clauseToCommonCritService: ClauseToCommonCritService, 

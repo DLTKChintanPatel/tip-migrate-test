@@ -30,7 +30,7 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
     constructor(surveyApprovalListService: SurveyApprovalListService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApprovalList", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApprovalList", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 
         this.surveyApprovalListService = surveyApprovalListService;
 

@@ -27,7 +27,7 @@ export class StandardClosureList extends BaseComponentController implements OnIn
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureList", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
+        super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService);
 
         this.standardClosureListService = standardClosureListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_CLOSURE_LIST_GRID_CONTAINER;

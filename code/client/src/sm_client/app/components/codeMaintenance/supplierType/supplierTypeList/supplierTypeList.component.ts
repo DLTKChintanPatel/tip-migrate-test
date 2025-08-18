@@ -30,7 +30,7 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
     constructor(supplierTypeListService: SupplierTypeListService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierTypeList", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
+        super("supplierTypeList", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
 
         this.supplierTypeListService = supplierTypeListService;
 

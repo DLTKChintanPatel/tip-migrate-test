@@ -35,7 +35,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     vari: any[];
 
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
@@ -56,7 +56,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     constructor(riFaiReportService: RiFaiReportService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riFaiReport", angularDataService, uiRouter, null, tipSharedService);
+        super("riFaiReport", angularDataService, navigationService, null, tipSharedService);
 
 
         this.angularDataService = angularDataService;
@@ -64,7 +64,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.riFaiReportService = riFaiReportService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.findFormLoaded = new Map();
         this.clearFields();

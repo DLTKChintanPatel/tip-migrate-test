@@ -23,16 +23,16 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
     angularDataService: AngularDataService;
     vari: any[];
     domain: CmEscalationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, 
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationQuery", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+        super("cmEscalationQuery", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
         this.domain = cmEscalationDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }

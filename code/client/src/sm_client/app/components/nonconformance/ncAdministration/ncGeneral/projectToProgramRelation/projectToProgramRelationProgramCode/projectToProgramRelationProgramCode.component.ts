@@ -36,7 +36,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     angularDataService: AngularDataService;
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
@@ -61,7 +61,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     
     constructor(projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService) {
         super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
 
         this.projectToProgramRelationProgramCodeService = projectToProgramRelationProgramCodeService;

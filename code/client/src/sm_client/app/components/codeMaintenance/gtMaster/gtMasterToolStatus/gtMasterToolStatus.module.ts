@@ -1,12 +1,14 @@
 import { CommonModule } from "@angular/common"
 import { NgModule } from "@angular/core"
 import { FormsModule } from "@angular/forms"
-import { UIRouterModule } from "@uirouter/angular"
+// MIGRATION: UI-Router disabled during Angular Router migration
+// import { } from "@uirouter/angular";
 import { GtMasterToolStatusComponent } from "./gtMasterToolStatus.component"
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module"
 import { AssetLimitationFindFormModule } from "../../../common/findFormAngular/assetLimitationFindForm/assetLimitationFindForm.module"
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module"
-import { gtMasterToolStatusState } from "./gtMasterToolStatus.state"
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// import { gtMasterToolStatusState } from "./gtMasterToolStatus.state"
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module"
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module"
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module"
@@ -19,9 +21,8 @@ import { AssetCriticalityFindFormModule } from "../../../common/findFormAngular/
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [gtMasterToolStatusState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         LocationFindFormModule,
         AssetLimitationFindFormModule,
         AssetCriticalityFindFormModule,
@@ -31,7 +32,7 @@ import { AssetCriticalityFindFormModule } from "../../../common/findFormAngular/
         TipInfoDrilldownModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
-        TipQaUiModule,
+        TipQaUiModule
     ],
     declarations: [GtMasterToolStatusComponent]
 })

@@ -1,9 +1,10 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {InternalCustSerialNumRelFormViewState} from "./internalCustSerialNumRelFormView.state";
+import { RouterModule } from "@angular/router";import {InternalCustSerialNumRelFormViewState} from "./internalCustSerialNumRelFormView.state";
 import {InternalCustSerialNumRelFormView} from "./internalCustSerialNumRelFormView.component";
 import {GridModule} from "../../../../tipBasicComponents/grid/grid.module";
 import {TipAttachmentBarModule} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -19,11 +20,8 @@ import {CustomerFindFormModule} from "../../../../common/findFormAngular/custome
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                InternalCustSerialNumRelFormViewState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,

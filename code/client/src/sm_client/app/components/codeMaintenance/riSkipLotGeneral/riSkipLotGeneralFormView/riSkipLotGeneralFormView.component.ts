@@ -24,7 +24,7 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
     angularDataService: AngularDataService;
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiSkipLotGeneralRecord: any;
     record: RiSkipLotTmpl;
     vari: any[];
@@ -36,8 +36,8 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
 
     constructor(riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService, angularDataService: AngularDataService,
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralFormView", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("riSkipLotGeneralFormView", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
 
         this.riSkipLotGeneralFormViewService = riSkipLotGeneralFormViewService;
         this.domain = riSkipLotGeneralDomain;

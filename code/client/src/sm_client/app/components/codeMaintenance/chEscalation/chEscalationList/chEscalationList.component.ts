@@ -30,7 +30,7 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
     constructor(chEscalationListService: ChEscalationListService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationList", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalationList", angularDataService, navigationService, chEscalationDomain, tipSharedService);
 
         this.chEscalationListService = chEscalationListService;
 

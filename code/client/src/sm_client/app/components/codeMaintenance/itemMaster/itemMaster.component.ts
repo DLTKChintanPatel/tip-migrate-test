@@ -57,7 +57,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     itemMasterService: ItemMasterService;
     domain: ItemMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     updateTcBomGridContainer: string;
     updateTcBomGridGenericName: string;

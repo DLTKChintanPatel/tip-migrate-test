@@ -1,9 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
@@ -18,7 +19,8 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
 import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TestInspectionNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
-import { testInspectCreateState } from "./testInspectCreate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { testInspectCreateState } from ...;
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -42,16 +44,11 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TestInspectionNcCreateModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-          states: [
-            testInspectCreateState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [
         TestInspectCreateComponent
     ],
     exports: [
     ]
 })
-export class TestInspectCreateModule {}

@@ -30,7 +30,7 @@ export class FmeEscalationList extends BaseComponentController implements OnInit
     constructor(fmeEscalationListService: FmeEscalationListService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationList", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        super("fmeEscalationList", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 
         this.fmeEscalationListService = fmeEscalationListService;
 

@@ -1,10 +1,13 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { CaTypeUiConfig } from "./caTypeUiConfig.component";
-import { caTypeUiConfigState } from "./caTypeUiConfig.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { caTypeUiConfigState } from ...;
 import { caTypeUiConfigCaIdentificationModule } from "./uiConfigCaIdentification/uiConfigCaIdentification.module";
 import { caTypeUiConfigCaDiscrepancyModule } from "./uiConfigCaDiscrepancy/uiConfigCaDiscrepancy.module";
 import { caTypeUiConfigCaCorrectiveActionModule } from "./uiConfigCaCauseCorrectiveAction/uiConfigCaCauseCorrectiveAction.module";
@@ -21,12 +24,8 @@ import { caTypeUiConfigCaClosureModule } from "./uiConfigCaClosure/uiConfigCaClo
     caTypeUiConfigCaCorrectiveActionModule,
     caTypeUiConfigCaFollowUpModule,
     caTypeUiConfigCaClosureModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeUiConfigState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ CaTypeUiConfig ],
   
 })

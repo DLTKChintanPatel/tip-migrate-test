@@ -26,7 +26,7 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
     constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationList", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalationList", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
 
         this.caEscalationListService = caEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_GRID_CONTAINER;

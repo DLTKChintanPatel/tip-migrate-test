@@ -22,13 +22,13 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(fmeEscalationService: FmeEscalationService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalation", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        super("fmeEscalation", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 
         this.domain = fmeEscalationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeEscalationService = fmeEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();

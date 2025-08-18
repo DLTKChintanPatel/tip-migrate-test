@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { fmeTaskPlanState } from "./fmeTaskPlan.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeTaskPlanState } from ...;
 import { FmeTaskPlanComponent } from "./fmeTaskPlan.component";
 import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { DetectionControlFindFormModule } from "../../common/findFormAngular/detectionControlFindForm/detectionControlFindForm.module";
@@ -19,9 +21,8 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
     imports: [
         CommonModule, 
         FormsModule,    
-        UIRouterModule.forChild({
-            states: [fmeTaskPlanState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipZoomMemoFormModule,
         LoginIdFindFormModule,
         GridModule,
@@ -35,4 +36,3 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
     ],
     declarations: [FmeTaskPlanComponent]
 })
-export class FmeTaskPlanModule {};

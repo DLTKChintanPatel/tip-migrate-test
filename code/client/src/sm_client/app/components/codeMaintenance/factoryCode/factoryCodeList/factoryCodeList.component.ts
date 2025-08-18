@@ -25,7 +25,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     factoryCodeGridContainer: string;
     factoryCodeGridGenericName: string;
@@ -36,14 +36,14 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('factoryCodeList', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super('factoryCodeList', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeListService = factoryCodeListService;
         this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.factoryCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;

@@ -30,7 +30,7 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
     constructor(caTaskPlanTemplateListService: CaTaskPlanTemplateListService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateList", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplateList", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
 
         this.caTaskPlanTemplateListService = caTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -25,7 +25,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -35,13 +35,13 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     workOrderMRUValues: string[];
     constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsQuery", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactionsQuery", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
         
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
         this.angularDataService = angularDataService;
         this.domain = viewConsumableTransactionsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

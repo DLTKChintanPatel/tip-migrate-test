@@ -1,19 +1,18 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 
-import { chProcessReportTypeListState } from './chProcessReportTypeList.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { chProcessReportTypeListState } from ...;
 import { ChProcessReportTypeList } from './chProcessReportTypeList.component';
 import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
   imports: [
     GridModule,
-    UIRouterModule.forChild({
-      states: [
-        chProcessReportTypeListState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ChProcessReportTypeList]
 })
 class ChProcessReportTypeListModule { }

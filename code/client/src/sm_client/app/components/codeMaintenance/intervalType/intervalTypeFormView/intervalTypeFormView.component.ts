@@ -21,7 +21,7 @@ export class IntervalTypeFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: IntervalTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newIntervalTypeRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +31,8 @@ export class IntervalTypeFormView extends BaseComponentController implements OnI
 
     constructor(intervalTypeFormViewService: IntervalTypeFormViewService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("intervalTypeFormView", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("intervalTypeFormView", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
 
         this.intervalTypeFormViewService = intervalTypeFormViewService;
         this.domain = intervalTypeDomain;

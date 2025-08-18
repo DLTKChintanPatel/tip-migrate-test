@@ -1,9 +1,9 @@
-import { CommonModule } from '@angular/common';
+// MIGRATION: Replacing UI-Router with Angular Routerimport { CommonModule } from '@angular/common';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from '@uirouter/angular';
 import { NgModule } from '@angular/core'; 
 import { IssuedToUpdate } from './issuedToUpdate.component';
-import { IssuedToUpdateState } from './issuedToUpdate.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { IssuedToUpdateState } from ...;
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { LoginIdFindFormModule } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
@@ -14,7 +14,6 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { ProgramFindFormModule } from "../../../../common/findFormAngular/programFindForm/programFindForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -29,14 +28,9 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         ProgramFindFormModule,
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                IssuedToUpdateState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [IssuedToUpdate],
     
 })
 
-export class IssuedToUpdateModule { };

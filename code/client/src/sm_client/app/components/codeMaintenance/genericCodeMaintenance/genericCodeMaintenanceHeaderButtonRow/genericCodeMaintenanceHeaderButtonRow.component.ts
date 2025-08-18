@@ -33,11 +33,11 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onReactivate = new EventEmitter();
 
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(angularDataService: AngularDataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("codeMaintenanceHeaderButtonRow", angularDataService, uiRouter, tipSharedService);
+        super("codeMaintenanceHeaderButtonRow", angularDataService, navigationService, tipSharedService);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

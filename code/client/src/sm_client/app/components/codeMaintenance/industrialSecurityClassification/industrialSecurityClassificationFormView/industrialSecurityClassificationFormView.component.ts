@@ -18,7 +18,7 @@ import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/datase
 export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: IndustrialSecurityClassificationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtIndustrialSecClassResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +26,8 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
 
     constructor(private industrialSecurityClassificationFormViewService: IndustrialSecurityClassificationFormViewService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationFormView", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("industrialSecurityClassificationFormView", angularDataService, navigationService, industrialSecurityClassificationDomain, tipSharedService)
 
         this.domain = industrialSecurityClassificationDomain;
         this.angularDataService = angularDataService;

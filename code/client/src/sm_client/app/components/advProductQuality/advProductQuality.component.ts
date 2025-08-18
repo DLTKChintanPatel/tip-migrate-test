@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../services/navigation.service";
 import lodash from "lodash";
 import $log from 'hlog';
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
@@ -105,11 +107,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         parentType?: any;
     } = {}
     thisContext: any;
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService) {
-        super('advproductquality', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super('advproductquality', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
         this.thisContext = this;
         this.domain.setUserData(this.userData);
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class

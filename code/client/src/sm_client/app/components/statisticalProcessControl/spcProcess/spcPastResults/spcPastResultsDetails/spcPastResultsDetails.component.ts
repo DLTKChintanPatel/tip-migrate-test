@@ -115,14 +115,14 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
         let name;
         if (spcPastResultsDomain.standalone) {
             name = "spcPastResultsDetailsStandalone";
         } else {
             name = "spcPastResultsDetailsNonStandalone";
         }
-        super(name, angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+        super(name, angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsDetailsService = spcPastResultsDetailsService;
         this.domain = spcPastResultsDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

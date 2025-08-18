@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+// import { UIRouter } from "@uirouter/core";
+import { NavigationService } from "../../../../../../services/navigation.service";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import lodash from "lodash";
@@ -77,12 +79,12 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     @ViewChild(GridComponent) apqApprovalsGrid: GridComponent;
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqApprovalsService: ApqApprovalsService) {
-        super( 'apqApproval', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqApproval', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
         this.apqApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_CONTAINER;
         this.apqApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_GENERIC_NAME;
 

@@ -25,7 +25,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectCountryCodeFindForm: boolean;
     countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;

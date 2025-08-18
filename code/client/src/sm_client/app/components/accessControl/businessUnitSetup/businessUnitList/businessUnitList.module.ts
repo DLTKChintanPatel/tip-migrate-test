@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipTreeListModule } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { BusinessUnitListComponent } from "./businessUnitList.component";
-import { businessUnitListState } from "./businessUnitList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { businessUnitListState } from ...;
 import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
@@ -13,12 +16,8 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
         FormsModule,
         TipTreeListModule,
         DownloadModuleTypeSettingsModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitListState
-            ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ BusinessUnitListComponent ]
 })
 

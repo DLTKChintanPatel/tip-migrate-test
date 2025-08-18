@@ -36,7 +36,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     caTypeListCurrentGridConfig: TipGridConfig<any>;
     caTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;

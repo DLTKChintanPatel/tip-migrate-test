@@ -24,20 +24,20 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(actionQueryService: ActionQueryService, angularDataService: AngularDataService, 
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("actionQuery", angularDataService, uiRouter, actionDomain, tipSharedService);
+        super("actionQuery", angularDataService, navigationService, actionDomain, tipSharedService);
         
         this.actionQueryService = actionQueryService;
         this.angularDataService = angularDataService;
         this.domain = actionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

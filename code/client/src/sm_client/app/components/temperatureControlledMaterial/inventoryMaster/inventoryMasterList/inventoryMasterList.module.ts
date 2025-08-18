@@ -2,8 +2,11 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { inventoryMasterListState } from "./inventoryMasterList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { inventoryMasterListState } from ...;
 import { InventoryMasterListComponent } from "./inventoryMasterList.component";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
@@ -19,9 +22,8 @@ import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condit
         FormsModule,
 		TipTrimSpaceModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [inventoryMasterListState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         QueryBuilderModule,
         TipDateFieldModule,
         TipAttributeDirectivesModule,

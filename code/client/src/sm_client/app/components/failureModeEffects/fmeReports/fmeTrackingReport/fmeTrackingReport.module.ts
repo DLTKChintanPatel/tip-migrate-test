@@ -3,7 +3,9 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CommodityFindFormModule } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -20,7 +22,8 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { FmeTrackingReport }  from './fmeTrackingReport.component';
-import { fmeTrackingReportState } from './fmeTrackingReport.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// import { fmeTrackingReportState } from ...;
 
 @NgModule({
   imports: [
@@ -43,12 +46,8 @@ import { fmeTrackingReportState } from './fmeTrackingReport.state';
     PartCriticalityFindFormModule,
     ProductGroupFindFormModule,
     ReassigneeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeTrackingReportState
-      ]
-    })
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ FmeTrackingReport ],
   
 })

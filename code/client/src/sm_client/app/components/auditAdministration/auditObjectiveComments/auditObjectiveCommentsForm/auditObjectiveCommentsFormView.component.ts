@@ -27,7 +27,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     angularDataService: AngularDataService;
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAuditObjectiveCommentsRecord: any;
     record: any;
     vari: any[];
@@ -41,8 +41,8 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
 
     constructor(auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsFormView", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("auditObjectiveCommentsFormView", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsFormViewService = auditObjectiveCommentsFormViewService;
         this.domain = auditObjectiveCommentsDomain;

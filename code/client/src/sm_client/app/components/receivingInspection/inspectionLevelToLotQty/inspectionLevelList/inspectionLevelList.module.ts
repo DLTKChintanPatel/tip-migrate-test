@@ -1,7 +1,9 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { inspectionLevelListState } from "./inspectionLevelList.state";
+import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { inspectionLevelListState } from ...;
 import { InspectionLevelList } from "./inspectionLevelList.component";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
@@ -9,13 +11,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                inspectionLevelListState
-            ]
-        })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ InspectionLevelList ]
 })
 
-export class InspectionLevelListModule {};

@@ -20,7 +20,7 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     checkBoxes: string[];
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

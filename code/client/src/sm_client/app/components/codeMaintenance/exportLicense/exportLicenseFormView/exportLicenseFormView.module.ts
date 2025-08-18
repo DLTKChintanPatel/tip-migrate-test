@@ -1,8 +1,12 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { exportLicenseFormViewState } from './exportLicenseFormView.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { exportLicenseFormViewState } from ...;
 import { ExportLicenseFormView } from './exportLicenseFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
@@ -28,13 +32,10 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
         GridModule,
         ExportClassificationFindFormModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                exportLicenseFormViewState
-            ]
-        }),
-        TipInfoDrilldownModule
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+
+        TipInfoDrilldownModule,]
 })
 class ExportLicenseFormViewModule { }
 

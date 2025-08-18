@@ -23,7 +23,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, 
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
             super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
@@ -31,7 +31,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
             this.angularDataService = angularDataService;
             this.domain = findingCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }

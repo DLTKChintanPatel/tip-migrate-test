@@ -30,7 +30,7 @@ export class ConsumableInventoryList extends BaseComponentController implements 
     constructor(consumableInventoryListService: ConsumableInventoryListService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryList", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventoryList", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
 
         this.consumableInventoryListService = consumableInventoryListService;
 

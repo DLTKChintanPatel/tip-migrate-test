@@ -1,7 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
 import { ComplaintFindFormModule } from "../../common/findFormAngular/complaintFindForm/complaintFindForm.module";
 import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
@@ -19,7 +21,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { CmProcessingComponent } from "./cmProcessing.component";
-import { cmProcessingState } from "./cmProcessing.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { cmProcessingState } from ...;
 
 @NgModule({
     imports: [
@@ -41,10 +44,8 @@ import { cmProcessingState } from "./cmProcessing.state";
         CorrectiveActionFindFormModule,
         ComplaintFindFormModule,
         ChangeManagementFindFormModule,
-        UIRouterModule.forChild({
-          states: [ cmProcessingState ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ CmProcessingComponent ],
     exports: []
 })

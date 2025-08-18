@@ -27,7 +27,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupFormView', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+        super('productGroupFormView', angularDataService, navigationService, productGroupDomain, tipSharedService);
 
         this.productGroupFormViewService = productGroupFormViewService;
         this.domain = productGroupDomain;

@@ -1,6 +1,10 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { dmParentDocumentState } from "./dmParentDocument.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { dmParentDocumentState } from ...;
 import { DmParentDocumentComponent } from "./dmParentDocument.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -58,12 +62,8 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
     TipUiSortableModule,
     LinkedNcCreationPromptModule,
     FileFormModule,
-    UIRouterModule.forChild({
-        states: [
-            dmParentDocumentState
-        ]
-      }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [ DmParentDocumentComponent ]
 })
 class DmParentDocumentModule { }

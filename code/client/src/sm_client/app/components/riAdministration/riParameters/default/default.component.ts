@@ -23,7 +23,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     inspTypeDfltOptions: { type: string; label: string; }[];
     recOrPartPriorOptions: { type: string; label: string; }[];
     sampMthdDfltOptions: { label: string; method: string; }[];

@@ -1,13 +1,17 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { ncLoginIdRelationState } from "./ncLoginIdRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { ncLoginIdRelationState } from ...;
 import { NcLoginIdRelationComponent } from "./ncLoginIdRelation.component";
 
 @NgModule({
@@ -19,12 +23,8 @@ import { NcLoginIdRelationComponent } from "./ncLoginIdRelation.component";
     DxTextBoxModule,
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
-    UIRouterModule.forChild({
-      states: [
-        ncLoginIdRelationState
-      ]
-    }),
-  ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule  ],
   declarations: [NcLoginIdRelationComponent],
   
 })

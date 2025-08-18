@@ -30,7 +30,7 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
     constructor(locationCodeListService: LocationCodeListService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeList", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
+        super("locationCodeList", angularDataService, navigationService, locationCodeDomain, tipSharedService);
 
         this.locationCodeListService = locationCodeListService;
 

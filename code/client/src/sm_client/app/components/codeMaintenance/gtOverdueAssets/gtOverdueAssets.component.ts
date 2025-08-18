@@ -67,7 +67,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 
     constructor(private gtOverdueAssetsService: GtOverdueAssetsService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtOverdueAssets", angularDataService, uiRouter, null, tipSharedService);
+        super("gtOverdueAssets", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
 

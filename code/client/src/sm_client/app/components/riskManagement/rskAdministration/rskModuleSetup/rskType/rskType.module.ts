@@ -1,9 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { RskTypeComponent } from "./rskType.component";
-import { rskTypeState } from "./rskType.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { rskTypeState } from ...;
 import { RskTypeListModule } from "./rskTypeList/rskTypeList.module";
 import { RskTypeActivationModule } from "./rskTypeActivation/rskTypeActivation.module";
 import { RskTypeIntegrationModule } from "./rskTypeIntegration/rskTypeIntegration.module";
@@ -25,9 +27,8 @@ import { RskTypeUiConfigModule } from "./uiConfig/uiConfig.module";
     RskTypeNotificationsModule,
     RskTypeCommentsModule,
     RskTypeUiConfigModule,
-    UIRouterModule.forChild({
-      states: [ rskTypeState ],
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule
   ],
   declarations: [ RskTypeComponent ],
   

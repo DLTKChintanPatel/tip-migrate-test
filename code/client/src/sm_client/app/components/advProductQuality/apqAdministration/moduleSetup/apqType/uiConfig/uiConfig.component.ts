@@ -15,7 +15,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
+            navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("apqTypeUiConfig", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
     }
 

@@ -22,13 +22,13 @@ export class FmeVoid extends BaseComponentController implements OnInit, OnDestro
     vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(fmeVoidService: FmeVoidService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoid", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoid", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.domain = fmeVoidDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +36,7 @@ export class FmeVoid extends BaseComponentController implements OnInit, OnDestro
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeVoidService = fmeVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

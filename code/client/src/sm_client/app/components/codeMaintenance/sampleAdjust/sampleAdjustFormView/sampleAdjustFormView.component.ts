@@ -25,7 +25,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSampleAdjustRecord: GAutoLevelDTO;
     record: GAutoLevelDTO;
     vari: any[];
@@ -35,8 +35,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
     constructor(sampleAdjustFormViewService: SampleAdjustFormViewService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustFormView", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("sampleAdjustFormView", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustFormViewService = sampleAdjustFormViewService;
         this.domain = sampleAdjustDomain;

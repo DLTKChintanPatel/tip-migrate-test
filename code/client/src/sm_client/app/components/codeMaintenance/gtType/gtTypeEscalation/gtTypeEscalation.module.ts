@@ -2,10 +2,14 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // import { UIRouterModule } from "@uirouter/angular";
+import { RouterModule } from "@angular/router";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { GtTypeEscalation } from "./gtTypeEscalation.component";
-import { gtTypeEscalationState } from "./gtTypeEscalation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { gtTypeEscalationState } from ...;
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -15,12 +19,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 		TipTrimSpaceModule,
       NotificationTemplateFindFormModule,
       TipAttributeDirectivesModule,
-      UIRouterModule.forChild({
-        states: [
-            gtTypeEscalationState
-        ]
-      })
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
     declarations: [ GtTypeEscalation ],
   })
   class GtTypeEscalationModule { }

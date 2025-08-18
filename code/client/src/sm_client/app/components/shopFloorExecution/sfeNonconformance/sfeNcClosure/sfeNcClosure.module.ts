@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -12,7 +13,8 @@ import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { sfeNcClosureState } from "./sfeNcClosure.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { sfeNcClosureState } from ...;
 
 
 
@@ -31,11 +33,6 @@ import { sfeNcClosureState } from "./sfeNcClosure.state";
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeNcClosureState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule    ],
 })
-export class SfeNcClosureModule {}
