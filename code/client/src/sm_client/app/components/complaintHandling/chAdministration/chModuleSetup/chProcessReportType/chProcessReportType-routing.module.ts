@@ -72,6 +72,6 @@ const routes: Routes = [
 export class ChProcessReportTypeRoutingModule {
   
   constructor() {
-    console.log('ChProcessReportType Angular Router configured - 5 routes migrated from UI-Router');
+    // console.log('ChProcessReportType Angular Router configured - 5 routes migrated from UI-Router');
   }
 }

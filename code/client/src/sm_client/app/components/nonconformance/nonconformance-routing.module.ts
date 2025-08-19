@@ -85,6 +85,6 @@ const routes: Routes = [
 export class NonconformanceRoutingModule {
   
   constructor() {
-    console.log('Nonconformance Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
+    // console.log('Nonconformance Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
   }
 }

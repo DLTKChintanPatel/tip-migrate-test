@@ -65,6 +65,6 @@ const routes: Routes = [
 export class TraceableConfigurationRoutingModule {
   
   constructor() {
-    console.log('TraceableConfiguration Angular Router configured - 6 main routes migrated from UI-Router');
+    // console.log('TraceableConfiguration Angular Router configured - 6 main routes migrated from UI-Router');
   }
 }

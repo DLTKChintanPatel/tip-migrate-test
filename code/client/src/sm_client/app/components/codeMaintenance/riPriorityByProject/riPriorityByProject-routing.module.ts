@@ -62,6 +62,6 @@ const routes: Routes = [
 export class RiPriorityByProjectRoutingModule {
   
   constructor() {
-    console.log('RiPriorityByProject Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('RiPriorityByProject Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

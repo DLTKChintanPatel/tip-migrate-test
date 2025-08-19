@@ -85,6 +85,6 @@ const routes: Routes = [
 export class CorrectiveActionRoutingModule {
   
   constructor() {
-    console.log('CorrectiveAction Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
+    // console.log('CorrectiveAction Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
   }
 }

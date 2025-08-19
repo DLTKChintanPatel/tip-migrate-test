@@ -90,6 +90,6 @@ const routes: Routes = [
 export class ComplaintHandlingRoutingModule {
   
   constructor() {
-    console.log('ComplaintHandling Angular Router configured - 11 main routes + administration routes migrated from UI-Router');
+    // console.log('ComplaintHandling Angular Router configured - 11 main routes + administration routes migrated from UI-Router');
   }
 }

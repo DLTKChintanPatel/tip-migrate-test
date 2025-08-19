@@ -72,6 +72,6 @@ const routes: Routes = [
 export class ChLetterTypeRoutingModule {
   
   constructor() {
-    console.log('ChLetterType Angular Router configured - 5 routes migrated from UI-Router');
+    // console.log('ChLetterType Angular Router configured - 5 routes migrated from UI-Router');
   }
 }

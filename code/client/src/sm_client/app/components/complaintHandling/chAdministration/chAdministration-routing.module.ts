@@ -70,6 +70,6 @@ const routes: Routes = [
 export class ChAdministrationRoutingModule {
   
   constructor() {
-    console.log('ChAdministration Angular Router configured - 40+ administration routes migrated from UI-Router');
+    // console.log('ChAdministration Angular Router configured - 40+ administration routes migrated from UI-Router');
   }
 }

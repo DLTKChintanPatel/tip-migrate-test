@@ -62,6 +62,6 @@ const routes: Routes = [
 export class NcVoidRoutingModule {
   
   constructor() {
-    console.log('NcVoid Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('NcVoid Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

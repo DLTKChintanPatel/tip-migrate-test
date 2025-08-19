@@ -72,6 +72,6 @@ const routes: Routes = [
 export class RepairOrderRoutingModule {
   
   constructor() {
-    console.log('RepairOrder Angular Router configured - 5 routes migrated from UI-Router');
+    // console.log('RepairOrder Angular Router configured - 5 routes migrated from UI-Router');
   }
 }

@@ -62,6 +62,6 @@ const routes: Routes = [
 export class RiskAssessmentLevelRoutingModule {
   
   constructor() {
-    console.log('RiskAssessmentLevel Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('RiskAssessmentLevel Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

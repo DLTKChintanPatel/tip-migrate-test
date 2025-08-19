@@ -62,6 +62,6 @@ const routes: Routes = [
 export class IpMainRoutingModule {
   
   constructor() {
-    console.log('IpMain Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('IpMain Angular Router configured - 4 routes migrated from UI-Router');
   }
 }
