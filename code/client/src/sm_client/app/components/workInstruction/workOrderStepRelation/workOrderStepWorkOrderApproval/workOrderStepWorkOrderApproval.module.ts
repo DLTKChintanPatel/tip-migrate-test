@@ -14,6 +14,7 @@ import { RouterModule } from "@angular/router";
       FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ]
   })
   class WorkOrderStepWorkOrderApprovalModule { }
   

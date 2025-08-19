@@ -31,7 +31,7 @@ import { WorkOrderTraveller } from "./workOrderTraveller.component";
         DxTemplateModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule.forChild([])
     ],
     declarations: [
         WorkOrderTraveller

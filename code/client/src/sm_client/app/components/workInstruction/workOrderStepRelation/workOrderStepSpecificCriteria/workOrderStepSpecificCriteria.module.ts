@@ -21,6 +21,7 @@ import { WorkOrderStepSpecCritUsageModule } from "./workOrderStepSpecCritUsage/w
       WorkOrderStepSpecCritUsageModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ]
   })
   class WorkOrderStepSpecificCriteriaModule { }
   
