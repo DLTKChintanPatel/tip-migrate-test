@@ -30,6 +30,11 @@
                         [disabled]="disablePhysicalAccountabilityButton()"
                         (click)="openPhysicalAccountability()"
                     >{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button id='ncIdentificationPopUpDetailsButton' class="btn btn-sm btn-primary" type="button" name="button" 
+                        (click)="openPopup(ncType.typeIdnPopup)"
+                        [ngClass]="{'required-button': isPopupRequiredIdn()}"
+                        [disabled]="isPopupDetailsDisabled()">{{vari[0].POP_UP_DETAILS}}
+                    </button>
                 </div>
             </div>
         </div>
