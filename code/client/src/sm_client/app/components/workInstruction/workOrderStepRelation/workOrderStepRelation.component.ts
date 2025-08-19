@@ -14,6 +14,7 @@ import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router, ActivatedRoute } from '@angular/router';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -144,7 +145,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService, 
-                  public nonconformanceService: NonconformanceService) {
+                  public nonconformanceService: NonconformanceService, private router: Router, private activatedRoute: ActivatedRoute) {
         super( 'workInstructionStepRelation', domain, tipSharedService );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -194,7 +195,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         this.activate();
         this.domain.assignedSerialNumbers = [];
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
+        if (!this.router.url.includes("/workordersteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }

@@ -4,7 +4,9 @@ import { Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// import { UIRouter } from '@uirouter/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { SiCreateBeginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model';
@@ -54,7 +56,8 @@ export class PurchasingDetailService {
     warningMessage: string;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    // MIGRATION: NavigationService removed, using Angular Router instead
+    // navigationService: NavigationService;
     riSetupData : RiSetup;
     canEditAndIsActivePO: boolean;
     userCanEdit: boolean;
@@ -82,11 +85,12 @@ export class PurchasingDetailService {
     newPlanningStatus: any;
     poLineNoteAttachment: TipAttachmentBarComponent; 
   
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private router: Router, private activatedRoute: ActivatedRoute) {
            this.angularDataService = angularDataService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = uiRouter;
+        // MIGRATION: Using Angular Router instead of UI-Router
+        // this.navigationService = router;
         this.purchaseData = {};
         this.origPoLine = {};
         this.resetPurchaseDataFilters();
@@ -177,7 +181,8 @@ export class PurchasingDetailService {
                     if (data.message) {
                         
                         let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.navigationService.stateService.go('error', { "data": message });
+                        // MIGRATION: UI-Router stateService replaced with Angular Router
+                    this.router.navigate(['/error'], { queryParams: { data: message } });
                     } else {
                         this.riPwAdmin = data.riPwAdmin;
                     }
@@ -195,7 +200,8 @@ export class PurchasingDetailService {
             .subscribe(result => {
                 $log.info('Received: ', result);
                 if (result.message) {
-                    this.navigationService.stateService.go('error', { "data": result.message });
+                    // MIGRATION: UI-Router stateService replaced with Angular Router
+                    this.router.navigate(['/error'], { queryParams: { data: result.message } });
                 } else {
                     this.riSetupData = result.riSetup;
                 }
@@ -721,7 +727,8 @@ export class PurchasingDetailService {
     }
 
     navigateToGridView() {
-        this.navigationService.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
+        // MIGRATION: UI-Router stateService replaced with Angular Router
+        this.router.navigate(['/app/suppliermanagement/purchasingdetail/gridview']);
     }
 
     getPoAuditTrailListGridColumns(lang) {

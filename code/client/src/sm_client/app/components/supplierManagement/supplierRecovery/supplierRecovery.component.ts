@@ -1,6 +1,8 @@
 // LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NavigationService } from '../../../services/navigation.service';
 import { StateParams, UIRouter } from '@uirouter/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
@@ -75,7 +77,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew, private router: Router, private activatedRoute: ActivatedRoute){
         super("supplierRecovery", angularDataService, navigationService, supplierRecoveryDomain,  tipSharedService);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
@@ -106,7 +108,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
         this.menuAccessKey = "SRfrmSrSupplierRecovery3";
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.activatedRoute.snapshot.params;
         if (lodash.size(this.stateParams.menuAccessKey)) {
             this.menuAccessKey = this.stateParams.menuAccessKey;
         }
@@ -114,7 +116,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         if (!this.userData?.menuAccessMap || !this.userData.menuAccessMap[this.menuAccessKey]) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.router.navigate(['/error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.userData.menuAccessMap[this.menuAccessKey].accessType == "E") {
             this.userCanEdit = true;
         } else {
@@ -127,7 +129,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if (this.uiRouter.globals.current.name === "app.suppliermaster.smsupplierrecovery") {
+        if (this.router.url === "/app/suppliermaster/smsupplierrecovery") {
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
             // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
@@ -144,7 +146,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).subscribe(data => {
                 $log.info('Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.uiRouter.stateService.go('error', { "data": data[0].message });
+                    this.router.navigate(['/error'], { queryParams: { "data": data[0].message } });
                 }
                 this.availableDocTypes.push("");
                 for (var i = 0; i < data.length; i++) {
@@ -341,7 +343,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
                 }
                 this.lineRemarks = data.text;
                 $log.info('RESULTS: ', this.lineRemarks);
@@ -369,7 +371,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
                 } else {
                     this.sqmData = data.supplierRecovery;
                     this.originalGridData = data.supplierRecovery;
@@ -420,11 +422,11 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
                     this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+                        this.router.navigate(['/app/suppliermaster/smaddress']);
                     });
                 }
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
                 }
                 this.sqmData = data.supplierRecovery;
                 this.originalGridData = data.supplierRecovery;

@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { StateParams, UIRouter } from '@uirouter/core';
@@ -41,8 +42,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     filter: any = null;
     sortOptions: any = null;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
-        super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute) {
+        super("mdManufacturingPlanList", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
@@ -60,8 +61,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             this.domain.displayDetail = false;
         }
 
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (this.stateParams.data) {
+        this.stateParams = this.activatedRoute.snapshot.params;
+        if (this.activatedRoute.snapshot.queryParams['data']) {
             this.qeueryFromDashboard();
         }
         

@@ -5,7 +5,9 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../baseComponent.controller';
 import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// import { UIRouter } from '@uirouter/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -165,7 +167,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     lookupParams: any;
     disOkRemoveSerialBtn: boolean;
    
-    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router, private activatedRoute: ActivatedRoute){
         super("serialAssign", angularDataService, navigationService, serialAssignDomain,  tipSharedService);
    
        // this.fromState = $stateParams.fromState;
@@ -194,7 +196,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 this.reassignCount = 0;
                 if (this.accessType == "N") {
                     this.warningMessage = "You are not authorized to access serial assignment";
-                    this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                    // MIGRATION: UI-Router stateService replaced with Angular Router
+                    this.router.navigate(['/error'], { queryParams: { data: this.warningMessage } });
                 } else if (this.accessType == "E") {
                     this.viewOnly = false;
                 } else if (this.accessType == "V") {
@@ -458,7 +461,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType
             };
 
-            this.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail', params );
+            // MIGRATION: UI-Router stateService replaced with Angular Router
+            this.router.navigate(['/app/traceableconfiguration/tcdetail'], { queryParams: params });
         }
     }
 

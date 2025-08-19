@@ -4,6 +4,8 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NavigationService } from '../../../services/navigation.service';
 import { MdRoutingService } from './mdRouting.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
@@ -52,7 +54,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService){
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute){
         super("mdRouting", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
    
         this.domain = mdRoutingDomain;
@@ -82,7 +84,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         //var self = this;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.activatedRoute.snapshot.params;
         this.getAccessTypeForCurrentModule(stateParams);
         this.validateUnAuthorizedAccessByAccessType(this.domain.accessType, "NOT_AUTHORIZED_ROUTING");
         
@@ -113,7 +115,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     getAccessTypeForCurrentModule(stateParams: StateParams) {
         this.domain.screenIsViewOnly = false;
-       // let stateParams = this.tipSharedService.uiRouter.globals.params;
+       // let stateParams = this.activatedRoute.snapshot.params;
         //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
         
         if (stateParams && stateParams.accessType) {

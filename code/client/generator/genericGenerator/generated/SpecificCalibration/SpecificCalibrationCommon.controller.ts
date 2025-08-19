@@ -18,7 +18,8 @@ export class SpecificCalibrationCommonController extends BaseComponentController
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            // MIGRATION: UI-Router replaced with NavigationService
+            this.navigationService.navigate(tab.url);
         }
     }
 }

@@ -3,6 +3,7 @@
 
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
@@ -57,8 +58,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
-       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
+       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
         this.angularDataService = angularDataService;
@@ -249,7 +250,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.domain.summeryChanges = [];
         this.getNewManufacturingPlanRecord();
         this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']);
     }
 
     getNewManufacturingPlanRecord() {
@@ -399,7 +400,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isMfgPlanFormView() {
-        return this.uiRouter.globals.current.name == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
+        return this.router.url === '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -426,7 +427,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 return;
             }
             this.updatePlanRevision().then(()=>{
-                this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']);
             });
         }
     }
@@ -553,7 +554,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isRecordChanged() {
-        return this.domain.recordEdited && !this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        return this.domain.recordEdited && !this.router.url.includes('/mdmanufacturingplanroutingopstep');
     }
 
     openAuditHistory() {
@@ -640,7 +641,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isPlanTabActive() {
-        return this.uiRouter.globals.current.name === "app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview";
+        return this.router.url === "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview";
     }
 
     createOperationListForFilter() {

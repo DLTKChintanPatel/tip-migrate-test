@@ -11,7 +11,8 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
-import { $injector } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// import { $injector } from '@uirouter/core';
 
 
 
