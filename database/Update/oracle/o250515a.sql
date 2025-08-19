@@ -11,8 +11,10 @@
 DECLARE
     filename           VARCHAR(10);
     res                NUMBER;
-    column_not_exists  EXCEPTION;
-    PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+    column_exists EXCEPTION;
+    PRAGMA EXCEPTION_INIT(column_exists, -1430);
+    table_not_exists EXCEPTION;
+    PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
     filename := 'o250515a';
     res := update_begin_step(filename, '10.19.3');
@@ -30,12 +32,19 @@ BEGIN
             -- Put all SQL statements here
             -- ----------------------------------------------------------------------
 
+			BEGIN
+			    EXECUTE IMMEDIATE 'ALTER TABLE SR_SETUP ADD SURVEY_BY_VALIDATE VARCHAR2(1) DEFAULT ''O''';
+                EXCEPTION
+                    WHEN table_not_exists THEN NULL;
+                    WHEN column_exists THEN NULL;
+			END;
 			
-			EXECUTE IMMEDIATE 'ALTER TABLE SR_SETUP ADD SURVEY_BY_VALIDATE VARCHAR2(1) DEFAULT ''O''';
-			
-			
+            BEGIN
 			EXECUTE IMMEDIATE 'ALTER TABLE SR_SETUP_HIST ADD SURVEY_BY_VALIDATE VARCHAR2(1) DEFAULT ''O''';
-			
+            EXCEPTION
+                WHEN table_not_exists THEN NULL;
+                WHEN column_exists THEN NULL;
+			END;
 			
             -- ----------------------------------------------------------------------
             -- This EXECUTE MUST be here to prevent this batch from running again

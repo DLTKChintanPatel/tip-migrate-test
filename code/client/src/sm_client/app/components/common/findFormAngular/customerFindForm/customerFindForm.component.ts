@@ -133,13 +133,13 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     clickCustomerOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     customerGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -150,7 +150,7 @@ export class CustomerFindFormComponent implements OnInit {
     showFindForm(type?: String, multiSelect?: boolean) {
         this.clearFields();
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
     }

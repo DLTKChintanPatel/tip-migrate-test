@@ -30,7 +30,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -898,6 +898,20 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.domain.recordEdited = false;
                 if (isComplete) {
                     this.domain.gtSelectRow.inspStatus = "C";
+                    
+                    // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                    if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                        const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                        if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                        }
+                    }
+                    
+                    // Update allSelectedRows to keep cross-page selection data synchronized
+                    // Use query context key instead of generateCurrentRecordKey to find record with OLD key
+                    const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                    console.log('DEBUG_INITIATION_FIX: Completion - Using query context key:', identifierKey);
+                    this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
@@ -1631,7 +1645,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     //     });
     // }
 
-    prepParamsForReport(): GtCalResultRequestDTO {
+    prepParamsForReportLable(): GtCalResultRequestDTO {
         return {
             "gtsn": this.domain.gtSelectRow.gtsn,
             "businessUnit": this.userData.businessUnit,
@@ -1706,7 +1720,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/downloadGtCalCSV',
             method: 'POST',
-            fields: JSON.stringify(this.prepParamsForCsv())
+            fields: { data: JSON.stringify(this.prepParamsForCsv()) }
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }
@@ -1715,7 +1729,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/getLabel',
             method: 'POST',
-            fields: this.prepParamsForReport()
+            fields: this.prepParamsForReportLable()
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { HttpResponse } from '@angular/common/http';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
@@ -11,6 +12,9 @@ import { GtProcessRequestDTO } from '../../common/dataservice/dto/gtProcessReque
 import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
+// RECONCILIATION: Import DTOs for selection validation
+import { GtProcessSelectionValidationRequestDTO } from '../../common/dataservice/dto/gtProcessSelectionValidationRequestDTO.model';
+import { GtProcessSelectionValidationResponseDTO } from '../../common/dataservice/dto/gtProcessSelectionValidationResponseDTO.model';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { RecordLockingResponseDTO } from '../../common/dataservice/dto/recordLockingResponseDTO.model';
@@ -171,6 +175,13 @@ export class GtProcessService {
     saveUpdateGtProcess(params: SaveUpdateGtProcessRequestDTO) {
         return this.angularDataService.saveUpdateGtProcess(params).pipe(
         map(response => response.body)
+        );
+    }
+
+    // RECONCILIATION: Validate GT Process selections against current query criteria
+    validateGtProcessSelections(params: GtProcessSelectionValidationRequestDTO): Observable<GtProcessSelectionValidationResponseDTO> {
+        return this.angularDataService.validateGtProcessSelections(params).pipe(
+            map((response: HttpResponse<GtProcessSelectionValidationResponseDTO>) => response.body)
         );
     }
 

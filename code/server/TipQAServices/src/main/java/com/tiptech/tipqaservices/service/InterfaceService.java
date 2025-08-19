@@ -1294,6 +1294,7 @@ public class InterfaceService {
                     {
                         add("businessUnit");
                         add("hostLastModifiedDate");
+                        add("transType");
                     }
                 };
                 break;

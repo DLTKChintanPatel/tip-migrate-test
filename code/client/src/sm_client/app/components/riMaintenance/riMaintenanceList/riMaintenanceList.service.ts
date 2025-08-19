@@ -595,6 +595,13 @@ export class RiMaintenanceListService {
             "dataField": 'receiptNum',
             "dataType":  'string',
             "caption":   lang["RECEIPT_NUMBER"]
+        },
+        {
+            "id":	'riMaintenanceListGrid82',
+            "alignment": 'center',
+            "dataField": 'fromHost',
+            "dataType":  'string',
+            "caption":   lang["FROM_HOST"]
         }
         ];
         return columns;
