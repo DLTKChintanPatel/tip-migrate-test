@@ -40,7 +40,8 @@ import { EditorModule } from '@tinymce/tinymce-angular';
       SpecInstWithDataSegmentsModule,
       EditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
       SpecificInstructionDetailsComponent
     ],

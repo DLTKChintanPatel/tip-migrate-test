@@ -33,7 +33,8 @@ import { MaterialAllocation } from "./materialAllocation.component";
       TipInfoDrilldownModule,
       TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ MaterialAllocation ],
   })
 export class MaterialAllocationModule { }

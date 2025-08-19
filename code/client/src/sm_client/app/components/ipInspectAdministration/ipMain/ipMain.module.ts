@@ -22,7 +22,8 @@ import { IpMainSerialtModule } from "./ipMainSerial/ipMainSerial.module";
         IpMainIdentModule,
         IpMainSerialtModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ IpMainComponent ]
 })
 

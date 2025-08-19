@@ -16,7 +16,8 @@ import { DxTextBoxModule } from 'devextreme-angular';
     CommonCriteriaFindFormModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AmAuditTypeToCommonCrit]
 })
 class AmAuditTypeToCommonCritModule { }

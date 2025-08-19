@@ -36,7 +36,8 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
     DxTextBoxModule,
     DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [
     CaClosureComponent
   ],

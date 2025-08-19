@@ -19,7 +19,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     TipZoomMemoFormModule,
     DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ReportSetup]
 })
 class ReportSetupModule { }

@@ -17,7 +17,8 @@ import { CommonModule } from "@angular/common";
         CommonModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule      ],
+        RouterModule.forChild([])
+    ],
       declarations:[LoggedInUsersListComponent]
     
 })

@@ -29,7 +29,8 @@ import { ChCauseCorrectiveActionComponent } from "./chCauseCorrectiveAction.comp
         DataSegmentFindFormModule,
         TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ChCauseCorrectiveActionComponent
     ],

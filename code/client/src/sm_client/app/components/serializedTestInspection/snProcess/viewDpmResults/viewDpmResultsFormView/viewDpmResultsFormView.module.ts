@@ -14,7 +14,8 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ViewDpmResultsFormView]
 })
 class ViewDpmResultsFormViewModule { }

@@ -32,7 +32,8 @@ import { RskProcessingComponent } from "./rskProcessing.component";
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RskProcessingComponent ],
     exports: []
 })

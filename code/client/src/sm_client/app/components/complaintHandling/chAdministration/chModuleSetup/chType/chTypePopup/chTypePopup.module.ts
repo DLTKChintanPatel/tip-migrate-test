@@ -19,7 +19,8 @@ import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopu
     TipAttributeDirectivesModule,
     Popup5WhyModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ ChTypePopup ],
   
 })

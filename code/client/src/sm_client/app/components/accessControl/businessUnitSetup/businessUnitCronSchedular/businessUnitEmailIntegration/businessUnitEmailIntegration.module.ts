@@ -21,7 +21,8 @@ import { EmailIntegrationSmtpConfigurationModule } from "./emailntegrationSmtpCo
         EmailIntegrationEventViewerModule,
         EmailIntegrationSmtpConfigurationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ BusinessUnitEmailIntegrationComponent ]
 })
 export class BusinessUnitEmailIntegrationModule {};

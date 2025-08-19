@@ -70,5 +70,5 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
         TipZoomMemoFormModule,
         TipTwoPaneFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

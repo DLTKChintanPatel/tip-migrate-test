@@ -67,7 +67,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     TipSfeIncompleteOperationModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TcDetail ],
   
 })

@@ -23,7 +23,7 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
         GridModule,
         ProgramFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ]
+        RouterModule.forChild([])
 })
 class LoginIdProgramCodeAccessModule {};
 

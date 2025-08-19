@@ -19,7 +19,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
     TipZoomMemoFormModule,
     TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [GtProcessIdent]
 })
 class GtProcessIdentModule { }

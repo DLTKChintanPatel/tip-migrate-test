@@ -22,7 +22,8 @@ import { RouterModule } from "@angular/router";import { TipDateFieldModule } fro
     GenericCodeMaintenanceFormViewModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiPriorityByPoLineNumberFormView]
 })
 class RiPriorityByPoLineNumberFormViewModule { }

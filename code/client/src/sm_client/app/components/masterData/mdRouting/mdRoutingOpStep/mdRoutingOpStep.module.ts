@@ -30,7 +30,8 @@ import { DevExtremeModule } from "devextreme-angular";
       WorkCenterFindFormModule,
       DepartmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdRoutingOpStepComponent]
   })
 

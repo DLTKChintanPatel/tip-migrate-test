@@ -17,7 +17,8 @@ import { WorkInstructionSpecificInstructionsListModule } from "./workOrderStepSp
       WorkInstructionSpecificInstructionsDataModule,
       WorkInstructionSpecificInstructionsListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ]
   })
   class WorkOrderStepSpecificInstructionsModule { }
   

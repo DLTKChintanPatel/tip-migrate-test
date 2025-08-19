@@ -27,7 +27,8 @@ import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpFai]
 
 })

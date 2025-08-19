@@ -32,7 +32,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
       ReassigneeFindFormModule,
       DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeQueryComponent]
   })
 

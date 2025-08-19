@@ -33,7 +33,8 @@ import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassi
       SupplierFindFormModule,
       ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DmRelease ],
   })
 export class DmReleaseModule { }

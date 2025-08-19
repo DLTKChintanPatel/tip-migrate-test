@@ -57,7 +57,8 @@ import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip
     DmActionHistoryModule,
     TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ DmProcessComponent ],
   
 })

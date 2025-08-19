@@ -19,7 +19,8 @@ import { CaEscalation } from "./escalation.component";
     TipAttributeDirectivesModule,
     NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaEscalation]
 })
 class CaEscalationModule { }

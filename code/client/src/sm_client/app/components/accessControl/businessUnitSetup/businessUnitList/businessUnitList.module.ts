@@ -17,7 +17,8 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
         TipTreeListModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ BusinessUnitListComponent ]
 })
 

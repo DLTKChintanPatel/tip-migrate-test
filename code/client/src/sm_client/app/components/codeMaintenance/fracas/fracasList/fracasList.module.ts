@@ -11,7 +11,8 @@ import {FracasList} from "./fracasList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FracasList]
 })
 class FracasListModule { }

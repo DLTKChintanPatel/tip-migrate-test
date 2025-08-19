@@ -31,7 +31,8 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
     DxTextBoxModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpCommonCriteriaDetail]
 })
 class IpCommonCriteriaDetailModule { }

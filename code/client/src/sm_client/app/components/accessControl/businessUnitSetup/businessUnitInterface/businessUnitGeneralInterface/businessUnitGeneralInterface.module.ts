@@ -23,7 +23,8 @@ import { BusinessUnitGeneralInterfaceComponent } from "./businessUnitGeneralInte
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [BusinessUnitGeneralInterfaceComponent]
     
 })

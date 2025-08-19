@@ -31,7 +31,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [TmClassComponent],
 })
 export class TmClassModule {}

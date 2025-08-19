@@ -15,7 +15,8 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         QueryBuilderModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [TmPersonnelToSkillRelationListComponent],
     
 })

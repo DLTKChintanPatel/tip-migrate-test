@@ -23,7 +23,8 @@ import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/co
     GenericCodeMaintenanceFormViewModule,
     CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProcedureToCommonRelationFormView]
 })
 class ProcedureToCommonRelationFormViewModule { }

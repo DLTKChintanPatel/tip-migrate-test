@@ -22,7 +22,8 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceQueryButtonRowModule,
     ContractFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ContractToProgramRelationQuery]
 })
 class ContractToProgramRelationQueryModule { }

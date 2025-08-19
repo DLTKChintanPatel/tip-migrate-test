@@ -25,7 +25,8 @@ import { DeviceApproval } from "./deviceApproval.component";
     GridModule,
   
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ DeviceApproval ],
   
 })

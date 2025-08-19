@@ -17,7 +17,8 @@ import { SmQualitativeAnalysisComponent } from "./smQualitativeAnalysis.componen
         GridModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SmQualitativeAnalysisComponent],
     exports: []
 })

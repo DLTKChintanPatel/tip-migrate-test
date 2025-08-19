@@ -23,7 +23,8 @@ import { TipQaUiModule } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
     TipAttachmentBarModule,
     TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RskVoidFormView]
 })
 class RskVoidFormViewModule { }

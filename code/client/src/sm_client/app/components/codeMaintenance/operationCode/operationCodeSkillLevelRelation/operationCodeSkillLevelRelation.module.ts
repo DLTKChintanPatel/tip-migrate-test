@@ -21,7 +21,8 @@ import { InspectionSkillLevelFindFormModule } from "../../../common/findFormAngu
       GridModule,
       InspectionSkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeSkillLevelRelationComponent]
   })
 

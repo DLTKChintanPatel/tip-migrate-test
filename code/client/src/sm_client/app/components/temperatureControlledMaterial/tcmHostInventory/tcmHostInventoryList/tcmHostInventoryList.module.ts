@@ -15,7 +15,8 @@ import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ TcmHostInventoryList ]
 })
 

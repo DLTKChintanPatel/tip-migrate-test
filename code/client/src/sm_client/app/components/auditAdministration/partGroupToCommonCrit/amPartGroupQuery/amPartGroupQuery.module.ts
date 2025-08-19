@@ -22,7 +22,8 @@ import { PartGroupToCommonCritQuery } from "./amPartGroupQuery.component";
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [PartGroupToCommonCritQuery]
 })
 class PartGroupToCommonCritQueryModule { }

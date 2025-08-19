@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // import { UIRouterModule } from '@uirouter/angular';
+import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core'; 
 
 import { DayOfWeek } from './dayOfWeek.component';
@@ -15,7 +16,7 @@ import { TipAttributeDirectivesModule } from '../../../../../common/tipAttribute
         FormsModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])    ],
     declarations: [DayOfWeek],
     
 })

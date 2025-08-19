@@ -38,7 +38,8 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         DataSegmentFindFormModule,
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         NcDispositionComponent
     ],

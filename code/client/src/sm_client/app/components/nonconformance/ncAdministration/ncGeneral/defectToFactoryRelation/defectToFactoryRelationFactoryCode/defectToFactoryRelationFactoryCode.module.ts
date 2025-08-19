@@ -23,7 +23,8 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewModule,
     FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DefectToFactoryRelationFactoryCode]
 })
 class DefectToFactoryRelationFactoryCodeModule { }

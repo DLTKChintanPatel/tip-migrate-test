@@ -25,7 +25,8 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
     TipAttachmentBarModule,
     DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [StandardDispositionFormView]
 })
 class StandardDispositionFormViewModule { }

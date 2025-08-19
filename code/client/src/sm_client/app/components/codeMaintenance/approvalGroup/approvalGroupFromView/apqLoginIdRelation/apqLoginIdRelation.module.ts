@@ -24,7 +24,8 @@ import { ApqLoginIdRelationComponent } from "./apqLoginIdRelation.component";
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ApqLoginIdRelationComponent],
   
 })

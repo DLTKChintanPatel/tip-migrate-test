@@ -13,7 +13,8 @@ import { CaActionHistoryComponent } from "./caActionHistory.component";
         CommonModule,
         GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         CaActionHistoryComponent
     ],

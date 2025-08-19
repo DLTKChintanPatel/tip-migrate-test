@@ -20,7 +20,8 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
     CommonModule,
     DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [SpecificCriteriaReview]
 })
 class SpecificCriteriaReviewModule { }

@@ -12,7 +12,8 @@ import { AmCommodityCodeList } from "./amCommodityCodeList.component";
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ AmCommodityCodeList ]
 })
 class AmCommodityCodeListModule { }

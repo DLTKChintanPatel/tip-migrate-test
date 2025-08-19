@@ -46,7 +46,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       SpecificInstructionApprovalsModule,
       TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpecificInstructionComponent],
     exports: [
       SpecificInstructionComponent

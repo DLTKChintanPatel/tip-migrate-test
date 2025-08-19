@@ -22,7 +22,7 @@ import { MdManufacturingPlanSpecificInstructionsApprovalsModule } from "./mdManu
     MdManufacturingPlanSpecificInstructionDetailsModule,
     MdManufacturingPlanSpecificInstructionsApprovalsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
   
 })
 class MdManufacturingPlanSpecificInstructionsModule { }

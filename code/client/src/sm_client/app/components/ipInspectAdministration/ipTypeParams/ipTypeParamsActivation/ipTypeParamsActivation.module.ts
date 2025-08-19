@@ -20,7 +20,8 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
     TipAttributeDirectivesModule,
     LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpTypeParamsActivation]
 })
 class IpTypeParamsActivationModule { }

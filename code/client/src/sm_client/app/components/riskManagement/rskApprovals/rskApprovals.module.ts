@@ -24,7 +24,8 @@ import { RskApprovalsComponent } from "./rskApprovals.component";
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RskApprovalsComponent ],
     exports: []
 })

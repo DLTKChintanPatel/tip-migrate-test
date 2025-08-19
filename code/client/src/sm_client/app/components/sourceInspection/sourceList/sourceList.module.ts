@@ -22,7 +22,8 @@ import { SourceListComponent } from "./sourceList.component";
         TipPivotGridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ SourceListComponent ]
 })
 

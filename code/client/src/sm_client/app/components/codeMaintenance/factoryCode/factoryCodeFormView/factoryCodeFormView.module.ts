@@ -17,7 +17,8 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FactoryCodeFormView]
 })
 

@@ -30,7 +30,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     TipSfeClockModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TcList ],
   
 })

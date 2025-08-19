@@ -26,7 +26,8 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         CaApprovalsComponent
     ],

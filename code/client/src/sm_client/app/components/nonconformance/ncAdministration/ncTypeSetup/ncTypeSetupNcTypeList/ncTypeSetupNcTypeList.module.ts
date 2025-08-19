@@ -14,7 +14,8 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
     GridModule,
     DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [NcTypeSetupNcTypeList]
 })
 class NcTypeSetupNcTypeListModule { }

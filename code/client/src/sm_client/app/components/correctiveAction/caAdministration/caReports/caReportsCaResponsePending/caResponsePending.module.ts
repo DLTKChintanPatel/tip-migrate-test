@@ -51,7 +51,8 @@ import { CaResponsePending } from "./caResponsePending.component";
     WorkCenterFindFormModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaResponsePending ],
   
 })

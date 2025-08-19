@@ -22,7 +22,8 @@ import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfo
     TipAttributeDirectivesModule,
     TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CriteriaStatusFormView]
 })
 class CriteriaStatusFormViewModule { }

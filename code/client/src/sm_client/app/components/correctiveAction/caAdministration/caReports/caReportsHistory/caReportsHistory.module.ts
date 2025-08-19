@@ -47,7 +47,8 @@ import { CaReportsHistory }  from './caReportsHistory.component';
     TipDownloadFileModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaReportsHistory ],
   
 })

@@ -23,7 +23,8 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
     GenericCodeMaintenanceTabsModule,
     WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TraceElementStatus ],
   
 })

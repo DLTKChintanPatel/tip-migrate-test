@@ -17,7 +17,8 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
 		TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DataSegmentQuery ],
     
 })

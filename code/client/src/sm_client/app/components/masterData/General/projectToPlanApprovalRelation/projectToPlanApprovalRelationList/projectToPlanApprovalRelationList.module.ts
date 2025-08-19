@@ -14,7 +14,8 @@ import {GenericCodeMaintenanceListModule} from "../../../../codeMaintenance/gene
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProjectToPlanApprovalRelationList]
 })
 class ProjectToPlanApprovalRelationListModule { }

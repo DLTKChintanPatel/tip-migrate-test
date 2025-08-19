@@ -37,7 +37,8 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
       RouteCodeFindFormModule,
       TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpecificInstructionQueryComponent],
     exports:[
       SpecificInstructionQueryComponent

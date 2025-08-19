@@ -20,7 +20,8 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
     TipInfoDrilldownModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmVoidDocumentFormView]
 })
 class DmVoidDocumentFormViewModule { }

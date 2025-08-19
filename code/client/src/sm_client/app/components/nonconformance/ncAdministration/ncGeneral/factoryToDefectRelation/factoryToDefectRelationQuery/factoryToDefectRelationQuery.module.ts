@@ -23,7 +23,8 @@ import { FactoryFindFormModule } from "src/sm_client/app/components/common/findF
     GenericCodeMaintenanceQueryButtonRowModule,
     FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FactoryToDefectRelationQuery]
 })
 class FactoryToDefectRelationQueryModule { }

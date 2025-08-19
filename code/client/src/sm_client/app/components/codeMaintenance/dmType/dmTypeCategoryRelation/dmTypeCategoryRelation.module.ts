@@ -20,7 +20,8 @@ import { DmCategoryFindFormModule } from "../../../common/findFormAngular/dmCate
     GridModule,
     DmCategoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmTypeCategoryRelation],
   
 })

@@ -8,7 +8,8 @@ import {OneMonthState} from "./oneMonth.state";
     imports: [
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OneMonth]
 })
 class OneMonthModule {

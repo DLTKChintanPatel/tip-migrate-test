@@ -25,7 +25,8 @@ import { ApprovalGroupSupplierAccessModule } from "./approvalGroupSupplierAccess
         ApprovalGroupQueryModule,
         ApprovalGroupSupplierAccessModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ ApprovalGroupComponent ],
     
 })

@@ -17,7 +17,8 @@ import {ProgramCodeFormView} from "./programCodeFormView.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ProgramCodeFormView]
 })
 class ProgramCodeFormViewModule { }

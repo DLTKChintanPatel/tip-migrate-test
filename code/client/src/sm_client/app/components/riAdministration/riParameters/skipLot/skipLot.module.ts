@@ -21,7 +21,8 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
     TipDateFieldModule,
     LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [SkipLot]
 })
 class SkipLotModule { }

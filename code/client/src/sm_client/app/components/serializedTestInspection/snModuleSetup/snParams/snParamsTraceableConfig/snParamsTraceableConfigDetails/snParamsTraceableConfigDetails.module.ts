@@ -22,7 +22,8 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
     TipAttributeDirectivesModule,
     OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ SnParamsTraceableConfigDetails ],
   
 })

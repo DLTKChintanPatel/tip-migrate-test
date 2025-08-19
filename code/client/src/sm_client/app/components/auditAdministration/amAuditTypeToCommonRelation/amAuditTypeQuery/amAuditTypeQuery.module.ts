@@ -18,7 +18,8 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMainten
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AmAuditTypeQuery]
 })
 class AmAuditTypeQueryModule { }

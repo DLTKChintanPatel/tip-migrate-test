@@ -22,7 +22,8 @@ import { PoNumberFindFormModule } from "src/sm_client/app/components/common/find
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiPriorityByPoLineNumberQuery]
 })
 class RiPriorityByPoLineNumberQueryModule { }

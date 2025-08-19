@@ -18,7 +18,8 @@ import { CmListComponent } from "./cmList.component";
         QueryBuilderModule,
         TipPivotGridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         CmListComponent
     ],

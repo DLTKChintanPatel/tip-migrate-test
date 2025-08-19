@@ -11,7 +11,8 @@ import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/gener
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AmAuditTypeList]
 })
 class AmAuditTypeListModule { }

@@ -15,7 +15,8 @@ import { ApqListComponent } from "./apqList.component";
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ApqListComponent
     ],

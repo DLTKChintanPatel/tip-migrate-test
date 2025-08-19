@@ -25,7 +25,8 @@ import { FmeApprovalsComponent } from "./fmeApprovals.component";
         DxTextBoxModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         FmeApprovalsComponent
     ],

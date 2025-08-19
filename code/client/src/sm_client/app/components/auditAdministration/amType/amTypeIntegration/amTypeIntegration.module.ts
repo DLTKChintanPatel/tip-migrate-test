@@ -16,7 +16,8 @@ import { RouterModule } from "@angular/router";
         FormsModule,
 		TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AmTypeIntegrationComponent],
 })
 class AmTypeIntegrationModule {};

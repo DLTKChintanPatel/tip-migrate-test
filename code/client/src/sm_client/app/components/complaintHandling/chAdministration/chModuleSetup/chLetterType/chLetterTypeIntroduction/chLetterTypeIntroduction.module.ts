@@ -19,7 +19,8 @@ import { FormsModule } from "@angular/forms";
         DxCheckBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ ChLetterTypeIntroduction ]
 })
 

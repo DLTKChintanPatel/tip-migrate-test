@@ -16,7 +16,8 @@ import { SnParamsTraceableConfigReportModule } from "./snParamsTraceableConfigRe
       SnParamsTraceableConfigDetailsModule,
       SnParamsTraceableConfigReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ SnParamsTraceableConfig ],
   })
   class SnParamsTraceableConfigModule { }

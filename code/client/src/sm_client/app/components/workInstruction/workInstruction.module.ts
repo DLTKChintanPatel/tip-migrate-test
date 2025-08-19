@@ -61,7 +61,8 @@ import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm
       TipAttachmentBarModule,
       TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkInstructionController]
   })
 

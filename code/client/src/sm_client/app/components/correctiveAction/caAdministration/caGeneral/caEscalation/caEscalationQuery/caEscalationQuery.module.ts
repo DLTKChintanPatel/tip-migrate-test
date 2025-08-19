@@ -29,7 +29,8 @@ import { CorrectiveActionFindFormModule } from "src/sm_client/app/components/com
     TipDateFieldModule,
     CorrectiveActionFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaEscalationQuery]
 })
 class CaEscalationQueryModule { }

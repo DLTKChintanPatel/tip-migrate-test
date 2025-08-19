@@ -18,7 +18,8 @@ import { RouterModule } from "@angular/router";
         TipAttachmentBarModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AmTypeCommentsComponent],
 })
 class AmTypeCommentsModule {};

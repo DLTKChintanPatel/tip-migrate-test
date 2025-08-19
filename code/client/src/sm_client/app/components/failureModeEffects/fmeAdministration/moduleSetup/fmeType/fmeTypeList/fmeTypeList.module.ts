@@ -15,7 +15,8 @@ import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleT
         GridModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FmeTypeListComponent],
     
 })

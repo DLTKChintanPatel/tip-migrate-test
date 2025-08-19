@@ -17,7 +17,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     GridModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpCommonCriterialist]
 })
 class IpCommonCriteriaListModule { }

@@ -20,7 +20,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     CountryCodeFindFormModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ExportLicenseCountryCodeRel]
 })
 class ExportLicenseCountryCodeRelModule { }

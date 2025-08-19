@@ -24,7 +24,8 @@ import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.m
     TipDownloadFileModule,
     TcManageIndentureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TraceableConfiguration ],
   
 })

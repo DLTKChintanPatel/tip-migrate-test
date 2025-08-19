@@ -20,7 +20,8 @@ import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/fi
     GridModule,
     DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [NcTypeSetupDefectCodeRelation],
   
 })

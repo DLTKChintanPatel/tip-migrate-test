@@ -20,7 +20,8 @@ import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
        ReassigneeFindFormModule,
        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [IpGlobalParamsCriteria]
    
 })

@@ -23,7 +23,8 @@ import { SpcPastResultsDetailsComponent } from "./spcPastResultsDetails.componen
       BrowserModule,
       DxChartModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpcPastResultsDetailsComponent]
   })
 

@@ -13,7 +13,8 @@ import { RskTrackingReportModule } from "./rskTrackingReport/rskTrackingReport.m
         CommonModule,
         RskTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RskReports ]
 })
 

@@ -23,7 +23,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     GenericCodeMaintenanceFormViewModule,
     ProjectFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProgramToProjectRelationProjectCode]
 })
 class ProgramToProjectRelationProjectCodeModule { }

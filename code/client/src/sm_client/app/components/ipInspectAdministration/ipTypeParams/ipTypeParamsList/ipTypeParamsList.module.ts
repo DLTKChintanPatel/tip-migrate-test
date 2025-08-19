@@ -16,7 +16,8 @@ import { CommonModule } from "@angular/common";
     CommonModule,
     DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpTypeParamsList]
 })
 class IpTypeParamsListModule { }

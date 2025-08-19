@@ -20,7 +20,8 @@ import { CommonModule } from "@angular/common";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AssetStatusFormView]
 })
 class AssetStatusFormViewModule { }

@@ -8,7 +8,8 @@ import {DepartmentList} from "./departmentList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [DepartmentList]
 })
 class DepartmentListModule { }

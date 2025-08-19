@@ -15,7 +15,8 @@ import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttribut
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FmeProcessReportTypeGeneral]
 })
 class FmeProcessReportTypeGeneralModule { }

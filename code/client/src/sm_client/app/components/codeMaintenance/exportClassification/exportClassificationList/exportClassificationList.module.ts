@@ -8,7 +8,8 @@ import {ExportClassificationList} from "./exportClassificationList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ExportClassificationList]
 })
 class ExportClassificationListModule { }

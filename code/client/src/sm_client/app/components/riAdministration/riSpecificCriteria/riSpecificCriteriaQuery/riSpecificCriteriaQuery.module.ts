@@ -36,7 +36,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     SkillLevelFindFormModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiSpecificCriteriaQuery]
 })
 class RiSpecificCriteriaQueryModule { }

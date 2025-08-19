@@ -23,7 +23,8 @@ import { DispositionCodeFindFormModule } from "../../../../../common/findFormAng
       TipAttributeDirectivesModule,
       DispositionCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AcSecurityGroupDispCdRelComponent]
   })
 

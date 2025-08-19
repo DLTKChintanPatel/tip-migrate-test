@@ -56,7 +56,8 @@ import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ChProductComplaintComponent
     ],

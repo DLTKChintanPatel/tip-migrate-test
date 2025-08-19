@@ -36,7 +36,8 @@ import { SerialAssignComponent } from "./serialAssign.component";
       PartNumberFindFormModule,
       TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SerialAssignComponent]
   })
 

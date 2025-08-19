@@ -29,7 +29,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     GridModule,
     DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaEscalationFormView]
 })
 class CaEscalationFormViewModule { }

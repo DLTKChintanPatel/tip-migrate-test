@@ -13,7 +13,8 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
     CommonModule,
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeVoidRevisionReassignment ],
   
 })

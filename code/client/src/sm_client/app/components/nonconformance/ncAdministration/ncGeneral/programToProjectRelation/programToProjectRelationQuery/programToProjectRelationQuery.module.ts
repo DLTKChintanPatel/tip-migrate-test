@@ -23,7 +23,8 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
     GenericCodeMaintenanceQueryButtonRowModule,
     ProgramFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProgramToProjectRelationQuery]
 })
 class ProgramToProjectRelationQueryModule { }

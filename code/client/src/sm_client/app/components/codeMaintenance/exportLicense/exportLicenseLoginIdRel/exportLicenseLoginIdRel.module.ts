@@ -20,7 +20,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     LoginIdFindFormModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ExportLicenseLoginIdRel]
 })
 class ExportLicenseLoginIdRelModule { }

@@ -21,7 +21,8 @@ import { DefectCodeFindFormModule } from "../../../common/findFormAngular/defect
       GridModule,
       DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeDefectRelationComponent]
   })
 

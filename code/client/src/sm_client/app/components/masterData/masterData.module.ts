@@ -24,6 +24,6 @@ MdManufacturingPlanModule,
     MdWorkOrderModule,
     MdRoutingModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
 })
 export class MasterDataModule { }

@@ -14,7 +14,8 @@ import { CommonModule } from "@angular/common";
       FormsModule,
       CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ErrorComponent]
 })
 

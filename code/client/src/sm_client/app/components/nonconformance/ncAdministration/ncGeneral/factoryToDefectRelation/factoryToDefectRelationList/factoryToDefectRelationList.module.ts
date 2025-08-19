@@ -12,7 +12,8 @@ import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FactoryToDefectRelationList]
 })
 class FactoryToDefectRelationListModule { }

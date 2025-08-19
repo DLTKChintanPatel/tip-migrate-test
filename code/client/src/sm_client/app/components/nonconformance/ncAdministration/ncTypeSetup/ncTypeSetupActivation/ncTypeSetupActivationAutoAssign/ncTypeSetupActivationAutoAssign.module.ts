@@ -22,7 +22,8 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ NcTypeSetupActivationAutoAssign ],
   
 })

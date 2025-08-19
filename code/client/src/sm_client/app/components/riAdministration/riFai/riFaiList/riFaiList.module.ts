@@ -14,7 +14,8 @@ import { RiFaiList } from "./riFaiList.component";
       CommonModule,
       GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RiFaiList ],
   })
   class RiFaiListModule { }

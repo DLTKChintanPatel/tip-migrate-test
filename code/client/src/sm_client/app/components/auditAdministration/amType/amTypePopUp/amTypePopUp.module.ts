@@ -16,7 +16,8 @@ import { RouterModule } from "@angular/router";import { TipPopupModule } from '.
         FormsModule,
         TipPopupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AmTypePopUpComponent],
 })
 class AmTypePopUpModule {};

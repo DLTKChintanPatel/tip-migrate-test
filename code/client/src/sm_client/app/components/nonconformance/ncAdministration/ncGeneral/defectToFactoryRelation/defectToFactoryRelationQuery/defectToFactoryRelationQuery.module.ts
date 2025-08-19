@@ -24,7 +24,8 @@ import { DefectCodeFindFormModule } from "../../../../../../../app/components/co
     GenericCodeMaintenanceQueryButtonRowModule,
     DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DefectToFactoryRelationQuery]
 })
 class DefectToFactoryRelationQueryModule { }

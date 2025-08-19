@@ -22,7 +22,8 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
     GenericCodeMaintenanceFormViewModule,
     LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [StockRoomLocationFormView]
 })
 class StockRoomLocationFormViewModule { }

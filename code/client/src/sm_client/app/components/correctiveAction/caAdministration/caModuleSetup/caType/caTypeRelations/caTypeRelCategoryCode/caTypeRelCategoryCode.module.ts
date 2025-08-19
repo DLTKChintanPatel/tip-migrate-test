@@ -20,7 +20,8 @@ import { CategoryCodeFindFormModule } from "../../../../../../common/findFormAng
     GridModule,
     CategoryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelCategoryCode ],
   
 })

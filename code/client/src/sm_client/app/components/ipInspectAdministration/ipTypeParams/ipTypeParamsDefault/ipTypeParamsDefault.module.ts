@@ -16,7 +16,8 @@ import { IpTypeParamsDefault } from './ipTypeParamsDefault.component';
     FormsModule,
 		TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IpTypeParamsDefault]
 })
 class IpTypeParamsDefaultModule { }

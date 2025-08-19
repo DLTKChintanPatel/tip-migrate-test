@@ -20,7 +20,8 @@ import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/componen
     GenericCodeMaintenanceFormViewModule,
     DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiMasterRelationSampling]
 })
 class RiMasterRelationSamplingModule { }

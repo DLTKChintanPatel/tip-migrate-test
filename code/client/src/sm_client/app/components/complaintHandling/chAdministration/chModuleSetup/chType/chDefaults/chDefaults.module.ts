@@ -19,7 +19,8 @@ import { ChDefaultsComponent } from "./chDefaults.component";
 		TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ChDefaultsComponent]
 })
 

@@ -33,7 +33,8 @@ import { CaReportsParetoModule } from "./caReportsPareto/caReportsPareto.module"
     CaResponsePendingModule,
     CaReportsParetoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaReports ],
   
 })

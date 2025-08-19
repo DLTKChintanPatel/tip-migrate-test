@@ -24,7 +24,8 @@ import { IpMainSerialComponent } from "./ipMainSerial.component";
         TipTwoPaneFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ IpMainSerialComponent ]
 })
 

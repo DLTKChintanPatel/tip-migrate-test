@@ -32,7 +32,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
       TipAttachmentBarModule,
       //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdManufacturingPlanApprovalComponent]
   })
 

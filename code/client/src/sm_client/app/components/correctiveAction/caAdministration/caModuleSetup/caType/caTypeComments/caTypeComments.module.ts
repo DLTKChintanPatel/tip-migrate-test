@@ -17,7 +17,8 @@ import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-at
     DxHtmlEditorModule,
     TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeComments ],
   
 })

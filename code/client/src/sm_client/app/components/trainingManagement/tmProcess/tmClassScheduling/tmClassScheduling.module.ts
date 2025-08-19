@@ -27,7 +27,8 @@ import { TmSchedulingModule } from "./tmScheduling/tmScheduling.module";
         TmClassModule,
         TmSchedulingModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [TmClassSchedulingComponent],
 })
 export class TmClassSchedulingModule {}

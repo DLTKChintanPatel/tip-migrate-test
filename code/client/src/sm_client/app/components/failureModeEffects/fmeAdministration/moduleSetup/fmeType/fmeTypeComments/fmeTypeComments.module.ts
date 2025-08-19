@@ -19,7 +19,8 @@ import { CommonModule } from "@angular/common";
         TipAttachmentBarModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FmeTypeCommentsComponent],
 })
 class FmeTypeCommentsModule {};

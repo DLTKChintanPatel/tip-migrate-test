@@ -22,7 +22,8 @@ import { CommonModule } from "@angular/common";
     BrowserModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CorrectiveActionCodeQuery]
 })
 class CorrectiveActionCodeQueryModule { }

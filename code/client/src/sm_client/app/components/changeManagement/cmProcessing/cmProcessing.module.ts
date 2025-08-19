@@ -45,7 +45,8 @@ import { CmProcessingComponent } from "./cmProcessing.component";
         ComplaintFindFormModule,
         ChangeManagementFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ CmProcessingComponent ],
     exports: []
 })

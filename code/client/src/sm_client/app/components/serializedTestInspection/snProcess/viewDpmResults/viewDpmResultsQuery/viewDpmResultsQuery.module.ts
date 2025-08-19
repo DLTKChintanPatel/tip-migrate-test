@@ -28,7 +28,8 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     PartNumberFindFormModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ViewDpmResultsQuery]
 })
 class ViewDpmResultsQueryModule { }

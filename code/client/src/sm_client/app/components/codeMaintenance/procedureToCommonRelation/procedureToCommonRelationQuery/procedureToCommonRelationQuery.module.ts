@@ -23,7 +23,8 @@ import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/pro
     GenericCodeMaintenanceQueryButtonRowModule,
     ProcedureCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProcedureToCommonRelationQuery]
 })
 class ProcedureToCommonRelationQueryModule { }

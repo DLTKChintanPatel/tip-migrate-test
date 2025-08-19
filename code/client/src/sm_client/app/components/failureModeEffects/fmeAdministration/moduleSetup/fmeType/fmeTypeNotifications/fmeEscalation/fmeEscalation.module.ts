@@ -19,7 +19,8 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
 		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FmeEscalationComponent],
 })
 class FmeEscalationModule {};

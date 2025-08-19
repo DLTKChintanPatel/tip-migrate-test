@@ -25,7 +25,8 @@ import { caTypeUiConfigCaClosureModule } from "./uiConfigCaClosure/uiConfigCaClo
     caTypeUiConfigCaFollowUpModule,
     caTypeUiConfigCaClosureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeUiConfig ],
   
 })

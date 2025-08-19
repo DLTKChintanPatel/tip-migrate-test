@@ -35,7 +35,8 @@ import { SmCurrentRatingComponent } from "./smCurrentRating.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         SmCurrentRatingComponent
     ],

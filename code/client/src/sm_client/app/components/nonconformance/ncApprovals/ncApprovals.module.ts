@@ -23,7 +23,8 @@ import { NcApprovalsComponent } from "./ncApprovals.component";
         DxHtmlEditorModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         NcApprovalsComponent
     ],

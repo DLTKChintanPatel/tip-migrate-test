@@ -24,7 +24,8 @@ import { SfeLoginIdRelationComponent } from "./sfeLoginIdRelation.component";
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [SfeLoginIdRelationComponent],
   
 })

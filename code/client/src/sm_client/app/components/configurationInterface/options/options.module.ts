@@ -29,7 +29,8 @@ import { OptionsComponent } from "./options.component";
         DxSelectBoxModule,
         DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ OptionsComponent ]
 })
 

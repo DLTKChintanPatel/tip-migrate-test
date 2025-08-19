@@ -34,5 +34,5 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

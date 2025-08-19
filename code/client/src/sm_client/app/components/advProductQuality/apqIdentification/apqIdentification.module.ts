@@ -48,7 +48,8 @@ import { ApqIdentificationComponent } from "./apqIdentification.component";
         LoginIdFindFormModule,
         TipAdminUiDrawerModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ApqIdentificationComponent
     ],

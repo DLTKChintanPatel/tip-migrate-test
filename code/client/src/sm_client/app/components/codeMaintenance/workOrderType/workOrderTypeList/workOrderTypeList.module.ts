@@ -8,7 +8,8 @@ import {WorkOrderTypeList} from "./workOrderTypeList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkOrderTypeList]
 })
 class WorkOrderTypeListModule { }

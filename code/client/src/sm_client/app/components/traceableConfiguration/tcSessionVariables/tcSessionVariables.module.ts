@@ -22,7 +22,8 @@ import { TcSessionVariables } from "./tcSessionVariables.component";
     TipAttributeDirectivesModule,
     OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TcSessionVariables ],
   
 })

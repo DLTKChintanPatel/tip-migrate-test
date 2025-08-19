@@ -13,7 +13,8 @@ import {GenericCodeMaintenanceListModule} from "../../../../../codeMaintenance/g
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProjectToProgramRelationList]
 })
 class ProjectToProgramRelationListModule { }

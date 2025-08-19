@@ -25,7 +25,8 @@ import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehou
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiCommodityToCommonCrit]
 })
 class RiCommodityToCommonCritModule { }

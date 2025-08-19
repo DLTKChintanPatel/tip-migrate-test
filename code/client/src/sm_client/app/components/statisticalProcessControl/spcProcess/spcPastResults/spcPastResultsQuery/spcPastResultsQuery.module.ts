@@ -40,7 +40,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
       TipAttributeDirectivesModule,
       TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpcPastResultsQueryComponent]
   })
 

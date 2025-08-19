@@ -37,7 +37,8 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
         SurveyApprovalFindFormModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         SmSurveyResultsComponent
     ],
