@@ -46,7 +46,8 @@
             <tip-grid 
                 [gridContainer]="gtProcessGridContainer"
                 [gridConfig]="gtProcessGridConfig"
-                [results]="domain.gtProcessListGridData"
+                [results]="gtProcessListGridCustomStore"
+                [currentGridState]="domain.gridStateInfo"
                 [stateGenericName]="gtProcessGenericName"
                 [lang]="vari[0]"
                 [gridHelper]="gtProcessGridHelper">
