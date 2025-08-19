@@ -48,7 +48,7 @@ public class NcDeviceHistoryPopup extends DomainBase {
     private String complaintDesc;
     @JsonIgnore
     private List<MemoTextForReportDTO> commentsContent;
-
+ 
     public long getNcDeviceHistoryPopupPk() {
         return ncDeviceHistoryPopupPk;
     }
@@ -200,7 +200,7 @@ public class NcDeviceHistoryPopup extends DomainBase {
     public void setComplaintDesc(String complaintDesc) {
         this.complaintDesc = complaintDesc;
     }
-
+    
     public List<MemoTextForReportDTO> getCommentsContent() {
         return commentsContent;
     }
