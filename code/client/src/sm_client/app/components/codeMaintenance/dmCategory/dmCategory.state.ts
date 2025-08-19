@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmCategory } from './dmCategory.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { DmCategory } from "./dmCategory.component";
-
-export const dmCategoryState: Ng2StateDeclaration = { 
-  name: "app.dmcategory",
-  url: "/dmcategory",
+export const dmCategoryRoute: Route = {
+  path: 'dmcategory',
   component: DmCategory,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmcategory"
+UI-Router: url: "/dmcategory"
+UI-Router: abstract: true
+Angular Router: path: "dmcategory" with children array
+*/

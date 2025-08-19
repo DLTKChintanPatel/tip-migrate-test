@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmTypeEscalation } from './dmTypeEscalation.component';
 
-// Original UI-Router state:
+export const dmTypeEscalationRoute: Route = {
+  path: 'dmtypeescalation',
+  component: DmTypeEscalation
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { DmTypeEscalation } from "./dmTypeEscalation.component";
-
-export const dmTypeEscalationState: Ng2StateDeclaration = { 
-    name: "app.dmtype.dmtypeescalation",
-    url: "/dmtypeescalation",
-    component: DmTypeEscalation,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.dmtype.dmtypeescalation"
+UI-Router: url: "/dmtypeescalation"
+Angular Router: path: "dmtypeescalation"
+*/

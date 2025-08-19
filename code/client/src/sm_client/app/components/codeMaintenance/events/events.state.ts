@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventsComponent } from './events.component';
 
-// Original UI-Router state:
+export const eventsRoute: Route = {
+  path: 'events',
+  component: EventsComponent,
+  children: [] // Abstract state converted to parent route with children
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventsComponent} from './events.component';
-
-export const eventsState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.events",
-    url: "/events",
-    component: EventsComponent,
-    abstract: true
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.events"
+UI-Router: url: "/events"
+UI-Router: abstract: true
+Angular Router: path: "events" with children array
+*/

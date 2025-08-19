@@ -1,16 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ItemMasterIntegration } from './itemMasterIntegration.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ItemMasterIntegration} from "./itemMasterIntegration.component";
-
-export const ItemMasterIntegrationState: Ng2StateDeclaration = {
-    name: "app.itemmaster.itemmasterintegration",
-    url: "/itemmasterintegration",
-    component: ItemMasterIntegration,
+export const itemMasterIntegrationRoute: Route = {
+  path: 'itemmasterintegration',
+  component: ItemMasterIntegration
 };
-*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.itemmaster.itemmasterintegration"
+UI-Router: url: "/itemmasterintegration"
+Angular Router: path: "itemmasterintegration"
+*/

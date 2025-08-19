@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PreventionControlFormView } from './preventionControlFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {PreventionControlFormView} from './preventionControlFormView.component';
-
-export const preventionControlFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.preventioncontrol.preventioncontrolformview",
-  url: "/preventioncontrolformview",
+export const preventionControlFormViewRoute: Route = {
+  path: 'preventioncontrolformview',
   component: PreventionControlFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.preventioncontrol.preventioncontrolformview"
+UI-Router: url: "/preventioncontrolformview"
+Angular Router: path: "preventioncontrolformview"
+*/

@@ -1,19 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { DataSegment } from './dataSegment.component';
 
-export const dataSegmentState: Ng2StateDeclaration = {
-    name: "app.datasegment",
-    url: "/datasegment",
-    component: DataSegment,
-    abstract: true,
-    params: {
-        "accessType": null,
-    },
-};*/
+export const dataSegmentRoute: Route = {
+  path: 'datasegment',
+  component: DataSegment,
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.datasegment"
+UI-Router: url: "/datasegment"
+UI-Router: abstract: true
+Angular Router: path: "datasegment" with children array
+*/

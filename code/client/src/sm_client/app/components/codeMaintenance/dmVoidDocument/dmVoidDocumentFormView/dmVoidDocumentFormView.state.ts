@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmVoidDocumentFormView } from './dmVoidDocumentFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DmVoidDocumentFormView} from './dmVoidDocumentFormView.component';
-
-export const dmVoidDocumentFormViewState: Ng2StateDeclaration = { 
-  name: "app.dmvoiddocument.dmvoiddocumentform",
-  url: "/dmvoiddocumentform",
+export const dmVoidDocumentFormViewRoute: Route = {
+  path: 'dmvoiddocumentform',
   component: DmVoidDocumentFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmvoiddocument.dmvoiddocumentform"
+UI-Router: url: "/dmvoiddocumentform"
+Angular Router: path: "dmvoiddocumentform"
+*/

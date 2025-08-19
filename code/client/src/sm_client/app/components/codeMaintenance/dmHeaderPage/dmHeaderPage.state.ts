@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmHeaderPage } from './dmHeaderPage.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DmHeaderPage} from './dmHeaderPage.component';
-
-export const DmHeaderPageState: Ng2StateDeclaration = { 
-  name: "app.dmheaderpage",
-  url: "/dmheaderpage",
+export const dmHeaderPageRoute: Route = {
+  path: 'dmheaderpage',
   component: DmHeaderPage
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmheaderpage"
+UI-Router: url: "/dmheaderpage"
+Angular Router: path: "dmheaderpage"
+*/

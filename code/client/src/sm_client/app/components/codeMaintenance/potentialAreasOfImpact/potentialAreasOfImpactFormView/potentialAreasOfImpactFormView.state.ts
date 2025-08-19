@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PotentialAreasOfImpactFormView } from './potentialAreasOfImpactFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {PotentialAreasOfImpactFormView} from './potentialAreasOfImpactFormView.component';
-
-export const potentialAreasOfImpactFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.potentialareasofimpact.potentialareasofimpactformview",
-  url: "/potentialareasofimpactformview",
+export const potentialAreasOfImpactFormViewRoute: Route = {
+  path: 'potentialareasofimpactformview',
   component: PotentialAreasOfImpactFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.potentialareasofimpact.potentialareasofimpactformview"
+UI-Router: url: "/potentialareasofimpactformview"
+Angular Router: path: "potentialareasofimpactformview"
+*/

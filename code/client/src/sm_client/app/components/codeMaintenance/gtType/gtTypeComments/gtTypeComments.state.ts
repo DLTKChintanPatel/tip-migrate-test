@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtTypeComments } from './gtTypeComments.component';
 
-// Original UI-Router state:
+export const gtTypeCommentsRoute: Route = {
+  path: 'gttypecomments',
+  component: GtTypeComments
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { GtTypeComments } from "./gtTypeComments.component";
-
-export const gtTypeCommentsState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypecomments",
-  url: "/gttypecomments",
-  component: GtTypeComments,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gttype.gttypecomments"
+UI-Router: url: "/gttypecomments"
+Angular Router: path: "gttypecomments"
+*/

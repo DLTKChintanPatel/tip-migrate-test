@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventsSegmentRelationComponent } from './eventsSegmentRelation.component';
 
-// Original UI-Router state:
+export const eventsSegmentRelationRoute: Route = {
+  path: 'eventssegmentrelation',
+  component: EventsSegmentRelationComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventsSegmentRelationComponent} from "./eventsSegmentRelation.component";
-
-export const eventsSegmentRelationState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.events.eventssegmentrelation",
-    url: "/eventssegmentrelation",
-    component: EventsSegmentRelationComponent
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.events.eventssegmentrelation"
+UI-Router: url: "/eventssegmentrelation"
+Angular Router: path: "eventssegmentrelation"
+*/

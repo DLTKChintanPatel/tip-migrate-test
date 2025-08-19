@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProcedureToCommonRelationList } from './procedureToCommonRelationList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ProcedureToCommonRelationList} from './procedureToCommonRelationList.component';
-
-export const procedureToCommonRelationListState: Ng2StateDeclaration = { 
-  name: "app.proceduretocommonrelation.proceduretocommonrelationlist",
-  url: "/proceduretocommonrelationlist",
+export const procedureToCommonRelationListRoute: Route = {
+  path: 'proceduretocommonrelationlist',
   component: ProcedureToCommonRelationList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.proceduretocommonrelation.proceduretocommonrelationlist"
+UI-Router: url: "/proceduretocommonrelationlist"
+Angular Router: path: "proceduretocommonrelationlist"
+*/

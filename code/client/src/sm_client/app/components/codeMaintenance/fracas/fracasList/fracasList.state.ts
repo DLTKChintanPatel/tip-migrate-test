@@ -1,16 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FracasList } from './fracasList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FracasList} from "./fracasList.component";
-
-export const fracasListState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.fracas.fracaslist",
-    url: "/fracaslist",
-    component: FracasList
+export const fracasListRoute: Route = {
+  path: 'fracaslist',
+  component: FracasList
 };
-*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.fracas.fracaslist"
+UI-Router: url: "/fracaslist"
+Angular Router: path: "fracaslist"
+*/

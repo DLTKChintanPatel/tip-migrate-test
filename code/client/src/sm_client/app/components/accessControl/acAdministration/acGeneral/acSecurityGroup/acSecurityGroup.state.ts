@@ -1,19 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: UI-Router state converted to Angular Router route
+// Original UI-Router state: app.accesscontrol.acsecuritygroup -> /acsecuritygroup
 
-// Original UI-Router state:
-/*
-// LINT_TAG D0FF1005BDF63C025CC6EB2306108E1F04C568C01E46C613C87206875F77B1AE
-'use strict';
-
-import {Ng2StateDeclaration} from "@uirouter/angular";
+import { Route } from '@angular/router';
 import { AcSecurityGroupComponent } from "./acSecurityGroup.component";
 
-export const acSecurityGroupState: Ng2StateDeclaration = { 
-  name: "app.accesscontrol.acsecuritygroup",
-  url: "/acsecuritygroup",
+export const acSecurityGroupRoute: Route = { 
+  path: "acsecuritygroup",
   component: AcSecurityGroupComponent
 };
-*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
+// Original nested state: app.accesscontrol.acsecuritygroup

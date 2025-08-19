@@ -12,6 +12,7 @@ import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFi
 // MIGRATION: Replacing UI-Router with Angular Router
 // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { CorrectiveActionRoutingModule } from './correctiveAction-routing.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // import { correctiveActionState } from ...;
 import { CorrectiveActionComponent } from "./correctiveAction.component";
@@ -57,8 +58,8 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         CaTaskPlanModule,
         Popup5WhyModule,
         TipPopupModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        // MIGRATION: Import the routing module
+        CorrectiveActionRoutingModule
     ],
     declarations: [ CorrectiveActionComponent ],
     

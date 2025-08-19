@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CostWorkTypeList } from './costWorkTypeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CostWorkTypeList} from './costWorkTypeList.component';
-
-export const costWorkTypeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.costworktype.costworktypelist",
-  url: "/costworktypelist",
+export const costWorkTypeListRoute: Route = {
+  path: 'costworktypelist',
   component: CostWorkTypeList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.costworktype.costworktypelist"
+UI-Router: url: "/costworktypelist"
+Angular Router: path: "costworktypelist"
+*/

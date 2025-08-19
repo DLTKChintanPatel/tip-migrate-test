@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterToolStatusComponent } from './gtMasterToolStatus.component';
 
-// Original UI-Router state:
+export const gtMasterToolStatusRoute: Route = {
+  path: 'gtmastertoolstatus',
+  component: GtMasterToolStatusComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterToolStatusComponent } from "./gtMasterToolStatus.component";
-
-export const gtMasterToolStatusState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmastertoolstatus',
-    url: '/gtmastertoolstatus',
-    component: GtMasterToolStatusComponent,
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gtmaster.gtmastertoolstatus"
+UI-Router: url: "/gtmastertoolstatus"
+Angular Router: path: "gtmastertoolstatus"
+*/

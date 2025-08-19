@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CommodityCodeList } from './commodityCodeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CommodityCodeList} from './commodityCodeList.component';
-
-export const commodityCodeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.commoditycode.commoditycodelist",
-  url: "/commoditycodelist",
+export const commodityCodeListRoute: Route = {
+  path: 'commoditycodelist',
   component: CommodityCodeList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.commoditycode.commoditycodelist"
+UI-Router: url: "/commoditycodelist"
+Angular Router: path: "commoditycodelist"
+*/

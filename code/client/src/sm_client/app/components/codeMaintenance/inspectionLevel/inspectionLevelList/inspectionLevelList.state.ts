@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { InspectionLevelList } from './inspectionLevelList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {InspectionLevelList} from './inspectionLevelList.component';
-
-export const inspectionLevelListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.inspectionlevel.inspectionlevellist",
-  url: "/inspectionlevellist",
+export const inspectionLevelListRoute: Route = {
+  path: 'inspectionlevellist',
   component: InspectionLevelList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.inspectionlevel.inspectionlevellist"
+UI-Router: url: "/inspectionlevellist"
+Angular Router: path: "inspectionlevellist"
+*/

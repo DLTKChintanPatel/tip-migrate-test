@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
 
-export const gtTypeUiConfigState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypeuiconfig",
-  url: "/gttypeuiconfig",
+export const gtTypeUiConfigRoute: Route = {
+  path: 'gttypeuiconfig',
   component: GtTypeUiConfigComponent,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypeuiconfig"
+UI-Router: url: "/gttypeuiconfig"
+UI-Router: abstract: true
+Angular Router: path: "gttypeuiconfig" with children array
+*/

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
+import { MasterDataRoutingModule } from './masterData-routing.module';
 import { CommonModule } from '@angular/common';
 import { PlanningApprovalTypeModule } from './General/planningApprovalType/planningApprovalType.module';
 import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module';
@@ -24,6 +25,6 @@ MdManufacturingPlanModule,
     MdWorkOrderModule,
     MdRoutingModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        MasterDataRoutingModule
 })
 export class MasterDataModule { }

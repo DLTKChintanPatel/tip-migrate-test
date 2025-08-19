@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmEscalation } from './dmEscalation.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DmEscalation} from './dmEscalation.component';
-
-export const dmEscalationState: Ng2StateDeclaration = { 
-  name: "app.dmescalation",
-  url: "/dmescalation",
+export const dmEscalationRoute: Route = {
+  path: 'dmescalation',
   component: DmEscalation,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmescalation"
+UI-Router: url: "/dmescalation"
+UI-Router: abstract: true
+Angular Router: path: "dmescalation" with children array
+*/

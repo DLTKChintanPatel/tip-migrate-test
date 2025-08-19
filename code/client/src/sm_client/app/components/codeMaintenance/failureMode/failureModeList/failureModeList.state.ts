@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FailureModeList } from './failureModeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FailureModeList} from './failureModeList.component';
-
-export const failureModeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.failuremode.failuremodelist",
-  url: "/failuremodelist",
+export const failureModeListRoute: Route = {
+  path: 'failuremodelist',
   component: FailureModeList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.failuremode.failuremodelist"
+UI-Router: url: "/failuremodelist"
+Angular Router: path: "failuremodelist"
+*/

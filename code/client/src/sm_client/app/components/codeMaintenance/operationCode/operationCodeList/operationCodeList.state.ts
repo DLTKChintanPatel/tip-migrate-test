@@ -1,19 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { OperationCodeListComponent } from './operationCodeList.component';
 
-// Original UI-Router state:
-/*
-'use strict';
-
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { OperationCodeListComponent } from "./operationCodeList.component";
-
-export const operationCodeListState: Ng2StateDeclaration = { 
-  name: "app.operationcode.operationcodelist",
-  url: "/operationcodelist",
-  component: OperationCodeListComponent,
+export const operationCodeListRoute: Route = {
+  path: 'operationcodelist',
+  component: OperationCodeListComponent
 };
 
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.operationcode.operationcodelist"
+UI-Router: url: "/operationcodelist"
+Angular Router: path: "operationcodelist"
 */
-
-// TODO: Convert to Angular Router route in centralized routing configuration

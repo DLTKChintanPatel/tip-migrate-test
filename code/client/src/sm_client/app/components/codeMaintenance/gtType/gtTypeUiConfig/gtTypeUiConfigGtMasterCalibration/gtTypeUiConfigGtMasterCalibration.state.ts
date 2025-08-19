@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterCalibrationComponent } from "src/sm_client/app/components/codeMaintenance/gtMaster/gtMasterCalibration/gtMasterCalibration.component";
 
-// Original UI-Router state:
-/*
-import { GtMasterCalibrationComponent } from './../../../gtMaster/gtMasterCalibration/gtMasterCalibration.component';
-import { Ng2StateDeclaration } from "@uirouter/angular";
-
-export const gtTypeUiConfigGtMasterCalibrationState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypeuiconfig.calibration",
-  url: "/calibration",
+export const gtTypeUiConfigGtMasterCalibrationRoute: Route = {
+  path: 'calibration',
   component: GtMasterCalibrationComponent
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypeuiconfig.calibration"
+UI-Router: url: "/calibration"
+Angular Router: path: "calibration"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { InventoryStatusFormView } from './inventoryStatusFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {InventoryStatusFormView} from './inventoryStatusFormView.component';
-
-export const inventoryStatusFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.inventorystatus.inventorystatusformview",
-  url: "/inventorystatusformview",
+export const inventoryStatusFormViewRoute: Route = {
+  path: 'inventorystatusformview',
   component: InventoryStatusFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.inventorystatus.inventorystatusformview"
+UI-Router: url: "/inventorystatusformview"
+Angular Router: path: "inventorystatusformview"
+*/

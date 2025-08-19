@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeEscalationQuery } from './fmeEscalationQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeEscalationQuery} from './fmeEscalationQuery.component';
-
-export const fmeEscalationQueryState: Ng2StateDeclaration = { 
-  name: "app.fmeescalation.fmeescalationquery",
-  url: "/fmeescalationquery",
+export const fmeEscalationQueryRoute: Route = {
+  path: 'fmeescalationquery',
   component: FmeEscalationQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmeescalation.fmeescalationquery"
+UI-Router: url: "/fmeescalationquery"
+Angular Router: path: "fmeescalationquery"
+*/

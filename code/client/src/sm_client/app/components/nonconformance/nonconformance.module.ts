@@ -4,6 +4,7 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { NonconformanceRoutingModule } from './nonconformance-routing.module';
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
@@ -78,8 +79,8 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         TipPopupModule,
         TipNavigationBarModule,
         NcTypeListModalModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        // MIGRATION: Import the routing module
+        NonconformanceRoutingModule
     ],
     declarations: [NonconformanceComponent],
 })

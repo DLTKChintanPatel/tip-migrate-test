@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterViewTransactionComponent } from './gtMasterViewTransaction.component';
 
-// Original UI-Router state:
+export const gtMasterViewTransactionRoute: Route = {
+  path: 'gtmasterviewtransaction',
+  component: GtMasterViewTransactionComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterViewTransactionComponent } from "./gtMasterViewTransaction.component";
-
-export const gtMasterViewTransactionState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterviewtransaction',
-    url: '/gtmasterviewtransaction',
-    component: GtMasterViewTransactionComponent
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gtmaster.gtmasterviewtransaction"
+UI-Router: url: "/gtmasterviewtransaction"
+Angular Router: path: "gtmasterviewtransaction"
+*/

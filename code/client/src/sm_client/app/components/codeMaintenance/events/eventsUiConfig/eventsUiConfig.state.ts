@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventsUiConfigComponent } from "src/sm_client/app/components/codeMaintenance/events/eventsUiConfig/eventsUiConfig.component";
 
-// Original UI-Router state:
+export const eventsUiConfigRoute: Route = {
+  path: 'eventsuiconfig',
+  component: EventsUiConfigComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {LogEventsViewEventComponent} from "../../../logEvents/logEventsViewEvent/logEventsViewEvent.components";
-
-export const eventsUiConfigState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.events.eventsuiconfig",
-    url: "/eventsuiconfig",
-    component: LogEventsViewEventComponent,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.events.eventsuiconfig"
+UI-Router: url: "/eventsuiconfig"
+Angular Router: path: "eventsuiconfig"
+*/

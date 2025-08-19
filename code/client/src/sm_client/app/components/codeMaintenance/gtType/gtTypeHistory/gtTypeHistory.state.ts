@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtTypeHistory } from './gtTypeHistory.component';
 
-// Original UI-Router state:
+export const gtTypeHistoryRoute: Route = {
+  path: 'gttypehistory',
+  component: GtTypeHistory
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { GtTypeHistory } from "./gtTypeHistory.component";
-
-export const gtTypeHistoryState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypehistory",
-  url: "/gttypehistory",
-  component: GtTypeHistory,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gttype.gttypehistory"
+UI-Router: url: "/gttypehistory"
+Angular Router: path: "gttypehistory"
+*/

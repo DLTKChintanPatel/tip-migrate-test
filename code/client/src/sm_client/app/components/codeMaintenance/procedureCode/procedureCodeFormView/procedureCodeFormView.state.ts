@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProcedureCodeFormView } from './procedureCodeFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ProcedureCodeFormView} from './procedureCodeFormView.component';
-
-export const procedureCodeFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.procedurecode.procedurecodeformview",
-  url: "/procedurecodeformview",
+export const procedureCodeFormViewRoute: Route = {
+  path: 'procedurecodeformview',
   component: ProcedureCodeFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.procedurecode.procedurecodeformview"
+UI-Router: url: "/procedurecodeformview"
+Angular Router: path: "procedurecodeformview"
+*/

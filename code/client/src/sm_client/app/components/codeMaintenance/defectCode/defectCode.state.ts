@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DefectCode } from './defectCode.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DefectCode} from './defectCode.component';
-
-export const defectCodeState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.defectcode",
-  url: "/defectcode",
+export const defectCodeRoute: Route = {
+  path: 'defectcode',
   component: DefectCode,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.defectcode"
+UI-Router: url: "/defectcode"
+UI-Router: abstract: true
+Angular Router: path: "defectcode" with children array
+*/

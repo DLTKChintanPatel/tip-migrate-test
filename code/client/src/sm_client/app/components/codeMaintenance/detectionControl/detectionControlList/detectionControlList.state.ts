@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DetectionControlList } from './detectionControlList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DetectionControlList} from './detectionControlList.component';
-
-export const detectionControlListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.detectioncontrol.detectioncontrollist",
-  url: "/detectioncontrollist",
+export const detectionControlListRoute: Route = {
+  path: 'detectioncontrollist',
   component: DetectionControlList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.detectioncontrol.detectioncontrollist"
+UI-Router: url: "/detectioncontrollist"
+Angular Router: path: "detectioncontrollist"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CriteriaClassificationQuery } from './criteriaClassificationQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CriteriaClassificationQuery} from './criteriaClassificationQuery.component';
-
-export const CriteriaClassificationQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.criteriaclassification.criteriaclassificationquery",
-  url: "/criteriaclassificationquery",
+export const criteriaClassificationQueryRoute: Route = {
+  path: 'criteriaclassificationquery',
   component: CriteriaClassificationQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.criteriaclassification.criteriaclassificationquery"
+UI-Router: url: "/criteriaclassificationquery"
+Angular Router: path: "criteriaclassificationquery"
+*/

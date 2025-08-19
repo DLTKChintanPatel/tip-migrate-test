@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangePriorityQuery } from './changePriorityQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangePriorityQuery} from './changePriorityQuery.component';
-
-export const changePriorityQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changepriority.changepriorityquery",
-  url: "/changepriorityquery",
+export const changePriorityQueryRoute: Route = {
+  path: 'changepriorityquery',
   component: ChangePriorityQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changepriority.changepriorityquery"
+UI-Router: url: "/changepriorityquery"
+Angular Router: path: "changepriorityquery"
+*/

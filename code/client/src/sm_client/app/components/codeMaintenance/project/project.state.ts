@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { Project } from './project.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { Project }  from './project.component';
-
-export const projectState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.project",
-  url: "/project",
+export const projectRoute: Route = {
+  path: 'project',
   component: Project,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.project"
+UI-Router: url: "/project"
+UI-Router: abstract: true
+Angular Router: path: "project" with children array
+*/

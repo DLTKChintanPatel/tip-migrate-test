@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PreventionControl } from './preventionControl.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {PreventionControl} from './preventionControl.component';
-
-export const preventionControlState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.preventioncontrol",
-  url: "/preventioncontrol",
+export const preventionControlRoute: Route = {
+  path: 'preventioncontrol',
   component: PreventionControl,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.preventioncontrol"
+UI-Router: url: "/preventioncontrol"
+UI-Router: abstract: true
+Angular Router: path: "preventioncontrol" with children array
+*/

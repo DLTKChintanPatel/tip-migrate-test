@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CmVoid } from './cmVoid.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CmVoid} from './cmVoid.component';
-
-export const cmVoidState: Ng2StateDeclaration = { 
-  name: "app.cmvoid",
-  url: "/cmvoid",
+export const cmVoidRoute: Route = {
+  path: 'cmvoid',
   component: CmVoid,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.cmvoid"
+UI-Router: url: "/cmvoid"
+UI-Router: abstract: true
+Angular Router: path: "cmvoid" with children array
+*/

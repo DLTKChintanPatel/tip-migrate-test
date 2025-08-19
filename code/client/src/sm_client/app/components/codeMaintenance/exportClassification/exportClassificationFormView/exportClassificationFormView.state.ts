@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ExportClassificationFormView } from './exportClassificationFormView.component';
 
-// Original UI-Router state:
+export const exportClassificationFormViewRoute: Route = {
+  path: 'exportclassificationformview',
+  component: ExportClassificationFormView
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ExportClassificationFormView} from "./exportClassificationFormView.component";
-
-export const exportClassificationFormViewState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.exportclassification.exportclassificationformview",
-    url: "/exportclassificationformview",
-    component: ExportClassificationFormView
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.exportclassification.exportclassificationformview"
+UI-Router: url: "/exportclassificationformview"
+Angular Router: path: "exportclassificationformview"
+*/

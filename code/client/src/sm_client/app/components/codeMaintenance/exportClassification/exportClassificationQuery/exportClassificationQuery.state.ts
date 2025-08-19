@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ExportClassificationQuery } from './exportClassificationQuery.component';
 
-// Original UI-Router state:
+export const exportClassificationQueryRoute: Route = {
+  path: 'exportclassificationquery',
+  component: ExportClassificationQuery
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ExportClassificationQuery} from "./exportClassificationQuery.component";
-
-export const exportClassificationQueryState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.exportclassification.exportclassificationquery",
-    url: "/exportclassificationquery",
-    component: ExportClassificationQuery
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.exportclassification.exportclassificationquery"
+UI-Router: url: "/exportclassificationquery"
+Angular Router: path: "exportclassificationquery"
+*/

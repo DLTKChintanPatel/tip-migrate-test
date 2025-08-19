@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterPropertyRecordComponent } from './gtMasterPropertyRecord.component';
 
-// Original UI-Router state:
+export const gtMasterPropertyRecordRoute: Route = {
+  path: 'gtmasterpropertyrecord',
+  component: GtMasterPropertyRecordComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterPropertyRecordComponent } from "./gtMasterPropertyRecord.component";
-
-export const gtMasterPropertyRecordState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterpropertyrecord',
-    url: '/gtmasterpropertyrecord',
-    component: GtMasterPropertyRecordComponent,
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gtmaster.gtmasterpropertyrecord"
+UI-Router: url: "/gtmasterpropertyrecord"
+Angular Router: path: "gtmasterpropertyrecord"
+*/

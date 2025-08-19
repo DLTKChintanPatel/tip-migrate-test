@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangeDisposition } from './changeDisposition.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangeDisposition} from './changeDisposition.component';
-
-export const changeDispositionState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changedisposition",
-  url: "/changedisposition",
+export const changeDispositionRoute: Route = {
+  path: 'changedisposition',
   component: ChangeDisposition,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changedisposition"
+UI-Router: url: "/changedisposition"
+UI-Router: abstract: true
+Angular Router: path: "changedisposition" with children array
+*/

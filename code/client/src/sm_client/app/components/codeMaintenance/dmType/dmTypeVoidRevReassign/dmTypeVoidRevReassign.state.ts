@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmTypeVoidRevReassign } from './dmTypeVoidRevReassign.component';
 
-// Original UI-Router state:
+export const dmTypeVoidRevReassignRoute: Route = {
+  path: 'voidrevreassign',
+  component: DmTypeVoidRevReassign
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { DmTypeVoidRevReassign } from "./dmTypeVoidRevReassign.component";
-
-export const dmTypeVoidRevReassignState: Ng2StateDeclaration = { 
-    name: "app.dmtype.dmtypevoidrevreassign",
-    url: "/voidrevreassign",
-    component: DmTypeVoidRevReassign,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.dmtype.dmtypevoidrevreassign"
+UI-Router: url: "/voidrevreassign"
+Angular Router: path: "voidrevreassign"
+*/

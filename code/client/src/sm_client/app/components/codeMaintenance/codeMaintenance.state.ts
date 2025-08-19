@@ -1,15 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CodeMaintenanceComponent } from './codeMaintenance.component';
 
-// Original UI-Router state:
+export const codeMaintenanceRoute: Route = {
+  path: 'codemaintenance',
+  component: CodeMaintenanceComponent,
+  children: [] // Abstract state converted to parent route with children
+};
+
+// Original UI-Router state (converted):
 /*
-import { CodeMaintenanceComponent } from "./codeMaintenance.component";
-
-export const codeMaintenanceState = {
-    abstract: true,
-    name: "app.codemaintenance",
-    url: "/codemaintenance",
-    component: CodeMaintenanceComponent
-  };*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance"
+UI-Router: url: "/codemaintenance"
+UI-Router: abstract: true
+Angular Router: path: "codemaintenance" with children array
+*/

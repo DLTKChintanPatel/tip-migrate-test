@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CountryCodeQuery } from './countryCodeQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CountryCodeQuery} from './countryCodeQuery.component';
-
-export const countryCodeQueryState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
-  name: "app.codemaintenance.countrycode.countrycodequery",
-  url: "/countrycodequery",
+export const countryCodeQueryRoute: Route = {
+  path: 'countrycodequery',
   component: CountryCodeQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.countrycode.countrycodequery"
+UI-Router: url: "/countrycodequery"
+Angular Router: path: "countrycodequery"
+*/

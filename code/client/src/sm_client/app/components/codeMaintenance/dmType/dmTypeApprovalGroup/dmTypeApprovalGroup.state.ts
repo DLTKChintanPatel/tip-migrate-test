@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from '@uirouter/angular';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { DmTypeApprovalGroup } from './dmTypeApprovalGroup.component';
 
-export const dmTypeApprovalGroupState: Ng2StateDeclaration = {
-  name: "app.dmtype.dmtypeapprovalgroup",
-  url: "/dmtypeapprovalgroup",
-  component: DmTypeApprovalGroup,
-};*/
+export const dmTypeApprovalGroupRoute: Route = {
+  path: 'dmtypeapprovalgroup',
+  component: DmTypeApprovalGroup
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmtype.dmtypeapprovalgroup"
+UI-Router: url: "/dmtypeapprovalgroup"
+Angular Router: path: "dmtypeapprovalgroup"
+*/

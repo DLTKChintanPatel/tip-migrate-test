@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DepartmentList } from './departmentList.component';
 
-// Original UI-Router state:
+export const departmentListRoute: Route = {
+  path: 'departmentlist',
+  component: DepartmentList
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DepartmentList} from "./departmentList.component";
-
-export const departmentListState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.department.departmentlist",
-    url: "/departmentlist",
-    component: DepartmentList
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.department.departmentlist"
+UI-Router: url: "/departmentlist"
+Angular Router: path: "departmentlist"
+*/

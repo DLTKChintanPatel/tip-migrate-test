@@ -6,6 +6,7 @@ import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { DocumentManagementRoutingModule } from './documentManagement-routing.module';
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DocumentManagement } from "./documentManagement.component";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -23,7 +24,7 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
     SessionVariablesModule,
     DmProcessModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        DocumentManagementRoutingModule
     ],
   declarations: [ DocumentManagement ],
   

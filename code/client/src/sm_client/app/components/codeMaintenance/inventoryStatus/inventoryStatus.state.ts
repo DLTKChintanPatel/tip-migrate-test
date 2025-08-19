@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { InventoryStatus } from './inventoryStatus.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {InventoryStatus} from './inventoryStatus.component';
-
-export const inventoryStatusState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.inventorystatus",
-  url: "/inventorystatus",
+export const inventoryStatusRoute: Route = {
+  path: 'inventorystatus',
   component: InventoryStatus,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.inventorystatus"
+UI-Router: url: "/inventorystatus"
+UI-Router: abstract: true
+Angular Router: path: "inventorystatus" with children array
+*/

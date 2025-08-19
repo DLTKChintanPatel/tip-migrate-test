@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtReprintReceipts } from './gtReprintReceipts.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtReprintReceipts} from './gtReprintReceipts.component';
-
-export const gtReprintReceiptsState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.gtreprintreceipts",
-  url: "/gtreprintreceipts",
+export const gtReprintReceiptsRoute: Route = {
+  path: 'gtreprintreceipts',
   component: GtReprintReceipts
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtreprintreceipts"
+UI-Router: url: "/gtreprintreceipts"
+Angular Router: path: "gtreprintreceipts"
+*/

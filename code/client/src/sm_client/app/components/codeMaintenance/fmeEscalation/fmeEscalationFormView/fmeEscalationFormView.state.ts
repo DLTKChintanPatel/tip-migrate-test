@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeEscalationFormView } from './fmeEscalationFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeEscalationFormView} from './fmeEscalationFormView.component';
-
-export const fmeEscalationFormViewState: Ng2StateDeclaration = { 
-  name: "app.fmeescalation.fmeescalationformview",
-  url: "/fmeescalationformview",
+export const fmeEscalationFormViewRoute: Route = {
+  path: 'fmeescalationformview',
   component: FmeEscalationFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmeescalation.fmeescalationformview"
+UI-Router: url: "/fmeescalationformview"
+Angular Router: path: "fmeescalationformview"
+*/

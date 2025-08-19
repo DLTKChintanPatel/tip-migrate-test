@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PartCriticalityCodeQuery } from './partCriticalityCodeQuery.component';
 
-// Original UI-Router state:
+export const partCriticalityCodeQueryRoute: Route = {
+  path: 'partcriticalitycodequery',
+  component: PartCriticalityCodeQuery
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { PartCriticalityCodeQuery } from "./partCriticalityCodeQuery.component";
-
-export const partCriticalityCodeQueryState: Ng2StateDeclaration = {
-    name:"app.codemaintenance.partcriticalitycode.partcriticalitycodequery",
-    url: "/partcriticalitycodequery",
-    component: PartCriticalityCodeQuery,
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.partcriticalitycode.partcriticalitycodequery"
+UI-Router: url: "/partcriticalitycodequery"
+Angular Router: path: "partcriticalitycodequery"
+*/

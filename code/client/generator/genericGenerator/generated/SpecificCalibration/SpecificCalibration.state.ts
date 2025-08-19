@@ -1,18 +1,14 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: UI-Router state converted to Angular Router route
+// Original UI-Router state: app.specificcalibration -> /specificcalibration
 
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+import { Route } from '@angular/router';
 import { SpecificCalibration } from "./SpecificCalibration.component";
 
-export const SpecificCalibrationState : Ng2StateDeclaration = {
-    /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
-    name: 'app.specificcalibration',
-    url: '/specificcalibration',
+export const specificCalibrationRoute: Route = {
+    path: "specificcalibration",
     component: SpecificCalibration,
-    /** remove abstract: true if single page module. */
-    abstract: true
-}*/
+    children: [] // Parent route for child routes
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
+// Note: abstract: true converted to parent route with children array

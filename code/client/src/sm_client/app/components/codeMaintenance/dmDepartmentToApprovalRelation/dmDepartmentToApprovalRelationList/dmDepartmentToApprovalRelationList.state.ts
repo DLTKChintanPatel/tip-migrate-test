@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmDepartmentToApprovalRelationList } from './dmDepartmentToApprovalRelationList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DmDepartmentToApprovalRelationList} from './dmDepartmentToApprovalRelationList.component';
-
-export const dmDepartmentToApprovalRelationListState: Ng2StateDeclaration = { 
-  name: "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationlist",
-  url: "/dmdepartmenttoapprovalrelationlist",
+export const dmDepartmentToApprovalRelationListRoute: Route = {
+  path: 'dmdepartmenttoapprovalrelationlist',
   component: DmDepartmentToApprovalRelationList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationlist"
+UI-Router: url: "/dmdepartmenttoapprovalrelationlist"
+Angular Router: path: "dmdepartmenttoapprovalrelationlist"
+*/

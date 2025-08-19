@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PreventionControlList } from './preventionControlList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {PreventionControlList} from './preventionControlList.component';
-
-export const preventionControlListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.preventioncontrol.preventioncontrollist",
-  url: "/preventioncontrollist",
+export const preventionControlListRoute: Route = {
+  path: 'preventioncontrollist',
   component: PreventionControlList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.preventioncontrol.preventioncontrollist"
+UI-Router: url: "/preventioncontrollist"
+Angular Router: path: "preventioncontrollist"
+*/

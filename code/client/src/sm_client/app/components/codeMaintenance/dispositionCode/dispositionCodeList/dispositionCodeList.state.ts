@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DispositionCodeList } from './dispositionCodeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DispositionCodeList} from './dispositionCodeList.component';
-
-export const dispositionCodeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.dispositioncode.dispositioncodelist",
-  url: "/dispositioncodelist",
+export const dispositionCodeListRoute: Route = {
+  path: 'dispositioncodelist',
   component: DispositionCodeList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.dispositioncode.dispositioncodelist"
+UI-Router: url: "/dispositioncodelist"
+Angular Router: path: "dispositioncodelist"
+*/
