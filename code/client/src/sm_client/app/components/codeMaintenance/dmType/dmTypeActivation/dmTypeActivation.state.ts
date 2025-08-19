@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { DmTypeActivation } from './dmTypeActivation.component';
 
-export const dmTypeActivationState: Ng2StateDeclaration = { 
-  name: "app.dmtype.dmtypeactivation",
-  url: "/dmtypeactivation",
-  component: DmTypeActivation,
-};*/
+export const dmTypeActivationRoute: Route = {
+  path: 'dmtypeactivation',
+  component: DmTypeActivation
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmtype.dmtypeactivation"
+UI-Router: url: "/dmtypeactivation"
+Angular Router: path: "dmtypeactivation"
+*/

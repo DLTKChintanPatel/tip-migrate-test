@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangePriority } from './changePriority.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangePriority} from './changePriority.component';
-
-export const changePriorityState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changepriority",
-  url: "/changepriority",
+export const changePriorityRoute: Route = {
+  path: 'changepriority',
   component: ChangePriority,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changepriority"
+UI-Router: url: "/changepriority"
+UI-Router: abstract: true
+Angular Router: path: "changepriority" with children array
+*/

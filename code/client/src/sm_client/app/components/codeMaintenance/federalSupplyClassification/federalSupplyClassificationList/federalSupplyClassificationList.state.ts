@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FederalSupplyClassificationList } from './federalSupplyClassificationList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FederalSupplyClassificationList} from './federalSupplyClassificationList.component';
-
-export const federalSupplyClassificationListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationlist",
-  url: "/federalsupplyclassificationlist",
+export const federalSupplyClassificationListRoute: Route = {
+  path: 'federalsupplyclassificationlist',
   component: FederalSupplyClassificationList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationlist"
+UI-Router: url: "/federalsupplyclassificationlist"
+Angular Router: path: "federalsupplyclassificationlist"
+*/

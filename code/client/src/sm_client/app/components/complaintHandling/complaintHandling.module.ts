@@ -5,6 +5,7 @@ import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { ComplaintHandlingRoutingModule } from './complaintHandling-routing.module';
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -21,11 +22,12 @@ import { ChListModule } from "./chList/chList.module";
 import { ChPersonOrApprovalGroupModule } from "./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module";
 import { ChProductComplaintModule } from "./chProductComplaint/chProductComplaint.module";
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
-import { complaintHandlingState } from "./complaintHandling.state";
+// MIGRATION: State file no longer needed - replaced by routing module
+// import { complaintHandlingState } from "./complaintHandling.state";
 import { ChClosureModule } from "./chClosure/chClosure.module";
 import { ChEvaluationModule } from "./chEvaluation/chEvaluation.module";
 import { ChApprovalsModule } from "./chApprovals/chApprovals.module";
-import { ChActionHistoryModule } from "./chActionHistory/chActionHistory.module"
+import { ChActionHistoryModule } from "./chActionHistory/chActionHistory.module";
 import { LinkedNcCreationPromptModule } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
@@ -61,11 +63,9 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     Popup5WhyModule,
     TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        ComplaintHandlingRoutingModule
   ],
   declarations: [ComplaintHandlingComponent],
   
 })
-class ComplaintHandlingModule { }
-
-export { ComplaintHandlingModule };
+export class ComplaintHandlingModule { }

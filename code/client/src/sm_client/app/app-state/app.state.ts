@@ -1,16 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: UI-Router state converted to Angular Router route
+// Original UI-Router state: app -> /app (root application state)
 
-// Original UI-Router state:
-/*
-
+import { Route } from '@angular/router';
 import { AppStateComponent } from "./app-state.component";
 
-export const appState = {
-    abstract: true,
-    name: "app",
-    url: "/app", 
-    component: AppStateComponent
-  };*/
+export const appRoute: Route = {
+    path: "app",
+    component: AppStateComponent,
+    children: [] // Root route with child routes
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Migration completed: Converted from UI-Router state to Angular Router Route
+// Note: abstract: true converted to parent route with children array
+// This is the root application route

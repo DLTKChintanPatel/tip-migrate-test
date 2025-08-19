@@ -1,20 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmTaskPlanTemplate } from './dmTaskPlanTemplate.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { DmTaskPlanTemplate } from "./dmTaskPlanTemplate.component";
-
-export const dmTaskPlanTemplateState: Ng2StateDeclaration = { 
-  name: "app.dmtaskplantemplate",
-  url: "/dmtaskplantemplate",
+export const dmTaskPlanTemplateRoute: Route = {
+  path: 'dmtaskplantemplate',
   component: DmTaskPlanTemplate,
-  abstract: true,
-  params:   {
-    "accessType": null,
-    "module":     null
-  }
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmtaskplantemplate"
+UI-Router: url: "/dmtaskplantemplate"
+UI-Router: abstract: true
+Angular Router: path: "dmtaskplantemplate" with children array
+*/

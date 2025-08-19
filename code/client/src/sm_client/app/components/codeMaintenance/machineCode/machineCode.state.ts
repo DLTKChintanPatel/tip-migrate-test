@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from '@uirouter/angular';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { MachineCode } from './machineCode.component';
 
-export const machineCodeState: Ng2StateDeclaration = {
-    name: 'app.codemaintenance.machinecode',
-    url: '/machinecode',
-    component: MachineCode,
-    abstract: true,
-}*/
+export const machineCodeRoute: Route = {
+  path: 'machinecode',
+  component: MachineCode,
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.machinecode"
+UI-Router: url: "/machinecode"
+UI-Router: abstract: true
+Angular Router: path: "machinecode" with children array
+*/

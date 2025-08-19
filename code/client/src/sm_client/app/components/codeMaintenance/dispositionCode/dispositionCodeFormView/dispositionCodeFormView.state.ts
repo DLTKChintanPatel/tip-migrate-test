@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DispositionCodeFormView } from './dispositionCodeFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DispositionCodeFormView} from './dispositionCodeFormView.component';
-
-export const dispositionCodeFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.dispositioncode.dispositioncodeformview",
-  url: "/dispositioncodeformview",
+export const dispositionCodeFormViewRoute: Route = {
+  path: 'dispositioncodeformview',
   component: DispositionCodeFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.dispositioncode.dispositioncodeformview"
+UI-Router: url: "/dispositioncodeformview"
+Angular Router: path: "dispositioncodeformview"
+*/

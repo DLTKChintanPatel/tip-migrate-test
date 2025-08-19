@@ -5,6 +5,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { TraceableConfigurationRoutingModule } from './traceableConfiguration-routing.module';
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TcDetailModule } from "./tcDetail/tcDetail.module";
 import { TcListModule } from "./tcList/tcList.module";
@@ -24,7 +25,7 @@ import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.m
     TipDownloadFileModule,
     TcManageIndentureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        TraceableConfigurationRoutingModule
     ],
   declarations: [ TraceableConfiguration ],
   

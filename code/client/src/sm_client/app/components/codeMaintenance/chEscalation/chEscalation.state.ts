@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChEscalation } from './chEscalation.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChEscalation} from './chEscalation.component';
-
-export const chEscalationState: Ng2StateDeclaration = { 
-  name: "app.chescalation",
-  url: "/chescalation",
+export const chEscalationRoute: Route = {
+  path: 'chescalation',
   component: ChEscalation,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.chescalation"
+UI-Router: url: "/chescalation"
+UI-Router: abstract: true
+Angular Router: path: "chescalation" with children array
+*/

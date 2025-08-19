@@ -1,15 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: UI-Router state converted to Angular Router route
+// Original UI-Router state: app.tempemptyparent.tempemptygeneric -> /tempemptygeneric
 
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+import { Route } from '@angular/router';
 import { TempEmptyGeneric } from "./tempEmptyGeneric.component";
 
-export const tempEmptyGenericState : Ng2StateDeclaration = {
-    name: 'app.tempemptyparent.tempemptygeneric',
-    url: '/tempemptygeneric',
-    component: TempEmptyGeneric,
-}*/
+export const tempEmptyGenericRoute: Route = {
+    path: "tempemptygeneric",
+    component: TempEmptyGeneric
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Migration completed: Converted from UI-Router Ng2StateDeclaration to Angular Router Route
+// Original nested state: app.tempemptyparent.tempemptygeneric

@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ExportClassification } from './exportClassification.component';
 
-// Original UI-Router state:
+export const exportClassificationRoute: Route = {
+  path: 'exportclassification',
+  component: ExportClassification,
+  children: [] // Abstract state converted to parent route with children
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ExportClassification} from "./exportClassification.component";
-
-export const exportClassificationState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.exportclassification",
-    url: "/exportclassification",
-    component: ExportClassification,
-    abstract: true
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.exportclassification"
+UI-Router: url: "/exportclassification"
+UI-Router: abstract: true
+Angular Router: path: "exportclassification" with children array
+*/

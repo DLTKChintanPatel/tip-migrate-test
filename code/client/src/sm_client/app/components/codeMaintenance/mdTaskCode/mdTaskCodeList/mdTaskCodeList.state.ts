@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { MdTaskCodeList } from './mdTaskCodeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {MdTaskCodeList} from './mdTaskCodeList.component';
-
-export const mdTaskCodeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.mdtaskcode.mdtaskcodelist",
-  url: "/mdtaskcodelist",
+export const mdTaskCodeListRoute: Route = {
+  path: 'mdtaskcodelist',
   component: MdTaskCodeList
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.mdtaskcode.mdtaskcodelist"
+UI-Router: url: "/mdtaskcodelist"
+Angular Router: path: "mdtaskcodelist"
+*/

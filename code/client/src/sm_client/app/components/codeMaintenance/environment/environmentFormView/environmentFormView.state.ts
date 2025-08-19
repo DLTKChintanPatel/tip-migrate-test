@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EnvironmentFormView } from './environmentFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EnvironmentFormView} from './environmentFormView.component';
-
-export const environmentFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.environment.environmentformview",
-  url: "/environmentformview",
+export const environmentFormViewRoute: Route = {
+  path: 'environmentformview',
   component: EnvironmentFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.environment.environmentformview"
+UI-Router: url: "/environmentformview"
+Angular Router: path: "environmentformview"
+*/

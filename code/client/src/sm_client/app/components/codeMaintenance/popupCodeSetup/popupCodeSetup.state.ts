@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PopupCodeSetup } from './popupCodeSetup.component';
 
-// Original UI-Router state:
+export const popupCodeSetupRoute: Route = {
+  path: 'popupcodesetup',
+  component: PopupCodeSetup
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { PopupCodeSetup } from "./popupCodeSetup.component";
-
-export const popupCodeSetupState : Ng2StateDeclaration = {
-    name: 'app.codemaintenance.popupcodesetup',
-    url: '/popupcodesetup',
-    component: PopupCodeSetup,
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.popupcodesetup"
+UI-Router: url: "/popupcodesetup"
+Angular Router: path: "popupcodesetup"
+*/

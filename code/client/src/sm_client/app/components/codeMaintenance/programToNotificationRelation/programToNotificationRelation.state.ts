@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProgramToNotificationRelationComponent } from './programToNotificationRelation.component';
 
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { ProgramToNotificationRelationComponent } from "./programToNotificationRelation.component";
-
-export const programToNotificationRelationState: Ng2StateDeclaration = {
-  name: "app.programtonotificationrelation",
-  url: "/programtonotificationrelation",
+export const programToNotificationRelationRoute: Route = {
+  path: 'programtonotificationrelation',
   component: ProgramToNotificationRelationComponent,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.programtonotificationrelation"
+UI-Router: url: "/programtonotificationrelation"
+UI-Router: abstract: true
+Angular Router: path: "programtonotificationrelation" with children array
+*/

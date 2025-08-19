@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtTypeEscalation } from './gtTypeEscalation.component';
 
-// Original UI-Router state:
+export const gtTypeEscalationRoute: Route = {
+  path: 'gttypeescalation',
+  component: GtTypeEscalation
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeEscalation } from "./gtTypeEscalation.component";
-
-export const gtTypeEscalationState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypeescalation",
-    url: "/gttypeescalation",
-    component: GtTypeEscalation,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gttype.gttypeescalation"
+UI-Router: url: "/gttypeescalation"
+Angular Router: path: "gttypeescalation"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtCertificationLetter } from './gtCertificationLetter.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtCertificationLetter} from './gtCertificationLetter.component';
-
-export const gtCertificationLetterState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.gtcertificationletter",
-  url: "/gtcertificationletter",
+export const gtCertificationLetterRoute: Route = {
+  path: 'gtcertificationletter',
   component: GtCertificationLetter
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtcertificationletter"
+UI-Router: url: "/gtcertificationletter"
+Angular Router: path: "gtcertificationletter"
+*/

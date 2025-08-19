@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { PartGroup } from './partGroup.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {PartGroup} from './partGroup.component';
-
-export const partGroupState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.partgroup",
-  url: "/partgroup",
+export const partGroupRoute: Route = {
+  path: 'partgroup',
   component: PartGroup,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.partgroup"
+UI-Router: url: "/partgroup"
+UI-Router: abstract: true
+Angular Router: path: "partgroup" with children array
+*/

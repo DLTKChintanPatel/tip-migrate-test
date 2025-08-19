@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { ProcessCodeList } from './processCodeList.component';
 
-export const processCodeListState: Ng2StateDeclaration = {
-    name: 'app.codemaintenance.processcode.processcodelist',
-    url: '/processCodeList',
-    component: ProcessCodeList
-};*/
+export const processCodeListRoute: Route = {
+  path: 'processCodeList',
+  component: ProcessCodeList
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.processcode.processcodelist"
+UI-Router: url: "/processCodeList"
+Angular Router: path: "processCodeList"
+*/

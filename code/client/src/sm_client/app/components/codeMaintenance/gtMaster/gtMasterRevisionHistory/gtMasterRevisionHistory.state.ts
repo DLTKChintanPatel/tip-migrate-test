@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterRevisionHistoryComponent } from './gtMasterRevisionHistory.component';
 
-// Original UI-Router state:
+export const gtMasterRevisionHistoryRoute: Route = {
+  path: 'gtmasterrevisionhistory',
+  component: GtMasterRevisionHistoryComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterRevisionHistoryComponent } from "./gtMasterRevisionHistory.component";
-
-export const gtMasterRevisionHistoryState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterrevisionhistory',
-    url: '/gtmasterrevisionhistory',
-    component: GtMasterRevisionHistoryComponent
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gtmaster.gtmasterrevisionhistory"
+UI-Router: url: "/gtmasterrevisionhistory"
+Angular Router: path: "gtmasterrevisionhistory"
+*/

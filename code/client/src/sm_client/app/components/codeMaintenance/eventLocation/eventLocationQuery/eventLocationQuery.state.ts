@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventLocationQuery } from './eventLocationQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventLocationQuery} from './eventLocationQuery.component';
-
-export const eventLocationQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.eventlocation.eventlocationquery",
-  url: "/eventlocationquery",
+export const eventLocationQueryRoute: Route = {
+  path: 'eventlocationquery',
   component: EventLocationQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.eventlocation.eventlocationquery"
+UI-Router: url: "/eventlocationquery"
+Angular Router: path: "eventlocationquery"
+*/

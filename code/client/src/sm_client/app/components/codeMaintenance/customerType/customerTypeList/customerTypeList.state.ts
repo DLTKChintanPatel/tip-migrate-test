@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { CustomerTypeList } from './customerTypeList.component';
 
-export const customerTypeListState: Ng2StateDeclaration = {
-    name: 'app.codemaintenance.customertype.customertypelist',
-    url: '/customertypelist',
-    component: CustomerTypeList
-};*/
+export const customerTypeListRoute: Route = {
+  path: 'customertypelist',
+  component: CustomerTypeList
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.customertype.customertypelist"
+UI-Router: url: "/customertypelist"
+Angular Router: path: "customertypelist"
+*/

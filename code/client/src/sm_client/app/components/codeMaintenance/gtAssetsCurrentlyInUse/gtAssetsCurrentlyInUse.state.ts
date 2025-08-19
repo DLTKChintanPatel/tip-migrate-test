@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtAssetsCurrentlyInUse } from './gtAssetsCurrentlyInUse.component';
 
-// Original UI-Router state:
+export const gtAssetsCurrentlyInUseRoute: Route = {
+  path: 'gtassetscurrentlyinuse',
+  component: GtAssetsCurrentlyInUse
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtAssetsCurrentlyInUse} from './gtAssetsCurrentlyInUse.component';
-
-export const gtAssetsCurrentlyInUseState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.gtassetscurrentlyinuse",
-  url: "/gtassetscurrentlyinuse",
-  component: GtAssetsCurrentlyInUse,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.gtassetscurrentlyinuse"
+UI-Router: url: "/gtassetscurrentlyinuse"
+Angular Router: path: "gtassetscurrentlyinuse"
+*/

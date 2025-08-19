@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DmTypeComments } from './dmTypeComments.component';
 
-// Original UI-Router state:
+export const dmTypeCommentsRoute: Route = {
+  path: 'dmtypecomments',
+  component: DmTypeComments
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { DmTypeComments } from "./dmTypeComments.component";
-
-export const dmTypeCommentsState: Ng2StateDeclaration = { 
-  name: "app.dmtype.dmtypecomments",
-  url: "/dmtypecomments",
-  component: DmTypeComments,
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.dmtype.dmtypecomments"
+UI-Router: url: "/dmtypecomments"
+Angular Router: path: "dmtypecomments"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { IpCommonCriterialist } from './ipCommonCriteriaList.component';
 
-// Original UI-Router state:
+export const ipCommonCriteriaListRoute: Route = {
+  path: 'ipcommoncriterialist',
+  component: IpCommonCriterialist
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { IpCommonCriterialist } from "./ipCommonCriteriaList.component";
-
-export const ipCommonCriteriaListState: Ng2StateDeclaration = { 
-    name: "app.ipcommoncriteria.ipcommoncriterialist",
-    url: "/ipcommoncriterialist",
-    component: IpCommonCriterialist,
-  };*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.ipcommoncriteria.ipcommoncriterialist"
+UI-Router: url: "/ipcommoncriterialist"
+Angular Router: path: "ipcommoncriterialist"
+*/

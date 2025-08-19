@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { DmParentDocumentComponent } from "src/sm_client/app/components/documentManagement/dmProcess/dmEvaluation/dmParentDocument/dmParentDocument.component";
 
-export const dmTypeUiConfigDmParentDocumentState: Ng2StateDeclaration = { 
-  name: "app.dmtype.dmtypeuiconfig.parentdocument",
-  url: "/parentdocument",
-  component: DmParentDocumentComponent,
-};*/
+export const dmTypeUiConfigDmParentDocumentRoute: Route = {
+  path: 'parentdocument',
+  component: DmParentDocumentComponent
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.dmtype.dmtypeuiconfig.parentdocument"
+UI-Router: url: "/parentdocument"
+Angular Router: path: "parentdocument"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterIdentificationComponent } from "src/sm_client/app/components/codeMaintenance/gtMaster/gtMasterIdentification/gtMasterIdentification.component";
 
-// Original UI-Router state:
-/*
-import { GtMasterIdentificationComponent } from './../../../gtMaster/gtMasterIdentification/gtMasterIdentification.component';
-import { Ng2StateDeclaration } from "@uirouter/angular";
-
-export const gtTypeUiConfigGtMasterIdentificationState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypeuiconfig.identification",
-  url: "/identification",
+export const gtTypeUiConfigGtMasterIdentificationRoute: Route = {
+  path: 'identification',
   component: GtMasterIdentificationComponent
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypeuiconfig.identification"
+UI-Router: url: "/identification"
+Angular Router: path: "identification"
+*/

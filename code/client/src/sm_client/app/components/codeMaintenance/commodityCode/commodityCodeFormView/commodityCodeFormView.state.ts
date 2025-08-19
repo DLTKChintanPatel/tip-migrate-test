@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CommodityCodeFormView } from './commodityCodeFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CommodityCodeFormView} from './commodityCodeFormView.component';
-
-export const commodityCodeFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.commoditycode.commoditycodeformview",
-  url: "/commoditycodeformview",
+export const commodityCodeFormViewRoute: Route = {
+  path: 'commoditycodeformview',
   component: CommodityCodeFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.commoditycode.commoditycodeformview"
+UI-Router: url: "/commoditycodeformview"
+Angular Router: path: "commoditycodeformview"
+*/

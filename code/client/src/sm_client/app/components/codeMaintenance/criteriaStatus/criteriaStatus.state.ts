@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CriteriaStatus } from './criteriaStatus.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CriteriaStatus} from './criteriaStatus.component';
-
-export const criteriaStatusState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.criteriastatus",
-  url: "/criteriastatus",
+export const criteriaStatusRoute: Route = {
+  path: 'criteriastatus',
   component: CriteriaStatus,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.criteriastatus"
+UI-Router: url: "/criteriastatus"
+UI-Router: abstract: true
+Angular Router: path: "criteriastatus" with children array
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FederalSupplyCodeFormView } from './federalSupplyCodeFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FederalSupplyCodeFormView} from './federalSupplyCodeFormView.component';
-
-export const federalSupplyCodeFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.federalsupplycode.federalsupplycodeformview",
-  url: "/federalsupplycodeformview",
+export const federalSupplyCodeFormViewRoute: Route = {
+  path: 'federalsupplycodeformview',
   component: FederalSupplyCodeFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.federalsupplycode.federalsupplycodeformview"
+UI-Router: url: "/federalsupplycodeformview"
+Angular Router: path: "federalsupplycodeformview"
+*/

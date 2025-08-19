@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventsFormViewComponent } from './eventsFormView.component';
 
-// Original UI-Router state:
+export const eventsFormViewRoute: Route = {
+  path: 'eventsformview',
+  component: EventsFormViewComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventsFormViewComponent} from './eventsFormView.component';
-
-export const eventsFormViewState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.events.eventsformview",
-    url: "/eventsformview",
-    component: EventsFormViewComponent
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.events.eventsformview"
+UI-Router: url: "/eventsformview"
+Angular Router: path: "eventsformview"
+*/

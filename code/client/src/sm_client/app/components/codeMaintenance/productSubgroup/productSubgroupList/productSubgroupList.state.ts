@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProductSubgroupList } from './productSubgroupList.component';
 
-// Original UI-Router state:
+export const productSubgroupListRoute: Route = {
+  path: 'productsubgrouplist',
+  component: ProductSubgroupList
+};
+
+// Original UI-Router state (converted):
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ProductSubgroupList} from "./productSubgroupList.component";
-
-export const productSubgroupListState: Ng2StateDeclaration = {
-    name: "app.codemaintenance.productsubgroup.productsubgrouplist",
-    url: "/productsubgrouplist",
-    component: ProductSubgroupList
-};*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.codemaintenance.productsubgroup.productsubgrouplist"
+UI-Router: url: "/productsubgrouplist"
+Angular Router: path: "productsubgrouplist"
+*/

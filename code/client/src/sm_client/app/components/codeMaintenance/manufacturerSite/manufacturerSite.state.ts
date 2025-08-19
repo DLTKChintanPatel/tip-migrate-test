@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ManufacturerSite } from './manufacturerSite.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ManufacturerSite} from './manufacturerSite.component';
-
-export const manufacturerSiteState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.manufacturersite",
-  url: "/manufacturersite",
+export const manufacturerSiteRoute: Route = {
+  path: 'manufacturersite',
   component: ManufacturerSite,
-  abstract: true
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.manufacturersite"
+UI-Router: url: "/manufacturersite"
+UI-Router: abstract: true
+Angular Router: path: "manufacturersite" with children array
+*/

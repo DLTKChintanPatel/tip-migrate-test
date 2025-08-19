@@ -1,16 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FindingCodeList } from './findingCodeList.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FindingCodeList} from './findingCodeList.component';
-
-export const findingCodeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.findingcode.findingcodelist",
-  url: "/findingcodelist",
+export const findingCodeListRoute: Route = {
+  path: 'findingcodelist',
   component: FindingCodeList
 };
-*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.findingcode.findingcodelist"
+UI-Router: url: "/findingcodelist"
+Angular Router: path: "findingcodelist"
+*/

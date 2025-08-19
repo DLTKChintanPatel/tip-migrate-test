@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeVoidFormView } from './fmeVoidFormView.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeVoidFormView} from './fmeVoidFormView.component';
-
-export const fmeVoidFormViewState: Ng2StateDeclaration = { 
-  name: "app.fmevoid.fmevoidform",
-  url: "/fmevoidform",
+export const fmeVoidFormViewRoute: Route = {
+  path: 'fmevoidform',
   component: FmeVoidFormView
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmevoid.fmevoidform"
+UI-Router: url: "/fmevoidform"
+Angular Router: path: "fmevoidform"
+*/

@@ -1,18 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterGridViewComponent } from './gtMasterGridview.component';
 
-// Original UI-Router state:
+export const gtMasterGridviewRoute: Route = {
+  path: 'gtmastergridview',
+  component: GtMasterGridViewComponent
+};
+
+// Original UI-Router state (converted):
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterGridViewComponent } from "./gtMasterGridview.component";
-
-export const gtMasterGridViewState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmastergridview',
-    url: '/gtmastergridview',
-    component: GtMasterGridViewComponent,
-    params: {
-        "refreshData": null,
-    }
-}*/
-
-// TODO: Convert to Angular Router route in centralized routing configuration
+UI-Router: name: "app.gtmaster.gtmastergridview"
+UI-Router: url: "/gtmastergridview"
+Angular Router: path: "gtmastergridview"
+*/

@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
-
-// Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
 import { EndUsePartModelLoginIdRelation } from './endUsePartModelLoginIdRelation.component';
 
-export const EndUsePartModelLoginIdRelationState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.endusepartmodel.endusepartmodelloginidrelation",
-  url: "/endusepartmodelloginidrelation",
+export const endUsePartModelLoginIdRelationRoute: Route = {
+  path: 'endusepartmodelloginidrelation',
   component: EndUsePartModelLoginIdRelation
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.endusepartmodel.endusepartmodelloginidrelation"
+UI-Router: url: "/endusepartmodelloginidrelation"
+Angular Router: path: "endusepartmodelloginidrelation"
+*/

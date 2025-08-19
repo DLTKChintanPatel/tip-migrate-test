@@ -1,15 +1,15 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { LocationCodeQuery } from './locationCodeQuery.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {LocationCodeQuery} from './locationCodeQuery.component';
-
-export const locationCodeQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.locationcode.locationcodequery",
-  url: "/locationcodequery",
+export const locationCodeQueryRoute: Route = {
+  path: 'locationcodequery',
   component: LocationCodeQuery
-};*/
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.locationcode.locationcodequery"
+UI-Router: url: "/locationcodequery"
+Angular Router: path: "locationcodequery"
+*/

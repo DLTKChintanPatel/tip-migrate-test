@@ -1,16 +1,17 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DesignAuthority } from './designAuthority.component';
 
-// Original UI-Router state:
-/*
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {DesignAuthority} from './designAuthority.component';
- 
-export const designAuthorityState: Ng2StateDeclaration = {
-  name: "app.codemaintenance.designauthority",
-  url: "/designauthority",
+export const designAuthorityRoute: Route = {
+  path: 'designauthority',
   component: DesignAuthority,
-  abstract: true,
-};*/
+  children: [] // Abstract state converted to parent route with children
+};
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.designauthority"
+UI-Router: url: "/designauthority"
+UI-Router: abstract: true
+Angular Router: path: "designauthority" with children array
+*/
