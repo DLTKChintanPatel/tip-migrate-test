@@ -2,6 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NavigationService } from '../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
@@ -57,7 +59,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     gridHelper: GridHelper;
     stateParams: StateParams;
   
-    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
        super("operationCode", angularDataService, navigationService, operationcodedomain,  tipSharedService);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
@@ -67,7 +69,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.operationCodeservice = operationCodeservice;
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.activatedRoute.snapshot.params;
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.warningMessage = "You are not authorized to access operation Codes";
         //     this.$state.go('error', {data: this.warningMessage });

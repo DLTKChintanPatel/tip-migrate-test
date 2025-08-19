@@ -2,6 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -77,8 +78,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
+        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
@@ -99,7 +100,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 && !this.planAccessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.router.navigate(['/error'], { queryParams: { "data": this.warningMessage } });
             }
         }
 
@@ -235,7 +236,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute']);
     }
 
     getSfeSetup() {
@@ -444,7 +445,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     isCurrentScreenRouteCodeSubTab() {
-        return this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        return this.router.url.includes('/mdmanufacturingplanroutingroute');
     }
 
     canFindRouting() {
@@ -847,7 +848,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     disableSpecificInstructionFunc() {
-        return !this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep") || this.objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
+        return !this.router.url.includes("/mdmanufacturingplanroutingopstep") || this.objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
     }
 
     clearSelectedStep() {

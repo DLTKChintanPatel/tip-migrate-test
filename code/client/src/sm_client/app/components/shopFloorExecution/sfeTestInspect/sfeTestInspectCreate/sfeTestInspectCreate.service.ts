@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { StateParams } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// import { StateParams } from '@uirouter/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
@@ -29,12 +31,13 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
     providedIn: "root"
 })
 export class SfeTestInspectCreateService {
-    constructor(private angularDataService: AngularDataService) {}
+    constructor(private angularDataService: AngularDataService, private router: Router, private activatedRoute: ActivatedRoute) {}
 
-    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: StateParams, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
+    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: any, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
         return new Promise(resolve => {
             let data = domain.getData();
             if (data && data.gWorkOrders) {
+                // MIGRATION: UI-Router StateParams replaced with Angular Router params
                 data.ncsn = entryStateParams ? entryStateParams.ncsn : '';
                 resolve(data);
             } else {

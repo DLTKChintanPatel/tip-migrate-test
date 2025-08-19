@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
+// MIGRATION: UI-Router removed, using Angular Router
+// import { UIRouter } from "@uirouter/angular";
+import { Router, ActivatedRoute } from '@angular/router';
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -13,7 +15,7 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
 
     error: string;
 
-    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router, private activatedRoute: ActivatedRoute) {
         super('error', angularDataService, navigationService, null, tipSharedService);
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
@@ -25,7 +27,8 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
     ngOnInit() : void {
         super.onInit();
         super.activate();
-        this.error = this.tipSharedService.uiRouter.globals.params.data;
+        // MIGRATION: Replace UI-Router params with Angular Router
+        this.error = this.activatedRoute.snapshot.queryParams['data'] || this.activatedRoute.snapshot.params['data'];
     }
 
     ngOnDestroy() : void {

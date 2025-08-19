@@ -1,6 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// import { UIRouter } from '@uirouter/core';
+import { Router, NavigationEnd } from '@angular/router';
 import lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 export type StateInfo = {
@@ -16,7 +18,7 @@ export type StateInfo = {
 export class StateInfoService {
     stateInfo : StateInfo;
     deregisterTransitionOnSuccess: Function;
-    constructor(private navigationService: NavigationService, private angularDataService: AngularDataService) {
+    constructor(private router: Router, private angularDataService: AngularDataService) {
         this.registerDefaultTransitionSuccess();
     }
 
