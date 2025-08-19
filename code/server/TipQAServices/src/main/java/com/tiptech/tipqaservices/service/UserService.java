@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -78,6 +79,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.io.File;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -99,6 +101,7 @@ import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERS
 import static java.util.Objects.isNull;
 import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.AESUtil;
+
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -178,13 +181,17 @@ public class UserService {
     @Autowired
     private HttpSession httpSession;
 
+    @Autowired
+    private LoggedInUsersService loggedInUsersService;
+
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
 
     private long getAndIncrementSession() {
         long l = loginSession.getAndIncrement();
-        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0.
             l = 0L;
             loginSession.set(l);
         }
@@ -253,6 +260,16 @@ public class UserService {
 //                return userLoginResponseDTO;
 //            }
 //        }
+
+        if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+            if(!isNull(gAudit) && !gAudit.getSessionName().equals(sessionId)) {
+                userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
+                return userLoginResponseDTO;
+            }
+        }
 
         if(StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
@@ -377,6 +394,7 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
+        userLoginResponseDTO.setSessionId(sessionId);
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
                 && gSetup.getFrcPasswordChg() != null
