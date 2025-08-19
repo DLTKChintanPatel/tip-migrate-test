@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Popup5WhyComponent } from "./5WhyPopup.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
+import { RouterModule } from "@angular/router";
 import { WhyPopUpAuditModule } from "../5WhyPopupAudit/5whyAuditTrail.module";
 
 
@@ -12,7 +13,8 @@ import { WhyPopUpAuditModule } from "../5WhyPopupAudit/5whyAuditTrail.module";
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
-        WhyPopUpAuditModule
+        WhyPopUpAuditModule,
+        RouterModule.forChild([])
     ],
     declarations: [
         Popup5WhyComponent
