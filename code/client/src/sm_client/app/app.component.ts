@@ -1015,7 +1015,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     //Notification
     onNotificationArrived(data) {
-        if(this.userData && this.userData.sessionId != data.sessionId && data.action == "signout") {
+        if(this.userData && data && this.userData.sessionId != data.sessionId && data.action == "signout") {
                this.actuallyLogout(true);
         }
     }
