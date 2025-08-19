@@ -5,7 +5,7 @@ import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeInstructionsService } from "./sfeInstructions.service";
 import lodash from 'lodash';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings, TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
@@ -103,7 +103,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.allAttachmentBarSettings = [];
         this.instructionData = null;
         this.domain.fullScreenDisable = false;
-       
+
 
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
@@ -112,7 +112,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.dataSegmentSupOverrideGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
-        
+
 
         var self = this;
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
@@ -135,7 +135,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             self.customElementInstData = {};
             self.buildCustomDataInstElement();
             self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
-            
+
         })
 
         if ( !this.vari ) {
@@ -161,7 +161,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.subscribeToEventQueueService(this.domain, "BATCH_RECORD_CANCELED",  () => {
             self.cancelInstCustomElementsData();
         })
-        
+
     }
 
     ngOnDestroy(): void {
@@ -185,19 +185,28 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     initAttach(): void {
         this.initViewOverrideAttach();
+
+        let businessUnitAllowsAttachments = this.userData?.businessUnitObj?.attachmentInsert === 'T';
+        let userHasEditAccess = !this.domain.sfeViewOnly;
+        let canInsertAttachments = businessUnitAllowsAttachments && userHasEditAccess;
+
         this.instructionAttachSettings = {
-            "isViewOnly":          true,
+            "isViewOnly":          !canInsertAttachments,
             "moduleType":          "SN",
-            "canInsertAttachment": false,
+            "canInsertAttachment": canInsertAttachments,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData?.businessUnit || "",
             "attachmentGrp":       0,
             "attachmentGrpList":   null,
             "viewingDoc":          false
         };
-        this.setupAttachBars(this.domain.viewOverrideAttachSettings);
+        this.setupAttachBars(this.instructionAttachSettings);
+    }
+
+    saveInstructionAttachmentGrp(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
+        this.instructionAttachSettings.attachmentGrp = attachmentGrp;
     }
 
     activate (): void {
@@ -209,7 +218,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.domain.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         }
         this.showSideBar();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('sfeoperations') 
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('sfeoperations')
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('sfeinstructions')) {
             this.domain.dispatchEvent("CHECK_OP_VALIDATION");
         }
@@ -388,7 +397,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     element.machineEventName = 'machine';
                     element.acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
                 }
-                if (this.domain.sfeViewOnly || (this.recordIsViewOnly && !isStepAlreadyReversedFromComplete) || objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep) {
+                let hasAttachmentPermissions = this.userData?.businessUnitObj?.attachmentInsert === 'T';
+                let isRestrictedByBatch = objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C';
+                let isRestrictedByOperation = this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep;
+                let isRestrictedByAccess = this.domain.sfeViewOnly || (this.recordIsViewOnly && !isStepAlreadyReversedFromComplete);
+
+                if (hasAttachmentPermissions && !isRestrictedByBatch && !isRestrictedByOperation) {
+                    // Business unit has attachment permissions and no restrictions - allow editing
+                    element.isReadOnly = false;
+                } else if (isRestrictedByAccess || isRestrictedByBatch || isRestrictedByOperation) {
                     element.isReadOnly = true;
                 } else {
                     element.isReadOnly = false;
@@ -664,8 +681,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             customDataCalElements.forEach(customDataCalcElement => {
                 customDataCalcElement.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnInstruction, this.customDataCalcGridContainer + customDataCalcElement.elementId.toString());
                 if (customDataCalcElement.dataGrid) {
-                    this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
-                        this.customDataCalcGridContainer + customDataCalcElement.elementId.toString(), this.customDataCalcGridGenericName + customDataCalcElement.elementId.toString(), 
+                    this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.angularDataService,
+                        this.customDataCalcGridContainer + customDataCalcElement.elementId.toString(), this.customDataCalcGridGenericName + customDataCalcElement.elementId.toString(),
                         customDataCalcElement.dataGrid.getGridInstance()));
                     this.domain.customElementGridComponents.set(customDataCalcElement.elementId, customDataCalcElement.dataGrid);
                 }
@@ -674,23 +691,33 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             //Get data grid instances and initialize grid helpers for all the time lapse info grids
             let timeLapseElements: SfeTipQaUiElement[] = this.customDataCaptureInstView.filter(element => element.elementType == "timeLapseEvent");
             timeLapseElements.forEach(timeLapseElement => {
-                timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction, 
+                timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction,
                     this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString());
                 if (timeLapseElement.dataGrid) {
-                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
-                        this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService,
+                        this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName,
                         timeLapseElement.dataGrid.getGridInstance()));
                 }
             })
 
-            
-            
+
+
         }
     }
 
     setElementReadOnly(element: SfeTipQaUiElement): void {
         let isStepAlreadyReversedFromComplete: boolean = this.getIsStepAlreadyReversedFromComplete(null);
-        element.isReadOnly = this.domain.sfeViewOnly || (this.recordIsViewOnly && !isStepAlreadyReversedFromComplete) || objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+
+        let hasAttachmentPermissions = this.userData?.businessUnitObj?.attachmentInsert === 'T';
+        let isRestrictedByBatch = objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber || this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther;
+        let isRestrictedByAccess = this.domain.sfeViewOnly || (this.recordIsViewOnly && !isStepAlreadyReversedFromComplete);
+
+        if (hasAttachmentPermissions && !isRestrictedByBatch) {
+            // Business unit has attachment permissions and batch is valid - allow editing
+            element.isReadOnly = false;
+        } else {
+            element.isReadOnly = isRestrictedByAccess || isRestrictedByBatch;
+        }
         if (element.elementType === "recordAsset") {
             if (element.subElements && element.subElements.length > 0) {
                 element.subElements.forEach(subElement => {
@@ -786,7 +813,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         return gridData;
     }
 
-    
+
     getTimeLapseInfoGridConfig(): TipGridConfig<TimeLapseOperationDataRowDTO> {
         let gridConfig: TipGridConfig<TimeLapseOperationDataRowDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.sfeInstructionsService.getTimeLapseInfoGridColumns(this.vari[0]);
@@ -1059,13 +1086,17 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             if (minStepSn) {
                 let batchRecordsDTO: SfeBatchRecordsDTO = {};
                 batchRecordsDTO.serialNumbersAssociatedToBatch = this.domain.batchToSerialNumsMap.get(this.domain.currentSelectedBatch.batchNumber);
-                batchRecordsDTO.isNewBatch = this.domain.isNewBatch;
+
+                let batchExists = this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.sfeBatchRecordsPk > 0;
+                batchRecordsDTO.isNewBatch = this.domain.isNewBatch && !batchExists;
                 this.domain.currentSelectedBatch.snsn = minStepSn;
                 batchRecordsDTO.batchReocord = this.domain.currentSelectedBatch;
                 if (this.domain.isTimeLapseElementInStep)  {
                     batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
                     batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
                 }
+                let customDataEdited = this.isCustomElementEdited || this.customCalcNeedToBeSaved || this.domain.customElementsUpdated;
+
                 let params: CustomElementSaveRequestDto = {
                     "customElementsData":    dataToSave,
                     "moduleSn":              minStepSn,
@@ -1076,7 +1107,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     "businessUnit":          this.userData.businessUnit,
                     "moduleFk":              this.domain.currentOperationInfo.operation.goperationPk,
                     "moduleRev":             this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                    "customDataEdited":      this.isCustomElementEdited || this.customCalcNeedToBeSaved || this.domain.customElementsUpdated,
+                    "customDataEdited":      customDataEdited,
                     "screenName":            "specificInstructions",
                     "workOrderSerializable": this.domain.workOrderSerializable,
                     "batchRecordDTO":        batchRecordsDTO
@@ -1237,8 +1268,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             }
         }
+
+
+
         return customElementDataDTO;
     }
+
 
     getSavedElementsInstData(snTransHistSn?: number): Promise<any> {
         let promise1 = this.getWorkOrderSerialNumbers(null, this.domain.batchInfoFetchedAfterSaving);
@@ -1681,10 +1716,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.editCustomDataRow.set(element.id as unknown as number, true);
             element.isInPollingMode = false;
         } else {
-            
+
         }
     }
-    
+
     initiateMachineFunctionForCustomInstElement(element: SfeTipQaUiElement): void {
         this.initiateMachineFunction(element, () => {
             this.customeElementDataInstUpdated();

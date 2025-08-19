@@ -33,6 +33,7 @@
 	<parameter name="partDesc" class="java.lang.String"/>
 	<parameter name="stepIncludeMsg" class="java.lang.String"/>
 	<parameter name="partCriticalityCode" class="java.lang.String"/>
+	<parameter name="allAttachmentNames" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -159,7 +160,7 @@
 				</textElement>
 				<text><![CDATA[Part Criticality:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement x="103" y="18" width="316" height="14" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
 				<textElement>
 					<font size="11" isBold="true"/>
@@ -281,7 +282,7 @@
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{serialNums})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="40" width="647">
-						<textField textAdjust="StretchHeight">
+						<textField>
 							<reportElement x="0" y="0" width="300" height="17" uuid="94e39233-5239-4d0c-8e86-9bd666de25c9"/>
 							<textElement textAlignment="Left" verticalAlignment="Middle">
 								<font size="11"/>
@@ -476,6 +477,23 @@
 			</subreport>
 		</band>
 	</detail>
+	<summary>
+		<band height="100" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{allAttachmentNames} != null && $P{allAttachmentNames}.size() > 0]]></printWhenExpression>
+			<staticText>
+				<reportElement mode="Opaque" x="10" y="10" width="732" height="20" backcolor="#C2C2C2" uuid="attachment-summary-header"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ALL ATTACHMENTS IN THIS REPORT]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="10" y="35" width="732" height="60" isRemoveLineWhenBlank="true" uuid="attachment-summary-list"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{allAttachmentNames})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../dataSegmentTypeReports/TextFieldListSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
 	<pageFooter>
 		<band height="58">
 			<textField>
