@@ -1844,27 +1844,20 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.domain.isNcCreateInit) {
             if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
                 && this.partInfo && this.partInfo.traceByLotCode === 'T'
-                && this.domain.ncType.invokeTraceControl != 'N'
                 && !isNullOrEmpty(this.ncRecord.workOrder)
                 && !isNullOrEmpty(this.ncRecord.lotCode)) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        let element = {
-                            "serialNumber": null,
-                            "lotCode":      this.ncRecord.lotCode,
-                            "dateCode":     null,
-                            "heatCode":     null,
-                            "quantity":     this.ncRecord.ncQtyNc,
-                            "transactSn":   0
-                        };
-                        this.traceByLotGridData = [];
-                        this.traceByLotGridData.push(element);
-                        this.workOrderLotInteg = true;
-                        this.assignTracebility();
-                    } else {
-                        this.assignTracebility();
-                    }
-                });
+                let element = {
+                    "serialNumber": null,
+                    "lotCode":      this.ncRecord.lotCode,
+                    "dateCode":     null,
+                    "heatCode":     null,
+                    "quantity":     this.ncRecord.ncQtyNc,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData = [];
+                this.traceByLotGridData.push(element);
+                this.workOrderLotInteg = true;
+                this.assignTracebility();
             } else {
                 this.assignTracebility();
             }
