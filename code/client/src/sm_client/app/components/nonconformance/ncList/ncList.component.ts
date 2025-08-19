@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
@@ -115,7 +116,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
-        public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
+        public nonconformanceService: NonconformanceService, public ncListService: NcListService,
+        private router: Router, private activatedRoute: ActivatedRoute) {
 		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);    
 
         this.ncListGridContainer = 'ncListGridContainer';
@@ -173,8 +175,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
 
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+        // MIGRATION: Replace UI-Router params with Angular Router
+        if (this.activatedRoute.snapshot.queryParams['data']) {
+            const data = JSON.parse(this.activatedRoute.snapshot.queryParams['data']);
+            this.passedQuery = data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
 
