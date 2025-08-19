@@ -62,6 +62,6 @@ const routes: Routes = [
 export class CaVoidRoutingModule {
   
   constructor() {
-    console.log('CaVoid Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('CaVoid Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

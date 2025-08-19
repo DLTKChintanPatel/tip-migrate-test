@@ -82,6 +82,6 @@ const routes: Routes = [
 export class ChReportsRoutingModule {
   
   constructor() {
-    console.log('ChReports Angular Router configured - 6 report routes migrated from UI-Router');
+    // console.log('ChReports Angular Router configured - 6 report routes migrated from UI-Router');
   }
 }

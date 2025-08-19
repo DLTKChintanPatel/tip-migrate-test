@@ -65,6 +65,6 @@ const routes: Routes = [
 export class MasterDataRoutingModule {
   
   constructor() {
-    console.log('MasterData Angular Router configured - 6 main routes migrated from UI-Router');
+    // console.log('MasterData Angular Router configured - 6 main routes migrated from UI-Router');
   }
 }

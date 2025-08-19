@@ -52,6 +52,6 @@ const routes: Routes = [
 export class AppRoutingModule { 
   
   constructor() {
-    console.log('Angular Router initialized - Phase 1 Foundation');
+    // console.log('Angular Router initialized - Phase 1 Foundation'); // Disabled to prevent colorette overflow
   }
 }

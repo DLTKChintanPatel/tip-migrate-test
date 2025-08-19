@@ -50,6 +50,6 @@ const routes: Routes = [
 export class IpGlobalParamsRoutingModule {
   
   constructor() {
-    console.log('IpGlobalParams Angular Router configured - 2 routes migrated from UI-Router');
+    // console.log('IpGlobalParams Angular Router configured - 2 routes migrated from UI-Router');
   }
 }

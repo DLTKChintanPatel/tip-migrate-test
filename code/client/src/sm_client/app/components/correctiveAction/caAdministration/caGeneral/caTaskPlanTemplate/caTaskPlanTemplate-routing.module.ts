@@ -62,6 +62,6 @@ const routes: Routes = [
 export class CaTaskPlanTemplateRoutingModule {
   
   constructor() {
-    console.log('CaTaskPlanTemplate Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('CaTaskPlanTemplate Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

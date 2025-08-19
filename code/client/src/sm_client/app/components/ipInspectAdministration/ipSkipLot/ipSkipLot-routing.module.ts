@@ -62,6 +62,6 @@ const routes: Routes = [
 export class IpSkipLotRoutingModule {
   
   constructor() {
-    console.log('IpSkipLot Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('IpSkipLot Angular Router configured - 4 routes migrated from UI-Router');
   }
 }

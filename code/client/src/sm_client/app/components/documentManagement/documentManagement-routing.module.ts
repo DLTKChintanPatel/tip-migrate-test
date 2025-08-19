@@ -50,6 +50,6 @@ const routes: Routes = [
 export class DocumentManagementRoutingModule {
   
   constructor() {
-    console.log('DocumentManagement Angular Router configured - 3 main routes migrated from UI-Router');
+    // console.log('DocumentManagement Angular Router configured - 3 main routes migrated from UI-Router');
   }
 }

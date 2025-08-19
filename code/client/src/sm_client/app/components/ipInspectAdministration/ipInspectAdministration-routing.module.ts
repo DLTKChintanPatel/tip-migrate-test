@@ -38,6 +38,6 @@ const routes: Routes = [
 export class IpInspectAdministrationRoutingModule {
   
   constructor() {
-    console.log('IpInspectAdministration Angular Router configured - 10 routes migrated from UI-Router');
+    // console.log('IpInspectAdministration Angular Router configured - 10 routes migrated from UI-Router');
   }
 }

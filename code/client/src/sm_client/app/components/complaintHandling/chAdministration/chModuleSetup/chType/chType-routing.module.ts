@@ -87,6 +87,6 @@ const routes: Routes = [
 export class ChTypeRoutingModule {
   
   constructor() {
-    console.log('ChType Angular Router configured - 26 routes migrated from UI-Router across 12 sub-modules');
+    // console.log('ChType Angular Router configured - 26 routes migrated from UI-Router across 12 sub-modules');
   }
 }

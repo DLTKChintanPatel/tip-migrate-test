@@ -70,6 +70,6 @@ const routes: Routes = [
 export class WorkInstructionRoutingModule {
   
   constructor() {
-    console.log('WorkInstruction Angular Router configured - 7 main routes migrated from UI-Router');
+    // console.log('WorkInstruction Angular Router configured - 7 main routes migrated from UI-Router');
   }
 }

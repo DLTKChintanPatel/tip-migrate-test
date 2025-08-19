@@ -62,6 +62,6 @@ const routes: Routes = [
 export class CaEscalationRoutingModule {
   
   constructor() {
-    console.log('CaEscalation Angular Router configured - 4 routes migrated from UI-Router');
+    // console.log('CaEscalation Angular Router configured - 4 routes migrated from UI-Router');
   }
 }
