@@ -310,6 +310,7 @@
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
 
+
     </Appenders>
     <Loggers>
         <Logger name="org.springframework.security.saml2" level="DEBUG" additivity="false">
@@ -2288,6 +2289,7 @@
         <Logger name="com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO" level="ERROR">
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
+
 
         <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO" level="ERROR">
             <AppenderRef ref="SnRollingFile"/>

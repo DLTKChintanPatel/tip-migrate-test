@@ -6334,7 +6334,7 @@ public class GageAndToolService {
         if(req.getToolNum() != null) {
             entry.put("toolNum", req.getToolNum());
         }
-        if(req.getCalDueDate() != null) {
+        if(req.getToolDesc() != null) {
             entry.put("toolDesc", req.getToolDesc());
         }
         if(req.getPartNumber() != null) {

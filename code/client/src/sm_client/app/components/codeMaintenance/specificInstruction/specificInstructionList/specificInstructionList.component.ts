@@ -17,7 +17,7 @@ import DevExpress from 'devextreme';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 import { map } from 'rxjs/operators';
 import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
@@ -351,7 +351,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     getSnSetUp () {
-        this.specificInstructionListService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+               this.specificInstructionListService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionWarningModal");
@@ -359,6 +360,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     filterSpecInstGrid(firstLoad?) {

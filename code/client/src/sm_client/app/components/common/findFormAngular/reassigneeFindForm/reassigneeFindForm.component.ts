@@ -424,7 +424,7 @@ export class ReassigneeFindFormComponent implements OnInit {
 
 
     showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean): void {
-        this.PersonApprovalFindFormComponent.showFindForm();
+        this.PersonApprovalFindFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isApproval = isApproval ? isApproval : false;
         this.supplierRestObj = supplierRestObj ?? this.supplierRestObj;
@@ -452,7 +452,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
         this.initializeValues();
         $log.info("openreassigneeModal: ", this.fromModuleScreen, this.approvalOnly, multiSelect);
-        this.PersonApprovalFindFormComponent.showFindForm();
+        this.PersonApprovalFindFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     isOkDisable() {
@@ -537,7 +537,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     findAssignee(isFromCC) {
         this.clearAllAssigneeInfo(isFromCC);
         ($(this.reassignModel.nativeElement) as any).modal('hide');
-        this.PersonApprovalFindFormComponent.showFindForm();
+        this.PersonApprovalFindFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.isFromCC = isFromCC;
         this.initializeValues();
     }

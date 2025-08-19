@@ -355,7 +355,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         setTimeout(() => {
             this.prepareGridInfo();
         });
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
         this.isPartNumReadOnly = false;
@@ -443,6 +443,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     hideFindForm(): void {
         this.findFormComponent.hideFindForm();
         this.findFormLoaded = false;
+        
     }
 }
 

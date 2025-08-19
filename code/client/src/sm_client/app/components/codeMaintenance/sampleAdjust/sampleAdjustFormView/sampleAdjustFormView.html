@@ -24,24 +24,24 @@
                 </div>
             </div>
         </div>
-        <div class="row equal-margin" *ngIf="record.sampleType == 'AUTO'">
+        <div class="row equal-margin" *ngIf="!(record.sampleType == 'Z1.4' || domain.viewOnly)">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].SAMPLE_METHOD}}</label>
-                <select style="display:inline" id="planCode" class="form-control" [disabled]="recordViewOnly()"
+                <select style="display:inline" id="planCode" class="form-control"
                     [(ngModel)]="record.planCode" (ngModelChange)="methodChanged()"
                     (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:3')" >
                     <option *ngFor="let sampleMethodChoice of domain.sampleMethod; trackBy: trackSampleMethodBy" [ngValue]="sampleMethodChoice.id">{{sampleMethodChoice.name}}</option>
                 </select>
             </div>
         </div>
-        <div class="row" *ngIf="record.sampleType != 'AUTO'">
+        <div class="row" *ngIf="record.sampleType == 'Z1.4' || domain.viewOnly">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].SAMPLE_METHOD}}</label>
                 <input id='sampleAdjustFormView3' type="text" class="form-control" [disabled]="true" [(ngModel)]="record.planCode"
                     (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:4')" />
             </div>
         </div>
-        <div class="row equal-margin" *ngIf="!levelViewOnly()">
+        <div class="row equal-margin" *ngIf="!(domain.viewOnly || hasQtyPerc())">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].INSPECTION_LEVEL}}</label>
                 <select id='sampleAdjustFormViewDropdown1' style="display:inline" class="form-control" [(ngModel)]="record.inspectionLevel"
@@ -51,7 +51,7 @@
                 </select>
             </div>
         </div>
-        <div class="row equal-margin" *ngIf="levelViewOnly()">
+        <div class="row equal-margin" *ngIf="domain.viewOnly || hasQtyPerc()">
             <div class="col-md-6 col-sm-12">
                 <label>{{vari[0].INSPECTION_LEVEL}}</label>
                 <input id='sampleAdjustFormView4' type="text" class="form-control" [disabled]="true" [(ngModel)]="record.inspectionLevel"
