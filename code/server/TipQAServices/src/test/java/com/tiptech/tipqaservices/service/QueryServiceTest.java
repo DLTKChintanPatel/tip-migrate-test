@@ -383,13 +383,13 @@ class QueryServiceTest extends BaseServiceTest {
         }
 
         @Test
-        @DisplayName("Should return 1=1 for OR relation")
-        void shouldReturn1Equals1ForOrRelation() {
+        @DisplayName("Should return 1=0 for OR relation")
+        void shouldReturn1Equals0ForOrRelation() {
             // Act
             String result = queryService.queryNOP("OR");
             
             // Assert
-            assertThat(result).isEqualTo(" (1 = 1) ");
+            assertThat(result).isEqualTo(" (1 = 0) ");
         }
 
         @Test

@@ -38,6 +38,9 @@ import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+// RECONCILIATION: Import DTOs for selection validation
+import com.tiptech.tipqadatamodel.dto.GtProcessSelectionValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessSelectionValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtReorderPointReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
@@ -817,6 +820,29 @@ public class GageAndToolController {
             response = new GtProcessResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    // RECONCILIATION: Validate GT Process selections against current query criteria
+    @Loggable
+    @RequestMapping(value = "gt/validateSelections", method = RequestMethod.PUT)
+    public @ResponseBody GtProcessSelectionValidationResponseDTO validateSelections(@RequestBody GtProcessSelectionValidationRequestDTO request) {
+        GtProcessSelectionValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.validateGtProcessSelections(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GtProcessSelectionValidationResponseDTO();
+            response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
         }
         return response;
     }

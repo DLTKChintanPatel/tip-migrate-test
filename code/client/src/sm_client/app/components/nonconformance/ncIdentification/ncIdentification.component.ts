@@ -1195,7 +1195,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         }
                         super.ncDataWasSaved();
-                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
+                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn).then(() => {;
+                            this.saveCustomElementsData(null, null, null,this.domain.ncData.revision);
+                        });
                         resolve();
                     }
                 });
@@ -5360,7 +5362,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "lotCode":           lotCode ? lotCode : null,
             "quantity":          quantity ? quantity : 1,
             "modLinkTransactSn": null,
-            "modLinkFrom":       null
+            "modLinkFrom":       null,
+            "isSerialNumberTraceable": !isNullOrEmptyString(serialNumber) ? true : false
         };
         if (!this.serialMasterList || this.serialMasterList == null) {
             this.serialMasterList = [];
@@ -8076,7 +8079,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     return false;
                 } else {
                     let workOrderIsSerialized = data.serialAssignList.length > 0 ? true : false;
-                    if (this.hasAnyNonEmptySerial()) {
+                    if (this.serialMasterList && this.serialMasterList.length > 0 && this.serialMasterList.some(item => item.isSerialNumberTraceable)) {
                         return workOrderIsSerialized ? true : false;
                     } 
                     return workOrderIsSerialized ? false : true;

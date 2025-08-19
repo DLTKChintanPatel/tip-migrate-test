@@ -114,6 +114,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     createNewSegment() {
         this.domain.createRecord();
+		this.domain.currentRecord = this.getNewRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
@@ -153,6 +154,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                         this.domain.originalGridData.splice(index, 1);
                     }
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.pisn);
                     if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
