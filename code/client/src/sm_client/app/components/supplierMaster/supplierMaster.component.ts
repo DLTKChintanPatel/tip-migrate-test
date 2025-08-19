@@ -225,7 +225,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     async downloadReport(): Promise<void> {
         if (await this.isReportRequestValid()) {
             const params = this.prepParamsForReport();
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params});
+            const listContainer = (params.reportOption != reportOptionEnum.LIST_OF_ALL_SM) ? "vnumberList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params, listContainer: listContainer});
         }
     }
 

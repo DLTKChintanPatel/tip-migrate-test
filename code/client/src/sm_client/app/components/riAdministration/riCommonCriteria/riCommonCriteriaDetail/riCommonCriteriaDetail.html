@@ -537,14 +537,15 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM">{{vari[0].MINIMUM }}</label>
                         <input id='riCommonCriteriaDetail37' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin" (ngModelChange)="validateNumberValue('specMin')"
+                        (blur)="validateNumberValue('specMin')"
+                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin"
                         class="form-control"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].NEGATIVE_TOLERANCE">{{vari[0].NEGATIVE_TOLERANCE }}</label>
                         <input id='riCommonCriteriaDetail38' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('negativeTolerance')"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('negativeTolerance')" [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
                     </div>
                 </div>    
@@ -552,15 +553,15 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TARGET">{{vari[0].TARGET }}</label>
                         <input id='riCommonCriteriaDetail39' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.target" (ngModelChange)="validateNumberValue('target')" class="form-control"  name="none" autocomplete="off"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('target')" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BILETERAL_TOLERANCE">{{vari[0].BILETERAL_TOLERANCE }}</label>
                         <input id='riCommonCriteriaDetail40' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('bilateralTolerance')"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('bilateralTolerance')" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" />                      
                     </div>
                 </div>      
@@ -568,14 +569,15 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MAXIMUM">{{vari[0].MAXIMUM }}</label>
                         <input id='riCommonCriteriaDetail41' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax" (ngModelChange)="validateNumberValue('specMax')"
+                        (blur)="validateNumberValue('specMax')"
+                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax" 
                         class="form-control"  name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].POSITIVE_TOLERANCE">{{vari[0].POSITIVE_TOLERANCE }}</label>
                         <input id='riCommonCriteriaDetail42' type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
-                        (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('positiveTolerance')"
+                        (blur)="calculateToleranceFieldValues(); validateNumberValue('positiveTolerance')" [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable"
+                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off" 
                         (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                      
                     </div>
                 </div>  

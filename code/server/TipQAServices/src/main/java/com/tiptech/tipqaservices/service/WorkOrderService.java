@@ -3900,7 +3900,7 @@ public class WorkOrderService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
         (!isNull(request.getSelectedWorkOrderStepsSnList()) && !request.getSelectedWorkOrderStepsSnList().isEmpty() 
             ? new ArrayList<>(request.getSelectedWorkOrderStepsSnList())
-            : workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev()).stream()
+            : workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev(), false).stream()
                 .map(GWorkOrderOperationSteps::getStepSn).collect(Collectors.toList()))
             .forEach(stepSn -> collectAllAttachments(stepToAttachmentsMap, 
                 shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit()), workOrder, request, buList));

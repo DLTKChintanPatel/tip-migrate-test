@@ -375,6 +375,26 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             newGtMasterRecord.catalogMtsn = 0;
             newGtMasterRecord.toolLimitationMtsn = 0;
             newGtMasterRecord.toolLimitationAttachGrp = 0;
+            //Clear description field that should not be copied
+            newGtMasterRecord.toolNumDesc = null; 
+            // Clear all calibration/inspection tab fields to prevent carryover
+            newGtMasterRecord.commRefNum = null; //Procedure code
+            newGtMasterRecord.calIntOrExt = null;
+            newGtMasterRecord.frequency = null;
+            newGtMasterRecord.origFrequency = null;
+            newGtMasterRecord.frequencyType = null;
+            newGtMasterRecord.lastCalDate = null;
+            newGtMasterRecord.calDueDate = null;
+            newGtMasterRecord.calUses = null;
+            newGtMasterRecord.totalNumUses = null;
+            newGtMasterRecord.certificateNum = null;
+            newGtMasterRecord.freqChangeDate = null;
+            newGtMasterRecord.vnumber = null; //Calibration Supplier
+            newGtMasterRecord.siteCode = null;
+            newGtMasterRecord.calibrationCost = null;
+            newGtMasterRecord.toolFamily = null;
+            newGtMasterRecord.passFail = null;
+            newGtMasterRecord.useAsFreqAdj = null;
             this.changeDateFormatForSaving(newGtMasterRecord);
 
             this.gtMasterService.validateGtMaster(newGtMasterRecord).subscribe(data => {
@@ -457,14 +477,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     emailReport() {
-        this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport()});
+        this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport(), listContainer: "toolNumList"});
     }
 
     downloadReport() {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: this.prepParamsForReport()});
+                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: params, listContainer: "toolNumList"});
             }
         }
     }

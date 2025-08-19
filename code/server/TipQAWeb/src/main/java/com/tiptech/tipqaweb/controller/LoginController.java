@@ -326,7 +326,32 @@ public class LoginController {
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Exception e) {
-            e.printStackTrace();
+            response.setIsAuthenticated(false);
+            String errorMessage = e.getMessage();
+            String userMessage;
+
+            // Initializing language properties to ensure they're loaded
+            try {
+                PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), null);
+            } catch (Exception propEx) {
+                logger.warn("Failed to reload language properties", propEx);
+            }
+
+            if (errorMessage != null && errorMessage.toLowerCase().contains("invalid column")) {
+                userMessage = PropertyUtil.getString("LOGIN_INVALID_DB_STRUCTURE_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("connection")) {
+                userMessage = PropertyUtil.getString("LOGIN_DB_CONNECTION_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("timeout")) {
+                userMessage = PropertyUtil.getString("LOGIN_TIMEOUT_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("table") &&
+                    (errorMessage.toLowerCase().contains("not found") || errorMessage.toLowerCase().contains("doesn't exist"))) {
+                userMessage = PropertyUtil.getString("LOGIN_INVALID_DB_STRUCTURE_ERROR");
+            } else {
+                userMessage = PropertyUtil.getString("LOGIN_UNEXPECTED_SYSTEM_ERROR");
+            }
+            response.setMessage(userMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(userMessage + " for user: {}", userLoginRequestDTO.getLoginId(), e);
             return response;
         }
         logger.info("response: "+ response);

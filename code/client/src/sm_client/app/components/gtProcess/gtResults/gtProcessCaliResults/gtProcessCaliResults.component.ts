@@ -1720,7 +1720,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/downloadGtCalCSV',
             method: 'POST',
-            fields: JSON.stringify(this.prepParamsForCsv())
+            fields: { data: JSON.stringify(this.prepParamsForCsv()) }
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

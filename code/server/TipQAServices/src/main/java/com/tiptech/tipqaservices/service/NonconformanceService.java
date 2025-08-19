@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -494,6 +495,8 @@ public class NonconformanceService {
     @Autowired
     private ComplaintHandlingDAO complaintHandlingDAO;
 
+    @Autowired
+    private GComplaintCodeDAO gComplaintCodeDAO;
 
     @Autowired
     private SnSetupDAO snSetupDAO;
@@ -11773,6 +11776,7 @@ public class NonconformanceService {
                     ncDeviceHistoryPopupList.add(ncDeviceHistoryPopup);
                 }
                 populateNcDeviceHistoryPopupComments(ncDeviceHistoryPopupList);
+                populateComplaintCodeAndDesc(ncDeviceHistoryPopupList);
                 response.setNcDeviceHistoryPopupList(ncDeviceHistoryPopupList);
             }
             return response;
@@ -11798,6 +11802,7 @@ public class NonconformanceService {
             }
         }
         populateNcDeviceHistoryPopupComments(ncDeviceHistoryPopupList);
+        populateComplaintCodeAndDesc(ncDeviceHistoryPopupList);
         response.setNcDeviceHistoryPopupList(ncDeviceHistoryPopupList);
         return response;
     }
@@ -11807,6 +11812,27 @@ public class NonconformanceService {
             if (!isNull(ncDeviceHistoryPopup.getCommentsMtsn()) && ncDeviceHistoryPopup.getCommentsMtsn() > 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncDeviceHistoryPopup.getCommentsMtsn(), ncDeviceHistoryPopup.getBusinessUnit());
                 ncDeviceHistoryPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, ncDeviceHistoryPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    private void populateComplaintCodeAndDesc(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            Nonconform nonconform = nonconformanceDAO.getNonconformance(ncDeviceHistoryPopup.getNcsn(), ncDeviceHistoryPopup.getBusinessUnit());
+            
+            if (nonconform != null && "CH".equals(nonconform.getModLinkFrom())) {
+                List<ChComplaint> complaints = complaintHandlingDAO.getChComplaints(nonconform.getModLinkSn(), ncDeviceHistoryPopup.getBusinessUnit());
+                ChComplaint complaint = complaints.stream()
+                        .filter(c -> "A".equals(c.getChLetter()))
+                        .findFirst().orElse(null);
+                
+                if (!isNull(complaint) && !isNullorEmpty(complaint.getComplaintCode())) {
+                    List<String> businessUnits = Arrays.asList(ncDeviceHistoryPopup.getBusinessUnit());
+                    GComplaintCode complaintCodeObj = gComplaintCodeDAO.getComplaintCode(complaint.getComplaintCode(), businessUnits);
+                    
+                    ncDeviceHistoryPopup.setComplaintCode(complaint.getComplaintCode());
+                    ncDeviceHistoryPopup.setComplaintDesc(complaintCodeObj != null ? complaintCodeObj.getComplaintDesc() : null);
+                }
             }
         }
     }

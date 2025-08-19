@@ -2392,28 +2392,25 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.doFocus();
     }
 
-    getChildNc(): void {
-        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
-            let params: NonconformanceGetRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.ncLineItem.businessUnit,
-                "ncsn":         this.ncLineItem.childDocNcsn
-            };
-            this.nonconformanceService.getNcRecord(params).subscribe(data => {
-                if (data.message) {
-                    let message = this.getVariMessage(data.message);
-                    
-            this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                    this.warningClickOk();
-                } 
-            });
-                } else {
-                    this.ncLineItem.childNc = data.ncRecord;
-                    this.updateUiElementDataSource();
-                }
-            });
+    getChildNc(): Promise<void> {
+        if (this.ncLineItem.childNc || !this.ncLineItem.childDocNcsn) {
+            return Promise.resolve();
         }
+        let params: NonconformanceGetRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.ncLineItem.businessUnit,
+            "ncsn":         this.ncLineItem.childDocNcsn
+        };
+        return firstValueFrom(this.nonconformanceService.getNcRecord(params)).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    this.warningClickOk();
+                });
+            } else {
+                this.ncLineItem.childNc = data.ncRecord;
+                this.updateUiElementDataSource();
+            }
+        });
     }
 
     updateUiElementDataSource(): void {
@@ -2441,5 +2438,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+    }
+
+    isPopupRequiredIdn(): boolean{
+        return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
     }
 }

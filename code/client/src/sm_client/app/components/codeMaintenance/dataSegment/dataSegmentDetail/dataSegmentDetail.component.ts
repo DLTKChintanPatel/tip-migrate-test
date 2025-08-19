@@ -63,7 +63,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType = {};
     segmentTypeList: { id: string; name: any; }[];
     selectedElementType: { id: string; name: any; } = {id: "", "name": ""};
-    
+    duplicates: boolean = false;
     selectedTimeLapseIndex: number;
     submitData: {invItemNumber: string};
     timeLapseRowLookUp: CustomElementDTO[];
@@ -1097,6 +1097,23 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.segmentRecord.dropDownOptions) {
             customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
             if (customAttributes.dropdownselection.length != 0) {
+                // Check for duplicate values
+                this.duplicates = this.hasDuplicatesInDropdownOptions(customAttributes.dropdownselection);
+                if (this.duplicates) {
+                    this.warningMessage = this.getVariMessage('DUPLICATE_DROPDOWN_OPTIONS_IN_DATA_SEGMENT');
+                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            const dropdownField = document.getElementById('dataSegmentDetail7') as HTMLInputElement;
+                            if (dropdownField) {
+                                dropdownField.focus();
+                                //dropdownField.select();
+                            }
+                        }, 100);
+                    });
+
+                    return;
+                }
+                
                 for (let i = 0; i < customAttributes.dropdownselection.length; i++ ) {
                     if (customAttributes.dropdownselection[i].length > 81) {
                         this.warningMessage = this.vari[0].DROPDOWN_OPTION_LIMIT_WARNING;
@@ -1181,6 +1198,26 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
+        
+        // Validate radio group options for duplicates
+        if (this.selectedElementType?.id === 'radiogroup' && this.segmentRecord.radioGroupOptions) {
+            const radioOptions = this.segmentRecord.radioGroupOptions.split(',').map(opt => opt.trim()).filter(opt => opt !== '');
+            this.duplicates = this.hasDuplicatesInDropdownOptions(radioOptions);
+            if (this.duplicates) {
+                this.warningMessage = this.getVariMessage('DUPLICATE_RADIO_OPTIONS_IN_DATA_SEGMENT');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        const radioField = document.getElementById('dataSegmentDetail6') as HTMLInputElement;
+                        if (radioField) {
+                            radioField.focus();
+                            //radioField.select();
+                        }
+                    }, 100);
+                });
+                return;
+            }
+        }
+        
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if (data.message) {
@@ -2416,4 +2453,17 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         }
         return editCellTemplate;
     }
+
+    private hasDuplicatesInDropdownOptions(array: string[]): boolean {
+      const trimmedArray = array.map(item => item.trim()).filter(item => item.length > 0);
+      const seen = new Set<string>();
+ 
+      for (const item of trimmedArray) {
+          if (seen.has(item)) {
+              return true;
+            }
+          seen.add(item);
+      }
+      return false;
+  }
 }

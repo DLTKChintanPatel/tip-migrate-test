@@ -1150,7 +1150,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(), 
                     businessUnitList, 
-                    workOrder.getRouteRev());
+                    workOrder.getRouteRev(),
+                    true);
             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                 gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                         .filter(element -> !"APPROVED".equals(element.getPlanApprovalStatus()))
@@ -1324,7 +1325,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrders.getWorkOrder(),
                 businessUnitList,
-                gWorkOrders.getRouteRev());
+                gWorkOrders.getRouteRev(),
+                true);
         if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                     .filter(element -> element.getPlanApprovalStatus().equals("WAITING"))

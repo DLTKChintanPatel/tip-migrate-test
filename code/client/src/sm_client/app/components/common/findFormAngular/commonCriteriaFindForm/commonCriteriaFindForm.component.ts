@@ -179,8 +179,8 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -194,7 +194,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
 
     showFindForm(moduleType?: string, multiSelect?: boolean) {
         this.moduleType = moduleType ? moduleType : null;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

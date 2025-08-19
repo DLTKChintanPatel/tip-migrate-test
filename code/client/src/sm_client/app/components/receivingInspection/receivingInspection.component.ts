@@ -1719,7 +1719,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (await this.validateReportRequestData()) {
             const reportParams = await this.prepParamsForReport();
             if (reportParams.risnList && reportParams.risnList.length > 0) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
+                const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams, listContainer: listContainer});
             }
         }
     }
@@ -1814,7 +1815,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     async emailReport() {
         const reportParams = await this.prepParamsForReport();
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
+        const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams, listContainer: listContainer});
     }
 
     showReversalCommentModalAndReverseInspection() {
@@ -1997,27 +1999,68 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.validMatchingSiWithReceiver = false;
                 this.selectSIDeferResolve();
             } else {
-                let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
-                if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
-                    this.validMatchingSiWithReceiver = true;
-                    this.selectSIDeferResolve();
-                } else {
-                    this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.validatingMatchingSiRecord(data.transactList).then((result) => {
+                    if (result.isValid) {
+                        this.validMatchingSiWithReceiver = true;
+                        this.selectSIDeferResolve();
+                    } else {
                         this.validMatchingSiWithReceiver = false;
                         this.selectSIDeferResolve();
-                    });
-                }
+                    }
+                }).catch(() => {
+                    this.validMatchingSiWithReceiver = false;
+                    this.selectSIDeferResolve();
+                });
             } 
         });
     }
 
-    validatingMatchingSiRecord(siRecTransactList) {
-        let warningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
-        if (!isNullOrEmpty(warningMessage)) {
-            return warningMessage;
-        }
-        warningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
-        return warningMessage;
+    validatingMatchingSiRecord(siRecTransactList): Promise<{isValid: boolean}> {
+        return new Promise<{isValid: boolean}>((resolve, reject) => {
+            // Check serial numbers first
+            let serialWarningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
+            if (!isNullOrEmpty(serialWarningMessage)) {
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false});
+                });
+                return;
+            }
+
+            // Check traceability
+            let traceabilityWarningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
+            if (isNullOrEmpty(traceabilityWarningMessage)) {
+                resolve({isValid: true});
+                return;
+            }
+
+            // Handle traceability mismatch based on invokeTraceControl
+            const invokeTraceControl = lodash.get(this.domain, 'riSetup.invokeTraceControl', 'N');
+            
+            if (invokeTraceControl.toUpperCase() == 'N') {
+                // No validation required
+                resolve({isValid: true});
+            } else if (invokeTraceControl.toUpperCase() == 'M') {
+                // Show warning with YES/NO - warn and continue if YES
+                const warningMessage = "THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY_WARN";
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve({isValid: true}); // Continue with other tasks
+                    } else {
+                        resolve({isValid: false}); // Stop here
+                    }
+                });
+            } else if (invokeTraceControl.toUpperCase() == 'P') {
+                // Show error and stop - prevent action
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(traceabilityWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false}); // Stop here, no other action
+                });
+            } else {
+                // Default behavior - show error and stop
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(traceabilityWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false});
+                });
+            }
+        });
     }
 
     compareSerialsNumbersWithMatchingSi(siRecTransactList) {
