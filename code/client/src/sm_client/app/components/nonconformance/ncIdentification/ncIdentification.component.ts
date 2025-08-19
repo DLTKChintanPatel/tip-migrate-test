@@ -8060,12 +8060,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.dmWhereUsedDataChanged = true;
     }
 
-    public hasAnyNonEmptySerial(): boolean {
-        const list = this.serialMasterList;
-        if (!Array.isArray(list) || list.length === 0) return false;
-        return list.some(item => ((item?.serialNumber ?? '').trim().length > 0));
-    }
-
     workOrderMatchedWithNCTraceability(): Promise<boolean> {
         if (!isNullOrEmpty(this.ncRecord.workOrder)) {
             let params = {
