@@ -18,7 +18,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 		TipTrimSpaceModule,
       TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ GtTypeCalibration ],
   })
   class GtTypeCalibrationModule { }

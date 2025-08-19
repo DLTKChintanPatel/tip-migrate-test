@@ -23,7 +23,8 @@ import { RiCommodityQuery } from "./riCommodityQuery.component";
         GenericCodeMaintenanceQueryButtonRowModule,
         CommodityFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [RiCommodityQuery],
 })
 class RiCommodityQueryModule { }

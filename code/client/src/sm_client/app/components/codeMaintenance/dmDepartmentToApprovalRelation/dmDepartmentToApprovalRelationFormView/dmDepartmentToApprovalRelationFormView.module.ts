@@ -24,7 +24,8 @@ import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassi
     GenericCodeMaintenanceFormViewModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmDepartmentToApprovalRelationFormView]
 })
 class DmDepartmentToApprovalRelationFormViewModule { }

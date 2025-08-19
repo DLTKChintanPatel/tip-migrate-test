@@ -33,7 +33,8 @@ import { CaTypeRelTaskPlanTemplateModule } from "./caTypeRelTaskPlanTemplate/caT
     CaTypeRelTaskPlanTemplateModule,
     CaTypeRelReportTypeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelations ],
   
 })

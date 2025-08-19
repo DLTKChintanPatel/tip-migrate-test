@@ -21,8 +21,7 @@ import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsa
       WorkInstructionSpecCritReviewModule,
       WorkInstructionSpecCritUsageModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
-    
+        RouterModule.forChild([])
   })
   class WorkInstructionSpecificCriteriaModule { }
   

@@ -19,7 +19,8 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 		TipTrimSpaceModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [FmeTypeActivationComponent],
 })
 class FmeTypeActivationModule {};

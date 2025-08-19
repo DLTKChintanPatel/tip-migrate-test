@@ -22,7 +22,8 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProjectToPlanApprovalRelationFormView]
 })
 class ProjectToPlanApprovalRelationFormViewModule { }

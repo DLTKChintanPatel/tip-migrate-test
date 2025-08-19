@@ -23,7 +23,8 @@ import { SourceIdentificationComponent } from "./sourceIdentification.component"
         TipQaUiModule,
         TipUiSortableModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ SourceIdentificationComponent]
 })
 

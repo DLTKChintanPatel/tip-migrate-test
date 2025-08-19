@@ -13,7 +13,8 @@ import { FmeTrackingReportModule } from "./fmeTrackingReport/fmeTrackingReport.m
     CommonModule,
     FmeTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ FmeReports ],
   
 })

@@ -19,7 +19,8 @@ import { FindFormModule } from "../../../../common/findFormAngular/genericFindFo
       GridModule,
       FindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpcPastResultsListComponent]
   })
 

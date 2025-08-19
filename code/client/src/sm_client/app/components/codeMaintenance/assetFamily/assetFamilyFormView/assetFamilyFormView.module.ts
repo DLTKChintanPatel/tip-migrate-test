@@ -24,7 +24,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GenericCodeMaintenanceFormViewModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AssetFamilyFormView]
 })
 class AssetFamilyFormViewModule { }

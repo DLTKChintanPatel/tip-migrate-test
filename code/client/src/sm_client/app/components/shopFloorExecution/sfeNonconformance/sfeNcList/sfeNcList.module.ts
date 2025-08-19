@@ -29,5 +29,5 @@ import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/t
         CopyMultiNcFormModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

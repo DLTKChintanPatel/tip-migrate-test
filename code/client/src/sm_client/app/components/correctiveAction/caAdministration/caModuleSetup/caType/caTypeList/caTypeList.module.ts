@@ -19,7 +19,8 @@ import { CommonModule } from "@angular/common";
 		TipTrimSpaceModule,
     DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaTypeList]
 })
 class CaTypeListModule { }

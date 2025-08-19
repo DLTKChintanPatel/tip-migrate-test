@@ -22,7 +22,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         DxHtmlEditorModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ ServerLogMaintenance ]
 })
 

@@ -33,7 +33,8 @@ import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCate
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmVoidDocumentQuery]
 })
 class DmVoidDocumentQueryModule { }

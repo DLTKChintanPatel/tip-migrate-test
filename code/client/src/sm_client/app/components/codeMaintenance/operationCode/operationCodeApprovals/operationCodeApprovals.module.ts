@@ -22,7 +22,8 @@ import { GenericApprovalModule } from "../../../common/genericApproval/genericAp
       GridModule,
       GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeApprovalsComponent]
   })
 

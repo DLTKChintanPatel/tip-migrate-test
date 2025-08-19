@@ -18,7 +18,8 @@ import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
         GridModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SfeTestInspectListComponent],
 })
 

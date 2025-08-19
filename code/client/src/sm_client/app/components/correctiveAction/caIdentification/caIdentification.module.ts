@@ -76,7 +76,8 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
     ChangeManagementFindFormModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [
     CaIdentificationComponent
   ],

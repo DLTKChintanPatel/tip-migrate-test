@@ -58,7 +58,8 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         Popup5WhyModule,
         TipPopupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ], 
+        RouterModule.forChild([])
+    ],
     declarations: [ CorrectiveActionComponent ],
     
 })

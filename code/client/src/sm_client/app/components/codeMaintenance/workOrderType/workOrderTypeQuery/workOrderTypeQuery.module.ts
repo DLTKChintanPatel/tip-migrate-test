@@ -16,7 +16,8 @@ import {WorkOrderTypeQuery} from "./workOrderTypeQuery.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkOrderTypeQuery]
 })
 class WorkOrderTypeQueryModule { }

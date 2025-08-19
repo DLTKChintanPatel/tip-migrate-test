@@ -17,7 +17,8 @@ import {WorkShiftFormView} from "./workShiftFormView.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkShiftFormView]
 })
 class WorkShiftFormViewModule { }

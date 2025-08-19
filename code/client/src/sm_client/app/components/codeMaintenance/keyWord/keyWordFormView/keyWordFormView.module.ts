@@ -20,7 +20,8 @@ import {DxCheckBoxModule} from "devextreme-angular";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [KeyWordFormView]
 })
 class KeyWordFormViewModule { }

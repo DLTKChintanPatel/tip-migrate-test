@@ -33,7 +33,8 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         CopyMultiNcFormModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         NcListComponent
     ],

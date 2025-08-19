@@ -24,7 +24,8 @@ import { FmeLoginIdRelationComponent } from "./fmeLoginIdRelation.component";
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FmeLoginIdRelationComponent],
   
 })

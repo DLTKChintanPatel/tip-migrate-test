@@ -20,7 +20,8 @@ import { SfeTestInspectNcCreateModule } from "./sfeTestInspectNcCreate/sfeTestIn
         SfeTestInspectListModule,
         SfeTestInspectNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SfeTestInspectComponent],
 })
 

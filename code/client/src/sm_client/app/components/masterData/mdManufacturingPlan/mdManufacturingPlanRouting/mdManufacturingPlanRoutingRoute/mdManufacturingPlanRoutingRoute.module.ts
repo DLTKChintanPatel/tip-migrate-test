@@ -21,7 +21,8 @@ import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
       GridModule,
       //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdManufacturingPlanRoutingRouteComponent]
   })
 

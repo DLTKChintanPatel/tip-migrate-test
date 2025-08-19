@@ -26,7 +26,8 @@ import { MdRoutingRouteComponent } from "./mdRoutingRoute.component";
       MassUpdateWorkOrderModule,
       TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdRoutingRouteComponent]
   })
 

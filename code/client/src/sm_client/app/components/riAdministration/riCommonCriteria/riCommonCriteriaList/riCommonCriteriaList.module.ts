@@ -12,7 +12,8 @@ import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
       CommonModule,
       GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RiCommonCriteriaList ],
 })
 

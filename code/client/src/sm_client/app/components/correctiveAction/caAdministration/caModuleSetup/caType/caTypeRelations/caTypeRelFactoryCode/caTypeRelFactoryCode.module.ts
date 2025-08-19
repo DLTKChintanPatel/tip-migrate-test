@@ -19,7 +19,8 @@ import { FactoryFindFormModule } from "../../../../../../common/findFormAngular/
     GridModule,
     FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelFactoryCode ],
   
 })

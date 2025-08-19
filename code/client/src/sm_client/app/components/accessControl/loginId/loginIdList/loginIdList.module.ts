@@ -27,7 +27,8 @@ import { LoginIdListComponent } from "./loginIdList.component";
         DepartmentFindFormModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         LoginIdListComponent
     ]

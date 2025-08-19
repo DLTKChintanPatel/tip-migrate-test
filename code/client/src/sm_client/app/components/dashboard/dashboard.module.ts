@@ -30,7 +30,8 @@ import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-u
         SfeDashboardModule,
         TipUiSortableModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [DashboardComponent]
 })
 class DashboardModule { }

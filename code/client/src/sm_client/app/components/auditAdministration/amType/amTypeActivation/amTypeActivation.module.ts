@@ -20,7 +20,8 @@ import { RouterModule } from "@angular/router";import { LoginIdFindFormModule } 
         NotificationTemplateFindFormModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AmTypeActivationComponent],
 })
 class AmTypeActivationModule {};

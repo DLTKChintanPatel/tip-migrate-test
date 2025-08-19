@@ -38,7 +38,8 @@ import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
     Ca6mPopUpModule,
     DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [
     CaFollowUpComponent
   ],

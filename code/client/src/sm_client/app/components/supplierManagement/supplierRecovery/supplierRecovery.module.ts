@@ -32,7 +32,8 @@ import { SupplierRecoveryComponent } from "./supplierRecovery.component";
       SupplierFindFormModule,
       CorrectiveActionFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SupplierRecoveryComponent]
   })
 

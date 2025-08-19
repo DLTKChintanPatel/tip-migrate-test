@@ -24,7 +24,8 @@ import { CommonModule } from "@angular/common";
     WarehouseFindFormModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProcessToCommonCriteria]
 })
 class ProcessToCommonCriteriaModule { }

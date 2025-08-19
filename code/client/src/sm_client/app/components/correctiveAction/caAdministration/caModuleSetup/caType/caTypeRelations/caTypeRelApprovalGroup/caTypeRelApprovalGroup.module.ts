@@ -22,7 +22,8 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
     ReassigneeFindFormModule,
     LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelApprovalGroup ],
   
 })

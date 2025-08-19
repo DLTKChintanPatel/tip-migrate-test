@@ -23,7 +23,8 @@ import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocu
     DmAssociatedChildDocumentModule,
     DmSecondaryDocumentModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ DmEvaluationComponent ]
 })
 class DmEvaluationModule { }

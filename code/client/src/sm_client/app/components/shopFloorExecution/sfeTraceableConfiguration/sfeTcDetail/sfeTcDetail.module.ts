@@ -47,5 +47,5 @@ import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceAppr
         DeviceApprovalModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

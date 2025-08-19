@@ -8,7 +8,8 @@ import {ProductSubgroupList} from "./productSubgroupList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ProductSubgroupList]
 })
 class ProductSubgroupListModule { }

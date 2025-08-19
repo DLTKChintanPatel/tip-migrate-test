@@ -21,7 +21,8 @@ import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
     SupplierFindFormModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmAssociatedSuppliers],
   
 })

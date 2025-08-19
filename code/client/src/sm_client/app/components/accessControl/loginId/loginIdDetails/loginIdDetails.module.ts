@@ -28,7 +28,8 @@ import { LoginIdDetailsComponent } from "./loginIdDetails.component";
         DxCheckBoxModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         LoginIdDetailsComponent
     ]

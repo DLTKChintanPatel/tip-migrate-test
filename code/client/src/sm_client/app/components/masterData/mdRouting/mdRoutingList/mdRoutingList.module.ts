@@ -18,7 +18,8 @@ import { MdRoutingListComponent } from "./mdRoutingList.component";
       GridModule,
       FindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdRoutingListComponent]
   })
 

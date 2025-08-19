@@ -19,7 +19,8 @@ import { SmPartStatusComponent } from "./smPartStatus.component";
         PartNumberFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SmPartStatusComponent],
     exports: []
 })

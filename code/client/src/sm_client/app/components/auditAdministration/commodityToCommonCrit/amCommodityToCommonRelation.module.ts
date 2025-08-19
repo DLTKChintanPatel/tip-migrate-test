@@ -21,7 +21,8 @@ import { CommodityToCommonRelation } from "./amCommodityToCommonRelation.compone
         AmCommodityQueryModule,
         AmCommodityToCommonCritModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ CommodityToCommonRelation ]
 })
 class AmCommodityToCommonRealtionModule { }

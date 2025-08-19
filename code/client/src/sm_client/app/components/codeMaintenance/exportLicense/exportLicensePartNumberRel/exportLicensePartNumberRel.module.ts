@@ -22,7 +22,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     PartNumberFindFormModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ExportLicensePartNumberRel]
 })
 class ExportLicensePartNumberRelModule { }

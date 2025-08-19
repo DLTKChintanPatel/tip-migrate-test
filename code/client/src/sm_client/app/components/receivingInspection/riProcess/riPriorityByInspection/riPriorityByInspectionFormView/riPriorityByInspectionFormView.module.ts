@@ -16,7 +16,8 @@ import { RouterModule } from "@angular/router";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiPriorityByInspectionFormView]
 })
 class RiPriorityByInspectionFormViewModule { }

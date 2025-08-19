@@ -25,7 +25,8 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
         DxHtmlEditorModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ MotdDetail ]
 })
 

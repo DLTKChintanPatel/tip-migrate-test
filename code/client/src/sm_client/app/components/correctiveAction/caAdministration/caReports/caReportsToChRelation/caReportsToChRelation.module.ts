@@ -23,7 +23,8 @@ import { CaReportsToChRelation }  from './caReportsToChRelation.component';
     TipAttributeDirectivesModule,
     LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaReportsToChRelation ],
   
 })

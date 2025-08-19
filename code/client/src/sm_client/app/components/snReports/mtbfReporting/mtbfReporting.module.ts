@@ -35,7 +35,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ModelNumberFindFormModule,
     ProductGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [MtbfReporting]
 })
 class MtbfReportingModule { }

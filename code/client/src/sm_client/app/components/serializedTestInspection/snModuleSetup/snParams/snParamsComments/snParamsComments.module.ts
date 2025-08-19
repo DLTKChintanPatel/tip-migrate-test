@@ -16,7 +16,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
       TipAttachmentBarModule,
       DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ SnParamsComments ],
   })
   class SnParamsCommentsModule { }

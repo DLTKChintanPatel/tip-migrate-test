@@ -15,7 +15,8 @@ import { SfeOperationsComponent } from "./sfeOperations.component";
         GridModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         SfeOperationsComponent
     ],

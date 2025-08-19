@@ -27,7 +27,8 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
     ReassigneeFindFormModule,
     NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [PlanningApprovalTypeFormViewComponent]
 })
 class PlanningApprovalTypeFormViewModule { }

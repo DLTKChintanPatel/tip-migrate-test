@@ -12,7 +12,7 @@ import { RouterModule } from "@angular/router";import { FormsModule } from '@ang
     CommonModule,
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
 })
 class RiSetupUiConfigTraceableResultModule { }
 

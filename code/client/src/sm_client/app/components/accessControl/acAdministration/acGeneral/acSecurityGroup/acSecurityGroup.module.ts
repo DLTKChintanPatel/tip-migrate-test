@@ -55,7 +55,8 @@ import { ItemMasterUiConfigModule } from "./itemMasterUiConfig/itemMasterUiConfi
       AcSecurityGroupNcTypeRelModule,
       ItemMasterUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AcSecurityGroupComponent]
   })
 

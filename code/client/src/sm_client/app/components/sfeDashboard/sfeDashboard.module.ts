@@ -21,7 +21,7 @@ import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm
         GridModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([]),
     exports: [SfeDashboard],
     declarations: [ SfeDashboard ]
 })

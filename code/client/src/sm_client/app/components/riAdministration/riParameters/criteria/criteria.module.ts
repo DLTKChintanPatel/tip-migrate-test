@@ -19,7 +19,8 @@ import { RouterModule } from "@angular/router";import { ReassigneeFindFormModule
     TipAttributeDirectivesModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [Criteria]
 })
 class CriteriaModule { }

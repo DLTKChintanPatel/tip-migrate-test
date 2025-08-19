@@ -17,7 +17,8 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
     FormsModule,
     TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmSecondaryDocumentComponent],
   
 })

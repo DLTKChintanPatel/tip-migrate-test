@@ -63,7 +63,8 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
     LinkedNcCreationPromptModule,
     FileFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ DmParentDocumentComponent ]
 })
 class DmParentDocumentModule { }

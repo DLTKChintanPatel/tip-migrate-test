@@ -28,7 +28,8 @@ import { TcMassDataEntry } from "./tcMassDataEntry.component";
     TipUiSortableModule,
     TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ TcMassDataEntry ],
   
 })

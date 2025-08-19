@@ -20,7 +20,8 @@ import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/fin
     GridModule,
     CauseCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [NcTypeSetupCauseCodeRelation],
   
 })

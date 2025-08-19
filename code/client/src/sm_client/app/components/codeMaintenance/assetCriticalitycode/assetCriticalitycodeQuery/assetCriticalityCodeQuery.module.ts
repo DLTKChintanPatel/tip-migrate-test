@@ -23,7 +23,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AssetCriticalityCodeQuery]
 })
 class AssetCriticalityCodeQueryModule { }

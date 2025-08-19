@@ -20,7 +20,8 @@ import { OperationCodeListComponent } from "./operationCodeList.component";
       TipAttributeDirectivesModule,
       GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeListComponent]
   })
 

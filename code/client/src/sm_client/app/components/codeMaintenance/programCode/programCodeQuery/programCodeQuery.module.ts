@@ -19,7 +19,8 @@ import {ProgramCodeQuery} from "./programCodeQuery.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ProgramCodeQuery]
 })
 class ProgramCodeQueryModule { }

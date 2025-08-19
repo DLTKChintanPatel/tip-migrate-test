@@ -24,7 +24,8 @@ import { HostMappingComponent } from "./hostMapping.component";
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ HostMappingComponent ]
 })
 

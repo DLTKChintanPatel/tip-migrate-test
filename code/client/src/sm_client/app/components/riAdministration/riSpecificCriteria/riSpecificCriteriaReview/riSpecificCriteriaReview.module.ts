@@ -16,7 +16,8 @@ import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceFo
     GenericCodeMaintenanceFormViewModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiSpecificCriteriaReview]
 })
 class RiSpecificCriteriaReviewModule { }

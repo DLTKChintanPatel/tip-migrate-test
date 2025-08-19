@@ -19,5 +19,5 @@ import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/qu
         PartNumberFindFormModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

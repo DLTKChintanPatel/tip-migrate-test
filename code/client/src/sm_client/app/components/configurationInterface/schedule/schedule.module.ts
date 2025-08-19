@@ -25,7 +25,8 @@ import { ScheduleComponent } from "./schedule.component";
         LoginIdFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ ScheduleComponent ]
 })
 

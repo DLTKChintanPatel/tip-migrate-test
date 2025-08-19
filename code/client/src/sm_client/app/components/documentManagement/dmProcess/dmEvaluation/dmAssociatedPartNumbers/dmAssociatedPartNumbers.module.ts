@@ -21,7 +21,8 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
     PartNumberFindFormModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmAssociatedPartNumbers],
   
 })

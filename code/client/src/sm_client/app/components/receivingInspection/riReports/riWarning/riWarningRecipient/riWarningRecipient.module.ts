@@ -18,7 +18,8 @@ import { RouterModule } from "@angular/router";import { DxTextBoxModule } from "
     GridModule,
     DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiWarningRecipient]
 })
 class RiWarningRecipientModule { }

@@ -17,7 +17,8 @@ import { RouterModule } from "@angular/router";import { GridModule } from '../..
     GridModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RevisionHistory]
 })
 class RevisionHistoryModule { }

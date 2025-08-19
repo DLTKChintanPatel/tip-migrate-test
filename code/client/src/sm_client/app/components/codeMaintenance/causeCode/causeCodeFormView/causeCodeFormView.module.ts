@@ -17,7 +17,8 @@ import { CommonModule } from '@angular/common';
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CauseCodeFormView]
 })
 class CauseCodeFormViewModule { }

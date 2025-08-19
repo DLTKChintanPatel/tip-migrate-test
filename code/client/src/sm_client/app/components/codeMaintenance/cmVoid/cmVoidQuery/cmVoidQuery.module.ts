@@ -28,7 +28,8 @@ import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumber
     PoNumberFindFormModule,
     ChangeManagementFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CmVoidQuery]
 })
 class CmVoidQueryModule { }

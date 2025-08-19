@@ -23,7 +23,8 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
     ReassigneeFindFormModule,
     LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FmeTypeRelApprovalGroupComponent],
   
 })

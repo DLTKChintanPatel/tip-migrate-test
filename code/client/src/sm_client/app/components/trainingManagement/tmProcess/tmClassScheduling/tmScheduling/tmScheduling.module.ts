@@ -27,7 +27,8 @@ import { DxTextBoxModule, DxHtmlEditorModule } from "devextreme-angular";
         DxTextBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [TmSchedulingComponent],
 })
 export class TmSchedulingModule {}

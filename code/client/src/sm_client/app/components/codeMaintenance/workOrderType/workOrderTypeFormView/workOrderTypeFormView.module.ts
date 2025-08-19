@@ -14,7 +14,8 @@ import {workOrderTypeFormViewState} from "./workOrderTypeFormView.state";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkOrderTypeFormView]
 })
 class WorkOrderTypeFormViewModule { }

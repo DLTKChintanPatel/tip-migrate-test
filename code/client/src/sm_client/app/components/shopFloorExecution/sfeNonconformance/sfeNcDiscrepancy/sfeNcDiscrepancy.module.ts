@@ -37,5 +37,5 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
         DataSegmentFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

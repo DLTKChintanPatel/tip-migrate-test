@@ -22,7 +22,8 @@ import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/qu
       QueryBuilderModule,
       //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdManufacturingPlanListComponent]
   })
 

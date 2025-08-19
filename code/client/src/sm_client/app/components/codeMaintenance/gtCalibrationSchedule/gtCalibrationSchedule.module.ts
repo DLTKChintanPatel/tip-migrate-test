@@ -44,7 +44,8 @@ import { GtCalibrationSchedule }  from './gtCalibrationSchedule.component';
     AssetStatusFindFormModule,
     ProcedureCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ GtCalibrationSchedule ],
   
 })

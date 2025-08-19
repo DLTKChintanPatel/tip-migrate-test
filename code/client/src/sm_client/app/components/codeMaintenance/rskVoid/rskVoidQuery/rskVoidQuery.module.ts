@@ -23,7 +23,8 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
     GenericCodeMaintenanceQueryButtonRowModule,
     PartNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RskVoidQuery]
 })
 class RskVoidQueryModule { }

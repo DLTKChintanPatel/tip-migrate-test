@@ -22,7 +22,8 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
     GenericCodeMaintenanceQueryButtonRowModule,
     ProjectFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ProjectToProgramRelationQuery]
 })
 class ProjectToProgramRelationQueryModule { }

@@ -15,7 +15,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [TmCourseTemplateList],
     
 })

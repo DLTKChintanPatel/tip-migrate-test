@@ -23,7 +23,8 @@ import { ViewDpmResultsIpRecordModule } from "./viewDpmResultsIpRecord/viewDpmRe
     GenericCodeMaintenanceTabsModule,
     ViewDpmResultsIpRecordModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ ViewDpmResults ],
   
 })

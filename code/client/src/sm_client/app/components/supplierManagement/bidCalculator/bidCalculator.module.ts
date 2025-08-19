@@ -28,7 +28,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         SupplierFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [BidCalculatorComponent]
 })
 class BidCalculatorModule { }

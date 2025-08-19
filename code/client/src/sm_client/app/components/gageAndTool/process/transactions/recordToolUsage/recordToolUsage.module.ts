@@ -24,7 +24,8 @@ import { StepOrderFindFormModule } from "../../../../common/findFormAngular/step
         StepOrderFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [RecordToolUsage],
     
 })

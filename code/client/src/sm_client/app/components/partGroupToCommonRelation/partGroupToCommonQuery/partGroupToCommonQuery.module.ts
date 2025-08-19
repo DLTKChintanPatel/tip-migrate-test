@@ -24,7 +24,8 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
       GenericCodeMaintenanceQueryButtonRowModule,
       PartGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [PartGroupToCommonQuery]
   })
 

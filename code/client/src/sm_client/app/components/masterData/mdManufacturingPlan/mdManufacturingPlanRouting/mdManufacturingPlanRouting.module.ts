@@ -29,7 +29,8 @@ import { MassUpdateWorkOrderModule } from "../../mdRouting/mdRoutingOpStep/massU
       MdManufacturingPlanRoutingOpStepModule,
       MassUpdateWorkOrderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdManufacturingPlanRoutingComponent]
   })
 

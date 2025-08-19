@@ -29,7 +29,8 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         NcCauseCorrectiveActionComponent
     ],

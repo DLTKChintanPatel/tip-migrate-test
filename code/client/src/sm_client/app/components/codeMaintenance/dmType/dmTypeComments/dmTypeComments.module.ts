@@ -18,7 +18,8 @@ import { DmTypeComments } from "./dmTypeComments.component";
       TipAttachmentBarModule,
       DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DmTypeComments ],
   })
   class DmTypeCommentsModule { }

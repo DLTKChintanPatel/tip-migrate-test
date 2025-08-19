@@ -21,7 +21,8 @@ import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassi
     GridModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmTypeApprovalGroup],
   
 })

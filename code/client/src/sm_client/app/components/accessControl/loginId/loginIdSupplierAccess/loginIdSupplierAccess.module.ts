@@ -23,7 +23,7 @@ import { loginIdSupplierAccessComponent } from "./loginIdSupplierAccess.componen
         GridModule,
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ]
+        RouterModule.forChild([])
 })
 class LoginIdSupplierAccessModule {};
 

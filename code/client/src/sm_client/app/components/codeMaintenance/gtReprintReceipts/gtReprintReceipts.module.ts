@@ -23,7 +23,8 @@ import { GtReprintReceipts }  from './gtReprintReceipts.component';
     LoginIdFindFormModule,
     AssetNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ GtReprintReceipts ],
   
 })

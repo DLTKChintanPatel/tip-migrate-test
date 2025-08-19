@@ -40,7 +40,8 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
     TipAuditTrailModule,
     CritAssetUsageEntryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [GtProcessToolCriteria]
 })
 class GtProcessToolCriteriaModule { }

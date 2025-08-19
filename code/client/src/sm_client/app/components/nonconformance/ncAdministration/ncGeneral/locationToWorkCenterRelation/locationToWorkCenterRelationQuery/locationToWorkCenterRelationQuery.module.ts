@@ -21,7 +21,8 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
     GenericCodeMaintenanceQueryButtonRowModule,
     LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [LocationToWorkCenterRelationQueryComponent],
 })
 export class LocationToWorkCenterRelationQueryModule {}

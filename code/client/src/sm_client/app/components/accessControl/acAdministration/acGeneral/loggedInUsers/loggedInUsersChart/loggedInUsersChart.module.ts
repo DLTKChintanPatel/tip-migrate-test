@@ -22,7 +22,8 @@ import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
         DxTemplateModule,
         DxChartModule,     
         // MIGRATION: Angular Router will be configured separately
-        RouterModule      ],
+        RouterModule.forChild([])
+    ],
       declarations: [LoggedInUsersChartComponent]  
 })
 

@@ -23,7 +23,7 @@ import { ExportLicenseListComponent } from "./exportLicenseList.component";
         TipAttributeDirectivesModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ]
+        RouterModule.forChild([])
 })
 class ExportLicenseListModule {};
 

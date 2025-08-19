@@ -18,7 +18,8 @@ import { NcWorkOrderSpecificRouter }  from './ncWorkOrderSpecificRouter.componen
     CommonModule,
     WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ NcWorkOrderSpecificRouter ],
   
 })

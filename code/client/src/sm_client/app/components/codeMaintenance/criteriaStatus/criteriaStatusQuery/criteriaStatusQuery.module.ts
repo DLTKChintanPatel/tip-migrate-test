@@ -20,7 +20,8 @@ import { CommonModule } from "@angular/common";
     DxCheckBoxModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CriteriaStatusQuery]
 })
 class CriteriaStatusQueryModule { }

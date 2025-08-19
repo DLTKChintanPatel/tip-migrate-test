@@ -61,7 +61,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         SupplierMasterAuditTrailModule,
         TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SupplierMasterComponent],
 })
 

@@ -22,7 +22,8 @@ import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.co
       FindFormModule,
       QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AssetTransactionGridviewComponent]
   })
 

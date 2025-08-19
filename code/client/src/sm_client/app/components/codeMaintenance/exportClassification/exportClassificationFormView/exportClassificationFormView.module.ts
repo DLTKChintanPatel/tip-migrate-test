@@ -14,7 +14,8 @@ import {ExportClassificationFormView} from "./exportClassificationFormView.compo
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ExportClassificationFormView]
 })
 class ExportClassificationFormViewModule { }

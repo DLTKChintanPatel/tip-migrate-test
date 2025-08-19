@@ -26,7 +26,8 @@ import { DxTextBoxModule } from "devextreme-angular";
        ReassigneeFindFormModule,
        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule     ],
+        RouterModule.forChild([])
+    ],
      declarations: [AcSecurityGroupApprovalRelComponent]
    })
  

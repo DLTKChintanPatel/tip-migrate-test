@@ -20,7 +20,8 @@ import { LogEventsViewEventModule } from "../../../logEvents/logEventsViewEvent/
         LogEventsLogEventModule,
         LogEventsViewEventModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ TcManageIndentureEventHistoryComponent ],
     
 })

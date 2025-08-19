@@ -18,7 +18,8 @@ import { RouterModule } from "@angular/router";
 		TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AmTypeEscalationComponent],
 })
 class AmTypeEscalationModule {};

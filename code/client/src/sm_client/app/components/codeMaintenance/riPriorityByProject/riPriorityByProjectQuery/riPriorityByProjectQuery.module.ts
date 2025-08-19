@@ -23,7 +23,8 @@ import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFi
     ProjectFindFormModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiPriorityByProjectQuery]
 })
 class RiPriorityByProjectQueryModule { }

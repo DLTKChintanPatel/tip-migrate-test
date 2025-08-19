@@ -21,7 +21,8 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
         ConsumableInventoryFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ConsumableTransaction],
     
 })

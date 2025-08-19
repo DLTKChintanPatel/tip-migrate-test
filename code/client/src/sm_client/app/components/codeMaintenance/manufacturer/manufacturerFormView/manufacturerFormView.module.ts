@@ -19,7 +19,8 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
         CommonModule,
         CountryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ManufacturerFormView]
 })
 

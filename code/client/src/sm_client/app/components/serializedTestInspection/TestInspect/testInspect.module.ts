@@ -18,7 +18,8 @@ import { TestInspectionNcCreateModule } from "./testInspectNcCreate/testInspectN
       TestInspectCreateModule,
       TestInspectionNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ TestInspectComponent ],
     
   })

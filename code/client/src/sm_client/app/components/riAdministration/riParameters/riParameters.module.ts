@@ -37,7 +37,8 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
     UiConfigurationModule,
     DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ RiParameters ],
   
 })

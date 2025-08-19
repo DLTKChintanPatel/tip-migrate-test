@@ -18,7 +18,8 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
       GridModule,
       DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ GtTypeList ],
   })
   class GtTypeListModule { }

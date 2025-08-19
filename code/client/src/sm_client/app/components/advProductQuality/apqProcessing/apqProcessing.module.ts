@@ -28,7 +28,8 @@ import { ApqProcessingComponent } from "./apqProcessing.component";
         TipAdminUiDrawerModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ApqProcessingComponent
     ],

@@ -16,7 +16,8 @@ import { ChForceCodeUsageComponent } from "./chForceCodeUsage.component";
         FormsModule,
         UIRouterModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ChForceCodeUsageComponent]
 })
 

@@ -20,7 +20,8 @@ import { FormsModule } from "@angular/forms";
     CommonModule,
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CriteriaClassificationFormView]
 })
 class CriteriaClassificationFormViewModule { }

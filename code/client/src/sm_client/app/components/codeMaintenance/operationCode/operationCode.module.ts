@@ -39,7 +39,8 @@ import { OperationCodeDetailsModule } from "./operationCodeDetails/operationCode
       OperationCodeDetailsModule,
       DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeComponent]
   })
 

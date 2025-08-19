@@ -17,7 +17,8 @@ import { SmAssociatedSubtiersComponent } from "./smAssociatedSubtiers.component"
         GridModule,
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SmAssociatedSubtiersComponent],
     exports: []
 })

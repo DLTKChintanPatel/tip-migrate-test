@@ -22,5 +22,5 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
         ReassigneeFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
 })

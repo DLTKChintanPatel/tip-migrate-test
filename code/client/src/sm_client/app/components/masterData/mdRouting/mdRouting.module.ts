@@ -29,7 +29,8 @@ import { MdRoutingRouteModule } from "./mdRoutingRoute/mdRoutingRoute.module";
       MdRoutingQueryModule,
       MdRoutingRouteModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [MdRoutingComponent]
   })
 

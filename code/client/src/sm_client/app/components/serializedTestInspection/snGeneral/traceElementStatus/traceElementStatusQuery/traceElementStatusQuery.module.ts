@@ -43,7 +43,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
     TipDateFieldModule,
     DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [TraceElementStatusQuery]
 })
 class TraceElementStatusQueryModule { }

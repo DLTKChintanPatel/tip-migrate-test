@@ -24,7 +24,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FmeEscalationQuery]
 })
 class FmeEscalationQueryModule { }

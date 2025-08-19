@@ -12,7 +12,8 @@ import { RiCommonCriteriaReview } from "./riCommonCriteriaReview.component";
       CommonModule,
       FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ RiCommonCriteriaReview ],
 })
 

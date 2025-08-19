@@ -17,7 +17,8 @@ import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findF
     CommonModule,
     GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ContractToProgramRelationProgramCode]
 })
 class ContractToProgramRelationProgramCodeModule { }

@@ -19,7 +19,8 @@ import { CaCodeFindFormModule } from "../../../../../../common/findFormAngular/c
     GridModule,
     CaCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelCorrectiveAction ],
   
 })

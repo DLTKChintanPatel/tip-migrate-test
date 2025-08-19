@@ -79,7 +79,8 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         TipNavigationBarModule,
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [NonconformanceComponent],
 })
 

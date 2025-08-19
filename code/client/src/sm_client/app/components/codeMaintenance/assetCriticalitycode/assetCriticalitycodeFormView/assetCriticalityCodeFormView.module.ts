@@ -21,7 +21,8 @@ import { CommonModule } from '@angular/common';
     DxCheckBoxModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AssetCriticalityCodeFormView]
 })
 class AssetCriticalityCodeFormViewModule { }

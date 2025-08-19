@@ -40,7 +40,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         TcManageIndentureRoutingModule,
         TipNodeViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ TcManageIndentureComponent ],
     
 })

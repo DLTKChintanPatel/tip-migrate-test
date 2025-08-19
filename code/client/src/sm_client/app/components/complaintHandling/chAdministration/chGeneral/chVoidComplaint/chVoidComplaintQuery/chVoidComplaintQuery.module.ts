@@ -32,7 +32,8 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
     GenericCodeMaintenanceQueryButtonRowModule,
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ChVoidComplaintQuery]
 })
 class ChVoidComplaintQueryModule { }

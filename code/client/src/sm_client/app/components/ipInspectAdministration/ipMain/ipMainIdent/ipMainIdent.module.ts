@@ -68,7 +68,8 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
         LocationFindFormModule,
         FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ IpMainIdentComponent ]
 })
 

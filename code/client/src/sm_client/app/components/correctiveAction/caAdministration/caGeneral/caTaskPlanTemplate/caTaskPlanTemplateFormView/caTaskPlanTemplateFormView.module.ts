@@ -32,7 +32,8 @@ import { CaCodeFindFormModule } from "src/sm_client/app/components/common/findFo
     DxCheckBoxModule,
     DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaTaskPlanTemplateFormView]
 })
 class CaTaskPlanTemplateFormViewModule { }

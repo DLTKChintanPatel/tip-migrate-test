@@ -21,7 +21,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
     TipAttributeDirectivesModule,
     DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [SubscriptionIdentifierFormView]
 })
 class SubscriptionIdentifierFormViewModule { }

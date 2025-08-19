@@ -23,7 +23,8 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [PartGroupToCommonCritFormView]
 })
 class PartGroupToCommonCritFormViewModule { }

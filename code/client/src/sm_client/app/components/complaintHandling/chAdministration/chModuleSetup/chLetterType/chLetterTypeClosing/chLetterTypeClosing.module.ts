@@ -19,7 +19,8 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
         DxCheckBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ ChLetterTypeClosing ]
 })
 

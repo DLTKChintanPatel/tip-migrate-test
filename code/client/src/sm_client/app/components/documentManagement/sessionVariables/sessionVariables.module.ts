@@ -25,7 +25,8 @@ import { SessionVariables } from "./sessionVariables.component";
     TipAttributeDirectivesModule,
     DmTypeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ SessionVariables ],
   
 })

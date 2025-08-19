@@ -29,7 +29,8 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
         TipInfoDrilldownModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         CaTaskPlanComponent
     ],

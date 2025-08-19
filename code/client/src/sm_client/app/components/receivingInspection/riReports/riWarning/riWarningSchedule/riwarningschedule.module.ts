@@ -14,7 +14,8 @@ import { RouterModule } from "@angular/router";
 		TipTrimSpaceModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiWarningSchedule]
 })
 class RiWarningScheduleModule { }

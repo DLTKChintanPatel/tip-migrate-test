@@ -25,7 +25,8 @@ import { SpcPastResultsDetailsModule } from "./spcPastResultsDetails/spcPastResu
       SpcPastResultsListModule,
       SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [SpcPastResultsComponent]
   })
 

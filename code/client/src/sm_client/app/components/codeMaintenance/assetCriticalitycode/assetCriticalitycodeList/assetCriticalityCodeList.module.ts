@@ -11,7 +11,8 @@ import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/g
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AssetCriticalityCodeList]
 })
 class AssetCriticalityCodeListModule { }

@@ -19,7 +19,8 @@ import { DxTextBoxModule } from "devextreme-angular";
     DxTextBoxModule,
     WorkCenterFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [LocationToWorkCenterRelationResultComponent],
 })
 export class LocationToWorkCenterRelationResultModule {}

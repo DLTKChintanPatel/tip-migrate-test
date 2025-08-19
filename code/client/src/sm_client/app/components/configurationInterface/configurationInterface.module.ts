@@ -28,7 +28,8 @@ import { ScheduleModule } from "./schedule/schedule.module";
         MaintainenceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         ConfigurationInterfaceComponent
     ],

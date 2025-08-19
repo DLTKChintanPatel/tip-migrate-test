@@ -23,7 +23,8 @@ import { CaListComponent } from "./caList.component";
         TipPivotGridModule,
         MassReassCommForNcCaModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [
         CaListComponent
     ],

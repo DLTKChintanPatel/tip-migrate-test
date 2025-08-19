@@ -19,7 +19,8 @@ import { CaStdTextsFindFormModule } from "src/sm_client/app/components/common/fi
     GridModule,
 	CaStdTextsFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelStandardText ],
   
 })

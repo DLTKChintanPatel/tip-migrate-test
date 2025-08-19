@@ -35,7 +35,8 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         ReassigneeFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ AuditScheduleCalendarReport ]
 })
 

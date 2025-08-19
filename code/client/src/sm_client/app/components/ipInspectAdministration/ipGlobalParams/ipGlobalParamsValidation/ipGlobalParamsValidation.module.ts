@@ -18,7 +18,8 @@ import { IpGlobalParamsValidation } from "./ipGlobalParamsValidation.component";
 		TipTrimSpaceModule,
        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [IpGlobalParamsValidation]
    
 })

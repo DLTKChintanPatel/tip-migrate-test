@@ -24,7 +24,8 @@ import { DxCheckBoxModule } from "devextreme-angular";
     GenericCodeMaintenanceQueryButtonRowModule,
     DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [IntervalTypeQuery]
 })
 class IntervalTypeQueryModule { }

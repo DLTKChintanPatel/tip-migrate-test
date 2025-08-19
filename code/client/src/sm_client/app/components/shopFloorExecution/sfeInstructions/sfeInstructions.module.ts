@@ -30,7 +30,8 @@ import { SpecInstComponentModule } from "../../tipCommonComponents/specInstCompo
       TipZoomZoomImageModule,
       SpecInstComponentModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [
       SfeInstructionsComponent
   ],

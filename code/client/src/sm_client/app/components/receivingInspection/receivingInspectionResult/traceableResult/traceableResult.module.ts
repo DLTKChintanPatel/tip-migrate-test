@@ -63,7 +63,7 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
         TipZoomMemoFormModule,
         SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([]),
     providers: [TraceableResultService],
     declarations: [TraceableResult]
 })

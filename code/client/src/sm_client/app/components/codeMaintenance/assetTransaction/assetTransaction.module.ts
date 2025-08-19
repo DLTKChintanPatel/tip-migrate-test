@@ -27,7 +27,8 @@ import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransa
       AssetTransactionGridviewModule,
       AssetTransactionFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [AssetTransactionComponent]
   })
 

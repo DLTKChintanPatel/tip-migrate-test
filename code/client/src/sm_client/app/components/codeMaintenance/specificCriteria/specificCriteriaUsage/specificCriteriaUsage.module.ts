@@ -14,7 +14,8 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     GridModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [SpecificCriteriaUsage]
 })
 class SpecificCriteriaUsageModule { }

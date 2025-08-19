@@ -19,7 +19,8 @@ import { CauseCodeFindFormModule } from "../../../../../../common/findFormAngula
     GridModule,
     CauseCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelCauseCode ],
   
 })

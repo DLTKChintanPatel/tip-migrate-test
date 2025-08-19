@@ -16,7 +16,8 @@ import { ChGeneralCodeUsageComponent } from "./chGeneralCodeUsage.component";
         FormsModule,
         UIRouterModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ChGeneralCodeUsageComponent]
 })
 

@@ -19,7 +19,8 @@ import {WorkShiftQuery} from "./workShiftQuery.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [WorkShiftQuery]
 })
 class WorkShiftQueryModule { }

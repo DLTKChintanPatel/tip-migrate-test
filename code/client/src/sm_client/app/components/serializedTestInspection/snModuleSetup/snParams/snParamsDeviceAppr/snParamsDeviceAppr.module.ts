@@ -18,7 +18,8 @@ import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
       TipAttributeDirectivesModule,
       SkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ SnParamsDeviceAppr ],
   })
   class SnParamsDeviceApprModule { }

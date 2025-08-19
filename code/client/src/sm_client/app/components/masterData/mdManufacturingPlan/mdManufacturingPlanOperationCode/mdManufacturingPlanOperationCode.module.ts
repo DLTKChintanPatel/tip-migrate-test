@@ -27,7 +27,7 @@ import { MdManufacturingPlanOperationCodeApprovalsModule } from "./mdManufacturi
     MdManufacturingPlanOperationCodeDataCaptureModule,
     MdManufacturingPlanOperationCodeApprovalsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
   
 })
 class MdManufacturingPlanOperationCodeModule { }

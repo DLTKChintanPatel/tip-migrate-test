@@ -47,7 +47,8 @@ import { FmeTrackingReport }  from './fmeTrackingReport.component';
     ProductGroupFindFormModule,
     ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ FmeTrackingReport ],
   
 })

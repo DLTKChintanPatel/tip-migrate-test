@@ -14,7 +14,8 @@ import { AmEscalationQueryModule } from "../amEscalationQuery/amEscalationQuery.
     GenericCodeMaintenanceListModule,
     AmEscalationQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [AmEscalationList]
 })
 class AmEscalationListModule { }

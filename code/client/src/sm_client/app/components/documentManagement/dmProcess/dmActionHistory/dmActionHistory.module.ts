@@ -20,7 +20,8 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
       DxHtmlEditorModule,
       TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DmActionHistory ],
     exports: [
       DmActionHistory

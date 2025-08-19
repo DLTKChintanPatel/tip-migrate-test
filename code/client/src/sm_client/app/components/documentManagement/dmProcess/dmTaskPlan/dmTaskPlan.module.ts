@@ -28,7 +28,8 @@ import { TipTaskPlanCommonModule } from "../../../tipProcessComponents/tipTaskPl
     DxNumberBoxModule,
     TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmTaskPlanComponent],
   
 })

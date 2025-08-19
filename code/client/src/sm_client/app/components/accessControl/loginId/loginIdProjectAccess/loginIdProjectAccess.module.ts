@@ -22,7 +22,7 @@ import { LoginIdProjectAccessComponent } from "./loginIdProjectAccess.component"
         GridModule,
         ProjectFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ]
+        RouterModule.forChild([])
 })
 class LoginIdProjectAccessModule {};
 

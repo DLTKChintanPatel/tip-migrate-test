@@ -18,7 +18,8 @@ import { RiLotCertificationLetter }  from './riLotCertificationLetter.component'
     TipDownloadFileModule,
     ReceiverFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ RiLotCertificationLetter ],
   
 })

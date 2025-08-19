@@ -25,7 +25,8 @@ import { CaReportsToAmRelation } from "./caReportsToAmRelation.component";
     LocationFindFormModule,
     PartNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaReportsToAmRelation ],
   
 })

@@ -29,7 +29,8 @@ import { ReceiverFindFormModule } from '../../../../common/findFormAngular/recei
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [RiPriorityByInspectionQuery]
 })
 class RiPriorityByInspectionQueryModule { }

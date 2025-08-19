@@ -16,7 +16,8 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [DataSegmentExportListComponent],
     
 })

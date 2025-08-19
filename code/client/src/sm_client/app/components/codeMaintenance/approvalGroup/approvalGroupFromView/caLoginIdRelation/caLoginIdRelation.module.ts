@@ -24,7 +24,8 @@ import { CaLoginIdRelationComponent } from "./caLoginIdRelation.component";
     LoginIdFindFormModule,
     TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [CaLoginIdRelationComponent],
   
 })

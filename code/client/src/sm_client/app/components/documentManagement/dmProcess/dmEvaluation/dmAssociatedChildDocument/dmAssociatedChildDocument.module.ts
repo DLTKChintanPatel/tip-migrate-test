@@ -25,7 +25,8 @@ import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComp
     TipAttributeDirectivesModule,
     TipAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [DmAssociatedChildDocument],
   
 })

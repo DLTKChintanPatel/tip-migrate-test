@@ -18,7 +18,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     DevExtremeModule,
     GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [FmeTypeRelCaTypeComponent],
   
 })

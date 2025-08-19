@@ -39,7 +39,8 @@ import { DevExtremeModule } from "devextreme-angular";
       TipAttachmentBarModule,
       TipOperationUpdateFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [OperationCodeDetailsComponent]
   })
 

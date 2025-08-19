@@ -11,7 +11,8 @@ import {ProgramCodeList} from "./programCodeList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ProgramCodeList]
 })
 class ProgramCodeListModule { }

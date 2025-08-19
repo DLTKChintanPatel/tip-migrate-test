@@ -13,7 +13,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ComplaintCodeList]
 })
 class ComplaintCodeListModule { }

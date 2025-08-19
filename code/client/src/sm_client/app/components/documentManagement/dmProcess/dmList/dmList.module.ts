@@ -20,7 +20,8 @@ import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/qu
       TipPivotGridModule,
       QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DmList ],
   })
   export class DmListModule { }

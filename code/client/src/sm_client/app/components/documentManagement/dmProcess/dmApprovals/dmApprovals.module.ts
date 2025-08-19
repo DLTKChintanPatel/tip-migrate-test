@@ -22,7 +22,8 @@ import { FormsModule } from "@angular/forms";
       TipAttachmentBarModule,
       DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    ],
+        RouterModule.forChild([])
+    ],
     declarations: [ DmApprovals ],
   })
 export class DmApprovalsModule { }

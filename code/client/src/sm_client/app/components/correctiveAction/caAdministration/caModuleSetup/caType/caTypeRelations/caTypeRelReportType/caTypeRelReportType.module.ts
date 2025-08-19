@@ -17,7 +17,8 @@ import { CaTypeRelReportType } from "./caTypeRelReportType.component";
     DevExtremeModule,
     GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  ],
+        RouterModule.forChild([])
+    ],
   declarations: [ CaTypeRelReportType ],
   
 })
