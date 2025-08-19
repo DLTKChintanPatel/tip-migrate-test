@@ -101,7 +101,7 @@ export interface NcTypeExtDTO extends BaseDTO {
     frcCmpltClsPop?: string;
     forceDefectQty?: string;
     frcCmpltNewPop?: string;
-    typeIdnPopup?: string;
+    typeIdnPopup?: number;
     frcCmpltIdnPop?: string;
     frcDsplyIdnPop?: string;
     frcDsplyPrePop?: string;
