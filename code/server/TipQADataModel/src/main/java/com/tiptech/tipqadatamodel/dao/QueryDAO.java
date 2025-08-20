@@ -550,14 +550,34 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
+    // FIX: Implement proper default query hierarchy (TWJ-6015-JMW-0002.01-03)
     public QSavedQuery getDefaultQuery ( String login, String qType, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        //Criteria cr = session.createCriteria( QSavedQuery.class );
-        //cr.add( Restrictions.eq( "ownerId", login ) );
-        //cr.add( Restrictions.eq( "qType", qType ) );
-        //cr.add( Restrictions.eq( "qDefault", "T" ) );
-        //QSavedQuery response = (QSavedQuery) cr.uniqueResult();
-        QSavedQuery response = null;
+        
+        // STEP 1: Look for personal/private default query first (highest precedence)
+        QSavedQuery personalDefault = getPersonalDefaultQuery(session, login, qType, businessUnit);
+        if (personalDefault != null) {
+            return personalDefault;
+        }
+        
+        // STEP 2: Look for supervised default query (second precedence) - TWJ-6015
+        QSavedQuery supervisedDefault = getSupervisedDefaultQuery(session, login, qType, businessUnit);
+        if (supervisedDefault != null) {
+            return supervisedDefault;
+        }
+        
+        // STEP 3: Look for public security group default query (third precedence)
+        QSavedQuery publicDefault = getPublicDefaultQuery(session, login, qType, businessUnit);
+        if (publicDefault != null) {
+            return publicDefault;
+        }
+        
+        // STEP 4: No default found
+        return null;
+    }
+    
+    // Helper method: Get personal/private default query
+    private QSavedQuery getPersonalDefaultQuery(Session session, String login, String qType, String businessUnit) {
         try {
             CriteriaBuilder builder = session.getCriteriaBuilder();
             CriteriaQuery<QSavedQuery> criteria = builder.createQuery(QSavedQuery.class);
@@ -566,15 +586,44 @@ public class QueryDAO extends BaseDAO {
                     builder.equal(root.get("ownerId"), login),
                     builder.equal(root.get("qType"), qType),
                     builder.equal(root.get("qDefault"), "T"),
+                    builder.equal(root.get("savePublic"), "F"), // Private queries only
                     builder.or(builder.equal(root.get("businessUnit"), businessUnit),
                             builder.isNull(root.get("businessUnit"))));
-            response = session.createQuery(criteria).getSingleResult();
+            return session.createQuery(criteria).getSingleResult();
         } catch (NoResultException e) {
             return null;
         } catch (Exception ex) {
-            logger.error("No default query records in the database.", ex);
+            logger.error("Error getting personal default query", ex);
+            return null;
         }
-        return response;
+    }
+    
+    // Helper method: Get public security group default query
+    private QSavedQuery getPublicDefaultQuery(Session session, String login, String qType, String businessUnit) {
+        try {
+            // This is a complex query that needs to join with user's security groups
+            String sql = "SELECT q.* FROM Q_SAVED_QUERY q " +
+                        "JOIN Q_SAVED_QUERY_SEC_GRP_REL qsr ON q.ID = qsr.Q_SAVED_QUERY_ID " +
+                        "JOIN AC_LOGIN_ID_SECURITY_GROUP alsg ON qsr.AC_SECURITY_GROUP_PK = alsg.AC_ID_SEC_GRP_PK " +
+                        "WHERE q.Q_TYPE = :qType " +
+                        "AND q.Q_DEFAULT = 'T' " +
+                        "AND q.SAVE_PUBLIC = 'T' " +
+                        "AND alsg.LOGIN_ID = :login " +
+                        "AND (q.BUSINESS_UNIT = :businessUnit OR q.BUSINESS_UNIT IS NULL) " +
+                        "ORDER BY q.DATE_MODIFIED DESC " +
+                        "LIMIT 1";
+            
+            NativeQuery query = session.createNativeQuery(sql, QSavedQuery.class);
+            query.setParameter("qType", qType);
+            query.setParameter("login", login);
+            query.setParameter("businessUnit", businessUnit);
+            
+            List<QSavedQuery> results = query.list();
+            return results.isEmpty() ? null : results.get(0);
+        } catch (Exception ex) {
+            logger.error("Error getting public default query", ex);
+            return null;
+        }
     }
 
     public int clearDefaultQuery ( String login, String qType ) {
@@ -642,9 +691,8 @@ public class QueryDAO extends BaseDAO {
 
                 List<Predicate> predicates = new ArrayList<>(4);
                 predicates.add(builder.equal(root.get("id"), id));
-                if (savePublic != null && "T".equals(savePublic)) {
-                    predicates.add(builder.equal(root.get("ownerId"), login));
-                }
+                // REQUIREMENT C: Remove restrictive owner check for public queries
+                // Allow authorized users to edit public queries
                 predicates.add(builder.equal(root.get("qType"), qType));
                 predicates.add(builder.or(builder.equal(root.get("businessUnit"), businessUnit),
                         builder.isNull(root.get("businessUnit"))));
@@ -661,6 +709,8 @@ public class QueryDAO extends BaseDAO {
                         myq.setSavePublic(savePublic);
                     }
                     myq.setSupervisedLoginId(supervisedLoginId);
+                    // REQUIREMENT C: Transfer ownership to current user
+                    myq.setOwnerId(login);
                 }
                 //session.save(myq);
             } catch (NoResultException e) {
@@ -1110,17 +1160,14 @@ public class QueryDAO extends BaseDAO {
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
-            sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
-        }
+        // 🚨 CRITICAL BUG FIX: Always include supervised login ID join for TWJ-6015 compliance
+        sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
+        sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
-        sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" (c.LOGINID = :login) \n OR");
-        }
-        sb.append(" a.OWNER_ID = :login)");
+        sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n");
+        sb.append("   OR (a.SUPERVISED_LOGIN_ID = 'T' AND c.LOGINID = :login) \n");  // 🚨 TWJ-6015: Add supervised query condition
+        sb.append("   OR a.OWNER_ID = :login)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("qType", qType);
@@ -1481,6 +1528,26 @@ public class QueryDAO extends BaseDAO {
         response = qlist.stream().map(QSavedQueryAcIdRelDTO::new).collect(Collectors.toList());
         return response;
     }
+    
+    // 🚨 TWJ-6015: Clear existing login ID associations for a query (for supervised query updates)
+    public void clearQSavedQueryAcIdRelByQueryId(long queryId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        try {
+            // Hard delete existing associations since table doesn't have rStatus field
+            String hql = "DELETE FROM QSavedQueryAcIdRel WHERE qSavedQueryId = :queryId";
+            
+            int deletedCount = session.createQuery(hql)
+                   .setParameter("queryId", queryId)
+                   .executeUpdate();
+                   
+            logger.info("Cleared {} existing login ID associations for query: {}", deletedCount, queryId);
+            
+        } catch (Exception e) {
+            logger.error("Error clearing login ID associations for query: " + queryId, e);
+            throw e;
+        }
+    }
 
 
     public int deleteAllAcIdRel(long id){
@@ -1533,6 +1600,108 @@ public class QueryDAO extends BaseDAO {
             }
         } else {
             return (String) item;
+        }
+    }
+
+    // REQUIREMENT G: Clear conflicting public default queries
+    @Transactional
+    public int clearPublicDefaultQueries(List<Long> securityGroups, Long excludeQueryId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = "UPDATE USER_QUERY " +
+                     "SET Q_DEFAULT = 'F' " +
+                     "WHERE SAVE_PUBLIC = 'T' " +
+                     "AND Q_DEFAULT = 'T' " +
+                     "AND ID != :excludeId " +
+                     "AND EXISTS (" +
+                     "    SELECT 1 FROM USER_QUERY_SECURITY_GROUP uqsg " +
+                     "    WHERE uqsg.QUERY_ID = USER_QUERY.ID " +
+                     "    AND uqsg.SECURITY_GROUP_ID IN (:securityGroups)" +
+                     ")";
+        
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("excludeId", excludeQueryId);
+        query.setParameterList("securityGroups", securityGroups);
+        
+        return query.executeUpdate();
+    }
+
+    // REQUIREMENT F: Clear private default queries (public precedence)
+    @Transactional
+    public int clearPrivateDefaultQueries(List<Long> securityGroups) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = "UPDATE USER_QUERY " +
+                     "SET Q_DEFAULT = 'F' " +
+                     "WHERE SAVE_PUBLIC = 'F' " +
+                     "AND Q_DEFAULT = 'T' " +
+                     "AND OWNER_ID IN (" +
+                     "    SELECT DISTINCT a.LOGIN_ID " +
+                     "    FROM AC_LOGIN_ID a " +
+                     "    JOIN AC_LOGIN_ID_SECURITY_GROUP alsg ON a.LOGIN_ID = alsg.LOGIN_ID " +
+                     "    WHERE alsg.AC_ID_SEC_GRP_PK IN (:securityGroups) " +
+                     "    AND (a.SUPERVISED_LOGIN_ID = 'F' OR a.SUPERVISED_LOGIN_ID IS NULL)" +
+                     ")";
+        
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("securityGroups", securityGroups);
+        
+        return query.executeUpdate();
+    }
+    
+    // FIX 2: Clear private default queries for specific user and query type
+    public int clearUserPrivateDefaultQueries(String loginId, String queryType, Long excludeQueryId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = "UPDATE Q_SAVED_QUERY " +
+                     "SET Q_DEFAULT = 'F' " +
+                     "WHERE Q_DEFAULT = 'T' " +
+                     "AND SAVE_PUBLIC = 'F' " +
+                     "AND OWNER_ID = :loginId " +
+                     "AND QUERY_TYPE = :queryType " +
+                     "AND ID != :excludeQueryId";
+        
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("loginId", loginId);
+        query.setParameter("queryType", queryType);
+        query.setParameter("excludeQueryId", excludeQueryId != null ? excludeQueryId : 0);
+        
+        return query.executeUpdate();
+    }
+    
+    // Helper method: Get supervised default query (TWJ-6015 requirement)
+    private QSavedQuery getSupervisedDefaultQuery(Session session, String login, String qType, String businessUnit) {
+        try {
+            // Query for supervised queries where this user is in the loginIds list
+            // This looks for queries where supervisedLoginId = 'T' and the current user is in the associated login IDs
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<QSavedQuery> criteria = builder.createQuery(QSavedQuery.class);
+            Root<QSavedQuery> root = criteria.from(QSavedQuery.class);
+            
+            criteria.select(root).where(
+                    builder.equal(root.get("qType"), qType),
+                    builder.equal(root.get("businessUnit"), businessUnit),
+                    builder.equal(root.get("qDefault"), "T"),
+                    builder.equal(root.get("supervisedLoginId"), "T"),
+                    builder.equal(root.get("active"), "T")
+            );
+            
+            List<QSavedQuery> supervisedQueries = session.createQuery(criteria).getResultList();
+            
+            // Filter by login ID in additionalProperties JSON (temporary implementation)
+            for (QSavedQuery query : supervisedQueries) {
+                String additionalProps = query.getAdditionalProperties();
+                if (additionalProps != null && additionalProps.contains(login)) {
+                    logger.debug("Found supervised default query: {} for user: {}", query.getName(), login);
+                    return query;
+                }
+            }
+            
+            return null;
+            
+        } catch (Exception e) {
+            logger.error("Error retrieving supervised default query for login: " + login, e);
+            return null;
         }
     }
 }

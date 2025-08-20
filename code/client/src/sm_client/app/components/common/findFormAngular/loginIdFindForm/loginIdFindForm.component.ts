@@ -52,16 +52,19 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 	}
 
     ngAfterViewInit(): void {
-        this.prepareGridInfo();
+        // Add delay to ensure ViewChild components are properly initialized
+        setTimeout(() => {
+            this.prepareGridInfo();
+        }, 100);
     }
 
     prepareGridInfo() {
-		let gridContainer = 'loginIdFindFormGridContainer';
+        let gridContainer = 'loginIdFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       this.getGridConfig(gridContainer),
             "gridData":         this.loginIdFindFormCustomStore
-        }
+        };
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<FindFormLoginIdDTO>{
@@ -179,10 +182,15 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     showFindForm(params?: any, multiSelect?: boolean) {
+        console.log('=== SHOWFINDFORM START ===');
+        
         this.clearFields();
+        
+        // Ensure grid info is prepared
         setTimeout(() => {
             this.prepareGridInfo();
         });
+        
         if (params) {
             this.additionalParams = params;
             if (params.includeInternalContact) {
@@ -199,8 +207,21 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
             this.additionalParams = null;
         }
 
-        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
+        
+        if (this.findFormComponent && this.findFormGridComponent?.dataGrid) {
+            console.log('Opening Login ID find form modal...');
+            this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
+            console.log('Modal opened successfully');
+        } else {
+            console.error('Components not ready:', {
+                findFormComponent: !!this.findFormComponent,
+                findFormGridComponent: !!this.findFormGridComponent,
+                dataGrid: !!this.findFormGridComponent?.dataGrid
+            });
+        }
+        
+        console.log('=== SHOWFINDFORM END ===');
     }
 
     isOkDisable() {
