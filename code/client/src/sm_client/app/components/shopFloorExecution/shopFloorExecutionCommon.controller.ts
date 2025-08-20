@@ -6003,9 +6003,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
         this.doFocus("#barCodeInput");
 
-        if (this.domain.fromSfeInstruction && !this.domain.opChngEventBroadcastedFromOpSelChange) {
-            this.domain.dispatchEvent('OPERATION_CHANGED');
-            this.domain.opChngEventBroadcastedFromOpSelChange = true;
+        if (this.domain.fromSfeInstruction) {
+            this.dispatchOperationChangedEventIfNeeded();
         }
         this.angularDataService.setCurrentOperationInfo(this.domain.currentOperationInfo);
 
@@ -6201,10 +6200,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
                     this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
                     || selectedRow.isStepReversedFromComplete == "T";
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
-                    }
+                    this.dispatchOperationChangedEventIfNeeded();
                     return true;
                 } else {
                     this.domain.currentOperationInfo.hasBeenOverridden = false;
@@ -6264,14 +6260,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             });
                         }
                     }
-                    if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
-                        this.domain.dispatchEvent('OPERATION_CHANGED');
-                        this.domain.opChngEventBroadcastedFromOpSelChange = true;
-                    }
+                    this.dispatchOperationChangedEventIfNeeded();
                     return false;
                 }
             }
         });
+    }
+
+    private dispatchOperationChangedEventIfNeeded(): void {
+        if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
+            this.domain.dispatchEvent('OPERATION_CHANGED');
+            this.domain.opChngEventBroadcastedFromOpSelChange = true;
+        }
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow: ShopFloorWorkOrderStep): void {
