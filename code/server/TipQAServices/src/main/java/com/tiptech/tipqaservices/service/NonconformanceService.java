@@ -11798,7 +11798,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public void populateNcDeviceHistoryPopupComments(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+    private void populateNcDeviceHistoryPopupComments(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
         for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
             if (!isNull(ncDeviceHistoryPopup.getCommentsMtsn()) && ncDeviceHistoryPopup.getCommentsMtsn() > 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncDeviceHistoryPopup.getCommentsMtsn(), ncDeviceHistoryPopup.getBusinessUnit());
