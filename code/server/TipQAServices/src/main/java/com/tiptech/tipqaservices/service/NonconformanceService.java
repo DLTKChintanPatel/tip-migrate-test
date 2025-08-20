@@ -2894,6 +2894,8 @@ public class NonconformanceService {
                             if(!isNullorEmpty(updatesNclineD.getReferenceDesignator())){
                                 updatesNclineD.setReferenceDesignator(updatesNclineD.getReferenceDesignator().toUpperCase());
                             }
+                            // Validate and populate required fields before saving
+                            validateAndPopulateNcLineDRequiredFields(updatesNclineD, newNcsn, req.getParentNcLetter(), req.getParentLineNumber(), req.getBusinessUnit());
                             nonconformanceDAO.saveNcLineD(updatesNclineD);
                         }
                     }
@@ -6820,6 +6822,8 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
                     nclineDUpdate.setReferenceDesignator(nclineDUpdate.getReferenceDesignator().toUpperCase());
                 }
+                // Validate and populate required fields before saving
+                validateAndPopulateNcLineDRequiredFields(nclineDUpdate, nclineD.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), req.getBusinessUnit());
                 nonconformanceDAO.saveNcLineD(nclineDUpdate);
             } else {
                 String[] excludedProperties = {"ndate", "nclineDPk", "loginid"};
@@ -7071,10 +7075,10 @@ public class NonconformanceService {
     }
 
     private void updateNclineDMemoText(NclineD nclineD) {
-        if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
+        if(("T".equalsIgnoreCase(nclineD.getIsTextRevised()))){
             nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), 0L));
         }
-        if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
+        if(("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised()))){
             nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), 0L));
         }
 
@@ -11747,5 +11751,79 @@ public class NonconformanceService {
             }
         }
         response.setContainsDefault(containsDefault);
+    }
+
+    /**
+     * Validates and populates default values for not-null fields in NclineD before saving.
+     * This method ensures all required fields are populated to prevent database constraint violations.
+     *
+     * @param nclineD The NclineD object to validate and populate
+     * @param ncsn The NC serial number 
+     * @param ncLetter The NC letter
+     * @param lineNumber The line number
+     * @param businessUnit The business unit
+     */
+    private void validateAndPopulateNcLineDRequiredFields(NclineD nclineD, Long ncsn, String ncLetter, Long lineNumber, String businessUnit) {
+        // Populate required fields that might be null
+        if ( isNull(nclineD.getNcsn())) {
+            nclineD.setNcsn(ncsn);
+        }
+        
+        if (isNullorEmpty(nclineD.getNcLetter())) {
+            nclineD.setNcLetter(ncLetter);
+        }
+        
+        if ( isNull(nclineD.getLineNumber())) {
+            nclineD.setLineNumber(lineNumber);
+        }
+        
+        if (isNullorEmpty(nclineD.getBusinessUnit())) {
+            nclineD.setBusinessUnit(businessUnit);
+        }
+        
+        // Set default values for boolean-like flags if not populated
+        if (isNullorEmpty(nclineD.getPopupComplete())) {
+            nclineD.setPopupComplete("F");
+        }
+        
+        if (isNull(nclineD.getAttachmentGrp())) {
+            nclineD.setAttachmentGrp(0L);
+        }
+        
+        if (isNull(nclineD.getRevision())) {
+            nclineD.setRevision(1L);
+        }
+        
+        if (isNullorEmpty(nclineD.getIsTextRevised())) {
+            nclineD.setIsTextRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsPopupRevised())) {
+            nclineD.setIsPopupRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsAttachmentRevised())) {
+            nclineD.setIsAttachmentRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getDetailTaskPlanReq())) {
+            nclineD.setDetailTaskPlanReq("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsLetterDeleted())) {
+            nclineD.setIsLetterDeleted("F");
+        }
+        
+        if (isNull(nclineD.getAttachmentGrpInvestigation())) {
+            nclineD.setAttachmentGrpInvestigation(0L);
+        }
+        
+        if (isNullorEmpty(nclineD.getIsInvestTextRevised())) {
+            nclineD.setIsInvestTextRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsInvestAttachmentRevised())) {
+            nclineD.setIsInvestAttachmentRevised("F");
+        }
     }
 }
