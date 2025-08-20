@@ -1,11 +1,14 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class NcDeviceHistoryPopup extends DomainBase {
     private long ncDeviceHistoryPopupPk;
@@ -43,7 +46,9 @@ public class NcDeviceHistoryPopup extends DomainBase {
     private String isCommentsRevised;
     private String complaintCode;
     private String complaintDesc;
-
+    @JsonIgnore
+    private List<MemoTextForReportDTO> commentsContent;
+ 
     public long getNcDeviceHistoryPopupPk() {
         return ncDeviceHistoryPopupPk;
     }
@@ -194,5 +199,13 @@ public class NcDeviceHistoryPopup extends DomainBase {
 
     public void setComplaintDesc(String complaintDesc) {
         this.complaintDesc = complaintDesc;
+    }
+    
+    public List<MemoTextForReportDTO> getCommentsContent() {
+        return commentsContent;
+    }
+
+    public void setCommentsContent(List<MemoTextForReportDTO> commentsContent) {
+        this.commentsContent = commentsContent;
     }
 }

@@ -106,6 +106,7 @@ import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcIdentificationReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
@@ -449,6 +450,19 @@ public class NonconformanceReportService {
                 || ncType.getTypeClsPopup().equals(EnumTypes.TIP_POPUPS_TYPES.FIVE_WHY_POPUP.getValue());
     }
 
+    public void addPopUpDataToNcIdentification(NcReportRequestDTO request, NcIdentificationReportDTO ncIdentificationReportDTO, Nonconform ncRecord, NcType ncType, boolean shouldIncludePopup) {
+        if (shouldIncludePopup) {
+            long popupId = ncType.getTypeIdnPopup();
+            TipPopupRequestDTO tipPopupRequestDTO =  new TipPopupRequestDTO(popupId,
+                    ncRecord.getNcsn(), null, true, ncRecord.getBusinessUnit());
+            TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
+            ncIdentificationReportDTO.setPopupId(popupId);
+            if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+                ncIdentificationReportDTO.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
+            }
+        }
+    }
+
     private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecordFromDb = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
@@ -562,7 +576,12 @@ public class NonconformanceReportService {
         ncIdentificationData.add(ncRecord);
 
         ncIdentificationData = timeZoneConvertService.convertTimeZoneForNonConforms(ncIdentificationData);
-        JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
+        ArrayList<NcIdentificationReportDTO> ncIdentificationReportData = new ArrayList<>();
+        NcIdentificationReportDTO ncIdentificationReportDTO = new NcIdentificationReportDTO();
+        BeanUtils.copyProperties(ncIdentificationData.get(0), ncIdentificationReportDTO);
+        ncIdentificationReportData.add(ncIdentificationReportDTO);
+        addPopUpDataToNcIdentification(request, ncIdentificationReportData.get(0), ncRecord, ncType, request.isIncludePopUpInformation() && "T".equals(ncType.getTypeIdnPopup()));
+        JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationReportData);
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
                         "ncIdentification", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
@@ -1358,6 +1377,9 @@ public class NonconformanceReportService {
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+            letter.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
+            letter.setPopupId(popupId);
         }
     }
     
