@@ -684,6 +684,162 @@ class ItemMasterServiceTest extends BaseServiceTest {
         }
         
         @Test
+        @DisplayName("should handle empty result map from DAO pagination query")
+        void shouldHandleEmptyResultMapFromDAOPaginationQuery() {
+            // Arrange
+            GetItemMasterQueryRequestDTO request = new GetItemMasterQueryRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setQueryLbu(false);
+            request.setRequireTotalCount(false);
+            
+            when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(Arrays.asList("TEST_BU"));
+            when(userInfo.getLoginId()).thenReturn("test_user");
+            when(itemDAO.getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user"))
+                    .thenReturn(new HashMap<>());
+            
+            // Act
+            GetItemMasterQueryResponseDTO result = itemMasterService.getItemMasterQueryResult(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getItemMasterList()).isEmpty();
+            assertThat(result.getTotalCount()).isNull();
+            
+            // Verify service interactions
+            verify(businessUnitService).getBusinessUnitList("TEST_BU");
+            verify(itemDAO).getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user");
+        }
+        
+        @Test
+        @DisplayName("should set total count when requireTotalCount is true")
+        void shouldSetTotalCountWhenRequireTotalCountIsTrue() {
+            // Arrange
+            GetItemMasterQueryRequestDTO request = new GetItemMasterQueryRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setRequireTotalCount(true);
+            
+            when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(Arrays.asList("TEST_BU"));
+            when(userInfo.getLoginId()).thenReturn("test_user");
+            
+            Map<Long, List<GetItemMasterQueryResponseObject>> mockResult = new HashMap<>();
+            List<GetItemMasterQueryResponseObject> itemList = Arrays.asList(
+                    createItemMasterQueryResponseObject("PN001"),
+                    createItemMasterQueryResponseObject("PN002"),
+                    createItemMasterQueryResponseObject("PN003")
+            );
+            mockResult.put(15L, itemList);
+            when(itemDAO.getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user"))
+                    .thenReturn(mockResult);
+            
+            // Act
+            GetItemMasterQueryResponseDTO result = itemMasterService.getItemMasterQueryResult(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(15L);
+            assertThat(result.getItemMasterList()).hasSize(3);
+            
+            // Verify service interactions
+            verify(businessUnitService).getBusinessUnitList("TEST_BU");
+            verify(itemDAO).getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user");
+        }
+        
+        @Test
+        @DisplayName("should not set total count when requireTotalCount is false")
+        void shouldNotSetTotalCountWhenRequireTotalCountIsFalse() {
+            // Arrange
+            GetItemMasterQueryRequestDTO request = new GetItemMasterQueryRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setRequireTotalCount(false);
+            
+            when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(Arrays.asList("TEST_BU"));
+            when(userInfo.getLoginId()).thenReturn("test_user");
+            
+            Map<Long, List<GetItemMasterQueryResponseObject>> mockResult = new HashMap<>();
+            List<GetItemMasterQueryResponseObject> itemList = Arrays.asList(createItemMasterQueryResponseObject("PN001"));
+            mockResult.put(100L, itemList);
+            when(itemDAO.getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user"))
+                    .thenReturn(mockResult);
+            
+            // Act
+            GetItemMasterQueryResponseDTO result = itemMasterService.getItemMasterQueryResult(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isNull();
+            assertThat(result.getItemMasterList()).hasSize(1);
+            
+            // Verify service interactions
+            verify(businessUnitService).getBusinessUnitList("TEST_BU");
+            verify(itemDAO).getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user");
+        }
+        
+        @Test
+        @DisplayName("should not set total count when requireTotalCount is null")
+        void shouldNotSetTotalCountWhenRequireTotalCountIsNull() {
+            // Arrange
+            GetItemMasterQueryRequestDTO request = new GetItemMasterQueryRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setRequireTotalCount(null);
+            
+            when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(Arrays.asList("TEST_BU"));
+            when(userInfo.getLoginId()).thenReturn("test_user");
+            
+            Map<Long, List<GetItemMasterQueryResponseObject>> mockResult = new HashMap<>();
+            mockResult.put(50L, Arrays.asList(createItemMasterQueryResponseObject("PN001")));
+            when(itemDAO.getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user"))
+                    .thenReturn(mockResult);
+            
+            // Act
+            GetItemMasterQueryResponseDTO result = itemMasterService.getItemMasterQueryResult(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isNull();
+            assertThat(result.getItemMasterList()).hasSize(1);
+            
+            // Verify service interactions
+            verify(businessUnitService).getBusinessUnitList("TEST_BU");
+            verify(itemDAO).getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user");
+        }
+        
+        @Test
+        @DisplayName("should handle large result sets from pagination query")
+        void shouldHandleLargeResultSetsFromPaginationQuery() {
+            // Arrange
+            GetItemMasterQueryRequestDTO request = new GetItemMasterQueryRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setQueryLbu(false);
+            request.setRequireTotalCount(true);
+            
+            when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(Arrays.asList("TEST_BU"));
+            when(userInfo.getLoginId()).thenReturn("test_user");
+            
+            // Create large result set
+            List<GetItemMasterQueryResponseObject> largeItemList = new ArrayList<>();
+            for (int i = 1; i <= 1000; i++) {
+                largeItemList.add(createItemMasterQueryResponseObject("PN" + String.format("%03d", i)));
+            }
+            
+            Map<Long, List<GetItemMasterQueryResponseObject>> mockResult = new HashMap<>();
+            mockResult.put(5000L, largeItemList);
+            when(itemDAO.getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user"))
+                    .thenReturn(mockResult);
+            
+            // Act
+            GetItemMasterQueryResponseDTO result = itemMasterService.getItemMasterQueryResult(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(5000L);
+            assertThat(result.getItemMasterList()).hasSize(1000);
+            
+            // Verify service interactions
+            verify(businessUnitService).getBusinessUnitList("TEST_BU");
+            verify(itemDAO).getItemMasterQueryResultWithPagination(request, Arrays.asList("TEST_BU"), "test_user");
+        }
+        
+        @Test
         @DisplayName("should get alternate part list by part number")
         void shouldGetAlternatePartListByPartNumber() {
             // Arrange
@@ -788,5 +944,13 @@ class ItemMasterServiceTest extends BaseServiceTest {
         processCode.setProcessCode("VALID_PC"); // Match the test expectation
         processCode.setBusinessUnit("VALID_BU"); // Add business unit to match validation
         return processCode;
+    }
+    
+    private GetItemMasterQueryResponseObject createItemMasterQueryResponseObject(String partNumber) {
+        GetItemMasterQueryResponseObject obj = new GetItemMasterQueryResponseObject();
+        // Note: GetItemMasterQueryResponseObject is constructed from Object[] in actual implementation
+        // For testing purposes, we create it and set any public fields if available
+        // Since this is a DTO that maps to query results, we'll use it as-is for mocking
+        return obj;
     }
 }
