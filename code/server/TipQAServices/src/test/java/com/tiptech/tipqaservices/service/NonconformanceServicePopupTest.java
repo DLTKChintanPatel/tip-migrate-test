@@ -579,6 +579,116 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
     }
 
     @Nested
+    @DisplayName("NC Device History Popup Tests")
+    class NcDeviceHistoryPopupTests {
+
+        @Test
+        @DisplayName("should retrieve NC Device History popup data with comments and complaint data")
+        void shouldRetrieveNcDeviceHistoryPopupDataWithCommentsAndComplaintData() {
+            // Given
+            TipPopupRequestDTO request = new TipPopupRequestDTO();
+            request.setModuleName("NC");
+            request.setPopupId(45L);
+            request.setBusinessUnit("TEST_BU");
+            request.setFromAuditTrail(false);
+            request.setModuleSn(12345L);
+
+            NcDeviceHistoryPopup mockPopup = new NcDeviceHistoryPopup();
+            mockPopup.setBusinessUnit("TEST_BU");
+            mockPopup.setNcsn(12345L);
+            mockPopup.setCommentsMtsn(67890L);
+
+            when(codeMaintenanceUtilDAO.getTipPopupData(eq(NcDeviceHistoryPopup.class), any(Map.class), anyString(), anyLong()))
+                    .thenReturn(Arrays.asList(mockPopup));
+
+            // When
+            TipPopupRequestResponseDTO result = nonconformanceService.getNcDeviceHistoryPopupData(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            verify(codeMaintenanceUtilDAO, times(1)).getTipPopupData(eq(NcDeviceHistoryPopup.class), any(Map.class), anyString(), anyLong());
+            verify(tipPopupMapUtilService, times(1)).getCommonNcPopupDataFetchMap(any(TipPopupRequestDTO.class));
+        }
+
+        @Test
+        @DisplayName("should save NC Device History popup data with memo handling")
+        void shouldSaveNcDeviceHistoryPopupDataWithMemoHandling() {
+            // Given
+            TipPopupRequestResponseDTO request = new TipPopupRequestResponseDTO();
+            request.setModuleType("NC");
+            request.setPopupId(45L);
+            
+            NcDeviceHistoryPopup popup = new NcDeviceHistoryPopup();
+            popup.setRevision(1);
+            popup.setBusinessUnit("TEST_BU");
+            popup.setCommentsText("Test comment");
+            popup.setIsCommentsRevised("T");
+            
+            request.setNcDeviceHistoryPopupList(Arrays.asList(popup));
+
+            // When
+            BaseDTO result = nonconformanceService.saveNcDeviceHistoryPopupData(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            verify(codeMaintenanceUtilDAO, times(2)).saveOrUpdate(any()); // popup + history
+        }
+
+        @Test
+        @DisplayName("should retrieve NC Device History popup data from audit trail")
+        void shouldRetrieveNcDeviceHistoryPopupDataFromAuditTrail() {
+            // Given
+            TipPopupRequestDTO request = new TipPopupRequestDTO();
+            request.setModuleName("NC");
+            request.setPopupId(45L);
+            request.setBusinessUnit("TEST_BU");
+            request.setFromAuditTrail(true);
+            request.setModuleSn(12345L);
+
+            NcDeviceHistoryPopupHist mockPopupHist = new NcDeviceHistoryPopupHist();
+            mockPopupHist.setBusinessUnit("TEST_BU");
+            mockPopupHist.setNcsn(12345L);
+            mockPopupHist.setCommentsMtsn(67890L);
+
+            when(codeMaintenanceUtilDAO.getTipPopupData(eq(NcDeviceHistoryPopupHist.class), any(Map.class), anyString(), anyLong(), any(Map.class)))
+                    .thenReturn(Arrays.asList(mockPopupHist));
+
+            // When
+            TipPopupRequestResponseDTO result = nonconformanceService.getNcDeviceHistoryPopupData(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            verify(codeMaintenanceUtilDAO, times(1)).getTipPopupData(eq(NcDeviceHistoryPopupHist.class), any(Map.class), anyString(), anyLong(), any(Map.class));
+            verify(tipPopupMapUtilService, times(1)).getCommonNcPopupDataFetchMap(any(TipPopupRequestDTO.class));
+        }
+
+        @Test
+        @DisplayName("should handle empty NC Device History popup data gracefully")
+        void shouldHandleEmptyNcDeviceHistoryPopupDataGracefully() {
+            // Given
+            TipPopupRequestDTO request = new TipPopupRequestDTO();
+            request.setModuleName("NC");
+            request.setPopupId(45L);
+            request.setBusinessUnit("TEST_BU");
+            request.setFromAuditTrail(false);
+            request.setFromReport(false);
+            request.setLetter("A");
+            request.setModuleSn(12345L);
+
+            when(codeMaintenanceUtilDAO.getTipPopupData(eq(NcDeviceHistoryPopup.class), any(Map.class), anyString(), anyLong()))
+                    .thenReturn(new ArrayList<>());
+
+            // When
+            TipPopupRequestResponseDTO result = nonconformanceService.getNcDeviceHistoryPopupData(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getNcDeviceHistoryPopupList()).hasSize(1); // Should create default popup
+            verify(codeMaintenanceUtilDAO, times(1)).getTipPopupData(eq(NcDeviceHistoryPopup.class), any(Map.class), anyString(), anyLong());
+        }
+    }
+
+    @Nested
     @DisplayName("getTotalLinkedNC() method tests")
     class GetTotalLinkedNCTests {
 
