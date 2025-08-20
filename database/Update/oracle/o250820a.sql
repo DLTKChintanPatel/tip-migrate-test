@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Enosis
-   date: 08/12/2025
+   date: 08/20/2025
    versions: 10.19.6
    issue: 2455286
    desc: Insert NC Device History Popup data in G_DLL_FORMS table
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o250812a';
+  filename := 'o250820a';
   res := update_begin_step(filename, '10.19.6');
   if res = 1 then
     Begin
