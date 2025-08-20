@@ -3,8 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntergration.component";
+import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntegration.component";
 
 export const businessUnitEmailIntegrationState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration',
