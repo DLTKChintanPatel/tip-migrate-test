@@ -19,26 +19,26 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="internalCustSerialNumRelTypeList" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.internalcustserialnumrel.internalcustserialnumrelquery" aria-controls="tab_disposition"
+        <li id="internalCustSerialNumRelTypeList" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/internalcustserialnumrel/query']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].QUERY}}
             </a>
         </li>
-         <li id="internalCustSerialNumRelTypeValidation" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.internalcustserialnumrel.internalcustserialnumrellist" aria-controls="tab_disposition"
+         <li id="internalCustSerialNumRelTypeValidation" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/internalcustserialnumrel/list']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].LIST}}
             </a>
         </li>
-       <li id="internalCustSerialNumRelTypeCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_3" attr.title="{{vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" uiSref="app.internalcustserialnumrel.internalcustserialnumrelformview" aria-controls="tab_disposition"
+       <li id="internalCustSerialNumRelTypeCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].FORM_VIEW}}" class="inner_tab wrap-lablel" [routerLink]="['/internalcustserialnumrel/formview']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].FORM_VIEW}}
             </a>
         </li>
     </ul>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
 

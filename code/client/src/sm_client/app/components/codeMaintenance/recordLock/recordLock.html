@@ -21,25 +21,25 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="recordLockQueryTabNav" class="inner_tab wrap-lablel" 
-                    uiSref="app.codemaintenance.recordlock.recordlockquery" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/codemaintenance/recordlock/query']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="recordLockListTabNav" class="inner_tab wrap-lablel"
-                uiSref="app.codemaintenance.recordlock.recordlocklist" aria-controls="tab_disposition" role="tab">
+                [routerLink]="['/codemaintenance/recordlock/list']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="recordLockTabNav" class="inner_tab wrap-lablel"
-                uiSref="app.codemaintenance.recordlock.recordlockformview" aria-controls="tab_disposition" role="tab">
+                [routerLink]="['/codemaintenance/recordlock/formview']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].RECORD_LOCK}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

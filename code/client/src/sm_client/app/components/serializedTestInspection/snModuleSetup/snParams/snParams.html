@@ -45,62 +45,62 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="snParamsList" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_1" [attr.title]="vari[0].REVISION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamshistlist" aria-controls="tab_disposition"
+        <li id="snParamsList" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_1" [attr.title]="vari[0].REVISION_HISTORY" class="inner_tab wrap-lablel" [routerLink]="['/snparams/histlist']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].REVISION_HISTORY}}
             </a>
         </li>
-         <li id="snParamsValidation" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_2" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsvalidation" aria-controls="tab_disposition"
+         <li id="snParamsValidation" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_2" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" [routerLink]="['/snparams/validation']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].VALIDATION}}
             </a>
         </li>
-       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_3" [attr.title]="vari[0].CODE_USAGE" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscodeusage" aria-controls="tab_disposition"
+       <li id="snParamsCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_3" [attr.title]="vari[0].CODE_USAGE" class="inner_tab wrap-lablel" [routerLink]="['/snparams/codeusage']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].CODE_USAGE}}
             </a>
         </li>
-       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <span uiSref="app.snparams.snparamstraceableconfig" style="display: none"></span>
-            <a id="tab_4" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstraceableconfig.details" aria-controls="tab_disposition"
+       <li id="snParamsCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <span [routerLink]="['/snparams/traceableconfig']" style="display: none"></span>
+            <a id="tab_4" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" [routerLink]="['/snparams/traceableconfig/details']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].TRACEABLE_CONFIGURATION}}
             </a>
         </li>
-        <li id="snParamsDevAppr" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_5" [attr.title]="vari[0].DEVICE_APPROVAL" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsdeviceappr" aria-controls="tab_disposition"
+        <li id="snParamsDevAppr" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_5" [attr.title]="vari[0].DEVICE_APPROVAL" class="inner_tab wrap-lablel" [routerLink]="['/snparams/deviceappr']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].DEVICE_APPROVAL}}
             </a>
         </li>
-        <li id="snParamsTestInsp" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_6" [attr.title]="vari[0].TEST_INSPECTION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstestinspection" aria-controls="tab_disposition"
+        <li id="snParamsTestInsp" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_6" [attr.title]="vari[0].TEST_INSPECTION" class="inner_tab wrap-lablel" [routerLink]="['/snparams/testinspection']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].TEST_INSPECTION}}
             </a>
         </li>
-         <li id="snParamsOpeartionsRoutes" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_61" [attr.title]="vari[0].OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsoperationroutes" aria-controls="tab_disposition"
+         <li id="snParamsOpeartionsRoutes" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_61" [attr.title]="vari[0].OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" [routerLink]="['/snparams/operationroutes']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].OPERATIONS_ROUTINGS}}
             </a>
         </li>
-        <li id="snParamsUiConfig" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_10" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsuiconfig.tcdetail" aria-controls="tab_disposition" role="tab">
+        <li id="snParamsUiConfig" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_10" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" [routerLink]="['/snparams/uiconfig/tcdetail']" aria-controls="tab_disposition" role="tab">
                 {{vari[0].UI_CONFIG}}
             </a>
         </li>
-        <li id="snParamsComments" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_8" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscomments" aria-controls="tab_disposition"
+        <li id="snParamsComments" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_8" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" [routerLink]="['/snparams/comments']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].COMMENTS}}
             </a>
         </li>
     </ul>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
 <download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
