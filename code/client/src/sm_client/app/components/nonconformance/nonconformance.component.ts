@@ -1182,7 +1182,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 }
                             }
                         });
-                        selectedListRow.ncStatus = documentReversalNcStatus;
+                        if (selectedListRow) {
+                            selectedListRow.ncStatus = documentReversalNcStatus;
+                        }
                         this.domain.headerInfo.ncStatus = documentReversalNcStatus;
 
                     }
