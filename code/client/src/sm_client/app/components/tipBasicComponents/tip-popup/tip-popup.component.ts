@@ -1003,8 +1003,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     validateNcDeviceHistoryPopupDataBeforeSaving(): Promise<boolean> {
         if (this.currentPopupData["investRequired"] === "T") {
-            if(isNullOrUndefined(this.currentPopupData["investAssignedTo"]) || 
-               isNullOrUndefined(this.currentPopupData["dateInvestAssigned"])) {
+            if(isNullOrEmpty(this.currentPopupData["investAssignedTo"]) || 
+               isNullOrEmpty(this.currentPopupData["dateInvestAssigned"])) {
                 let errorMessage = this.getVariMessage("INVESTIGATION_REQUIRED_ENTER_ASSIGNED_TO_DATE_ASSIGNED");
                 return this.showWarningMessage(errorMessage).then(() => {
                     return false;

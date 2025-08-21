@@ -580,7 +580,7 @@ public class NonconformanceReportService {
         NcIdentificationReportDTO ncIdentificationReportDTO = new NcIdentificationReportDTO();
         BeanUtils.copyProperties(ncIdentificationData.get(0), ncIdentificationReportDTO);
         ncIdentificationReportData.add(ncIdentificationReportDTO);
-        addPopUpDataToNcIdentification(request, ncIdentificationReportData.get(0), ncRecord, ncType, request.isIncludePopUpInformation() && "T".equals(ncType.getTypeIdnPopup()));
+        addPopUpDataToNcIdentification(request, ncIdentificationReportData.get(0), ncRecord, ncType, request.isIncludePopUpInformation() && "T".equals(ncType.getPrintIdnPop()));
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationReportData);
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
