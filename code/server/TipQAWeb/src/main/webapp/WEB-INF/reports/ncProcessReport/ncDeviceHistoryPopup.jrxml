@@ -89,7 +89,7 @@
 				</textElement>
 				<text><![CDATA[Manufacture Date]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy">
 				<reportElement stretchType="ElementGroupHeight" x="127" y="26" width="103" height="20" uuid="42c87fc8-071d-4ee0-b692-535e56feee74">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{manufactureDate} != null)]]></printWhenExpression>
@@ -126,7 +126,7 @@
 				</textElement>
 				<text><![CDATA[Expiration Date]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy">
 				<reportElement stretchType="ElementGroupHeight" x="128" y="46" width="102" height="20" uuid="2cce3c75-932a-4cde-9943-a76692f24850">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{expirationDate} != null)]]></printWhenExpression>
