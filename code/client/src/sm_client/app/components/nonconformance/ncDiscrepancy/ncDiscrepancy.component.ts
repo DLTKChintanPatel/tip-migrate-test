@@ -5873,8 +5873,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     checkPopupDataCompleted(): Promise<void> {
         return new Promise((resolve,reject) => {
             if (this.ncType.typePrePopup == TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP && this.isPopupRequiredIdn()) {
-                let letterALines = this.ncData.nclines.filter(ncLine => ncLine.ncLetter === 'A');
-                if (!this.isPopupComplete('T', letterALines, this.getVariMessage('POPUP_IS_INCOMPLETE'))) {
+                if (this.ncRecord.popupComplete !== 'T') {
+                    this.warningMessage = this.getVariMessage('POPUP_IS_INCOMPLETE');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject();
                     return;
                 }

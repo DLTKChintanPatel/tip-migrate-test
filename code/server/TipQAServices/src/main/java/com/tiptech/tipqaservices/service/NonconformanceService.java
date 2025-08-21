@@ -1637,7 +1637,7 @@ public class NonconformanceService {
         nonconformance.setNcRev("A");
         nonconformance.setEditSerials("T");
         nonconformance.setModLinkBroken("F");
-        nonconformance.setPopupComplete("F");
+        nonconformance.setPopupComplete("T".equals(nonconformance.getPopupComplete()) ? "T" : "F");
         nonconformance.setAttachGrpAppr(0);
         nonconformance.setIsIdentPopupRevised("F");
         nonconformance.setIsApprovalTextRevised("F");
@@ -3622,7 +3622,7 @@ public class NonconformanceService {
             ncRecord.setNcRev("A");
             ncRecord.setEditSerials("T");
             ncRecord.setModLinkBroken("F");
-            ncRecord.setPopupComplete("F");
+            ncRecord.setPopupComplete("T".equals(req.getPopupComplete()) ? "T" : "F");
             ncRecord.setAttachGrpAppr(0);
             ncRecord.setIsIdentPopupRevised("F");
             ncRecord.setIsApprovalAttachmentRevised("F");
@@ -7477,7 +7477,7 @@ public class NonconformanceService {
             ncRecord.setNcRev("A");
             ncRecord.setEditSerials("T");
             ncRecord.setModLinkBroken("F");
-            ncRecord.setPopupComplete("F");
+            ncRecord.setPopupComplete("T".equals(req.getPopupComplete()) ? "T" : "F");
             ncRecord.setAttachGrpAppr(0);
             ncRecord.setIsIdentPopupRevised("F");
             ncRecord.setIsApprovalAttachmentRevised("F");
@@ -11842,7 +11842,7 @@ public class NonconformanceService {
 
         for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
             NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist = new NcDeviceHistoryPopupHist();
-            ncDeviceHistoryPopup.setRevision(ncDeviceHistoryPopup.getRevision() + 1);
+            ncDeviceHistoryPopup.setRevision(this.getNextRevisionForNcDeviceHistoryPopup(ncDeviceHistoryPopup));
             ncDeviceHistoryPopup.setDateModified(dateUtils.getCurrentUTCDate());
             ncDeviceHistoryPopup.setWhoModified(userInfo.getLoginId());
             
@@ -11855,5 +11855,22 @@ public class NonconformanceService {
             codeMaintenanceUtilDAO.saveOrUpdate(ncDeviceHistoryPopupHist);
         }
         return new BaseDTO();
+    }
+
+    private long getNextRevisionForNcDeviceHistoryPopup(NcDeviceHistoryPopup popupObj) {
+        if(popupObj.getRevision() > 0) {
+            return popupObj.getRevision() + 1; // when we have saved some data for the letter and line
+        }
+        List<NcDeviceHistoryPopup> otherLines = codeMaintenanceUtilDAO.getTipPopupData(
+                NcDeviceHistoryPopup.class,
+                Map.of("ncsn", popupObj.getNcsn(), "businessUnit", popupObj.getBusinessUnit()),
+                "ncsn",
+                popupObj.getNcsn()
+        );
+        if(ListUtils.isListNullOrEmpty(otherLines)) {
+            return 1; // when we are creating a new revision for a letter and no lines exist yet
+        }
+        // when we are creating new revision for a line, and other lines exist for the letter
+        return otherLines.stream().mapToLong(NcDeviceHistoryPopup::getRevision).max().orElse(0) + 1;
     }
 }

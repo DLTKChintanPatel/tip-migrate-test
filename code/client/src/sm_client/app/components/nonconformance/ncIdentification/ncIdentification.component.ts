@@ -8448,9 +8448,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     popupDataOkclicked(): void {
         if (this.isPopupRequiredIdn()) {
-            let updatedNcLine = this.ncData.nclines.find(ncLine => ncLine.ncLetter == 'A');
-            updatedNcLine.isLetterUpdating = "T";
-            updatedNcLine.popupComplete = 'T';
+            let ncRecord = this.ncData.ncRecord;
+            ncRecord.popupComplete = 'T';
+            this.domain.isNcUpdating = true;
             this.saveData();
         }
     }

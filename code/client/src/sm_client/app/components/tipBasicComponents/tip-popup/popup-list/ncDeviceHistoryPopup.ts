@@ -50,7 +50,8 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "whoModified",
-                   "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
+                   "cssClass":             "col-sm-6 tip-pop-up-box-width-100px form-control",
+                   "cssStyleParent":       {'padding-left': '25px'},
                    "cssClassLabel":        "col-sm-6",
                    "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                }, {
@@ -62,7 +63,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "manufactureDate",
-                   "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                   "cssClass":             "col-sm-6 tip-pop-up-box-width-150px form-control",
                    "cssClassLabel":        "col-sm-6",
                    "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
                },{
@@ -109,9 +110,9 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "expirationDate",
-                   "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                   "cssClass":             "col-sm-6 tip-pop-up-box-width-150px form-control",
                    "cssClassLabel":        "col-sm-4",
-                   "cssStyleLabel":        {'margin-right': '35px'},
+                   "cssStyleLabel":        {'margin-right': '23px', 'margin-left': '12px'},
                    "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
             }, {
                     "id":                   "assignedTo",
@@ -124,10 +125,10 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                     "bindValue":            "investAssignedTo",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "ngClickEvent":         self.openLoginIdFindForm.bind(self, "investAssignedTo"),
-                    "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                    "cssClass":             "col-sm-6 tip-pop-up-box-width-150px form-control",
                     "cssClassLabel":        "col-sm-6",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                    "cssStyleParent":       {'padding-left': '200px'},
+                    "cssStyleParent":       {'padding-left': '140px'},
                     "iconPosition":         "icon-position-4"
             }, {
                     "id":                   "investigationRequired",
@@ -150,10 +151,10 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "dateInvestAssigned",
-                   "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                   "cssClass":             "col-sm-6 tip-pop-up-box-width-150px form-control",
                    "cssClassLabel":        "col-sm-6",
                    "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
-                   "cssStyleParent":      {'padding-left': '360px'},
+                   "cssStyleParent":       {'padding-left': '300px'},
                    "iconPosition":         "icon-position-4"
             }, {
                     "id":                   "comments",
