@@ -26,6 +26,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
+    popupListforIDN: GDllForms[];
     popupListforWD: GDllForms[];
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
@@ -55,6 +56,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     ngOnInit(): void {
         super.onInit();
         this.manageScreenAccess();
+        this.popupListforIDN = [];
         this.popupListforWPD = [];
         this.popupListforWD = [];
         this.popupListforCA = [];
@@ -114,6 +116,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     populatePopupLists(data: GDllFormsResponseDTO) {
+        this.popupListforIDN = data.gDllFormsList.filter((rec) => this.filterPopupListforIDN(rec));
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
         this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T' || rec.appliesToPur == 'T');
@@ -122,6 +125,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     popupModified() {
+        if (this.domain.ncType && this.domain.ncType.typeIdnPopup == 0) {
+            this.domain.ncType.frcCmpltIdnPop = "F";
+            this.domain.ncType.frcDsplyIdnPop = "F";
+            this.domain.ncType.printIdnPop = "F";
+        }
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
             this.domain.ncType.frcCmpltNewPop = "F";
@@ -362,5 +370,17 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;
         return gridConfig;
+    }
+
+    filterPopupListforIDN(rec: GDllForms): boolean {
+        return rec.dllFormSn == 0 || (rec.appliesToIdn === 'T' && rec.dllFormSn == 45);
+    }
+
+    isAutoDispalyIdnPopDisabled(): boolean {
+        return this.isSetupIdnPopDisabled() || this.domain.ncType.typeIdnPopup == 45;
+    }
+
+    isSetupIdnPopDisabled(): boolean {
+        return this.screenIsViewOnly || this.domain.ncType.typeIdnPopup == 0;
     }
 }

@@ -2,7 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
+import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcWorkCenterPopup;
-import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop7;
 
 import java.util.List;
@@ -61,6 +60,7 @@ public class NcCreatePreDispPrintDTO {
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
+    private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
 
     public String getLetter() {
         return letter;
@@ -418,5 +418,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
+    }
+
+    public List<NcDeviceHistoryPopup> getNcDeviceHistoryPopupList() {
+        return ncDeviceHistoryPopupList;
+    }
+
+    public void setNcDeviceHistoryPopupList(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        this.ncDeviceHistoryPopupList = ncDeviceHistoryPopupList;
     }
 }
