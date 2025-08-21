@@ -1960,7 +1960,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     saveQuery(): void {
         // REQUIREMENT C & D: Validate edit permissions
         if (!this.canEditQuery()) {
-            this.showInfoMessage('You do not have permission to edit this query.');
+            this.showWarningMessage("QUERY_EDIT_PERMISSION_DENIED");
             return;
         }
 
@@ -1987,7 +1987,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         // REQUIREMENT C: Validate complete permission set for public queries
         if (this.newQuery.savePublic === 'T' && !this.hasCompletePermissionSet()) {
-            this.showInfoMessage('You must have "Manage Public Grid/Query Settings" permission for ALL selected security groups.');
+            this.showWarningMessage("PERMISSION_MANAGED_QUERY_SECURITY_GROUP");
             return;
         }
 
