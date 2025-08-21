@@ -15,7 +15,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
   selector: 'tip-route-code-find-form',
-  templateUrl: './routeCodeFindForm.html'
+  templateUrl: './routeCodeFindForm.html',
+    standalone: false
 })
 
 export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {

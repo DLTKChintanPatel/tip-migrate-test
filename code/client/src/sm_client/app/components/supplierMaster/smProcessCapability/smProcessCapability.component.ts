@@ -31,7 +31,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'sm-process-capability',
-    templateUrl: './smProcessCapability.html'
+    templateUrl: './smProcessCapability.html',
+    standalone: false
 })
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

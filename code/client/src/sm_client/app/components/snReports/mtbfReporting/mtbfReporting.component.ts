@@ -23,7 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'mtbf-reporting',
-    templateUrl: './mtbfReporting.html'
+    templateUrl: './mtbfReporting.html',
+    standalone: false
 })
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
     mtbfReportingService: MtbfReportingService;

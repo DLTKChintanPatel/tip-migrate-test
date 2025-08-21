@@ -11,7 +11,8 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
 
 @Component({
   selector: 'tip-ip-type-find-form',
-  templateUrl: './ipTypeFindForm.html'
+  templateUrl: './ipTypeFindForm.html',
+    standalone: false
 })
 
 export class IpTypeFindFormComponent implements OnInit {

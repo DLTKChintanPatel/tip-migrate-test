@@ -26,7 +26,8 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
 
 @Component({
     selector: 'tm-class-scheduling',
-    templateUrl: './tmClassScheduling.html'
+    templateUrl: './tmClassScheduling.html',
+    standalone: false
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
     tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;

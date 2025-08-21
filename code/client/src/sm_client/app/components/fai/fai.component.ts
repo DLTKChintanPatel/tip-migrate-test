@@ -15,7 +15,8 @@ import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-fil
 
 @Component({
     selector: 'fai',
-    templateUrl: './fai.html'
+    templateUrl: './fai.html',
+    standalone: false
 })
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiWarningMessage: string;

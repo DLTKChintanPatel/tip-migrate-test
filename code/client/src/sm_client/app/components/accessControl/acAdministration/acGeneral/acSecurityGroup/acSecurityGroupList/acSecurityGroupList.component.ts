@@ -19,6 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-list',
     templateUrl: './acSecurityGroupList.html',
+    standalone: false
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

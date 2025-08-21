@@ -16,7 +16,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'tm-skill-classification',
-    templateUrl: './tmSkillClassification.html'
+    templateUrl: './tmSkillClassification.html',
+    standalone: false
   })
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
     tmSkillClassificationService: TmSkillClassificationService;

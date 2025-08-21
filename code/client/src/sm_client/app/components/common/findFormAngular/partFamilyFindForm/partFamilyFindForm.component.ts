@@ -11,7 +11,8 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
 
 @Component({
   selector: 'tip-part-family-find-form',
-  templateUrl: './partFamilyFindForm.html'
+  templateUrl: './partFamilyFindForm.html',
+    standalone: false
 })
 
 export class PartFamilyFindFormComponent implements OnInit {

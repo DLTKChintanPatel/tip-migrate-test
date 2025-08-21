@@ -17,7 +17,8 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'asset-repair',
-    templateUrl: './assetRepair.html'
+    templateUrl: './assetRepair.html',
+    standalone: false
 })
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{

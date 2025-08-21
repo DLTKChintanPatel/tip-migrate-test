@@ -12,7 +12,8 @@ import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 
 @Component({
   selector: 'tip-zoom-memo-form',
-  templateUrl: './tipZoomMemoForm.html'
+  templateUrl: './tipZoomMemoForm.html',
+    standalone: false
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

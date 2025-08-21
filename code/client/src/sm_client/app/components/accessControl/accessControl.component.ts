@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
     selector: 'access-control',
-    templateUrl: './accessControl.html'
+    templateUrl: './accessControl.html',
+    standalone: false
 })
 
 export class AccessControlComponent {

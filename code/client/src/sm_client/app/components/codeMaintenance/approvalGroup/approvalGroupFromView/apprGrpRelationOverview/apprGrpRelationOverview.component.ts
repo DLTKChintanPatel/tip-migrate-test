@@ -13,7 +13,8 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 
 @Component({
     selector: 'appr-grp-relation-overview',
-    templateUrl: './apprGrpRelationOverview.html'
+    templateUrl: './apprGrpRelationOverview.html',
+    standalone: false
 })
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

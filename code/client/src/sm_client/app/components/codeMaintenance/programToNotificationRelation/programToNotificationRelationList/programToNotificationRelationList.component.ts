@@ -14,7 +14,8 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 
 @Component({
 	selector:    'program-to-notification-relation-list',
-	templateUrl: './programToNotificationRelationList.html'
+	templateUrl: './programToNotificationRelationList.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationListComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

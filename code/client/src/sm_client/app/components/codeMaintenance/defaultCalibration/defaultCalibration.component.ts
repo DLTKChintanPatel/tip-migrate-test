@@ -13,7 +13,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'default-calibration',
-    templateUrl: './defaultCalibration.html'
+    templateUrl: './defaultCalibration.html',
+    standalone: false
   })
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
     validData: boolean;

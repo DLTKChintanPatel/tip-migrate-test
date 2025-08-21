@@ -6,7 +6,8 @@ import { Enums } from "../../common/enums-angular";
 
 @Component({
     selector: 'tip-task-plan-common',
-    templateUrl: './tipTaskPlanCommon.html'
+    templateUrl: './tipTaskPlanCommon.html',
+    standalone: false
 })
 export class TipTaskPlanCommonComponent {
     vari?: any;

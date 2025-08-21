@@ -16,7 +16,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
 	selector: 'program-to-plan-approval-relation-query',
-	templateUrl: './programToPlanApprovalRelationQuery.html'
+	templateUrl: './programToPlanApprovalRelationQuery.html',
+    standalone: false
   })
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;

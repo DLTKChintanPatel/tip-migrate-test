@@ -16,6 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'process-code',
     templateUrl: './processCode.html',
+    standalone: false
 })
 
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {

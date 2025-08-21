@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'sample-method-form-view',
-    templateUrl: './sampleMethodFormView.html'
+    templateUrl: './sampleMethodFormView.html',
+    standalone: false
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleMethodFormViewService: SampleMethodFormViewService;

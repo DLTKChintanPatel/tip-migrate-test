@@ -46,7 +46,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     templateUrl: './smGeneral.html',
-    selector: 'sm-general'
+    selector: 'sm-general',
+    standalone: false
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smGeneralData: SupplierListResultDTOExt;

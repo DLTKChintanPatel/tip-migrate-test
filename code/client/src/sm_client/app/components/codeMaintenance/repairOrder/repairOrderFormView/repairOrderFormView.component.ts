@@ -19,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'repair-order-form-view',
-    templateUrl: './repairOrderFormView.html'
+    templateUrl: './repairOrderFormView.html',
+    standalone: false
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

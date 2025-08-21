@@ -18,7 +18,8 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'cm-escalation-query',
-	templateUrl: './cmEscalationQuery.html'
+	templateUrl: './cmEscalationQuery.html',
+    standalone: false
   })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

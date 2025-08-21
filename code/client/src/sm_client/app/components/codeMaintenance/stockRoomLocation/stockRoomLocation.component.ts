@@ -17,7 +17,8 @@ import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocation
 
 @Component({
 	selector: 'stock-room-location',
-    templateUrl: './stockRoomLocation.html'
+    templateUrl: './stockRoomLocation.html',
+    standalone: false
   })
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
     stockRoomLocationService: StockRoomLocationService;

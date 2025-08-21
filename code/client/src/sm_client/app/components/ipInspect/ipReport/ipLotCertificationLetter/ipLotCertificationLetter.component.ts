@@ -14,7 +14,8 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 
 @Component({
     selector: 'ip-lot-certification-letter',
-    templateUrl: './ipLotCertificationLetter.html'
+    templateUrl: './ipLotCertificationLetter.html',
+    standalone: false
 })
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {

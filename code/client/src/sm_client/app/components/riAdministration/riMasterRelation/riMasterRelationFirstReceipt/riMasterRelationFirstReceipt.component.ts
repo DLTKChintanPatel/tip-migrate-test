@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-master-relation-first-receipt', 
-    templateUrl: './riMasterRelationFirstReceipt.html'
+    templateUrl: './riMasterRelationFirstReceipt.html',
+    standalone: false
 })
 export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

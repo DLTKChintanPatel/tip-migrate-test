@@ -18,7 +18,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',
-    templateUrl: './itemMasterAlternateParts.html'
+    templateUrl: './itemMasterAlternateParts.html',
+    standalone: false
 })
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

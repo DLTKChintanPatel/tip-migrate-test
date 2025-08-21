@@ -7,7 +7,8 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-relations',
-    templateUrl: './fmeTypeRelations.html' 
+    templateUrl: './fmeTypeRelations.html',
+    standalone: false 
 })
 export class FmeTypeRelationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

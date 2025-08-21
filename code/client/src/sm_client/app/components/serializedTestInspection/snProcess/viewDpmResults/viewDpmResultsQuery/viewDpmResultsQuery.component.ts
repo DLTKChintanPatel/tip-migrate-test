@@ -23,7 +23,8 @@ import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataserv
 
 @Component({
 	selector: 'view-dpm-results-query',
-	templateUrl: './viewDpmResultsQuery.html'
+	templateUrl: './viewDpmResultsQuery.html',
+    standalone: false
   })
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;

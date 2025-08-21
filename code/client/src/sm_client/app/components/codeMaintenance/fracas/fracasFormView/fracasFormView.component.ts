@@ -14,6 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'fracas-form-view',
     templateUrl: './fracasFormView.html',
+    standalone: false
 })
 
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {

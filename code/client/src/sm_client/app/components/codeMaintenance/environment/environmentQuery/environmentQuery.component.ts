@@ -16,7 +16,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'environment-query',
-	templateUrl: './environmentQuery.html'
+	templateUrl: './environmentQuery.html',
+    standalone: false
   })
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;

@@ -16,7 +16,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-status-form-view',
-    templateUrl: './assetStatusFormView.html'
+    templateUrl: './assetStatusFormView.html',
+    standalone: false
 })
 export class AssetStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusFormViewService: AssetStatusFormViewService;

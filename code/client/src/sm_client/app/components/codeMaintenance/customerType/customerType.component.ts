@@ -14,7 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'customer-type',
-    templateUrl: './customerType.html'
+    templateUrl: './customerType.html',
+    standalone: false
 })
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {

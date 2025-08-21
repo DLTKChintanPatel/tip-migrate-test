@@ -17,7 +17,8 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'gt-master-revision-history',
-    templateUrl: './gtMasterRevisionHistory.html'
+    templateUrl: './gtMasterRevisionHistory.html',
+    standalone: false
 })
 
 export class GtMasterRevisionHistoryComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

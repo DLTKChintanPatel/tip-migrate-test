@@ -12,7 +12,8 @@ import { GProcessCode } from "../../../../common/dataservice/domain/gProcessCode
 
 @Component({
   selector: 'tip-process-find-form',
-  templateUrl: './processFindForm.html'
+  templateUrl: './processFindForm.html',
+    standalone: false
 })
 
 export class ProcessFindFormComponent implements OnInit {

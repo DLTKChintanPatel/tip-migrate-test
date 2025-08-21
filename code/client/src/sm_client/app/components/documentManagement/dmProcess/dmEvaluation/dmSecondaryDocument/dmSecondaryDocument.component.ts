@@ -15,7 +15,8 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'dm-secondary-document',
-    templateUrl: './dmSecondaryDocument.html'
+    templateUrl: './dmSecondaryDocument.html',
+    standalone: false
 })
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 	stateName: string;

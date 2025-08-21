@@ -11,7 +11,8 @@ import { GtToolCriticalityResponseDTO } from '../../../../common/dataservice/dto
 
 @Component({
   selector: 'tip-asset-criticality-find-form',
-  templateUrl: './assetCriticalityFindForm.html'
+  templateUrl: './assetCriticalityFindForm.html',
+    standalone: false
 })
 
 export class AssetCriticalityFindFormComponent implements OnInit {

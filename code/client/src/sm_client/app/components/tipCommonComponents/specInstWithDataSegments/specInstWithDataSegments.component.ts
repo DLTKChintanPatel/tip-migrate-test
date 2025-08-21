@@ -10,7 +10,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     selector: "spec-inst-with-data-segments",
-    templateUrl: "./specInstWithDataSegments.html"
+    templateUrl: "./specInstWithDataSegments.html",
+    standalone: false
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {
 

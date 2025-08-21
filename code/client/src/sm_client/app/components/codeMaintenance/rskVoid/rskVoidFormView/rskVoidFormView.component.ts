@@ -21,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'rsk-void-form-view',
-    templateUrl: './rskVoidFormView.html'
+    templateUrl: './rskVoidFormView.html',
+    standalone: false
 })
 export class RskVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidFormViewService: RskVoidFormViewService;

@@ -14,6 +14,7 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/datase
 @Component({
     selector: 'department-query',
     templateUrl: './departmentQuery.html',
+    standalone: false
 })
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{

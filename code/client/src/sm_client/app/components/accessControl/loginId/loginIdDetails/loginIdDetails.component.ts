@@ -25,7 +25,8 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
 
 @Component({
     selector: 'login-id-details',
-    templateUrl: './loginIdDetails.html'
+    templateUrl: './loginIdDetails.html',
+    standalone: false
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

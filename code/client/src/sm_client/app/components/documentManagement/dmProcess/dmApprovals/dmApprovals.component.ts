@@ -36,7 +36,8 @@ export type changeApprType = {
 
 @Component({
     templateUrl: './dmApprovals.html',
-    selector: 'dm-approvals'
+    selector: 'dm-approvals',
+    standalone: false
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

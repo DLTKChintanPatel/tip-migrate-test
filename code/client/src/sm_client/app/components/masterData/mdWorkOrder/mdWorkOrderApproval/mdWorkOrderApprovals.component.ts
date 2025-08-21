@@ -6,7 +6,8 @@ import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
 
 @Component({
     selector: 'md-work-order-approvals',
-    templateUrl: './mdWorkOrderApprovals.html'
+    templateUrl: './mdWorkOrderApprovals.html',
+    standalone: false
 })
 export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 

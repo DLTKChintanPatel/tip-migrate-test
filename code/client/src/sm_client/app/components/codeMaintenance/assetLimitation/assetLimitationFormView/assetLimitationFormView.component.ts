@@ -14,7 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-limitation-form-view',
-    templateUrl: './assetLimitationFormView.html'
+    templateUrl: './assetLimitationFormView.html',
+    standalone: false
 })
 export class AssetLimitationFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationFormViewService: AssetLimitationFormViewService;

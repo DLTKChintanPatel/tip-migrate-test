@@ -15,7 +15,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'asset-family',
-    templateUrl: './assetFamily.html'
+    templateUrl: './assetFamily.html',
+    standalone: false
   })
 export class AssetFamily extends BaseComponentController implements OnInit, OnDestroy{
     assetFamilyService: AssetFamilyService;

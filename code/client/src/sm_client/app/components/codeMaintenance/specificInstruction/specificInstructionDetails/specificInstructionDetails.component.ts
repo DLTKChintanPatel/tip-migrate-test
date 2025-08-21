@@ -37,7 +37,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'specific-instruction-details',
-    templateUrl: './specificInstructionDetails.html'
+    templateUrl: './specificInstructionDetails.html',
+    standalone: false
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;

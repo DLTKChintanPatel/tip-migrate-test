@@ -15,7 +15,8 @@ import { NcTaskPlanTemplateListService } from './ncTaskPlanTemplateList.service'
 
 @Component({
 	selector: 'nc-task-plan-template-list',
-	templateUrl: './ncTaskPlanTemplateList.html'
+	templateUrl: './ncTaskPlanTemplateList.html',
+    standalone: false
   })
 export class NcTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncTaskPlanTemplateListService: NcTaskPlanTemplateListService;

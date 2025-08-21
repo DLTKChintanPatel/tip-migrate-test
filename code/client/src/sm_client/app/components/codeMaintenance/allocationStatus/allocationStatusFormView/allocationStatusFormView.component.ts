@@ -22,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'allocation-status-form-view',
-    templateUrl: './allocationStatusFormView.html'
+    templateUrl: './allocationStatusFormView.html',
+    standalone: false
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     allocationStatusFormViewService: AllocationStatusFormViewService;

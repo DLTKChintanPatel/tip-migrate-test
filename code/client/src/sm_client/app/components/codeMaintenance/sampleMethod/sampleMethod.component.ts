@@ -16,7 +16,8 @@ import { SampleMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
 	selector: 'sample-method',
-    templateUrl: './sampleMethod.html'
+    templateUrl: './sampleMethod.html',
+    standalone: false
   })
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
     sampleMethodService: SampleMethodService;

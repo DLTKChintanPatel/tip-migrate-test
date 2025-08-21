@@ -23,7 +23,8 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-approval-group',
-    templateUrl: './dmTypeApprovalGroup.html'
+    templateUrl: './dmTypeApprovalGroup.html',
+    standalone: false
 })
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToAprovals, DmTypeDomain, DmTypeApprovalGroupService> {

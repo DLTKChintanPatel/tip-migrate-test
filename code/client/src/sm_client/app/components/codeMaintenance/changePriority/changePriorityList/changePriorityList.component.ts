@@ -18,7 +18,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'change-priority-list',
-	templateUrl: './changePriorityList.html'
+	templateUrl: './changePriorityList.html',
+    standalone: false
   })
 export class ChangePriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changePriorityListService: ChangePriorityListService;

@@ -17,7 +17,8 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
 
 @Component({
     selector: 'sample-method-to-sample-size-query',
-    templateUrl: './sampleMethodToSampleSizeQuery.html'
+    templateUrl: './sampleMethodToSampleSizeQuery.html',
+    standalone: false
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;

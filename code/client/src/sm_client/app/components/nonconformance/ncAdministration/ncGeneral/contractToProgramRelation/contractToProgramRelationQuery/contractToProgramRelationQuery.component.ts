@@ -19,7 +19,8 @@ import { ContractToProgramRelationService } from '../contractToProgramRelation.s
 
 @Component({
 	selector: 'contract-to-program-relation-query',
-	templateUrl: './contractToProgramRelationQuery.html'
+	templateUrl: './contractToProgramRelationQuery.html',
+    standalone: false
   })
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationQueryService: ContractToProgramRelationQueryService;

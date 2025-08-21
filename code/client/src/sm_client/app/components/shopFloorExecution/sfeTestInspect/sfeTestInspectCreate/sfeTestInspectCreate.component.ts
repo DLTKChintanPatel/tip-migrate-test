@@ -46,7 +46,8 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 
 @Component({
     selector: 'sfe-test-inspect-create',
-    templateUrl: './sfeTestInspectCreate.html'
+    templateUrl: './sfeTestInspectCreate.html',
+    standalone: false
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility

@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'export-license-loginid-rel',
-    templateUrl: './exportLicenseLoginIdRel.html'
+    templateUrl: './exportLicenseLoginIdRel.html',
+    standalone: false
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

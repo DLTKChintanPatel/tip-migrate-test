@@ -17,6 +17,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
     selector: 'spc-past-results-list',
     templateUrl: './spcPastResultsList.html',
+    standalone: false
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsListService: SpcPastResultsListService;

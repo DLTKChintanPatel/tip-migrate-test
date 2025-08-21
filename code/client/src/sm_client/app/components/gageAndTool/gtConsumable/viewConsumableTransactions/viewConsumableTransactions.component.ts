@@ -15,7 +15,8 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 
 @Component({
 	selector: 'view-consumable-transactions',
-    templateUrl: './viewConsumableTransactions.html'
+    templateUrl: './viewConsumableTransactions.html',
+    standalone: false
   })
 export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
     viewConsumableTransactionsService: ViewConsumableTransactionsService;

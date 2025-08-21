@@ -18,6 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'factory-code-list',
     templateUrl: './factoryCodeList.html',
+    standalone: false
 })
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -11,7 +11,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'sn-process-report-type-general',
-    templateUrl: './snProcessReportTypeGeneral.html'
+    templateUrl: './snProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonController implements OnInit, OnDestroy {
     snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService;

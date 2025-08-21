@@ -4,7 +4,8 @@
 import { Directive, HostListener } from "@angular/core";
 
 @Directive({
-    selector: '[alphabetOnly]'
+    selector: '[alphabetOnly]',
+    standalone: false
 })
 export class AlphabetOnlyDirective {
     key: any;

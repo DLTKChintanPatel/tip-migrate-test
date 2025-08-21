@@ -17,7 +17,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'view-consumable-transactions-form-view',
-    templateUrl: './viewConsumableTransactionsFormView.html'
+    templateUrl: './viewConsumableTransactionsFormView.html',
+    standalone: false
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;

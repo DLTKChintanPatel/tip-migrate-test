@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'program-code-query',
     templateUrl: './programCodeQuery.html',
+    standalone: false
 })
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{

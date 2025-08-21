@@ -16,7 +16,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
 @Component({
 	selector: 'nc-type-setup-comments',
-	templateUrl: './ncTypeSetupComments.html'
+	templateUrl: './ncTypeSetupComments.html',
+    standalone: false
   })
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;

@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'environment-form-view',
-    templateUrl: './environmentFormView.html'
+    templateUrl: './environmentFormView.html',
+    standalone: false
 })
 export class EnvironmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     environmentFormViewService: EnvironmentFormViewService;

@@ -18,6 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'work-order-type-list',
     templateUrl: './workOrderTypeList.html',
+    standalone: false
 })
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

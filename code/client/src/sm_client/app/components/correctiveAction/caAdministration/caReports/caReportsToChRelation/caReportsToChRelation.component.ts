@@ -17,7 +17,8 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
 
 @Component({
 	selector: 'ca-reports-to-ch-relation',
-    templateUrl: './caReportsToChRelation.html'
+    templateUrl: './caReportsToChRelation.html',
+    standalone: false
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {

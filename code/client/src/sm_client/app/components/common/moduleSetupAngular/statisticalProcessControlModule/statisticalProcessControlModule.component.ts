@@ -12,7 +12,8 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 @Component({
     selector: 'statistical-process-control-module',
-    templateUrl: './statisticalProcessControlModule.html'
+    templateUrl: './statisticalProcessControlModule.html',
+    standalone: false
 })
 export class StatisticalProcessControlModuleComponent {
     @Input() lang: any;

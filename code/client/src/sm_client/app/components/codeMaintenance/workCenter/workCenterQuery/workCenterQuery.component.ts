@@ -11,7 +11,8 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
 
 @Component({
     selector: 'work-center-query',
-    templateUrl: './workCenterQuery.html'
+    templateUrl: './workCenterQuery.html',
+    standalone: false
   })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;

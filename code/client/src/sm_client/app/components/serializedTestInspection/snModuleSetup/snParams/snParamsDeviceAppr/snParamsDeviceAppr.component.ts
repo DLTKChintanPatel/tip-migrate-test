@@ -11,7 +11,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-device-appr',
-    templateUrl: './snParamsDeviceAppr.html'
+    templateUrl: './snParamsDeviceAppr.html',
+    standalone: false
   })
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

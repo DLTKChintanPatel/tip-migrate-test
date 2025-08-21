@@ -11,7 +11,8 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 
 @Component({
 	selector: 'menu-item-access',
-    templateUrl: './menuItemAccess.html'
+    templateUrl: './menuItemAccess.html',
+    standalone: false
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 

@@ -31,7 +31,8 @@ import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder
 
 @Component({
     selector: 'login-id-list',
-    templateUrl: './loginIdList.html'
+    templateUrl: './loginIdList.html',
+    standalone: false
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
     loginIdListGridContainer: string;

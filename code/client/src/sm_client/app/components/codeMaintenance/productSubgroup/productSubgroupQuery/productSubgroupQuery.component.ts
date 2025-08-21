@@ -14,6 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'product-subgroup-query',
     templateUrl: './productSubgroupQuery.html',
+    standalone: false
 })
 
 export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {

@@ -14,7 +14,8 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'spc-parameters-comments',
-    templateUrl: './spcParametersComments.html'
+    templateUrl: './spcParametersComments.html',
+    standalone: false
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SpcParametersDomain;

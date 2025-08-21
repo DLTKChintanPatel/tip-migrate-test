@@ -17,7 +17,8 @@ import {
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',
-    templateUrl: './snProcessReportTypeBodyAndClosing.html'
+    templateUrl: './snProcessReportTypeBodyAndClosing.html',
+    standalone: false
 })
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;

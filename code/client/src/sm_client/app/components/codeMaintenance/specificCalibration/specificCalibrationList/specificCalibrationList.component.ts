@@ -20,6 +20,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 @Component({
     selector: 'specific-calibration-list',
     templateUrl: './specificCalibrationList.html',
+    standalone: false
 })
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

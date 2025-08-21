@@ -22,7 +22,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular'
 
 @Component({
     selector: 'am-type-ca-type-relation',
-    templateUrl: './amTypeCATypeRelation.html'
+    templateUrl: './amTypeCATypeRelation.html',
+    standalone: false
 })
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {

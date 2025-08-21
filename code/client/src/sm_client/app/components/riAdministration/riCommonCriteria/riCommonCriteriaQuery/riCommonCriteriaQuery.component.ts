@@ -16,7 +16,8 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-query',
-	templateUrl: './riCommonCriteriaQuery.html'
+	templateUrl: './riCommonCriteriaQuery.html',
+    standalone: false
   })
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

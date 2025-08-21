@@ -18,7 +18,8 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 
 @Component({
   selector: 'tip-login-id-find-form',
-  templateUrl: './loginIdFindForm.html'
+  templateUrl: './loginIdFindForm.html',
+    standalone: false
 })
 
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {

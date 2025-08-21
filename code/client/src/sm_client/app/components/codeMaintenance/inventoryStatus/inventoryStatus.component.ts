@@ -15,7 +15,8 @@ import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
 	selector: 'inventory-status',
-    templateUrl: './inventoryStatus.html'
+    templateUrl: './inventoryStatus.html',
+    standalone: false
   })
 export class InventoryStatus extends BaseComponentController implements OnInit, OnDestroy{
     inventoryStatusService: InventoryStatusService;

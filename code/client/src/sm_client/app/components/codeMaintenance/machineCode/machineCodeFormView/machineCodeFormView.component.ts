@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'machine-code-form-view',
     templateUrl: './machineCodeFormView.html',
+    standalone: false
 })
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{

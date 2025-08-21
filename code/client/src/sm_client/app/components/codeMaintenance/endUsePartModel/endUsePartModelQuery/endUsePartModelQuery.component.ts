@@ -13,7 +13,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'end-use-part-model-query',
-	templateUrl: './endUsePartModelQuery.html'
+	templateUrl: './endUsePartModelQuery.html',
+    standalone: false
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;

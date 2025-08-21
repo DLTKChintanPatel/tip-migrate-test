@@ -19,7 +19,8 @@ import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types
 
 @Component({
     selector: 'sample-adjust-form-view',
-    templateUrl: './sampleAdjustFormView.html'
+    templateUrl: './sampleAdjustFormView.html',
+    standalone: false
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustFormViewService: SampleAdjustFormViewService;

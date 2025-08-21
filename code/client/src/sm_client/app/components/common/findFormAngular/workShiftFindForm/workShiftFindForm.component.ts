@@ -12,7 +12,8 @@ import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkS
 
 @Component({
   selector: 'tip-work-shift-find-form',
-  templateUrl: './workShiftFindForm.html'
+  templateUrl: './workShiftFindForm.html',
+    standalone: false
 })
 
 export class WorkShiftFindFormComponent implements OnInit {

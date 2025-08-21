@@ -15,7 +15,8 @@ import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClause
 
 @Component({
 	selector: 'ri-clause-id-list',
-	templateUrl: './riClauseIdList.html'
+	templateUrl: './riClauseIdList.html',
+    standalone: false
   })
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseIdListService: RiClauseIdListService;

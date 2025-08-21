@@ -16,7 +16,8 @@ import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 
 @Component({
 	selector: 'country-code',
-    templateUrl: './countryCode.html'
+    templateUrl: './countryCode.html',
+    standalone: false
   })
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;

@@ -7,7 +7,8 @@ import { FindFormService } from '../findForm.service';
 
 @Component({
 	selector: 'find-form-grid',
-	templateUrl: './findFormGrid.html'
+	templateUrl: './findFormGrid.html',
+    standalone: false
 })
 export class FindFormGridComponent implements AfterViewInit {
     @Input() lang: any;

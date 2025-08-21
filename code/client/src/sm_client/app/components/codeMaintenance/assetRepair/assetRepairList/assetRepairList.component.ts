@@ -17,7 +17,8 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 
 @Component({
 	selector: 'asset-repair-list',
-	templateUrl: './assetRepairList.html'
+	templateUrl: './assetRepairList.html',
+    standalone: false
 })
 
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

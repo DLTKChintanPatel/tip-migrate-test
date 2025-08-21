@@ -16,7 +16,8 @@ import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'gt-escalation-query',
-	templateUrl: './gtEscalationQuery.html'
+	templateUrl: './gtEscalationQuery.html',
+    standalone: false
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

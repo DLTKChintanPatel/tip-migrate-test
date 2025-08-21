@@ -18,7 +18,8 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-receiver-find-form',
-  templateUrl: './receiverFindForm.html'
+  templateUrl: './receiverFindForm.html',
+    standalone: false
 })
 
 export class ReceiverFindFormComponent implements AfterViewInit {

@@ -14,7 +14,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'specific-instruction-approvals',
-    templateUrl: './specificInstructionApprovals.html'
+    templateUrl: './specificInstructionApprovals.html',
+    standalone: false
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;

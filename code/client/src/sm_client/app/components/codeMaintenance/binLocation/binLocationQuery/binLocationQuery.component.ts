@@ -13,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'bin-location-query',
-	templateUrl: './binLocationQuery.html'
+	templateUrl: './binLocationQuery.html',
+    standalone: false
 })
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {

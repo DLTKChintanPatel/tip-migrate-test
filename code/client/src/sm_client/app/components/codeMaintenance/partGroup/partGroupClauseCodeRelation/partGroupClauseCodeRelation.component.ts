@@ -26,6 +26,7 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 @Component({
     selector: 'part-group-clause-code-relation',
     templateUrl: './partGroupClauseCodeRelation.html',
+    standalone: false
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{

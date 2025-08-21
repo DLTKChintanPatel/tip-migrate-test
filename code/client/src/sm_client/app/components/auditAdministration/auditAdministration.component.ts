@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
     selector: 'audit-administration',
-    templateUrl: './auditAdministration.html'
+    templateUrl: './auditAdministration.html',
+    standalone: false
 })
 
 export class AuditAdministrationComponent {

@@ -37,6 +37,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
+    standalone: false
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     workOrderMRUValues: string[];

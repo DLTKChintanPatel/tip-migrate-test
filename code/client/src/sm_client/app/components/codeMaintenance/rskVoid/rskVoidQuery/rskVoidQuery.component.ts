@@ -20,7 +20,8 @@ import { PartNumberFindFormComponent } from '../../../common/findFormAngular/par
 
 @Component({
 	selector: 'rsk-void-query',
-	templateUrl: './rskVoidQuery.html'
+	templateUrl: './rskVoidQuery.html',
+    standalone: false
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;

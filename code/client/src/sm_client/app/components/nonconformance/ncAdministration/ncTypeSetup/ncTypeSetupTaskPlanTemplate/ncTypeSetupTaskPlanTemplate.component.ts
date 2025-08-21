@@ -27,7 +27,8 @@ import { NcTaskPlanTemplateLower } from 'src/sm_client/app/common/dataservice/do
 
 @Component({
     selector: 'nc-type-setup-task-plan-template',
-    templateUrl: './ncTypeSetupTaskPlanTemplate.html'
+    templateUrl: './ncTypeSetupTaskPlanTemplate.html',
+    standalone: false
 })
 export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<TaskPlanTemplateForNcTypeDTO, NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService> {

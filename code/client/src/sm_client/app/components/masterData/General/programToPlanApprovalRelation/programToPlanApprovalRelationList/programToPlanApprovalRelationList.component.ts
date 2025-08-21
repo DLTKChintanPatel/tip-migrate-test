@@ -16,7 +16,8 @@ import { ProgramToPlanApprovalRelationListService } from './programToPlanApprova
 
 @Component({
 	selector: 'program-to-plan-approval-relation-list',
-	templateUrl: './programToPlanApprovalRelationList.html'
+	templateUrl: './programToPlanApprovalRelationList.html',
+    standalone: false
   })
 export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;

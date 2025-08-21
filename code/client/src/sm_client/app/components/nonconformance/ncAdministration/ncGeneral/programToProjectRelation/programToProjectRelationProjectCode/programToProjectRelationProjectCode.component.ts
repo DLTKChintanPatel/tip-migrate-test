@@ -26,7 +26,8 @@ import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
     selector: 'program-to-project-relation-form-view',
-    templateUrl: './programToProjectRelationProjectCode.html'
+    templateUrl: './programToProjectRelationProjectCode.html',
+    standalone: false
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;

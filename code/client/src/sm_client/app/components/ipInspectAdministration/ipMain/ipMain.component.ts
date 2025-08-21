@@ -6,7 +6,8 @@ import { IpMainCommonController } from "./ipMainCommon.controller";
 
 @Component({
     selector: 'ip-main',
-    templateUrl: './ipMain.html'
+    templateUrl: './ipMain.html',
+    standalone: false
 })
 export class IpMainComponent extends IpMainCommonController implements OnInit, OnDestroy {
 

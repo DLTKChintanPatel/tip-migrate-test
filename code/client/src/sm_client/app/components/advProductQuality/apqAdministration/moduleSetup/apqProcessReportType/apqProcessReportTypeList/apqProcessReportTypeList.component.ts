@@ -21,7 +21,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'apq-process-report-type-list',
-	templateUrl: './apqProcessReportTypeList.html'
+	templateUrl: './apqProcessReportTypeList.html',
+    standalone: false
   })
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeListService: ApqProcessReportTypeListService;

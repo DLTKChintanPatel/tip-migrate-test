@@ -11,7 +11,8 @@ import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubsc
 
 @Component({
   selector: 'tip-subscription-identifier-find-form',
-  templateUrl: './subscriptionIdentifierFindForm.html'
+  templateUrl: './subscriptionIdentifierFindForm.html',
+    standalone: false
 })
 export class SubscriptionIdentifierFindFormComponent implements OnInit {
 	@Input() lang: any;

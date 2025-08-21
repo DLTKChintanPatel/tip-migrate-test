@@ -31,7 +31,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'am-common-criteria-form-view',
-    templateUrl: './amCommonCriteriaFormView.html'
+    templateUrl: './amCommonCriteriaFormView.html',
+    standalone: false
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
     amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;

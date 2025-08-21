@@ -7,7 +7,8 @@ import { DataSegmentExportCommonController } from './DataSegmentExportCommon.con
 
 @Component({
     selector: 'data-segment-export',
-    templateUrl: './dataSegmentExport.html'
+    templateUrl: './dataSegmentExport.html',
+    standalone: false
 })
 
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {

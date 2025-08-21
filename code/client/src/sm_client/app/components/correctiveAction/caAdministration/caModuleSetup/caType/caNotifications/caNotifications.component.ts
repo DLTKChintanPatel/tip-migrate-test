@@ -13,7 +13,8 @@ import { CaTypeNotificationsService } from './caNotifications.service';
 
 @Component({
 	selector: 'ca-notifications',
-	templateUrl: './caNotifications.html'
+	templateUrl: './caNotifications.html',
+    standalone: false
   })
 export class CaTypeNotifications extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeNotificationsService: CaTypeNotificationsService;

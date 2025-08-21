@@ -28,7 +28,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
-    templateUrl: './operationCodeSkillLevelRelation.html'
+    templateUrl: './operationCodeSkillLevelRelation.html',
+    standalone: false
   })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;

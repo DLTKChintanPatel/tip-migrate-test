@@ -9,7 +9,8 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-code-usage',
-    templateUrl: './dmTypeCodeUsage.html'
+    templateUrl: './dmTypeCodeUsage.html',
+    standalone: false
   })
 export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

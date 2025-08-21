@@ -11,7 +11,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
 	selector: 'nc-escalation',
-    templateUrl: './ncEscalation.html'
+    templateUrl: './ncEscalation.html',
+    standalone: false
   })
 export class NcEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

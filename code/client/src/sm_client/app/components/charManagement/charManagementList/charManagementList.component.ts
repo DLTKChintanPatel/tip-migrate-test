@@ -23,7 +23,8 @@ import { CharManagementService } from '../charManagement.service';
 
 @Component({
 	selector: 'char-management-list',
-	templateUrl: './charManagementList.html'
+	templateUrl: './charManagementList.html',
+    standalone: false
   })
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;

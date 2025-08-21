@@ -33,6 +33,7 @@ import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUti
 @Component({
     selector: 'check-out-transaction',
     templateUrl: './checkOutTransaction.html',
+    standalone: false
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

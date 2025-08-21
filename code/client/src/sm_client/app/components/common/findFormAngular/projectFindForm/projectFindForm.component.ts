@@ -15,7 +15,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-project-find-form',
-  templateUrl: './projectFindForm.html'
+  templateUrl: './projectFindForm.html',
+    standalone: false
 })
 
 export class ProjectFindFormComponent implements AfterViewInit {

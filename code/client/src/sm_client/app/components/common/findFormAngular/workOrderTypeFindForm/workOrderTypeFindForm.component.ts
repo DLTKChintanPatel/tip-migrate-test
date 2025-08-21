@@ -13,7 +13,8 @@ import {GWorkOrderType} from "../../../../common/dataservice/domain/gWorkOrderTy
 
 @Component({
   selector: 'tip-work-order-type-find-form',
-  templateUrl: './workOrderTypeFindForm.html'
+  templateUrl: './workOrderTypeFindForm.html',
+    standalone: false
 })
 
 export class WorkOrderTypeFindFormComponent implements OnInit {

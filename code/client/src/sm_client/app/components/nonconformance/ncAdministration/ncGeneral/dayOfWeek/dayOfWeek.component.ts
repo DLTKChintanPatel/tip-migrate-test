@@ -17,6 +17,7 @@ import { GAgeHours } from '../../../../../common/dataservice/domain/gAgeHours.mo
 @Component({
     selector: 'day-of-week',
     templateUrl: 'dayOfWeek.html',
+    standalone: false
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{

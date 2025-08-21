@@ -12,7 +12,8 @@ import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model"
 
 @Component({
     selector: 'pmr-nonconformance',
-    templateUrl: './pmrNonconformance.html'
+    templateUrl: './pmrNonconformance.html',
+    standalone: false
 })
 export class PmrNonconformance extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

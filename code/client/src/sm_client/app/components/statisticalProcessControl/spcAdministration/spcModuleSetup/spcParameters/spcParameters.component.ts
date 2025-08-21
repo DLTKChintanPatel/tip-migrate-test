@@ -11,7 +11,8 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 
 @Component({
     selector: 'spc-parameters',
-    templateUrl: './spcParameters.html'
+    templateUrl: './spcParameters.html',
+    standalone: false
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
     spcParametersService: SpcParametersService;

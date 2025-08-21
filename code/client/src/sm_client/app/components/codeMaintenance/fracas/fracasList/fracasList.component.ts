@@ -18,6 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'fracas-list',
     templateUrl: './fracasList.html',
+    standalone: false
 })
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {

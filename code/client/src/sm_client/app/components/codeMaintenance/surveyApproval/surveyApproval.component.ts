@@ -16,7 +16,8 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
 
 @Component({
 	selector: 'survey-approval',
-    templateUrl: './surveyApproval.html'
+    templateUrl: './surveyApproval.html',
+    standalone: false
   })
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
     surveyApprovalService: SurveyApprovalService;

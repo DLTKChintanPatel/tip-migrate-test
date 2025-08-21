@@ -25,7 +25,8 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
 
 @Component({
     templateUrl: './apqActionHistory.html',
-    selector: 'apq-action-history'
+    selector: 'apq-action-history',
+    standalone: false
 })
 
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -24,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ca-escalation-form-view',
-    templateUrl: './caEscalationFormView.html'
+    templateUrl: './caEscalationFormView.html',
+    standalone: false
 })
 export class CaEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: CaEscalationDomain;

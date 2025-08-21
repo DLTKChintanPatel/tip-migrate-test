@@ -15,7 +15,8 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 
 @Component({
 	selector: 'defect-location-query',
-	templateUrl: './defectLocationQuery.html'
+	templateUrl: './defectLocationQuery.html',
+    standalone: false
   })
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;

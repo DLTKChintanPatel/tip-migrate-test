@@ -16,6 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'item-master-ui-config',
     templateUrl: './itemMasterUiConfig.html',
+    standalone: false
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupDomain: AcSecurityGroupDomain;

@@ -15,7 +15,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'detection-control-form-view',
-    templateUrl: './detectionControlFormView.html'
+    templateUrl: './detectionControlFormView.html',
+    standalone: false
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlFormViewService: DetectionControlFormViewService;

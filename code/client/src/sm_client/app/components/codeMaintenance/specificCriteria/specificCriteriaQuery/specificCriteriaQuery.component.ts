@@ -26,7 +26,8 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
 	selector: 'specific-criteria-query',
-	templateUrl: './specificCriteriaQuery.html'
+	templateUrl: './specificCriteriaQuery.html',
+    standalone: false
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

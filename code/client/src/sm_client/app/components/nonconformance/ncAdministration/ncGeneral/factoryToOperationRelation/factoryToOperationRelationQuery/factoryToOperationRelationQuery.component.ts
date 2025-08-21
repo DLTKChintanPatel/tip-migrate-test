@@ -17,7 +17,8 @@ import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/fi
 
 @Component({
 	selector: 'factory-to-operation-relation-query',
-	templateUrl: './factoryToOperationRelationQuery.html'
+	templateUrl: './factoryToOperationRelationQuery.html',
+    standalone: false
   })
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;

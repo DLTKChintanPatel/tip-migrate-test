@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 @Component({
     selector: 'warehouse-query',
     templateUrl: './warehouseQuery.html',
+    standalone: false
 })
 
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{

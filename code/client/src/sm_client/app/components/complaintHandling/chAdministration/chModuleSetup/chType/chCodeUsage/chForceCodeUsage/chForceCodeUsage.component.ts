@@ -11,7 +11,8 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
 
 @Component({
     selector: 'ch-force-code-usage',
-    templateUrl: './chForceCodeUsage.html'
+    templateUrl: './chForceCodeUsage.html',
+    standalone: false
 })
 export class ChForceCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

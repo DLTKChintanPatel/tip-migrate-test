@@ -21,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fme-void-form-view',
-    templateUrl: './fmeVoidFormView.html'
+    templateUrl: './fmeVoidFormView.html',
+    standalone: false
 })
 export class FmeVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidFormViewService: FmeVoidFormViewService;

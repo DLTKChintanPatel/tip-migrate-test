@@ -7,7 +7,8 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 
 @Component({
   selector: 'find-form',
-  templateUrl: './findForm.html'
+  templateUrl: './findForm.html',
+    standalone: false
 })
 export class FindFormComponent implements AfterViewInit {
 	

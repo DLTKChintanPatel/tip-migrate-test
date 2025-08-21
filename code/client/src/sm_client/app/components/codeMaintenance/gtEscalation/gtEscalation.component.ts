@@ -11,7 +11,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
 	selector: 'gt-escalation',
-    templateUrl: './gtEscalation.html'
+    templateUrl: './gtEscalation.html',
+    standalone: false
   })
 export class GtEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

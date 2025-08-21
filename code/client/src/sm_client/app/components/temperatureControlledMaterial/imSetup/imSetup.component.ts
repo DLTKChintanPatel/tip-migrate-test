@@ -12,7 +12,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'imsetup',
-    templateUrl: './imSetup.html'
+    templateUrl: './imSetup.html',
+    standalone: false
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
     imSetupService: ImSetupService;

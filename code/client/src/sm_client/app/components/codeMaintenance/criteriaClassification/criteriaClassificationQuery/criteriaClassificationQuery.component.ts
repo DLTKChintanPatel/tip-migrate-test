@@ -13,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'criteria-classification-query',
-	templateUrl: './criteriaClassificationQuery.html'
+	templateUrl: './criteriaClassificationQuery.html',
+    standalone: false
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    

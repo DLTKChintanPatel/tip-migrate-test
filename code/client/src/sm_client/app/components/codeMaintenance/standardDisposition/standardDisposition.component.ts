@@ -12,7 +12,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'standard-disposition',
-    templateUrl: './standardDisposition.html'
+    templateUrl: './standardDisposition.html',
+    standalone: false
   })
 export class StandardDisposition extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

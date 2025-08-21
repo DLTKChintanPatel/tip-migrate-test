@@ -28,6 +28,7 @@ import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/obje
 @Component({
     selector: 'sfe-dashboard',
     templateUrl: './sfeDashboard.html',
+    standalone: false
 })
 
 export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

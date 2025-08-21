@@ -6,7 +6,8 @@ import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"
 
 @Component({
     selector: 'approval-group',
-	templateUrl: './approvalGroup.html'
+	templateUrl: './approvalGroup.html',
+    standalone: false
 })
 export class ApprovalGroupComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
 

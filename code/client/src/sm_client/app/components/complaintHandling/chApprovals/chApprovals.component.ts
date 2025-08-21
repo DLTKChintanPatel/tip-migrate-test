@@ -48,7 +48,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ch-approvals',
-    templateUrl: './chApprovals.html'
+    templateUrl: './chApprovals.html',
+    standalone: false
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateParams: any;

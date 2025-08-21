@@ -28,7 +28,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     templateUrl: './riMaintenanceDateDetail.html',
-    selector: 'ri-maintenance-date-detail'
+    selector: 'ri-maintenance-date-detail',
+    standalone: false
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

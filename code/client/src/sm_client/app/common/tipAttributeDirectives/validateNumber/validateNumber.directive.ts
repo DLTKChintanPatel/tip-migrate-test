@@ -5,6 +5,7 @@ import { AngularDataService } from "../../dataservice/angularDataService.service
 
 @Directive({
     selector: 'input[validate-number]',
+    standalone: false
 })
 export class ValidateNumber{
   vari: any;

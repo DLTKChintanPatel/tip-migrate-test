@@ -21,7 +21,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
-    templateUrl: './catypeRelTaskPlanTemplate.html'
+    templateUrl: './catypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 
 export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

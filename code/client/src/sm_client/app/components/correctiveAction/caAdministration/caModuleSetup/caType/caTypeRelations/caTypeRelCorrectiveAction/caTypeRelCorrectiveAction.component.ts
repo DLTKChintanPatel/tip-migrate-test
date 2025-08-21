@@ -21,7 +21,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
 	selector: 'ca-type-rel-corrective-action',
-	templateUrl: './catypeRelCorrectiveAction.html'
+	templateUrl: './catypeRelCorrectiveAction.html',
+    standalone: false
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCorrectCdRelDTO, CaTypeDomain, CaTypeRelCorrectiveActionService> {

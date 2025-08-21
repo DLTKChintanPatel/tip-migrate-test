@@ -16,6 +16,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 @Component({
     selector: 'by-commodity-code',
     templateUrl: './byCommodityCode.html',
+    standalone: false
 })
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byCommodityCodeService: ByCommodityCodeService;

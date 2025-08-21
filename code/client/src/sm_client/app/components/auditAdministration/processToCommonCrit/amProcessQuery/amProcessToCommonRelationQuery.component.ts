@@ -16,7 +16,8 @@ import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
 	selector: 'process-to-common-relation-query',
-	templateUrl: './amProcessToCommonRelationQuery.html'
+	templateUrl: './amProcessToCommonRelationQuery.html',
+    standalone: false
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;

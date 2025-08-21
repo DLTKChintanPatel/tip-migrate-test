@@ -18,7 +18,8 @@ import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/SrVend
 
 @Component({
 	selector: 'supplier-type-list',
-	templateUrl: './supplierTypeList.html'
+	templateUrl: './supplierTypeList.html',
+    standalone: false
   })
 export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierTypeListService: SupplierTypeListService;

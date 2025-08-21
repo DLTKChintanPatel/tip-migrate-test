@@ -19,7 +19,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
-    templateUrl: './sfeTestInspectList.html'
+    templateUrl: './sfeTestInspectList.html',
+    standalone: false
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;

@@ -11,7 +11,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ch-process-report-type-general',
-    templateUrl: './chProcessReportTypeGeneral.html'
+    templateUrl: './chProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonController implements OnInit, OnDestroy {
     chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService;

@@ -14,7 +14,8 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 
 @Component({
 	selector: 'nc-escalation-list',
-	templateUrl: './ncEscalationList.html'
+	templateUrl: './ncEscalationList.html',
+    standalone: false
   })
 export class NcEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncEscalationListService: NcEscalationListService;

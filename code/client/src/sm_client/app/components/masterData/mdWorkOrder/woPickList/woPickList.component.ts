@@ -13,7 +13,8 @@ import { WOPickListService } from "./woPickList.service";
 
 @Component({
     selector: 'work-order-pick-list',
-    templateUrl: './woPickList.html'
+    templateUrl: './woPickList.html',
+    standalone: false
 })
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

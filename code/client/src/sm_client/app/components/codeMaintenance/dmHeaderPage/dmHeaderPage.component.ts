@@ -14,7 +14,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
     selector: 'dm-header-page',
-    templateUrl: './dmHeaderPage.html'
+    templateUrl: './dmHeaderPage.html',
+    standalone: false
 })
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {

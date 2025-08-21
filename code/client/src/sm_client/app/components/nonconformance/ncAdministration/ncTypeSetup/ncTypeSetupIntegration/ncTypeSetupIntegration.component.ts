@@ -9,7 +9,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
 @Component({
 	selector: 'nc-type-setup-intregration',
-	templateUrl: './ncTypeSetupIntegration.html'
+	templateUrl: './ncTypeSetupIntegration.html',
+    standalone: false
   })
 export class NcTypeSetupIntegration extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupIntegrationService: NcTypeSetupIntegrationService, 

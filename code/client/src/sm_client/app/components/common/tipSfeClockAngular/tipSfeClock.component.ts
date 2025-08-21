@@ -25,7 +25,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
   selector: 'tip-sfe-clock',
-  templateUrl: './tipSfeClock.html'
+  templateUrl: './tipSfeClock.html',
+    standalone: false
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;  // vari 

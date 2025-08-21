@@ -18,7 +18,8 @@ import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/SrPCo
 
 @Component({
 	selector: 'capability-code-list',
-	templateUrl: './capabilityCodeList.html'
+	templateUrl: './capabilityCodeList.html',
+    standalone: false
   })
 export class CapabilityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     capabilityCodeListService: CapabilityCodeListService;

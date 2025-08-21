@@ -9,7 +9,8 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'configuration-interface',
-    templateUrl: './configurationInterface.html'
+    templateUrl: './configurationInterface.html',
+    standalone: false
 })
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

@@ -18,7 +18,8 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/FmeRecord
 
 @Component({
 	selector: 'fme-escalation-list',
-	templateUrl: './fmeEscalationList.html'
+	templateUrl: './fmeEscalationList.html',
+    standalone: false
   })
 export class FmeEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeEscalationListService: FmeEscalationListService;

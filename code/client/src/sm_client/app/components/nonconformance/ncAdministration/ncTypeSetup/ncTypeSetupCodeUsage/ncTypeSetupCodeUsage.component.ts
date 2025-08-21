@@ -9,7 +9,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
 @Component({
 	selector: 'nc-type-setup-code-usage',
-	templateUrl: './ncTypeSetupCodeUsage.html'
+	templateUrl: './ncTypeSetupCodeUsage.html',
+    standalone: false
   })
 export class NcTypeSetupCodeUsage extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupCodeUsageService: NcTypeSetupCodeUsageService, 

@@ -11,7 +11,8 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
 
 @Component({
   selector: 'tip-potential-areas-of-impact-find-form',
-  templateUrl: './potentialAreasOfImpactFindForm.html'
+  templateUrl: './potentialAreasOfImpactFindForm.html',
+    standalone: false
 })
 export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;

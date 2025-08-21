@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'program-code-form-view',
     templateUrl: './programCodeFormView.html',
+    standalone: false
 })
 
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{

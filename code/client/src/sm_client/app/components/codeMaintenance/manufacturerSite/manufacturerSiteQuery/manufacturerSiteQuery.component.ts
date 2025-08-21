@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'manufacturer-site-query',
-	templateUrl: './manufacturerSiteQuery.html'
+	templateUrl: './manufacturerSiteQuery.html',
+    standalone: false
   })
 export class ManufacturerSiteQuery extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteQueryService: ManufacturerSiteQueryService;

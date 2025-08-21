@@ -41,7 +41,8 @@ export interface FrequencyObject {
 
 @Component({
     selector: 'tm-skill-relation-list',
-    templateUrl: './tmSkillRelationList.html'
+    templateUrl: './tmSkillRelationList.html',
+    standalone: false
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillRelationListGridContainer: string;

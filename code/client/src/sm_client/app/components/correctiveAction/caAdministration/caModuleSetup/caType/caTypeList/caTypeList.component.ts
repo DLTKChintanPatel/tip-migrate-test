@@ -23,7 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'ca-type-list',
-	templateUrl: './caTypeList.html'
+	templateUrl: './caTypeList.html',
+    standalone: false
   })
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caTypeListService: CaTypeListService;

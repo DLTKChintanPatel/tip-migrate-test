@@ -11,7 +11,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fme-process-report-type-general',
-    templateUrl: './fmeProcessReportTypeGeneral.html'
+    templateUrl: './fmeProcessReportTypeGeneral.html',
+    standalone: false
 })
 export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy {
     fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService;

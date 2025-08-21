@@ -14,7 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'federal-supply-classification-form-view',
-    templateUrl: './federalSupplyClassificationFormView.html'
+    templateUrl: './federalSupplyClassificationFormView.html',
+    standalone: false
 })
 export class FederalSupplyClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService;

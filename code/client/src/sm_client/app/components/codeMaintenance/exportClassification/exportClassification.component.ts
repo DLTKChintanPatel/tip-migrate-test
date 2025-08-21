@@ -15,6 +15,7 @@ import {AcExportClassificationSaveRequestDTO} from "../../../common/dataservice/
 @Component({
     selector: 'export-classification',
     templateUrl: './exportClassification.html',
+    standalone: false
 })
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{

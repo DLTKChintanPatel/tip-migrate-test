@@ -19,6 +19,7 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
 @Component({
     selector: 'ac-security-group-rsk-type-rel',
     templateUrl: './acSecurityGroupRskTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;

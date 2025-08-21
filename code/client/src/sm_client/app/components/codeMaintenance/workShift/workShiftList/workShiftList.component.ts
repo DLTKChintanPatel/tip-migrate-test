@@ -19,6 +19,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 @Component({
     selector: 'work-shift-list',
     templateUrl: './workShiftList.html',
+    standalone: false
 })
 
 export class WorkShiftList extends WorkShiftCommonController implements OnInit, OnDestroy, AfterViewInit {

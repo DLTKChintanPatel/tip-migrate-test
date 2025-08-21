@@ -11,7 +11,8 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-validation',
-    templateUrl: './validation.html'
+    templateUrl: './validation.html',
+    standalone: false
 })
 export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {
     validationService: ValidationService;

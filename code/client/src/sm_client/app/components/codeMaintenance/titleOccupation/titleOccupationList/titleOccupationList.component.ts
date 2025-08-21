@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'title-occupation-list',
-	templateUrl: './titleOccupationList.html'
+	templateUrl: './titleOccupationList.html',
+    standalone: false
   })
 export class TitleOccupationList extends TitleOccupationCommonController implements OnInit, OnDestroy, AfterViewInit {
     titleOccupationListService: TitleOccupationListService;

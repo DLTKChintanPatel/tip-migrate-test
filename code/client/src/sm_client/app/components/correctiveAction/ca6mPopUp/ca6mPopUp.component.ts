@@ -16,7 +16,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
     selector: 'tip-ca6m-popup',
-    templateUrl: './ca6mPopUp.html'
+    templateUrl: './ca6mPopUp.html',
+    standalone: false
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

@@ -10,7 +10,8 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
 
 @Component({
 	selector: 'ip-common-criteria',
-    templateUrl: './ipCommonCriteria.html'
+    templateUrl: './ipCommonCriteria.html',
+    standalone: false
   })
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {
 

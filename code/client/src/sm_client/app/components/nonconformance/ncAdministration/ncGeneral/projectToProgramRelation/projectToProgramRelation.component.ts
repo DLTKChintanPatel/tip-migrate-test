@@ -14,7 +14,8 @@ import { ProjectToProgramRelationCommonController } from './projectToProgramRela
 
 @Component({
 	selector: 'project-to-program-relation',
-    templateUrl: './projectToProgramRelation.html'
+    templateUrl: './projectToProgramRelation.html',
+    standalone: false
   })
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{
     projectToProgramRelationService: ProjectToProgramRelationService;

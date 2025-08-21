@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-priority-by-part-number-form-view',
-    templateUrl: './riPriorityByPartNumberFormView.html'
+    templateUrl: './riPriorityByPartNumberFormView.html',
+    standalone: false
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;

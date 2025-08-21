@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ac-work-day-form-view',
-    templateUrl: './acWorkDayFormView.html'
+    templateUrl: './acWorkDayFormView.html',
+    standalone: false
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayFormViewService: AcWorkDayFormViewService;

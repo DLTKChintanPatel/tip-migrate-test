@@ -14,7 +14,8 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 
 @Component({
 	selector: 'view-dpm-results',
-    templateUrl: './viewDpmResults.html'
+    templateUrl: './viewDpmResults.html',
+    standalone: false
   })
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;

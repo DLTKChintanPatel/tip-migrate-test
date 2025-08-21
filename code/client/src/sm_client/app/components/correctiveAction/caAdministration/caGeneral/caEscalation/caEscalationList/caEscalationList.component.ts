@@ -15,7 +15,8 @@ import { Correct } from 'src/sm_client/app/common/dataservice/domain/Correct.mod
 
 @Component({
 	selector: 'ca-escalation-list',
-	templateUrl: './caEscalationList.html'
+	templateUrl: './caEscalationList.html',
+    standalone: false
   })
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caEscalationListService: CaEscalationListService;

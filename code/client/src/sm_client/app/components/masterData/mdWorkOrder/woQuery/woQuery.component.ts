@@ -26,7 +26,8 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 @Component({
     selector: 'work-order-query',
-    templateUrl: './woQuery.html'
+    templateUrl: './woQuery.html',
+    standalone: false
 })
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];

@@ -18,7 +18,8 @@ import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
 	selector: 'interval-type-list',
-	templateUrl: './intervalTypeList.html'
+	templateUrl: './intervalTypeList.html',
+    standalone: false
   })
 export class IntervalTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     intervalTypeListService: IntervalTypeListService;

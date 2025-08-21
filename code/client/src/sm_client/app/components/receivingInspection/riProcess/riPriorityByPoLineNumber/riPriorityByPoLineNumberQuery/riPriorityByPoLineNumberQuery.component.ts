@@ -17,7 +17,8 @@ import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/f
 
 @Component({
 	selector: 'ri-priority-by-po-line-number-query',
-	templateUrl: './riPriorityByPoLineNumberQuery.html'
+	templateUrl: './riPriorityByPoLineNumberQuery.html',
+    standalone: false
   })
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;

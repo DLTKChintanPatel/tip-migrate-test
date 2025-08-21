@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'apq-escalation-form-view',
-    templateUrl: './apqEscalationFormView.html'
+    templateUrl: './apqEscalationFormView.html',
+    standalone: false
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationFormViewService: ApqEscalationFormViewService;

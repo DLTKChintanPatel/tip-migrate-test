@@ -10,7 +10,8 @@ import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscri
 
 @Component({
     templateUrl: './cm-subscription.component.html',
-    selector: "tip-cm-subscription"
+    selector: "tip-cm-subscription",
+    standalone: false
 })
 export class CmSubscriptionComponent {
     enums = new Enums();

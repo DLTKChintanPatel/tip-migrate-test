@@ -13,7 +13,8 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
 
 @Component({
 	selector: 'tm-job-type-query',
-	templateUrl: './tmJobTypeQuery.html'
+	templateUrl: './tmJobTypeQuery.html',
+    standalone: false
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;

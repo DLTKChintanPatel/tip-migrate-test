@@ -11,7 +11,8 @@ import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
 
 @Component({
     selector: 'process-monthly-results',
-    templateUrl: './processMonthlyResults.html'
+    templateUrl: './processMonthlyResults.html',
+    standalone: false
 })
 export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
     processMonthlyResultsService: ProcessMonthlyResultsService;

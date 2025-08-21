@@ -25,7 +25,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'consumable-inventory-form-view',
-    templateUrl: './consumableInventoryFormView.html'
+    templateUrl: './consumableInventoryFormView.html',
+    standalone: false
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryFormViewService: ConsumableInventoryFormViewService;

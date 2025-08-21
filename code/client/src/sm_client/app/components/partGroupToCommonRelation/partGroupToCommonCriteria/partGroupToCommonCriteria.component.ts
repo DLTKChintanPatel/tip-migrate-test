@@ -30,7 +30,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-group-to-common-criteria',
-    templateUrl: './partGroupToCommonCriteria.html'
+    templateUrl: './partGroupToCommonCriteria.html',
+    standalone: false
 })
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {

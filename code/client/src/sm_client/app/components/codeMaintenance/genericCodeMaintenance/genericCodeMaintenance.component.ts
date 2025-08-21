@@ -7,7 +7,8 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 
 @Component({
 	selector: 'tip-code-maintenance',
-	templateUrl: './genericCodeMaintenance.html'
+	templateUrl: './genericCodeMaintenance.html',
+    standalone: false
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() titleLabel: string;

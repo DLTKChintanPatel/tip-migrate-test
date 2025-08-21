@@ -22,6 +22,7 @@ import { isNullOrUndefined } from "../../../utils/objectUtils";
 @Component({
     selector: 'purchasing-detail',
     templateUrl: './purchasingDetail.html',
+    standalone: false
 })
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;

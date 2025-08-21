@@ -18,6 +18,7 @@ import { LocalizationService } from '../../../../../common/localizationService/l
 @Component({
     selector: 'ac-security-group',
     templateUrl: './acSecurityGroup.html',
+    standalone: false
 })
 export class AcSecurityGroupComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

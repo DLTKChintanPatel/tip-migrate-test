@@ -19,7 +19,8 @@ import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'commodity-to-common-crit-query',
-	templateUrl: './riCommodityQuery.html'
+	templateUrl: './riCommodityQuery.html',
+    standalone: false
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;

@@ -16,7 +16,8 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'failure-mode',
-    templateUrl: './failureMode.html'
+    templateUrl: './failureMode.html',
+    standalone: false
   })
 export class FailureMode extends BaseComponentController implements OnInit, OnDestroy{
     failureModeService: FailureModeService;

@@ -16,7 +16,8 @@ import { RiCriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/riC
 
 @Component({
 	selector: 'specific-criteria-usage',
-	templateUrl: './riSpecificCriteriaUsage.html'
+	templateUrl: './riSpecificCriteriaUsage.html',
+    standalone: false
 })
 export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;

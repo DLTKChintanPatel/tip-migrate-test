@@ -21,7 +21,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'criteria-status-list',
-	templateUrl: './criteriaStatusList.html'
+	templateUrl: './criteriaStatusList.html',
+    standalone: false
   })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
     criteriaStatusListService: CriteriaStatusListService;

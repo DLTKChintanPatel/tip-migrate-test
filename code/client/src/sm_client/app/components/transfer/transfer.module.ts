@@ -7,7 +7,8 @@ import { RouterModule } from "@angular/router";
 import { TransferComponent } from "./transfer.component";
 // BrowserModule removed - should only be used in app.module.ts
 // 
-import { ComponentModule } from "../components.module";
+// CIRCULAR DEPENDENCY FIX: ComponentModule removed - this module is imported BY ComponentModule
+// import { ComponentModule } from "../components.module";
 import { FormsModule } from "@angular/forms";
 import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";

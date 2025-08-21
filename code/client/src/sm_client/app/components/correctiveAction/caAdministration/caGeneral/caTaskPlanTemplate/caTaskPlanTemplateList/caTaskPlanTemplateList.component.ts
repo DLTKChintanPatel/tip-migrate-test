@@ -17,7 +17,8 @@ import { CaTaskPlanTemplateListService } from './caTaskPlanTemplateList.service'
 
 @Component({
 	selector: 'ca-task-plan-template-list',
-	templateUrl: './caTaskPlanTemplateList.html'
+	templateUrl: './caTaskPlanTemplateList.html',
+    standalone: false
   })
 export class CaTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caTaskPlanTemplateListService: CaTaskPlanTemplateListService;

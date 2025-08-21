@@ -16,7 +16,8 @@ import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../common/dataservice/dt
 
 @Component({
 	selector: 'md-task-code',
-    templateUrl: './mdTaskCode.html'
+    templateUrl: './mdTaskCode.html',
+    standalone: false
   })
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
     mdTaskCodeService: MdTaskCodeService;

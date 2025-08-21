@@ -14,7 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'interval-type-form-view',
-    templateUrl: './intervalTypeFormView.html'
+    templateUrl: './intervalTypeFormView.html',
+    standalone: false
 })
 export class IntervalTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeFormViewService: IntervalTypeFormViewService;

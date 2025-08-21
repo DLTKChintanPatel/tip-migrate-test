@@ -18,7 +18,8 @@ import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'tm-escalation-query',
-	templateUrl: './tmEscalationQuery.html'
+	templateUrl: './tmEscalationQuery.html',
+    standalone: false
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationQueryService: TmEscalationQueryService;

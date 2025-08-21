@@ -17,7 +17,8 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 
 @Component({
 	selector: 'fme-void-query',
-	templateUrl: './fmeVoidQuery.html'
+	templateUrl: './fmeVoidQuery.html',
+    standalone: false
   })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;

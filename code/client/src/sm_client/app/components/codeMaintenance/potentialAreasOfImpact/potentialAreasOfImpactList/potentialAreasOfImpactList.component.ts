@@ -18,7 +18,8 @@ import {RskPotAreaOfImpact} from "../../../../common/dataservice/domain/rskPotAr
 
 @Component({
 	selector: 'potential-areas-of-impact-list',
-	templateUrl: './potentialAreasOfImpactList.html'
+	templateUrl: './potentialAreasOfImpactList.html',
+    standalone: false
   })
 export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     potentialAreasOfImpactListService: PotentialAreasOfImpactListService;

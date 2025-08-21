@@ -14,6 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'export-classification-form-view',
     templateUrl: './exportClassificationFormView.html',
+    standalone: false
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{

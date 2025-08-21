@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'key-word-form-view',
-    templateUrl: './keyWordFormView.html'
+    templateUrl: './keyWordFormView.html',
+    standalone: false
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
     keyWordFormViewService: KeyWordFormViewService;

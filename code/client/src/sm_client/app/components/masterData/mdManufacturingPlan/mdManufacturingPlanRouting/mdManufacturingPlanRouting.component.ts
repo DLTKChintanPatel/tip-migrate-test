@@ -32,7 +32,8 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
-    templateUrl: './mdManufacturingPlanRouting.html'
+    templateUrl: './mdManufacturingPlanRouting.html',
+    standalone: false
   })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;

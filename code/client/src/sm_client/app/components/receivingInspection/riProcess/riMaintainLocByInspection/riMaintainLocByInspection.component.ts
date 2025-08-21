@@ -14,7 +14,8 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMai
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection',
-    templateUrl: './riMaintainLocByInspection.html'
+    templateUrl: './riMaintainLocByInspection.html',
+    standalone: false
   })
 export class RiMaintainLocByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riMaintainLocByInspectionService: RiMaintainLocByInspectionService;

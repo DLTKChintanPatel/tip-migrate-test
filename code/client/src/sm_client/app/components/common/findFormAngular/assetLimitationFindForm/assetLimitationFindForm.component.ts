@@ -11,7 +11,8 @@ import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
   selector: 'tip-asset-limitation-find-form',
-  templateUrl: './assetLimitationFindForm.html'
+  templateUrl: './assetLimitationFindForm.html',
+    standalone: false
 })
 
 export class AssetLimitationFindFormComponent implements OnInit {

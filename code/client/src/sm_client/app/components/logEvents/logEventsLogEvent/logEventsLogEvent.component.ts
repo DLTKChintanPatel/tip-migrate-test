@@ -21,7 +21,8 @@ import {Column} from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'log-events-log-event',
-	templateUrl: './logEventsLogEvent.html'
+	templateUrl: './logEventsLogEvent.html',
+    standalone: false
   })
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {

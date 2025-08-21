@@ -11,7 +11,8 @@ import { SpcMachineListRequestDTO } from "../../../../common/dataservice/dto/spc
 
 @Component({
   selector: 'tip-machine-code-find-form',
-  templateUrl: './machineCodeFindForm.html'
+  templateUrl: './machineCodeFindForm.html',
+    standalone: false
 })
 
 export class MachineCodeFindFormComponent implements OnInit {

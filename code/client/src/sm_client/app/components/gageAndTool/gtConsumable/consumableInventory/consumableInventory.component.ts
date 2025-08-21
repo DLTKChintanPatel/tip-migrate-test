@@ -16,7 +16,8 @@ import { GtInventorySaveUpdateRequestDTO } from '../../../../common/dataservice/
 
 @Component({
 	selector: 'consumable-inventory',
-    templateUrl: './consumableInventory.html'
+    templateUrl: './consumableInventory.html',
+    standalone: false
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
     consumableInventoryService: ConsumableInventoryService;

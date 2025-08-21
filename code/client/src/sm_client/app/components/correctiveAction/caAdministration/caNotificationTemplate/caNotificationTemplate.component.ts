@@ -6,7 +6,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ca-notification-template',
-	templateUrl: './caNotificationTemplate.html'
+	templateUrl: './caNotificationTemplate.html',
+    standalone: false
 })
 export class CaNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

@@ -21,7 +21,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
 	selector: 'ca-type-rel-category-code',
-	templateUrl: './catypeRelCategoryCode.html'
+	templateUrl: './catypeRelCategoryCode.html',
+    standalone: false
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {

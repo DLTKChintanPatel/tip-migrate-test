@@ -3,6 +3,7 @@ import { NgControl } from "@angular/forms";
 
 @Directive({
     selector: 'input[makeValidFloatingPointData]',
+    standalone: false
 })
 export class MakeValidFloatingPointData {
 	vari: any;

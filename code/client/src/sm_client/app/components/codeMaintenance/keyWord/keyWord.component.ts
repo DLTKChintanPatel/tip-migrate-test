@@ -16,7 +16,8 @@ import {KeywordRequestDTO} from "../../../common/dataservice/dto/keywordRequestD
 
 @Component({
 	selector: 'key-word',
-    templateUrl: './keyWord.html'
+    templateUrl: './keyWord.html',
+    standalone: false
   })
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
     keyWordService: KeyWordService;

@@ -15,7 +15,8 @@ import { DefectToFactoryRelationCommonController } from './defectToFactoryRelati
 
 @Component({
 	selector: 'defect-to-factory-relation',
-    templateUrl: './defectToFactoryRelation.html'
+    templateUrl: './defectToFactoryRelation.html',
+    standalone: false
   })
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{
     defectToFactoryRelationService: DefectToFactoryRelationService;

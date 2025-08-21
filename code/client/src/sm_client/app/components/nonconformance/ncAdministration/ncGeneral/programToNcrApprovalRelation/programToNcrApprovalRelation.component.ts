@@ -8,7 +8,8 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 
 @Component({
 	selector: 'program-to-ncr-approval-relation',
-    templateUrl: './programToNcrApprovalRelation.html'
+    templateUrl: './programToNcrApprovalRelation.html',
+    standalone: false
   })
 export class ProgramToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
 

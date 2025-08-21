@@ -32,7 +32,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tm-scheduling',
-    templateUrl: './tmScheduling.html'
+    templateUrl: './tmScheduling.html',
+    standalone: false
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

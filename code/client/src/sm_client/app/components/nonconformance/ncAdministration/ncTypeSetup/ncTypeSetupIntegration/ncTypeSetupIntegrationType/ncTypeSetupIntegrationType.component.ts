@@ -11,7 +11,8 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 
 @Component({
 	selector: 'nc-type-setup-integration-type',
-	templateUrl: './ncTypeSetupIntegrationType.html'
+	templateUrl: './ncTypeSetupIntegrationType.html',
+    standalone: false
   })
 export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

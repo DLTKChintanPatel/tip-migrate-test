@@ -14,7 +14,8 @@ import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMai
 
 @Component({
     selector: 'letter-distribution-list',
-    templateUrl: './letterDistributionList.html'
+    templateUrl: './letterDistributionList.html',
+    standalone: false
 })
 export class LetterDistributionListComponent extends LetterDistributionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;

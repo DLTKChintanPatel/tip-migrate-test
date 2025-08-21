@@ -17,6 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'machine-code-query',
     templateUrl: './machineCodeQuery.html',
+    standalone: false
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
