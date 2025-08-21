@@ -14,15 +14,16 @@ import { InspectionSkillLevelFindFormModule } from 'src/sm_client/app/components
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    InspectionSkillLevelFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        InspectionSkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CommonCalibrationQueryComponent
     ],
-  declarations: [CommonCalibrationQueryComponent],})
+})
 export class CommonCalibrationQueryModule {}

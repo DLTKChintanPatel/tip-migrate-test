@@ -10,7 +10,7 @@ import { ChVoidRevisionReassignmentService } from './chVoidRevisionReassignment.
 @Component({
     selector: 'ch-void-revision-reassignment',
     templateUrl: './chVoidRevisionReassignment.html',
-    standalone: false
+    
 })
 export class ChVoidRevisionReassignmentComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     constructor(public chVoidRevisionReassignmentService: ChVoidRevisionReassignmentService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {

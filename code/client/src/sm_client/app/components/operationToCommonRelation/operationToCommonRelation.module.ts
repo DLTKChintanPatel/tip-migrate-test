@@ -19,16 +19,16 @@ import {OperationToCommonQueryModule} from './operationToCommonQuery/operationTo
     imports: [
         CommonModule,
         FormsModule,
-       // TipAttributeDirectivesModule,
+        // TipAttributeDirectivesModule,
         //GenericCodeMaintenanceQueryModule,
         //GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         OperationToCommonCritModule,
         OperationToCommonListModule,
-        OperationToCommonQueryModule
+        OperationToCommonQueryModule,
+        OperationToCommonRelation
     ],
-    declarations: [OperationToCommonRelation],
 })
 class OperationToCommonRelationModule { }
 

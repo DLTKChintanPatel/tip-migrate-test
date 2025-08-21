@@ -23,8 +23,7 @@ import DataSource from 'devextreme/data/data_source';
 
 @Component({
 	selector: 'asset-inventory-list',
-	templateUrl: './assetInventoryList.html',
-    standalone: false
+	templateUrl: './assetInventoryList.html'
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

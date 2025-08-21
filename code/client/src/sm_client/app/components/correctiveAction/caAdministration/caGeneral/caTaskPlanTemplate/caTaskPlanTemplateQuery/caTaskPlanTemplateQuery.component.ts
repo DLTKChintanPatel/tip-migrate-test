@@ -17,7 +17,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 @Component({
 	selector: 'ca-task-plan-template-query',
 	templateUrl: './caTaskPlanTemplateQuery.html',
-    standalone: false
+    
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;

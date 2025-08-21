@@ -16,16 +16,17 @@ import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    GridModule,
-    DxTextBoxModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        GridModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiWarningRecipient
     ],
-  declarations: [RiWarningRecipient],})
+})
 class RiWarningRecipientModule { }
 
 export { RiWarningRecipientModule };

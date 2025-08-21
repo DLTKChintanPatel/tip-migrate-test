@@ -14,13 +14,13 @@ import { PlanningApprovalTypeComponent } from './planningApprovalType.component'
 import { PlanningApprovalTypeListModule } from './planningApprovalTypeList/planningApprovalTypeList.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        PlanningApprovalTypeQueryModule,PlanningApprovalTypeListModule,
-    PlanningApprovalTypeFormViewModule],
-  declarations: [ PlanningApprovalTypeComponent ],
+        PlanningApprovalTypeQueryModule, PlanningApprovalTypeListModule,
+        PlanningApprovalTypeFormViewModule,
+        PlanningApprovalTypeComponent
+    ],
 })
 export class PlanningApprovalTypeModule { }

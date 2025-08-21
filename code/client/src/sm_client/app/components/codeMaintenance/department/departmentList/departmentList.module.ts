@@ -7,9 +7,9 @@ import {DepartmentList} from './departmentList.component';
 @NgModule({
     imports: [
         GridModule,
-        // MIGRATION: Angular Router will be configured separately
+        DepartmentList,
     ],
-    declarations: [DepartmentList],})
+})
 class DepartmentListModule { }
 
 export { DepartmentListModule };

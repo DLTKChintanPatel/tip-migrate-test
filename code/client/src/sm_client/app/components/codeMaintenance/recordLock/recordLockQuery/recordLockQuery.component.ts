@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'record-lock-query',
-    templateUrl: './recordLockQuery.html',
-    standalone: false
+    templateUrl: './recordLockQuery.html'
 })
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {

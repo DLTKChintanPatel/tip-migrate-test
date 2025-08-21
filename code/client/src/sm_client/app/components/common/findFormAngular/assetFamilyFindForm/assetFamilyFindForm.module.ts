@@ -10,13 +10,11 @@ import { FindFormGridModule } from '../genericFindForm/findFormGrid/findFormGrid
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         CommonModule,
         FindFormButtonRowModule,
-        FindFormGridModule
-    ],
-    declarations: [
+        FindFormGridModule,
         AssetFamilyFindFormComponent
     ],
     exports: [

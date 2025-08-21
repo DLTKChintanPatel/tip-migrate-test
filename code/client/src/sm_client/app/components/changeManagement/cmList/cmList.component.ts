@@ -28,7 +28,7 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
 @Component({
     templateUrl: './cmList.html',
     selector: 'cm-list',
-    standalone: false
+    
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

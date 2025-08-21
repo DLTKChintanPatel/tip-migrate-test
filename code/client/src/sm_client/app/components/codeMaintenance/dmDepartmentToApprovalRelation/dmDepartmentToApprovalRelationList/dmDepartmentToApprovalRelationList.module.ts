@@ -14,12 +14,13 @@ import { DmDepartmentToApprovalRelationList } from './dmDepartmentToApprovalRela
 import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmDepartmentToApprovalRelationList
     ],
-  declarations: [DmDepartmentToApprovalRelationList],})
+})
 class DmDepartmentToApprovalRelationListModule { }
 
 export { DmDepartmentToApprovalRelationListModule };

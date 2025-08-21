@@ -14,12 +14,13 @@ import { AssetFamilyList } from './assetFamilyList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AssetFamilyList
     ],
-  declarations: [AssetFamilyList],})
+})
 class AssetFamilyListModule { }
 
 export { AssetFamilyListModule };

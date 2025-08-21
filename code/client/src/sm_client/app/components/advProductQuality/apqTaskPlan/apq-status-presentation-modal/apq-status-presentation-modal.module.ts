@@ -7,16 +7,15 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  declarations: [
-    ApqStatusPresentationModalComponent
-  ],
-  imports: [
-    CommonModule,
-    ApqRiskStatusGanttChartModule,
-    GridModule,
-    DxCheckBoxModule
+    imports: [
+        CommonModule,
+        ApqRiskStatusGanttChartModule,
+        GridModule,
+        DxCheckBoxModule,
+        ApqStatusPresentationModalComponent
     ],
-  exports: [
-    ApqStatusPresentationModalComponent
-  ],})
+    exports: [
+        ApqStatusPresentationModalComponent
+    ],
+})
 export class ApqStatusPresentationModalModule {}

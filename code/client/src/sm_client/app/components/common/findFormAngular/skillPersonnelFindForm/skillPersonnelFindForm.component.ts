@@ -12,8 +12,7 @@ import moment from 'moment';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
-  templateUrl: './skillPersonnelFindForm.html',
-    standalone: false
+  templateUrl: './skillPersonnelFindForm.html'
 })
 
 export class SkillPersonnelFindFormComponent implements OnInit {

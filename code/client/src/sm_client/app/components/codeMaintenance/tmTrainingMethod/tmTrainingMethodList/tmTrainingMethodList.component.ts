@@ -19,8 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'tm-training-method-list',
-	templateUrl: './tmTrainingMethodList.html',
-    standalone: false
+	templateUrl: './tmTrainingMethodList.html'
   })
 export class TmTrainingMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingMethodListService: TmTrainingMethodListService;

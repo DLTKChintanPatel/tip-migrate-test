@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'factory-code-form-view',
-    templateUrl: './factoryCodeFormView.html',
-    standalone: false
+    templateUrl: './factoryCodeFormView.html'
 })
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {

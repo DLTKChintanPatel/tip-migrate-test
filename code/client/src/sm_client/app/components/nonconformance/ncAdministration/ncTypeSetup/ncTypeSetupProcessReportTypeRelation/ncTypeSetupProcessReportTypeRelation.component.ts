@@ -21,7 +21,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
     selector: 'nc-type-setup-process-report-type-relation',
     templateUrl: './ncTypeSetupProcessReportTypeRelation.html',
-    standalone: false
+    
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {

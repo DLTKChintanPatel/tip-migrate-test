@@ -21,7 +21,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 @Component({
     selector: 'cm-type-list',
 	templateUrl: './cmTypeList.html',
-    standalone: false
+    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

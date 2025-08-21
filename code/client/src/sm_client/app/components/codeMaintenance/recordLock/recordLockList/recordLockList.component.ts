@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'record-lock-list',
-    templateUrl: './recordLockList.html',
-    standalone: false
+    templateUrl: './recordLockList.html'
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {

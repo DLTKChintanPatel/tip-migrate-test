@@ -128,8 +128,7 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
 
 @Component({
     selector: 'non-conformance-module',
-    templateUrl: './nonConformanceModule.html',
-    standalone: false
+    templateUrl: './nonConformanceModule.html'
 })
 export class NonConformanceModuleComponent {
     @Input() lang: any;

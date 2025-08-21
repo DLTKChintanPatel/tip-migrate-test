@@ -8,8 +8,7 @@ import { GtProcessService } from '../gtProcess.service';
 
 @Component({
     selector: 'gt-process-form-view',
-    templateUrl: './gtProcessPmResult.html',
-    standalone: false
+    templateUrl: './gtProcessPmResult.html'
 })
 export class GtProcessPmResult extends GtProcessCommonController implements OnInit, OnDestroy {
 

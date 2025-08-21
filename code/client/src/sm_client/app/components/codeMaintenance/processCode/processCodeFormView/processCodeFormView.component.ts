@@ -16,8 +16,7 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 
 @Component({
     selector: 'process-code-form-view',
-    templateUrl: './processCodeFormView.html',
-    standalone: false
+    templateUrl: './processCodeFormView.html'
 })
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {

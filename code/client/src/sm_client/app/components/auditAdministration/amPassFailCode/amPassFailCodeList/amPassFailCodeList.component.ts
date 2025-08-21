@@ -18,8 +18,7 @@ import { AmPfCodes } from '../../../../common/dataservice/domain/amPfCodes.model
 
 @Component({
 	selector: 'am-pass-fail-code-list',
-	templateUrl: './amPassFailCodeList.html',
-    standalone: false
+	templateUrl: './amPassFailCodeList.html'
   })
 export class AmPassFailCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPassFailCodeListService: AmPassFailCodeListService;

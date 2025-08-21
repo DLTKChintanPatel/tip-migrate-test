@@ -9,9 +9,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
-    GridModule
+        GridModule,
+        PmrCorrectiveAction
     ],
-    declarations: [PmrCorrectiveAction],})
+})
 class PmrCorrectiveActionModule {
 }
 

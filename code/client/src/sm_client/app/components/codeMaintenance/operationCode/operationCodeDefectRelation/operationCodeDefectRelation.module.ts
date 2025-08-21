@@ -19,15 +19,16 @@ import { DefectCodeFindFormModule } from '../../../common/findFormAngular/defect
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      DefectCodeFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeDefectRelationComponent
     ],
-    declarations: [OperationCodeDefectRelationComponent],})
+})
 
 class OperationCodeDefectRelationModule { }
 

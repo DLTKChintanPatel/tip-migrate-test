@@ -17,8 +17,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 @Component({
 	selector: 'country-code-query',
-	templateUrl: './countryCodeQuery.html',
-    standalone: false
+	templateUrl: './countryCodeQuery.html'
   })
 export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;

@@ -31,8 +31,7 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
 
 @Component({
     selector: 'fme-closure',
-    templateUrl: './fmeClosure.html',
-    standalone: false
+    templateUrl: './fmeClosure.html'
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: FmeClosureFmeRecord;

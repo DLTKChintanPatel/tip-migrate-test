@@ -61,8 +61,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 
 @Component({
     selector: "dashboard",
-    templateUrl: "./dashboard.html",
-    standalone: false
+    templateUrl: "./dashboard.html"
 })
 export class DashboardComponent
     extends BaseComponentController

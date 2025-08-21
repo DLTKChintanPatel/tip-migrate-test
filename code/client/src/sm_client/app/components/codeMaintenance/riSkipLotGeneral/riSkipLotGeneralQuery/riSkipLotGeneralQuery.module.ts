@@ -15,16 +15,17 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 import { PartGroupFindFormModule } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    PartGroupFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiSkipLotGeneralQuery
     ],
-  declarations: [RiSkipLotGeneralQuery],})
+})
 export class RiSkipLotGeneralQueryModule {}

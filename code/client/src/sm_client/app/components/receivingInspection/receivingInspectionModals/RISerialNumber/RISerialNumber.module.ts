@@ -11,19 +11,20 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule,
-    RITraceabilityModule,
-    TipAttributeDirectivesModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        RITraceabilityModule,
+        TipAttributeDirectivesModule,
+        RISerialNumber
     ],
-  declarations: [RISerialNumber],exports:[RISerialNumber]
+    exports: [RISerialNumber]
 })
 export class RISerialNumberModule {}
 

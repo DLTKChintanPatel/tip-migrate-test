@@ -17,16 +17,17 @@ import { FormsModule } from "@angular/forms";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    FormsModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        GridModule,
+        FormsModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CriteriaClassificationList
     ],
-  declarations: [CriteriaClassificationList],})
+})
 class CriteriaClassificationListModule { }
 
 export { CriteriaClassificationListModule };

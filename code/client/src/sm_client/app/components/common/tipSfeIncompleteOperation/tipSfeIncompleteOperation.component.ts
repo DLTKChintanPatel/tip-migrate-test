@@ -10,8 +10,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 
 @Component({
   selector: 'tip-sfe-incomplete-operation',
-  templateUrl: './tipSfeIncompleteOperation.html',
-    standalone: false
+  templateUrl: './tipSfeIncompleteOperation.html'
 })
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;

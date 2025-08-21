@@ -28,9 +28,9 @@ import {RiPartGroupToCommonCritModule} from "./riPartGroupToCommonCrit/riPartGro
         RouterModule,
         RiPartGroupListModule,
         RiPartGroupQueryModule,
-        RiPartGroupToCommonCritModule
+        RiPartGroupToCommonCritModule,
+        PartGroupToCommonRelation
     ],
-    declarations: [PartGroupToCommonRelation],
 })
 class PartGroupToCommonRelationModule { }
 

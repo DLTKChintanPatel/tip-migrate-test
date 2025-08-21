@@ -2,8 +2,7 @@ import { Component, Input } from "@angular/core";
 
 @Component({
     selector: 'warning-message',
-    templateUrl: './warningMessage.html',
-    standalone: false
+    templateUrl: './warningMessage.html'
 })
 
 export class WarningMessageComponent {

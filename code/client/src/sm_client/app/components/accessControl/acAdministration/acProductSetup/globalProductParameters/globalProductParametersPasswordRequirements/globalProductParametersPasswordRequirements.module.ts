@@ -16,11 +16,12 @@ import { GlobalProductParametersPasswordRequirementsComponent } from './globalPr
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        TipAttributeDirectivesModule],
-    declarations: [GlobalProductParametersPasswordRequirementsComponent],
+        TipAttributeDirectivesModule,
+        GlobalProductParametersPasswordRequirementsComponent
+    ],
 })
 class GlobalProductParametersPasswordRequirementsModule {
 }

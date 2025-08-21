@@ -22,22 +22,23 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    TipInfoDrilldownModule,
-    JobCodeFindFormModule,
-    LocationFindFormModule,
-    SupplierFindFormModule,
-    PersonnelIdFindFormModule,
-    TipAttributeDirectivesModule,
-    DxTextBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipInfoDrilldownModule,
+        JobCodeFindFormModule,
+        LocationFindFormModule,
+        SupplierFindFormModule,
+        PersonnelIdFindFormModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmBusinessUnitComponent
     ],
-  declarations: [TmBusinessUnitComponent],})
+})
 class TmBusinessUnitModule { }
 
 export { TmBusinessUnitModule };

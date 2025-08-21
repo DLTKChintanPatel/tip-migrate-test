@@ -11,8 +11,7 @@ import { ChSource } from '../../../../common/dataservice/domain/chSource.model';
 
 @Component({
   selector: 'tip-source-code-find-form',
-  templateUrl: './sourceCodeFindForm.html',
-    standalone: false
+  templateUrl: './sourceCodeFindForm.html'
 })
 
 export class SourceCodeFindFormComponent implements OnInit {

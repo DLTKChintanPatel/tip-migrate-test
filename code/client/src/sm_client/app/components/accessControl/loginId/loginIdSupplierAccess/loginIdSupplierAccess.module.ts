@@ -17,9 +17,6 @@ import { loginIdSupplierAccessComponent  } from './loginIdSupplierAccess.compone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-    declarations: [
-        loginIdSupplierAccessComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
@@ -28,8 +25,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        DxCheckBoxModule
-    ],})
+        DxCheckBoxModule,
+        loginIdSupplierAccessComponent
+    ],
+})
 class LoginIdSupplierAccessModule {};
 
 export { LoginIdSupplierAccessModule };

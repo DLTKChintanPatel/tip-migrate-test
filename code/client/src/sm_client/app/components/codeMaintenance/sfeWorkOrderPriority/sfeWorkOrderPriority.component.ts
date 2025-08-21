@@ -15,8 +15,7 @@ import { SfeWorkOrderPriorityService } from './sfeWorkOrderPriority.service';
 
 @Component({
 	selector: 'sfe-work-order-priority',
-    templateUrl: './sfeWorkOrderPriority.html',
-    standalone: false
+    templateUrl: './sfeWorkOrderPriority.html'
   })
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
     sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;

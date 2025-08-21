@@ -18,16 +18,17 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 
 @NgModule({
     imports: [
-      CommonModule,
-      GridModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
-      TipInfoDrilldownModule,
+        CommonModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmActionHistory
     ],
-    declarations: [ DmActionHistory ],
     exports: [
-      DmActionHistory
-    ],})
+        DmActionHistory
+    ],
+})
 export class DmActionHistoryModule {}

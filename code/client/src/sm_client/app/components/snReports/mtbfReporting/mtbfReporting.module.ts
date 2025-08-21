@@ -24,23 +24,24 @@ import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-fil
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    PartCriticalityFindFormModule,
-    CommodityFindFormModule,
-    ModelNumberFindFormModule,
-    ProductGroupFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        PartCriticalityFindFormModule,
+        CommodityFindFormModule,
+        ModelNumberFindFormModule,
+        ProductGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MtbfReporting
     ],
-  declarations: [MtbfReporting],})
+})
 class MtbfReportingModule { }
 
 export { MtbfReportingModule };

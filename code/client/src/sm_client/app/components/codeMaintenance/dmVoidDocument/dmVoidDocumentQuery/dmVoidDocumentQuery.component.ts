@@ -23,8 +23,7 @@ import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservi
 
 @Component({
 	selector: 'dm-void-document-query',
-	templateUrl: './dmVoidDocumentQuery.html',
-    standalone: false
+	templateUrl: './dmVoidDocumentQuery.html'
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;

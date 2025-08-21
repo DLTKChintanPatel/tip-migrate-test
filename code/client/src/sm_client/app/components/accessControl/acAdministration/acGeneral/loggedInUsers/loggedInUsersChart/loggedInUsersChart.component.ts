@@ -14,7 +14,7 @@ import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'logged-in-users-chart',
     templateUrl: './loggedInUsersChart.html',
-    standalone: false
+    
 })
 
 export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {

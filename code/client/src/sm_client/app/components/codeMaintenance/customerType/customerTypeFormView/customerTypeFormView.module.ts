@@ -15,14 +15,14 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CustomerTypeFormView
     ],
-    declarations: [CustomerTypeFormView],
 })
 
 export class CustomerTypeFormViewModule {};

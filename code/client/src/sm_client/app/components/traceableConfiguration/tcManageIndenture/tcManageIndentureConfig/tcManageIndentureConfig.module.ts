@@ -21,10 +21,10 @@ import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        TipAttachmentBarModule,TipQaUiModule],
-
-    declarations: [ TcManageIndentureConfigComponent ],})
+        TipAttachmentBarModule, TipQaUiModule,
+        TcManageIndentureConfigComponent
+    ],
+})
 
 class TcManageIndentureConfigModule{ }
 export { TcManageIndentureConfigModule }

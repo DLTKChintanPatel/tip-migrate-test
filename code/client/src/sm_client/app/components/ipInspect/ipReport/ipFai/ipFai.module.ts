@@ -18,18 +18,19 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpFai
     ],
-  declarations: [IpFai],})
+})
 class IpFaiModule { }
 export { IpFaiModule }

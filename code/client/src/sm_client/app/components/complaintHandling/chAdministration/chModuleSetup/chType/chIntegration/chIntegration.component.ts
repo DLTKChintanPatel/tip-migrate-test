@@ -14,7 +14,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
     selector: 'ch-integration',
     templateUrl: './chIntegration.html',
-    standalone: false
+    
 })
 export class ChIntegrationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

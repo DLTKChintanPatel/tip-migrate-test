@@ -14,14 +14,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        MassDocReassignmentFormView
     ],
-  declarations: [MassDocReassignmentFormView],})
+})
 class MassDocReassignmentFormViewModule { }
 
 export { MassDocReassignmentFormViewModule };

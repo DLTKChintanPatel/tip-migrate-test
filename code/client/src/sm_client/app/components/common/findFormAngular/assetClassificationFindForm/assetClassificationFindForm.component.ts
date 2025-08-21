@@ -11,8 +11,7 @@ import { GtToolClass } from '../../../../common/dataservice/domain/gtToolClass.m
 
 @Component({
   selector: 'tip-asset-classification-find-form',
-  templateUrl: './assetClassificationFindForm.html',
-    standalone: false
+  templateUrl: './assetClassificationFindForm.html'
 })
 
 export class AssetClassificationFindFormComponent implements OnInit {

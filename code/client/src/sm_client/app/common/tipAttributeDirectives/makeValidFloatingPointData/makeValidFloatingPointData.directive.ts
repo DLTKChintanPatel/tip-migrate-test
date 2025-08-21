@@ -2,8 +2,7 @@ import { Directive, ElementRef, HostListener, Input } from "@angular/core";
 import { NgControl } from "@angular/forms";
 
 @Directive({
-    selector: 'input[makeValidFloatingPointData]',
-    standalone: false
+    selector: 'input[makeValidFloatingPointData]'
 })
 export class MakeValidFloatingPointData {
 	vari: any;

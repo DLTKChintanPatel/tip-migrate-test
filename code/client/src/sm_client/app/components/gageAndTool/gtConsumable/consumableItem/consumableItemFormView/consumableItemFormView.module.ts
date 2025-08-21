@@ -19,19 +19,20 @@ import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attac
 import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    DxHtmlEditorModule,
-    ManufacturerFindFormModule,
-    TipAttachmentBarModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        ManufacturerFindFormModule,
+        TipAttachmentBarModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ConsumableItemFormView
     ],
-  declarations: [ConsumableItemFormView],})
+})
 class ConsumableItemFormViewModule { }
 
 export { ConsumableItemFormViewModule };

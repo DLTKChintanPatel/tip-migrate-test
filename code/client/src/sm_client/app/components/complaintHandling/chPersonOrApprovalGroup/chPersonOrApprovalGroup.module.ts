@@ -17,16 +17,17 @@ import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeM
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChPersonOrApprovalGroupQueryModule,
-    ChPersonOrApprovalGroupListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceTabsModule
+        ChPersonOrApprovalGroupListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceTabsModule,
+        ChPersonOrApprovalGroup
     ],
-  declarations: [ ChPersonOrApprovalGroup ],})
+})
 class ChPersonOrApprovalGroupModule { }
 
 export { ChPersonOrApprovalGroupModule };

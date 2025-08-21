@@ -37,14 +37,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        LinkedNcCreationPromptModule,StandardTextFindFormModule,
+        LinkedNcCreationPromptModule, StandardTextFindFormModule,
         AssetNumberFindFormModule,
         LocationFindFormModule,
         SupplierFindFormModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
-        MaintenanceDetailsModule],
-    declarations: [GtProcessPmResultsComponent],})
+        MaintenanceDetailsModule,
+        GtProcessPmResultsComponent
+    ],
+})
 
 export class GtProcessPmResultsModule {}

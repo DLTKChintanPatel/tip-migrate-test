@@ -13,8 +13,7 @@ import { WorkShiftListRequestDTO} from "../../../../common/dataservice/dto/workS
 
 @Component({
     selector: 'work-shift-query',
-    templateUrl: './workShiftQuery.html',
-    standalone: false
+    templateUrl: './workShiftQuery.html'
 })
 
 export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{

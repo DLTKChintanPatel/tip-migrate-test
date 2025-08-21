@@ -4,13 +4,13 @@ import { CommonModule } from "@angular/common";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-    declarations: [
-        NcTypeListModal
-    ],
     imports: [
         CommonModule,
-        GridModule],
+        GridModule,
+        NcTypeListModal
+    ],
     exports: [
         NcTypeListModal
-    ],})
+    ],
+})
 export class NcTypeListModalModule {}

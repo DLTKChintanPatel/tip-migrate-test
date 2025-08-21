@@ -8,8 +8,9 @@ import { ApqSubscriptionComponent  } from './apq-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule
+        TipProcessSubscriptionModule,
+        ApqSubscriptionComponent
     ],
-    declarations: [ApqSubscriptionComponent],
-    exports: [ApqSubscriptionComponent],})
+    exports: [ApqSubscriptionComponent],
+})
 export class ApqSubscriptionModule {}

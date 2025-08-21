@@ -4,10 +4,10 @@ import { NgModule } from "@angular/core";
 import { GenericCodeMaintenanceComponent  } from './genericCodeMaintenance.component';
 
 @NgModule({
-  imports: [
-    CommonModule
-  ],
-  declarations: [ GenericCodeMaintenanceComponent ],
-  exports: [ GenericCodeMaintenanceComponent ]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent
+    ],
+    exports: [GenericCodeMaintenanceComponent]
 })
 export class GenericCodeMaintenanceModule { }

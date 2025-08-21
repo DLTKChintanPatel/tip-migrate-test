@@ -15,18 +15,19 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxHtmlEditorModule,
-    CommonModule,
-    TipAttachmentBarModule,
-    TipQaUiModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxHtmlEditorModule,
+        CommonModule,
+        TipAttachmentBarModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskVoidFormView
     ],
-  declarations: [RskVoidFormView],})
+})
 class RskVoidFormViewModule { }
 
 export { RskVoidFormViewModule };

@@ -14,8 +14,7 @@ import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/caus
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html',
-    standalone: false
+	templateUrl: './causeCodeQuery.html'
   })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;

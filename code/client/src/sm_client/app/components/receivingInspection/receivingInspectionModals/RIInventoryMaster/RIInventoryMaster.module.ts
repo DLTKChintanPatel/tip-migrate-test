@@ -5,12 +5,13 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RIInventoryMaster } from './RIInventoryMaster.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        RIInventoryMaster
     ],
-  declarations: [RIInventoryMaster],exports:[RIInventoryMaster]
+    exports: [RIInventoryMaster]
 })
 export class RIInventoryMasterModule {}
 

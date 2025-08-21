@@ -6,9 +6,9 @@ import { TipQaUiDropDownComponent  } from './tip-qa-ui-drop-down.component';
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule
+        CommonModule,
+        TipQaUiDropDownComponent
     ],
-    declarations: [TipQaUiDropDownComponent],
     exports: [
         TipQaUiDropDownComponent
     ],

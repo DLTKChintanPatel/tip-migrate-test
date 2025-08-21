@@ -17,8 +17,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
     selector: 'specific-calibration-query',
-    templateUrl: './specificCalibrationQuery.html',
-    standalone: false
+    templateUrl: './specificCalibrationQuery.html'
 })
 
 export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

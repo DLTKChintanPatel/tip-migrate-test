@@ -26,7 +26,7 @@ import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain
 @Component({
     selector: 'location-to-factory-relation-result',
     templateUrl: './locationToFactoryRelationResult.html',
-    standalone: false
+    
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;

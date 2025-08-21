@@ -42,8 +42,7 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
     selector: 'source-results',
-	templateUrl: './sourceResults.html',
-    standalone: false
+	templateUrl: './sourceResults.html'
 })
 export class SourceResultsComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     stateName: string;

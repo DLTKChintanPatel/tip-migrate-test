@@ -19,8 +19,7 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 
 @Component({
     selector: 'vmr-query-build',
-    templateUrl: './vmrQueryBuild.html',
-    standalone: false
+    templateUrl: './vmrQueryBuild.html'
 })
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;

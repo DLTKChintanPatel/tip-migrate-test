@@ -22,12 +22,12 @@ import { WarehouseFormViewModule } from './warehouseFormView/warehouseFormView.m
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GenericCodeMaintenanceTabsModule,WarehouseQueryModule,
+        GenericCodeMaintenanceTabsModule, WarehouseQueryModule,
         WarehouseListModule,
         WarehousePartNumberModule,
-        WarehouseFormViewModule],
-    declarations: [ Warehouse ],
+        WarehouseFormViewModule,
+        Warehouse
+    ],
 })
 
 export class WarehouseModule {};

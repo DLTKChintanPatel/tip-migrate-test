@@ -27,30 +27,31 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    PartNumberFindFormModule,
-    CommodityFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    ContractFindFormModule,
-    ProjectFindFormModule,
-    ProgramFindFormModule,
-    ModelNumberFindFormModule,
-    PartCriticalityFindFormModule,
-    ProductGroupFindFormModule,
-    ReassigneeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormModule,
+        CommodityFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        ContractFindFormModule,
+        ProjectFindFormModule,
+        ProgramFindFormModule,
+        ModelNumberFindFormModule,
+        PartCriticalityFindFormModule,
+        ProductGroupFindFormModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeTrackingReport
     ],
-  declarations: [ FmeTrackingReport ],})
+})
 class FmeTrackingReportModule { }
 
 export { FmeTrackingReportModule };

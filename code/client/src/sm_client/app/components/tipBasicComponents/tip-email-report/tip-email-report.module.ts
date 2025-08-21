@@ -4,15 +4,13 @@ import { TipEmailReportComponent } from './tip-email-report.component';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [
-    TipEmailReportComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipEmailReportComponent
     ],
-  exports: [
-    TipEmailReportComponent
-  ]
+    exports: [
+        TipEmailReportComponent
+    ]
 })
 export class TipEmailReportModule { }

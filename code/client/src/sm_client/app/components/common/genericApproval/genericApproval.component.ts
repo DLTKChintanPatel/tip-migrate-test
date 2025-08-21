@@ -34,8 +34,7 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 
 @Component({
     selector: 'generic-approval',
-    templateUrl: './genericApproval.html',
-    standalone: false
+    templateUrl: './genericApproval.html'
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
     

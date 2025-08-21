@@ -10,12 +10,13 @@ import { AssetRepairList } from './assetRepairList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        AssetRepairList
     ],
-  declarations: [AssetRepairList],})
+})
 class AssetRepairListModule { }
 
 export { AssetRepairListModule };

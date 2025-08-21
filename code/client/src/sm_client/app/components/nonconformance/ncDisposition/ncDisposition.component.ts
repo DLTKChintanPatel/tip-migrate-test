@@ -104,7 +104,7 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
 @Component({
     selector: 'nc-disposition',
     templateUrl: './ncDisposition.html',
-    standalone: false
+    
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

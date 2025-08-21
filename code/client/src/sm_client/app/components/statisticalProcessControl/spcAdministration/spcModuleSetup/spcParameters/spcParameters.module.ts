@@ -25,8 +25,10 @@ import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGe
         SpcParametersControlModule,
         SpcParametersCommentsModule,
         SpcParametersRevisionHistoryModule,
-        SpcParametersGeneralModule],
-    declarations: [SpcParameters],})
+        SpcParametersGeneralModule,
+        SpcParameters
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

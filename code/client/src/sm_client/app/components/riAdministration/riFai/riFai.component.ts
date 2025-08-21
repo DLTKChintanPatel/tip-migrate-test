@@ -22,8 +22,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 
 @Component({
 	selector: 'ri-fai',
-	templateUrl: './riFai.html',
-    standalone: false
+	templateUrl: './riFai.html'
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: any;

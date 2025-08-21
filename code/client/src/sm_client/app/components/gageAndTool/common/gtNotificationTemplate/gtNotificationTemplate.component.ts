@@ -7,7 +7,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 @Component({
     selector: 'gt-notification-template',
 	templateUrl: './gtNotificationTemplate.html',
-    standalone: false
+    
 })
 export class GtNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

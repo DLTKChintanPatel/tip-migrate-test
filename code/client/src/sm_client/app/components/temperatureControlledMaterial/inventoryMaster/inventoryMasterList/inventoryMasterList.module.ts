@@ -21,10 +21,10 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
@@ -34,7 +34,9 @@ import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condit
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        TipConditionFormatModule],
-    declarations: [InventoryMasterListComponent],})
+        TipConditionFormatModule,
+        InventoryMasterListComponent
+    ],
+})
 class InventoryMasterListModule {};
 export {InventoryMasterListModule};

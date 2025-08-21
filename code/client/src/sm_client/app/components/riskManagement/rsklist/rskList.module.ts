@@ -21,12 +21,11 @@ import { RskListComponent } from "./rskList.component";
         QueryBuilderModule,
         TipPivotGridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         RskListComponent
     ],
     exports: [
         RskListComponent
-    ],})
+    ],
+})
 export class RskListModule {}

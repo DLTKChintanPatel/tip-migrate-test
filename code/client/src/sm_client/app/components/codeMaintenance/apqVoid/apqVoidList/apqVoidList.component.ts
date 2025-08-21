@@ -23,8 +23,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'apq-void-list',
-	templateUrl: './apqVoidList.html',
-    standalone: false
+	templateUrl: './apqVoidList.html'
   })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {

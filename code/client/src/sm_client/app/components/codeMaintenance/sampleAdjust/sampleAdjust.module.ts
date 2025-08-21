@@ -16,16 +16,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    SampleAdjustQueryModule,
-    SampleAdjustListModule,
-    SampleAdjustFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        SampleAdjustQueryModule,
+        SampleAdjustListModule,
+        SampleAdjustFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        SampleAdjust
     ],
-  declarations: [ SampleAdjust ],})
+})
 export class SampleAdjustModule {}

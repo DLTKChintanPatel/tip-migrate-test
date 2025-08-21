@@ -26,7 +26,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html',
-    standalone: false
+    
   })
 export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService;

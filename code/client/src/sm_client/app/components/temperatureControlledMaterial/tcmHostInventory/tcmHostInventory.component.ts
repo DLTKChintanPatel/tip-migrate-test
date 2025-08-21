@@ -6,7 +6,7 @@ import { TcmHostInventoryCommonController } from './tcmHostInventoryCommon.contr
 @Component({
     selector: 'tcm-host-inventory',
     templateUrl: './tcmHostInventory.html',
-    standalone: false
+    
 })
 export class TcmHostInventory extends TcmHostInventoryCommonController {
     constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService) {

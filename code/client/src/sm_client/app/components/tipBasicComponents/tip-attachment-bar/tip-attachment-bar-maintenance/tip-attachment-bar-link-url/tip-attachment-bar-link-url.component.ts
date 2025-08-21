@@ -14,8 +14,7 @@ const FILE_URL_PREFIX = "file:///"
 @Component({
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
-  styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-attachment-bar-link-url.component.scss']
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;

@@ -20,8 +20,7 @@ import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'dm-void-document-form-view',
-    templateUrl: './dmVoidDocumentFormView.html',
-    standalone: false
+    templateUrl: './dmVoidDocumentFormView.html'
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;

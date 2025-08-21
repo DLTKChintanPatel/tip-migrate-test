@@ -19,9 +19,10 @@ import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.componen
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceableBOMUpperListComponent
     ],
-    declarations: [TraceableBOMUpperListComponent],})
+})
 
 class TraceableBOMUpperListModule {};
 

@@ -34,31 +34,32 @@ import { NcReportsAging }  from './ncReportsAging.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    TipDateFieldModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    CommodityFindFormModule,
-    ReceiverFindFormModule,
-    DepartmentFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    WorkOrderFindFormModule,
-    WorkCenterFindFormModule,
-    DefectLocationFindFormModule,
-    LoginIdFindFormModule,
-    CommonModule,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        CommodityFindFormModule,
+        ReceiverFindFormModule,
+        DepartmentFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        WorkOrderFindFormModule,
+        WorkCenterFindFormModule,
+        DefectLocationFindFormModule,
+        LoginIdFindFormModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcReportsAging
     ],
-  declarations: [ NcReportsAging ],})
+})
 class NcReportsAgingModule { }
 
 export { NcReportsAgingModule };

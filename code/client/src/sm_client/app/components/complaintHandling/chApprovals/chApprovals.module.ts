@@ -23,15 +23,15 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChApprovalsComponent
     ],
-    declarations: [ChApprovalsComponent],
 })
 
 class ChApprovalsModule {  }

@@ -6,8 +6,7 @@ import * as lodash from 'lodash';
 @Component({
   selector: 'tip-list-common-config',
   templateUrl: './tip-list-common-config.component.html',
-  styleUrls: ['./tip-list-common-config.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-list-common-config.component.scss']
 })
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;

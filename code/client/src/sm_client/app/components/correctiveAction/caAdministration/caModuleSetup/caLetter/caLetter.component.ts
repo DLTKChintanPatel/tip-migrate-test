@@ -22,7 +22,7 @@ interface CaLetterRecordType extends CaLetterDTO {
 @Component({
   selector: 'ca-letter',
   templateUrl: './caLetter.html',
-    standalone: false
+    
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
   closeLoading: boolean;

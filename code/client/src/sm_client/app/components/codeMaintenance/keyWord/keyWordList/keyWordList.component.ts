@@ -18,8 +18,7 @@ import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/GKeyword.m
 
 @Component({
 	selector: 'key-word-list',
-	templateUrl: './keyWordList.html',
-    standalone: false
+	templateUrl: './keyWordList.html'
   })
 export class KeyWordList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     keyWordListService: KeyWordListService;

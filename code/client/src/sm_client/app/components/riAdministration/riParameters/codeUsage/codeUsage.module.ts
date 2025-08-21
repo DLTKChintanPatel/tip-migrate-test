@@ -13,15 +13,15 @@ import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        Codeusage
     ],
-  declarations: [Codeusage],
 })
 class CodeusageModule { }
 

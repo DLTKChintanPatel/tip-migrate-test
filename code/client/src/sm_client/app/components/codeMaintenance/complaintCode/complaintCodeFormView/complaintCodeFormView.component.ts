@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'complaint-code-form-view',
-    templateUrl: './complaintCodeFormView.html',
-    standalone: false
+    templateUrl: './complaintCodeFormView.html'
 })
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{

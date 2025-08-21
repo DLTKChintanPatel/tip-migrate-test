@@ -15,8 +15,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'subscription-identifier-form-view',
-    templateUrl: './subscriptionIdentifierFormView.html',
-    standalone: false
+    templateUrl: './subscriptionIdentifierFormView.html'
   })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;

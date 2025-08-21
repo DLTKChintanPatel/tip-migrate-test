@@ -22,18 +22,19 @@ import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRou
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      OperationFindFormModule,
-      RouteCodeFindFormModule,
-      //child modules
-      MdManufacturingPlanRoutingRouteModule,
-      MdManufacturingPlanRoutingOpStepModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        OperationFindFormModule,
+        RouteCodeFindFormModule,
+        //child modules
+        MdManufacturingPlanRoutingRouteModule,
+        MdManufacturingPlanRoutingOpStepModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanRoutingComponent
     ],
-    declarations: [MdManufacturingPlanRoutingComponent],})
+})
 
 class MdManufacturingPlanRoutingModule { }
 

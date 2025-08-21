@@ -6,8 +6,9 @@ import { FormsModule } from '@angular/forms';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule],
-    declarations: [ MessageDialogBox ],
+        FormsModule,
+        MessageDialogBox
+    ],
 })
 
 export class MessageDialogBoxModule {};

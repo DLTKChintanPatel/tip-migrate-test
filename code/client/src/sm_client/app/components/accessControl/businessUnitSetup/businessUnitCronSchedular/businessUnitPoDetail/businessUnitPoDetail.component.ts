@@ -8,7 +8,7 @@ import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailComm
 @Component({
     selector: 'business-unit-po-detail',
     templateUrl: './businessUnitPoDetail.html',
-    standalone: false
+    
 })
 export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 

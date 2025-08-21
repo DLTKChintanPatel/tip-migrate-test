@@ -20,10 +20,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
@@ -31,8 +31,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkOrderFindFormModule,
         DataSegmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule],
-    declarations: [LogEventsQuery],})
+        RouterModule,
+        LogEventsQuery
+    ],
+})
 
 class LogEventsQueryModule { }
 

@@ -12,8 +12,7 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'approval-group-form-view',
-	templateUrl: './approvalGroupFormView.html',
-    standalone: false
+	templateUrl: './approvalGroupFormView.html'
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
     

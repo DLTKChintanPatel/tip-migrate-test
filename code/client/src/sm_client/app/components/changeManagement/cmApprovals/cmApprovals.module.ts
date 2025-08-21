@@ -22,15 +22,16 @@ import { CmApprovalsComponent } from "./cmApprovals.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CmApprovalsComponent
     ],
-    declarations: [ CmApprovalsComponent ],
-    exports: [],})
+    exports: [],
+})
 export class CmApprovalsModule {}

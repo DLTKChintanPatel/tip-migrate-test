@@ -22,11 +22,10 @@ import { WONotesComponent } from "./woNotes.component";
         GridModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WONotesComponent
-    ],})
+    ],
+})
 class WONotesModule {};
 
 export { WONotesModule };

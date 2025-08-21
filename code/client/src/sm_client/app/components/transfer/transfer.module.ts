@@ -17,8 +17,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 // 
 // MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
-@NgModule({ 
-    declarations: [TransferComponent], 
+@NgModule({
     imports: [CommonModule,
         // BrowserModule removed - CommonModule is sufficient for feature modules
         FormsModule,
@@ -27,5 +26,6 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         TipInfoDrilldownModule,
         RouterModule
         // MIGRATION: Angular Router will be configured separately
-    ],})
+        , TransferComponent],
+})
 export class TransferModule { }

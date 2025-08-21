@@ -21,9 +21,9 @@ import { OptionsComponent } from "./options.component";
         FormsModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OptionsComponent
     ],
-    declarations: [ OptionsComponent ],
 })
 
 export class OptionsModule {};

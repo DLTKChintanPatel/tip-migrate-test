@@ -17,18 +17,19 @@ import { NotificationTemplateFindFormModule } from "../../../../../common/findFo
 import { LoginIdFindFormModule } from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    ReassigneeFindFormModule,
-    NotificationTemplateFindFormModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        ReassigneeFindFormModule,
+        NotificationTemplateFindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeActivation
     ],
-  declarations: [ CaTypeActivation ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

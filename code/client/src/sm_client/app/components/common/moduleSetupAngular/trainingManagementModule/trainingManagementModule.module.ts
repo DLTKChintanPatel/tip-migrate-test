@@ -10,8 +10,7 @@ import { TrainingManagementModuleComponent  } from './trainingManagementModule.c
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         TrainingManagementModuleComponent
     ],
     exports: [

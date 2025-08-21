@@ -21,19 +21,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        CaHumanFactoryCategoryQueryModule,CaHumanFactoryCategoryListModule,
-    CaHumanFactoryCategoryFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        CaHumanFactoryCategoryQueryModule, CaHumanFactoryCategoryListModule,
+        CaHumanFactoryCategoryFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CaHumanFactoryCategory
     ],
-  declarations: [ CaHumanFactoryCategory ],})
+})
 class CaHumanFactoryCategoryModule { }
 
 export { CaHumanFactoryCategoryModule };

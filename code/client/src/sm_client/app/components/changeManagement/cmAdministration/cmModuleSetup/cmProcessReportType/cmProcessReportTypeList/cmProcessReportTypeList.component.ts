@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'cm-process-report-type-list',
 	templateUrl: './cmProcessReportTypeList.html',
-    standalone: false
+    
   })
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeListService: CmProcessReportTypeListService;

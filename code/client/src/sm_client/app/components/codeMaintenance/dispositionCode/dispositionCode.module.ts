@@ -14,18 +14,19 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    DispositionCodeQueryModule,
-    DispositionCodeListModule,
-    DispositionCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        DispositionCodeQueryModule,
+        DispositionCodeListModule,
+        DispositionCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        DispositionCode
     ],
-  declarations: [ DispositionCode ],})
+})
 class DispositionCodeModule { }
 
 export { DispositionCodeModule };

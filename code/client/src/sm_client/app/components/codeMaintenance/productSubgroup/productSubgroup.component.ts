@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'product-subgroup',
-    templateUrl: './productSubgroup.html',
-    standalone: false
+    templateUrl: './productSubgroup.html'
 })
 
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{

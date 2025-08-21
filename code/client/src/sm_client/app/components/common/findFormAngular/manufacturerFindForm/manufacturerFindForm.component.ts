@@ -11,8 +11,7 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 
 @Component({
   selector: 'tip-manufacturer-find-form',
-  templateUrl: './manufacturerFindForm.html',
-    standalone: false
+  templateUrl: './manufacturerFindForm.html'
 })
 
 export class ManufacturerFindFormComponent implements OnInit {

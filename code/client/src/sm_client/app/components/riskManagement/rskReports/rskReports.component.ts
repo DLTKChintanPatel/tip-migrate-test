@@ -9,8 +9,7 @@ import { RskReportsService } from "./rskReports.service";
 
 @Component({
     selector: 'rsk-reports',
-    templateUrl: './rskReports.html',
-    standalone: false
+    templateUrl: './rskReports.html'
 })
 
 export class RskReports extends RskReportsCommonController implements OnInit, OnDestroy{

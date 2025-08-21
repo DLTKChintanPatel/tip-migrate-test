@@ -26,7 +26,7 @@ import { WorkOrderTraveller } from "./workOrderTraveller.component";
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         PartNumberFindFormModule,
         WorkOrderFindFormModule,
         ProjectFindFormModule,
@@ -35,14 +35,13 @@ import { WorkOrderTraveller } from "./workOrderTraveller.component";
         DxTemplateModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         WorkOrderTraveller
     ],
     exports: [
         WorkOrderTraveller
-    ],})
+    ],
+})
 
 class WorkOrderTravellerModule {  }
 

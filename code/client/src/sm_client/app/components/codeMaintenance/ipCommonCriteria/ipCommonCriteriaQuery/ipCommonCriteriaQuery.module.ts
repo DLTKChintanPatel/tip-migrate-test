@@ -19,22 +19,23 @@ import { DxCheckBoxModule } from "devextreme-angular";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DefectLocationFindFormModule,
-    LoginIdFindFormModule,
-    SkillLevelFindFormModule,
-    CommonCriteriaFindFormModule,
-    CriteriaClassCodeFindFormModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DefectLocationFindFormModule,
+        LoginIdFindFormModule,
+        SkillLevelFindFormModule,
+        CommonCriteriaFindFormModule,
+        CriteriaClassCodeFindFormModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpCommonCriteriaQuery
     ],
-  declarations: [IpCommonCriteriaQuery],})
+})
 class IpCommonCriteriaQueryModule { }
 
 export { IpCommonCriteriaQueryModule };

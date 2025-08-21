@@ -4,8 +4,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 
 @NgModule({
     imports: [
-        GridModule
+        GridModule,
+        TransactionInAndOutWarningComponent
     ],
-    declarations: [TransactionInAndOutWarningComponent],
-    exports: [TransactionInAndOutWarningComponent],})
+    exports: [TransactionInAndOutWarningComponent],
+})
 export class TransactionInAndOutWarningModule {};

@@ -19,17 +19,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        InspectionLevelListModule,InspectionLevelFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        InspectionLevelListModule, InspectionLevelFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        InspectionLevel
     ],
-  declarations: [ InspectionLevel ],})
+})
 class InspectionLevelModule { }
 
 export { InspectionLevelModule };

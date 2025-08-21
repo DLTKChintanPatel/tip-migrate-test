@@ -13,7 +13,7 @@ import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLoc
 @Component({
     selector: 'location-to-factory-relation-list',
     templateUrl: './locationToFactoryRelationList.html',
-    standalone: false
+    
 })
 export class LocationToFactoryRelationListComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

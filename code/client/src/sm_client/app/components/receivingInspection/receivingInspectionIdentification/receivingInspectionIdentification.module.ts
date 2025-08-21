@@ -38,36 +38,37 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
+    imports: [
+        BrowserModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately,
-    GridModule,
-    TipAttributeDirectivesModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipZoomMemoFormModule,
-    TipValidationTypeInfoModule,
-    PartGroupFindFormModule,
-    DataSegmentFindFormModule,
-    PartCriticalityFindFormModule,
-    LocationFindFormModule,
-    WarehouseFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ContractFindFormModule,
-    ProjectFindFormModule,
-    TipInfoDrilldownModule, 
-    LoginIdFindFormModule, 
-    TipModelNumberInfoFormModule,
-    RiAuditTrailModule,
-    ReceivingInspectionCriteriaModule,
-    DataSegmentFindFormModule,
-    RISerialNumberModule,
-    RITraceabilityModule],
-  
-  declarations: [ReceivingInspectionIdentification],})
+        GridModule,
+        TipAttributeDirectivesModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipZoomMemoFormModule,
+        TipValidationTypeInfoModule,
+        PartGroupFindFormModule,
+        DataSegmentFindFormModule,
+        PartCriticalityFindFormModule,
+        LocationFindFormModule,
+        WarehouseFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ContractFindFormModule,
+        ProjectFindFormModule,
+        TipInfoDrilldownModule,
+        LoginIdFindFormModule,
+        TipModelNumberInfoFormModule,
+        RiAuditTrailModule,
+        ReceivingInspectionCriteriaModule,
+        DataSegmentFindFormModule,
+        RISerialNumberModule,
+        RITraceabilityModule,
+        ReceivingInspectionIdentification
+    ],
+})
 class ReceivingInspectionIdentificationModule { }
 
 export { ReceivingInspectionIdentificationModule };

@@ -22,18 +22,19 @@ import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      MdRoutingListModule,
-      MdRoutingOpStepModule,
-      MdRoutingQueryModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        MdRoutingListModule,
+        MdRoutingOpStepModule,
+        MdRoutingQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdRoutingComponent
     ],
-    declarations: [MdRoutingComponent],})
+})
 
 class MdRoutingModule { }
 

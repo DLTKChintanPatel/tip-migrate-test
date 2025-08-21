@@ -13,14 +13,13 @@ import { RouterModule } from "@angular/router";
 import { CaTypeValidation } from './validation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeValidation
     ],
-  declarations: [ CaTypeValidation ],
-  
 })
 @NgModule({
   imports: [],

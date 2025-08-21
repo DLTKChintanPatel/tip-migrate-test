@@ -12,7 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'rsk-process-report-type-general',
     templateUrl: './rskProcessReportTypeGeneral.html',
-    standalone: false
+    
 })
 export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonController implements OnInit, OnDestroy {
     rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService;

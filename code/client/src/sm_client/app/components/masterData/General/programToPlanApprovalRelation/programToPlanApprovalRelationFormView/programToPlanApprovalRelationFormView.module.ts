@@ -16,15 +16,16 @@ import { ProgramToPlanApprovalRelationFormView } from "./programToPlanApprovalRe
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProgramToPlanApprovalRelationFormView
     ],
-  declarations: [ProgramToPlanApprovalRelationFormView],})
+})
 class ProgramToPlanApprovalRelationFormViewModule { }
 
 export { ProgramToPlanApprovalRelationFormViewModule };

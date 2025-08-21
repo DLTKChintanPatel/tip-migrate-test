@@ -18,15 +18,16 @@ import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleT
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      DownloadModuleTypeSettingsModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupListComponent
     ],
-    declarations: [AcSecurityGroupListComponent],})
+})
 
 class AcSecurityGroupListModule { }
 

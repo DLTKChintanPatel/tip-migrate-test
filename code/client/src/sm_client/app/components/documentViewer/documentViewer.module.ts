@@ -17,16 +17,17 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    DocumentViewerQueryModule,
-    DocumentViewerListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceTabsModule
+        DocumentViewerQueryModule,
+        DocumentViewerListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceTabsModule,
+        DocumentViewer
     ],
-  declarations: [ DocumentViewer ],})
+})
 class DocumentViewerModule { }
 
 export { DocumentViewerModule };

@@ -9,10 +9,12 @@ import { RiMaintenanceSerialNumber } from './riMaintenanceSerialNumber.component
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-    GridModule],
-    declarations: [RiMaintenanceSerialNumber],
-    exports: [RiMaintenanceSerialNumber],})
+        TipTrimSpaceModule,
+        GridModule,
+        RiMaintenanceSerialNumber
+    ],
+    exports: [RiMaintenanceSerialNumber],
+})
 class RiMaintenanceSerialNumberModule { }
 
 export { RiMaintenanceSerialNumberModule };

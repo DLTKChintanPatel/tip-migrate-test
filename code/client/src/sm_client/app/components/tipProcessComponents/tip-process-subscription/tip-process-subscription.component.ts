@@ -31,7 +31,7 @@ export type SubscriptionParentInfo = {
 @Component({
     templateUrl: './tip-process-subscription.component.html',
     selector: "tip-process-subscription",
-    standalone: false
+    
 })
 export class TipProcessSubscriptionComponent implements OnInit {
     @Input() vari: any;

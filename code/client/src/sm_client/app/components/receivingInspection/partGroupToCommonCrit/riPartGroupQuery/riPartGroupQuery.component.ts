@@ -12,8 +12,7 @@ import { MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 @Component({
     selector: 'ri-part-group-query',
-    templateUrl: './riPartGroupQuery.html',
-    standalone: false
+    templateUrl: './riPartGroupQuery.html'
 })
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
 

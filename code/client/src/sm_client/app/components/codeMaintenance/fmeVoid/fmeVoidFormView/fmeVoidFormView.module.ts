@@ -15,18 +15,19 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipQaUiModule,
-    TipAttachmentBarModule,
-    CommonModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipQaUiModule,
+        TipAttachmentBarModule,
+        CommonModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FmeVoidFormView
     ],
-  declarations: [FmeVoidFormView],})
+})
 class FmeVoidFormViewModule { }
 
 export { FmeVoidFormViewModule };

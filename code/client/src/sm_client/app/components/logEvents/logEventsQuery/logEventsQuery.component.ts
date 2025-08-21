@@ -20,8 +20,7 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'log-events-query',
-    templateUrl: './logEventsQuery.html',
-    standalone: false
+    templateUrl: './logEventsQuery.html'
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {

@@ -20,10 +20,10 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
 import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
@@ -31,7 +31,9 @@ import { TransactionInAndOutWarningModule } from "../../common/transactionInAndO
         WorkOrderFindFormModule,
         InventoryItemNumberFindFormModule,
         MaterialExpirationWarningMessagesModule,
-        TransactionInAndOutWarningModule],
-    declarations: [TcmTransactionOutComponent],})
+        TransactionInAndOutWarningModule,
+        TcmTransactionOutComponent
+    ],
+})
 class TcmTransactionOutModule{};
 export {TcmTransactionOutModule};

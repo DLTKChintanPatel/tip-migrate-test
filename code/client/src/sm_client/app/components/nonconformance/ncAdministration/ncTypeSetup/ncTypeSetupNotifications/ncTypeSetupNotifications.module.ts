@@ -16,15 +16,15 @@ import { NcTypeSetupNotificationModule } from "./ncTypeSetupNotification/ncTypeS
 import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetupEscalation.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupNotificationModule,
-    NcTypeSetupEscalationModule],
-  declarations: [ NcTypeSetupNotifications ],
-  
+        NcTypeSetupEscalationModule,
+        NcTypeSetupNotifications
+    ],
 })
 class NcTypeSetupNotificationsModule { }
 

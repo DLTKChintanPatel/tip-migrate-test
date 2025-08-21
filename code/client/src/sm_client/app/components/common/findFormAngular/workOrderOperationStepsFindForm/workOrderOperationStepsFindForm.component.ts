@@ -11,8 +11,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from '../../../../common/dataserv
 
 @Component({
   selector: 'tip-work-order-operation-steps-find-form',
-  templateUrl: './workOrderOperationStepsFindForm.html',
-    standalone: false
+  templateUrl: './workOrderOperationStepsFindForm.html'
 })
 export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	@Input() lang: any;

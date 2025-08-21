@@ -45,12 +45,11 @@ import { NcTypeListModalModule } from '../../common/ncTypeListModal/ncTypeListMo
         DxTextBoxModule,
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcDiscrepancyComponent
     ],
     exports: [
         NcDiscrepancyComponent
-    ],})
+    ],
+})
 export class NcDiscrepancyModule {}

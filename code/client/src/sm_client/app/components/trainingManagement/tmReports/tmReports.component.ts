@@ -14,7 +14,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 @Component({
 	selector: 'tm-reports',
     templateUrl: './tmReports.html',
-    standalone: false
+    
   })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;

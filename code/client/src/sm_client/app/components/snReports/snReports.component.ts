@@ -8,8 +8,7 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
 
 @Component({
 	selector: 'sn-reports',
-    templateUrl: './snReports.html',
-    standalone: false
+    templateUrl: './snReports.html'
   })
 export class SnReports extends SnReportsCommonController implements OnInit, OnDestroy{
 

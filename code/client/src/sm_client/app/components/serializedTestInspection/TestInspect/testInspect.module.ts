@@ -17,15 +17,14 @@ import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.m
 
 @NgModule({
     imports: [
-      BrowserModule,
-      CommonModule,
-      FormsModule,
-      TestInspectCreateModule,
-      // TestInspectionNcCreateModule,
+        BrowserModule,
+        CommonModule,
+        FormsModule,
+        TestInspectCreateModule,
+        // TestInspectionNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TestInspectComponent
     ],
-    declarations: [ TestInspectComponent ],
-    
-  })
+})
   export class TestInspectModule {}

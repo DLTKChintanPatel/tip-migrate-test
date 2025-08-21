@@ -11,8 +11,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
   selector: 'tip-condition-format-list',
-  templateUrl: './tip-condition-format-list.html',
-    standalone: false
+  templateUrl: './tip-condition-format-list.html'
 })
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;

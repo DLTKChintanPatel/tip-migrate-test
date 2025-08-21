@@ -33,8 +33,7 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
 
 @Component({
     selector: 'gt-master-standard-tool-number-relation',
-    templateUrl: './gtMasterStandardToolNumberRelation.html',
-    standalone: false
+    templateUrl: './gtMasterStandardToolNumberRelation.html'
 })
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;

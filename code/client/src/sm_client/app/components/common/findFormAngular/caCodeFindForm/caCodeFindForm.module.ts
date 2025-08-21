@@ -11,13 +11,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
-        GridModule],
-    declarations: [
+        GridModule,
         CaCodeFindFormComponent
     ],
     exports: [

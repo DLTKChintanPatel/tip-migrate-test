@@ -19,18 +19,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/
 import { GenericCodeMaintenanceTabsModule } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CaVoidQueryModule,
-    CaVoidListModule,
-    CaVoidFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-    ],
-  declarations: [ CaVoid ]
+        CaVoidListModule,
+        CaVoidFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CaVoid
+    ]
 })
 class CaVoidModule { }
 

@@ -15,15 +15,15 @@ import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        Integration
     ],
-  declarations: [Integration],
 })
 class IntegrationModule { }
 

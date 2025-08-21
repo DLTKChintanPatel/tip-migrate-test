@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
 @Component({
     selector: 'motd-popup',
     templateUrl: './motdPopUp.html',
-    standalone: false
+    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
     motdList: ExtendedGMotd[];

@@ -8,19 +8,17 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
-  declarations: [
-    TipAuditTrailComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    TipQaUiModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipQaUiModule,
+        TipAuditTrailComponent
     ],
-  exports: [
-    TipAuditTrailComponent
-  ]
-,})
+    exports: [
+        TipAuditTrailComponent
+    ],
+})
 export class TipAuditTrailModule {}

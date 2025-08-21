@@ -17,8 +17,7 @@ import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
 	selector: 'am-audit-type-query',
-	templateUrl: './amAuditTypeQuery.html',
-    standalone: false
+	templateUrl: './amAuditTypeQuery.html'
   })
 export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeQueryService: AmAuditTypeQueryService;

@@ -43,8 +43,7 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
 
 @Component({
     selector: 'gt-master-identification',
-    templateUrl: './gtMasterIdentification.html',
-    standalone: false
+    templateUrl: './gtMasterIdentification.html'
 })
 export class GtMasterIdentificationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

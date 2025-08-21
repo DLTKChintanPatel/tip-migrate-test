@@ -12,14 +12,13 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        CommonModule],
-    declarations: [
+        CommonModule,
         CommonCriteriaFindFormComponent
     ],
     exports: [

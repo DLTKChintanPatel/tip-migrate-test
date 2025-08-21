@@ -19,19 +19,20 @@ import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaF
 import { caTypeUiConfigCaClosureModule } from './caTypeUiConfig.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    caTypeUiConfigCaIdentificationModule,
-    caTypeUiConfigCaDiscrepancyModule,
-    caTypeUiConfigCaCorrectiveActionModule,
-    caTypeUiConfigCaFollowUpModule,
-    caTypeUiConfigCaClosureModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        caTypeUiConfigCaIdentificationModule,
+        caTypeUiConfigCaDiscrepancyModule,
+        caTypeUiConfigCaCorrectiveActionModule,
+        caTypeUiConfigCaFollowUpModule,
+        caTypeUiConfigCaClosureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeUiConfig
     ],
-  declarations: [ CaTypeUiConfig ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

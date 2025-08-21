@@ -19,12 +19,10 @@ import {WorkShiftFormViewModule} from './workShiftFormView/workShiftFormView.mod
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        WorkShiftQueryModule,WorkShiftListModule,
-		WorkShiftFormViewModule
+        WorkShiftQueryModule, WorkShiftListModule,
+        WorkShiftFormViewModule,
+        WorkShift
     ],
-    declarations: [WorkShift],
-    
 })
 
 class  WorkShiftModule { }

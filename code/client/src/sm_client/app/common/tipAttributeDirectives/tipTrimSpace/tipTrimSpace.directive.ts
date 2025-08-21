@@ -1,8 +1,7 @@
 import { Directive, ElementRef, HostListener } from '@angular/core';
 
 @Directive({
-  selector: 'input[type="text"], textarea',
-    standalone: false 
+  selector: 'input[type="text"], textarea' 
 })
 export class TipTrimSpaceDirective {
   constructor(private elementRef: ElementRef) {}

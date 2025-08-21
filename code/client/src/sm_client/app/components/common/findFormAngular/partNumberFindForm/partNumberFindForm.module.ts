@@ -13,13 +13,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule],
-    declarations: [
+        TipAttributeDirectivesModule,
         PartNumberFindFormComponent
     ],
     exports: [

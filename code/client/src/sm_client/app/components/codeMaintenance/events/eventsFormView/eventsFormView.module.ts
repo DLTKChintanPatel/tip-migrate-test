@@ -19,14 +19,15 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule],
-    declarations: [EventsFormViewComponent],})
+        GridModule,
+        EventsFormViewComponent
+    ],
+})
 class EventsFormViewModule { }
 
 export { EventsFormViewModule };

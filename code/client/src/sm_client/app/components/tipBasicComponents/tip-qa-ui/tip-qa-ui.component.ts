@@ -12,8 +12,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html',
-    standalone: false
+  templateUrl: './tip-qa-ui.html'
 })
 
 export class TipQaUiComponent implements AfterViewInit {

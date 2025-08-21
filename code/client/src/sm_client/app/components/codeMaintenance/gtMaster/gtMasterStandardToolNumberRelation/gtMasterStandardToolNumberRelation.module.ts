@@ -26,9 +26,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
-        DxTextBoxModule
+        DxTextBoxModule,
+        GtMasterStandardToolNumberRelationComponent
     ],
-    declarations: [GtMasterStandardToolNumberRelationComponent],})
+})
 
 class GtMasterStandardToolNumberRelationModule {};
 export { GtMasterStandardToolNumberRelationModule };

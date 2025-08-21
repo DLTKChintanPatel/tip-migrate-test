@@ -16,8 +16,7 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 
 @Component({
 	selector: 'ip-common-criteria-list',
-    templateUrl: './ipCommonCriteriaList.html',
-    standalone: false
+    templateUrl: './ipCommonCriteriaList.html'
   })
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 

@@ -21,7 +21,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 @Component({
 	selector: 'tm-skill-level-list',
 	templateUrl: './tmSkillLevelList.html',
-    standalone: false
+    
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;

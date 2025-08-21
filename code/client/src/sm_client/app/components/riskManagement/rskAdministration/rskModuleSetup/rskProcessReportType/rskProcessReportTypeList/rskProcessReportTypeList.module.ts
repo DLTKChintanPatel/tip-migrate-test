@@ -10,11 +10,11 @@ import { RskProcessReportTypeList } from './rskProcessReportTypeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [RskProcessReportTypeList],})
+    imports: [
+        GridModule,
+        RskProcessReportTypeList,
+    ],
+})
 class RskProcessReportTypeListModule { }
 
 export { RskProcessReportTypeListModule };

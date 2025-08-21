@@ -10,11 +10,11 @@ import { RskEscalationList } from './rskEscalationList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [RskEscalationList],})
+    imports: [
+        GenericCodeMaintenanceListModule,
+        RskEscalationList,
+    ],
+})
 class RskEscalationListModule { }
 
 export { RskEscalationListModule };

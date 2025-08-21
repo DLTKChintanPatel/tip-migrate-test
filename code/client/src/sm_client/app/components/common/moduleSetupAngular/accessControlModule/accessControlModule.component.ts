@@ -10,8 +10,7 @@ import { AccessControlModuleService } from "./accessControlModule.service";
 
 @Component({
     selector: 'access-control-module',
-    templateUrl: './accessControlModule.html',
-    standalone: false
+    templateUrl: './accessControlModule.html'
 })
 export class AccessControlModuleComponent {
     @Input() lang: any;

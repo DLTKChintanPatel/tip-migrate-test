@@ -20,9 +20,10 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule,QueryBuilderModule,
-        TipPivotGridModule],
-    declarations: [AuditListComponent],})
+        GridModule, QueryBuilderModule,
+        TipPivotGridModule,
+        AuditListComponent
+    ],
+})
 class AuditListModule {};
 export { AuditListModule };

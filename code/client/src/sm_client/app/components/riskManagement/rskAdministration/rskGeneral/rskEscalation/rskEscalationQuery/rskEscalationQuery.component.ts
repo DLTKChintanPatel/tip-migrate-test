@@ -21,7 +21,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 @Component({
 	selector: 'rsk-escalation-query',
 	templateUrl: './rskEscalationQuery.html',
-    standalone: false
+    
   })
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationQueryService: RskEscalationQueryService;

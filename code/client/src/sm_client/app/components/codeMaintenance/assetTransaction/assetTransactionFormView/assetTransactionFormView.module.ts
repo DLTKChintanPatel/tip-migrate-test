@@ -25,20 +25,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      QueryBuilderModule,
-      TipInfoDrilldownModule,
-      CustomerFindFormModule,
-      DxHtmlEditorModule,
-      TipDateFieldModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        QueryBuilderModule,
+        TipInfoDrilldownModule,
+        CustomerFindFormModule,
+        DxHtmlEditorModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AssetTransactionFormViewComponent
     ],
-    declarations: [AssetTransactionFormViewComponent],})
+})
 
 class AssetTransactionFormViewModule { }
 

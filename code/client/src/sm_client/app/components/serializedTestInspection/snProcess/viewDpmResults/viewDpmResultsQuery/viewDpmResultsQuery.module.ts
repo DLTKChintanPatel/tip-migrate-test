@@ -20,21 +20,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    PartGroupFindFormModule,
-    OperationFindFormModule,
-    PartNumberFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartGroupFindFormModule,
+        OperationFindFormModule,
+        PartNumberFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ViewDpmResultsQuery
     ],
-  declarations: [ViewDpmResultsQuery],})
+})
 class ViewDpmResultsQueryModule { }
 
 export { ViewDpmResultsQueryModule };

@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'product-group-query',
-	templateUrl: './productGroupQuery.html',
-    standalone: false
+	templateUrl: './productGroupQuery.html'
 })
 
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {

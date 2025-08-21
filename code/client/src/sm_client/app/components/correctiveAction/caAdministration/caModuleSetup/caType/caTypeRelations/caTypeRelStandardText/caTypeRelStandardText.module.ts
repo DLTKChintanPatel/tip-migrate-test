@@ -16,16 +16,17 @@ import { CaTypeRelStandardText } from "./caTypeRelStandardText.component";
 import { CaStdTextsFindFormModule } from './caTypeRelStandardText.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-	CaStdTextsFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        CaStdTextsFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelStandardText
     ],
-  declarations: [ CaTypeRelStandardText ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

@@ -18,16 +18,18 @@ import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findF
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ProgramFindFormModule],
-  declarations: [ChTypeRelProgramCodeComponent],})
+        ProgramFindFormModule,
+        ChTypeRelProgramCodeComponent
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

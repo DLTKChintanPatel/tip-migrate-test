@@ -33,12 +33,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomMemoFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ChClosureComponent
     ],
     exports: [
         ChClosureComponent
-    ],})
+    ],
+})
 export class ChClosureModule{}

@@ -15,22 +15,23 @@ import { ProgramFindFormModule } from "../../../common/findFormAngular/programFi
 // import { ProgramFindFormModule } from './RIInitiation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipUiSortableModule,
-    TipQaUiModule,
-    ManufacturerFindFormModule,
-    LocationFindFormModule,
-    FactoryFindFormModule,
-    RiAssociatedSubTierSuppliersListingModule,
-    RISerialNumberModule,
-    TipAttributeDirectivesModule,
-    ProgramFindFormModule,
-    ProgramFindFormModule],
-  declarations: [RIInitiation],
-  
-  exports:[RIInitiation],})
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipUiSortableModule,
+        TipQaUiModule,
+        ManufacturerFindFormModule,
+        LocationFindFormModule,
+        FactoryFindFormModule,
+        RiAssociatedSubTierSuppliersListingModule,
+        RISerialNumberModule,
+        TipAttributeDirectivesModule,
+        ProgramFindFormModule,
+        ProgramFindFormModule,
+        RIInitiation
+    ],
+    exports: [RIInitiation],
+})
 export class RIInitiationModule {}
 

@@ -18,8 +18,7 @@ import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model
 
 @Component({
 	selector: 'ch-escalation-query',
-	templateUrl: './chEscalationQuery.html',
-    standalone: false
+	templateUrl: './chEscalationQuery.html'
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationQueryService: ChEscalationQueryService;

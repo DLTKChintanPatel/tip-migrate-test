@@ -19,8 +19,9 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         GridModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MotdList
     ],
-    declarations: [ MotdList ],})
+})
 
 export class MotdListModule {};

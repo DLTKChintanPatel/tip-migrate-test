@@ -16,12 +16,13 @@ import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipDownloadFileModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmSecondaryDocumentComponent
     ],
-  declarations: [DmSecondaryDocumentComponent],})
+})
 export class DmSecondaryDocumentModule {}

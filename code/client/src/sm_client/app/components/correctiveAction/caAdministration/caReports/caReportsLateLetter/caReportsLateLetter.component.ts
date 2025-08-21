@@ -26,7 +26,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Component({
 	selector: 'ca-reports-late-letter',
     templateUrl: './caReportsLateLetter.html',
-    standalone: false
+    
   })
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {

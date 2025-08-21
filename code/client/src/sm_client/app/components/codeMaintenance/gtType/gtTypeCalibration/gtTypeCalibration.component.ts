@@ -9,8 +9,7 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-void-rev-reassign',
-    templateUrl: './gtTypeCalibration.html',
-    standalone: false
+    templateUrl: './gtTypeCalibration.html'
   })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
     domain: GtTypeDomain;

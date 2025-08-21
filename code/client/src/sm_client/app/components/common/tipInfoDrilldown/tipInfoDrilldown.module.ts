@@ -9,8 +9,9 @@ import { TipInfoDrilldownComponent  } from './tipInfoDrilldown.component';
     imports: [
         CommonModule,
         BrowserModule,
-        FormsModule],
-    declarations: [TipInfoDrilldownComponent],
+        FormsModule,
+        TipInfoDrilldownComponent
+    ],
     exports: [
         TipInfoDrilldownComponent
     ],

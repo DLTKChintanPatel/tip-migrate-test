@@ -16,19 +16,19 @@ import { IpCommonCriteriaReviewModule } from './ipCommonCriteriaReview/ipCommonC
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    IpCommonCriteriaQueryModule,
-    IpCommonCriteriaListModule,
-    IpCommonCriteriaDetailModule,
-    IpCommonCriteriaReviewModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        IpCommonCriteriaQueryModule,
+        IpCommonCriteriaListModule,
+        IpCommonCriteriaDetailModule,
+        IpCommonCriteriaReviewModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpCommonCriteria
     ],
-  declarations: [IpCommonCriteria],
 })
 class IpCommonCriteriaModule { }
 

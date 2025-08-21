@@ -20,18 +20,20 @@ import { CommodityToCommonListModule } from "./commodityToCommonRelationList/com
 import { CommodityToCommonCriteriaModule } from './commodityToCommonRelationFormView/commodityToCommonRelationFormView.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CommodityToCommonQueryModule,
-    CommodityToCommonListModule,
-    CommodityToCommonCriteriaModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  , FormsModule],
-  declarations: [ CommodityToCommonRelation ],})
+        CommodityToCommonListModule,
+        CommodityToCommonCriteriaModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FormsModule,
+        CommodityToCommonRelation
+    ],
+})
 class CommodityToCommonRelationModule { }
 
 export { CommodityToCommonRelationModule };

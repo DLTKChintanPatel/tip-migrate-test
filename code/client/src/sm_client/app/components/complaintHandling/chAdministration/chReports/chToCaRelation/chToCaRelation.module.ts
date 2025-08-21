@@ -19,18 +19,19 @@ import { ChToCaRelation } from "./chToCaRelation.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    // LocationFindFormModule, // TODO: Fix missing module
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        // LocationFindFormModule, // TODO: Fix missing module
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ChToCaRelation
     ],
-  declarations: [ ChToCaRelation],})
+})
 class ChToCaRelationModule { }
 
 export { ChToCaRelationModule };

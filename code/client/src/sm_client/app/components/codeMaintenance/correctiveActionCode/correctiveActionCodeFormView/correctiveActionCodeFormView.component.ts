@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'corrective-action-code-form-view',
-    templateUrl: './correctiveActionCodeFormView.html',
-    standalone: false
+    templateUrl: './correctiveActionCodeFormView.html'
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;

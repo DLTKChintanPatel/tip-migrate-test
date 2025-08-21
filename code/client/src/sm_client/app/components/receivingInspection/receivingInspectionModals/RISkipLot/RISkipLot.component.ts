@@ -25,8 +25,7 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
-    templateUrl: './RISkipLot.html',
-    standalone: false
+    templateUrl: './RISkipLot.html'
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() fieldReadOnly: boolean;

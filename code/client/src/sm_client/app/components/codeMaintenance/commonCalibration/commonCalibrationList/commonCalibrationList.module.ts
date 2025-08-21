@@ -9,10 +9,11 @@ import { CommonCalibrationListComponent } from "./commonCalibrationList.componen
 import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        CommonCalibrationListComponent
     ],
-  declarations: [CommonCalibrationListComponent],})
+})
 export class CommonCalibrationListModule {}

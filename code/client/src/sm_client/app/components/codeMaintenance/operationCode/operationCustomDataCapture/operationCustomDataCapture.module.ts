@@ -29,7 +29,7 @@ import {DxTextBoxModule} from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GridModule,
         TipQaUiModule,
@@ -40,9 +40,10 @@ import {DxTextBoxModule} from 'devextreme-angular';
         TipOperationUpdateFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxTextBoxModule],
-    declarations: [OperationCustomDataCaptureComponent],})
+        DxTextBoxModule,
+        OperationCustomDataCaptureComponent
+    ],
+})
 
 class OperationCustomDataCaptureModule { }
 

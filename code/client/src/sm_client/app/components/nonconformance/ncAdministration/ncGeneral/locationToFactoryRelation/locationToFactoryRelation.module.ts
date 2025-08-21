@@ -18,16 +18,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    LocationToFactoryRelationQueryModule,
-    LocationToFactoryRelationListModule,
-    LocationToFactoryRelationResultModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
+    imports: [
+        FormsModule,
+        LocationToFactoryRelationQueryModule,
+        LocationToFactoryRelationListModule,
+        LocationToFactoryRelationResultModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        LocationToFactoryRelationComponent
     ],
-  declarations: [LocationToFactoryRelationComponent],})
+})
 export class LocationToFactoryRelationModule {}

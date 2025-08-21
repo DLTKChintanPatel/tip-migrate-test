@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'fme-void',
-    templateUrl: './fmeVoid.html',
-    standalone: false
+    templateUrl: './fmeVoid.html'
   })
 export class FmeVoid extends BaseComponentController implements OnInit, OnDestroy{
     fmeVoidService: FmeVoidService;

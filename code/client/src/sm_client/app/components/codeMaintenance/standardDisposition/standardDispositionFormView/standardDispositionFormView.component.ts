@@ -20,8 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'standard-disposition-form-view',
-    templateUrl: './standardDispositionFormView.html',
-    standalone: false
+    templateUrl: './standardDispositionFormView.html'
 })
 export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

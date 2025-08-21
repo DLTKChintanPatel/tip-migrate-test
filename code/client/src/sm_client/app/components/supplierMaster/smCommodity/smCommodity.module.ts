@@ -21,8 +21,9 @@ import { SmCommodityComponent } from "./smCommodity.component";
         GridModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SmCommodityComponent
     ],
-    declarations: [SmCommodityComponent],
-    exports: [],})
+    exports: [],
+})
 export class SmCommodityModule {}

@@ -23,7 +23,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 @Component({
     selector: 'apq-type-rel-approval-group',
     templateUrl: './apqTypeRelApprovalGroup.html',
-    standalone: false
+    
 })
 export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeApprGroupRelDTO, ApqTypeDomain, ApqTypeRelApprovalGroupService> {

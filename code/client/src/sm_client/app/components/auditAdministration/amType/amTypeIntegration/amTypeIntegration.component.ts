@@ -11,8 +11,7 @@ import { AmTypeIntegrationService } from './amTypeIntegration.service';
 
 @Component({
     selector: 'am-type-integration',
-    templateUrl: './amTypeIntegration.html',
-    standalone: false 
+    templateUrl: './amTypeIntegration.html'
 })
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     statusCodeList: SrValidStatus[];

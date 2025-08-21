@@ -19,18 +19,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProcessToDefectRelationQueryModule,
-    ProcessToDefectRelationListModule,
-    ProcessToDefectRelationDefectCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProcessToDefectRelationListModule,
+        ProcessToDefectRelationDefectCodeModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProcessToDefectRelation
     ],
-  declarations: [ ProcessToDefectRelation ],})
+})
 class ProcessToDefectRelationModule { }
 
 export { ProcessToDefectRelationModule };

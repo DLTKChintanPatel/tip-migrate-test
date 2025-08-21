@@ -12,19 +12,19 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        LoginIdFindFormModule],
-    declarations: [
+        LoginIdFindFormModule,
         LocationFindFormComponent
     ],
     exports: [
         LocationFindFormComponent
-    ],})
+    ],
+})
 class LocationFindFormModule { }
 
 export { LocationFindFormModule };

@@ -17,9 +17,9 @@ import { CmTrackingReportModule } from './cmTrackingReport/cmTrackingReport.modu
         CommonModule,
         CmTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CmReports
     ],
-    declarations: [ CmReports ],
 })
 
 export class CmReportsModule {};

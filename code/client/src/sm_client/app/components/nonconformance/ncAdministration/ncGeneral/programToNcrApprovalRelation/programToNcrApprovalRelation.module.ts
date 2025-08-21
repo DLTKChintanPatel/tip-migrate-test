@@ -21,19 +21,20 @@ import { FormsModule } from "@angular/forms";
 // import { ProgramToNcrApprovalRelationResultModule } from './programToNcrApprovalRelation.component'; // MIGRATION: Module not exported, using component instead
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ProgramToNcrApprovalRelationQueryModule,
-    ProgramToNcrApprovalRelationListModule,
-    // ProgramToNcrApprovalRelationResultModule, // MIGRATION: Module not exported
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProgramToNcrApprovalRelationListModule,
+        // ProgramToNcrApprovalRelationResultModule, // MIGRATION: Module not exported
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProgramToNcrApprovalRelation
     ],
-  declarations: [ ProgramToNcrApprovalRelation ],})
+})
 class ProgramToNcrApprovalRelationModule { }
 
 export { ProgramToNcrApprovalRelationModule };

@@ -54,7 +54,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
     selector: 'cm-task-plan',
     templateUrl: './cmTaskPlan.html',
-    standalone: false
+    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTaskPlanGridContainer: string;

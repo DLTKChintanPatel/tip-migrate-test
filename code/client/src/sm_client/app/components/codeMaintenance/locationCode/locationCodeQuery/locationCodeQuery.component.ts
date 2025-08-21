@@ -19,8 +19,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
 	selector: 'location-code-query',
-	templateUrl: './locationCodeQuery.html',
-    standalone: false
+	templateUrl: './locationCodeQuery.html'
   })
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeQueryService: LocationCodeQueryService;

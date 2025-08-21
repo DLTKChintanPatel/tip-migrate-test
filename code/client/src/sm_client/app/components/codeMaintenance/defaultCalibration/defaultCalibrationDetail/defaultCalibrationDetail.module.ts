@@ -23,23 +23,24 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    AssetNumberFindFormModule,
-    AssetFamilyFindFormModule,
-    TipInfoDrilldownModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        TipInfoDrilldownModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DefaultCalibrationDetail
     ],
-  declarations: [DefaultCalibrationDetail],})
+})
 class DefaultCalibrationDetailModule { }
 
 export { DefaultCalibrationDetailModule };

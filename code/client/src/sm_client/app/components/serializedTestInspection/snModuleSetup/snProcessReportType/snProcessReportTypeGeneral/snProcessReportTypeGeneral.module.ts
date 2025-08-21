@@ -11,13 +11,12 @@ import { NgModule } from "@angular/core";
 import {SnProcessReportTypeGeneral} from "./snProcessReportTypeGeneral.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        SnProcessReportTypeGeneral,
     ],
-  declarations: [SnProcessReportTypeGeneral],
 })
 @NgModule({
   imports: [],

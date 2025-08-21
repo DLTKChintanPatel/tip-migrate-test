@@ -19,19 +19,21 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    TipAttributeDirectivesModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    CommonModule,
+    imports: [
+        TipAttributeDirectivesModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    PartNumberFindFormModule,
-    ManufacturerFindFormModule,
-    SupplierFindFormModule],
-  declarations: [ RiFaiReport ],})
+        PartNumberFindFormModule,
+        ManufacturerFindFormModule,
+        SupplierFindFormModule,
+        RiFaiReport
+    ],
+})
 class RiFaiReportModule { }
 
 export { RiFaiReportModule };

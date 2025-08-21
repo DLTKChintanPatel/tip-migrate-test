@@ -19,18 +19,19 @@ import { BinLocationFindFormModule } from '../../../common/findFormAngular/binLo
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    BinLocationFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        BinLocationFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        LocationCodeBinLocation
     ],
-  declarations: [LocationCodeBinLocation],})
+})
 class LocationCodeBinLocationModule { }
 
 export { LocationCodeBinLocationModule };

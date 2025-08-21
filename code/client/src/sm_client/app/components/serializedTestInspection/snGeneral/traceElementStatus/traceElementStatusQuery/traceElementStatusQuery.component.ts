@@ -27,8 +27,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'trace-element-status-query',
-	templateUrl: './traceElementStatusQuery.html',
-    standalone: false
+	templateUrl: './traceElementStatusQuery.html'
   })
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;

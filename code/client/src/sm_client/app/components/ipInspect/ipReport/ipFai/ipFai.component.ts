@@ -15,8 +15,7 @@ import { IpFaiService } from './ipFai.service';
 
 @Component({
   selector: 'ip-fai',
-  templateUrl: './ipFai.html',
-    standalone: false
+  templateUrl: './ipFai.html'
 })
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

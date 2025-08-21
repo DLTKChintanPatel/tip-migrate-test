@@ -28,7 +28,7 @@ import { ChProductSubgroup } from 'src/sm_client/app/common/dataservice/domain/c
 @Component({
     selector: 'ch-type-rel-product-subgroup',
     templateUrl: './ChTypeRelProductSubGroup.html',
-    standalone: false
+    
 })
 export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductSubgroupDTO, ChTypeDomain, ChTypeRelProductSubgroupService> {

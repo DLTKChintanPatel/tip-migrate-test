@@ -15,9 +15,10 @@ import { IpSkipLotList } from "./ipSkipLotList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpSkipLotList
     ],
-    declarations: [IpSkipLotList],})
+})
 
 class IpSkipLotListModule { }
 

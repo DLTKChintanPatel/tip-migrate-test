@@ -16,7 +16,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
 	selector: 'tm-job-type',
     templateUrl: './tmJobType.html',
-    standalone: false
+    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeService: TmJobTypeService;

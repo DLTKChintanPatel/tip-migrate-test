@@ -19,16 +19,16 @@ import { AssetInventory }  from './assetInventory.component';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-
-        AssetInventoryQueryModule,AssetInventoryListModule,
-      AssetNumberFindFormModule
+        AssetInventoryQueryModule, AssetInventoryListModule,
+        AssetNumberFindFormModule,
+        AssetInventory
     ],
-    declarations: [ AssetInventory ],})
+})
   class AssetInventoryModule { }
   
   export { AssetInventoryModule };

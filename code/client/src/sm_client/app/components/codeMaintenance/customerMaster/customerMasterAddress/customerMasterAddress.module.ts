@@ -16,11 +16,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipAttributeDirectivesModule],
-    declarations: [CustomerMasterAddress],
+        TipAttributeDirectivesModule,
+        CustomerMasterAddress
+    ],
 })
 class CustomerMasterAddressModule {
 }

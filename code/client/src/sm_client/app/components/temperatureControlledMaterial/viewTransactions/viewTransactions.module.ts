@@ -13,14 +13,13 @@ import { NgModule } from "@angular/core";
 import { ViewTransactionsListModule } from './viewTransactionsList/viewTransactionsList.module';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        ViewTransactionsListModule
+        ViewTransactionsListModule,
+        ViewTransactionsComponent
     ],
-    declarations: [ViewTransactionsComponent],
-    
 })
 class ViewTransactionsModule { }
 export { ViewTransactionsModule };

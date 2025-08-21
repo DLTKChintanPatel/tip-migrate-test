@@ -15,8 +15,7 @@ import { TraceElementQueryResponseObj } from 'src/sm_client/app/common/dataservi
 
 @Component({
 	selector: 'trace-element-status-list',
-	templateUrl: './traceElementStatusList.html',
-    standalone: false
+	templateUrl: './traceElementStatusList.html'
   })
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;

@@ -41,12 +41,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ChEvaluationComponent
     ],
     exports: [
         ChEvaluationComponent
-    ],})
+    ],
+})
 export class ChEvaluationModule{}

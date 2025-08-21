@@ -12,8 +12,7 @@ import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory
 
 @Component({
   selector: 'tip-category-code-find-form',
-  templateUrl: './categoryCodeFindForm.html',
-    standalone: false
+  templateUrl: './categoryCodeFindForm.html'
 })
 
 export class CategoryCodeFindFormComponent implements OnInit {

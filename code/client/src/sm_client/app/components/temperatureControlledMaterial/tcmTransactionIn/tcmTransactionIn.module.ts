@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetNumberFindFormModule,
@@ -33,7 +33,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         InventoryItemNumberFindFormModule,
         TransactionInAndOutWarningModule,
         TipDownloadFileModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TcmTransactionInComponent
     ],
-    declarations: [TcmTransactionInComponent],})
+})
 export class TcmTransactionInModule{}

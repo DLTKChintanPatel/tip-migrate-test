@@ -14,13 +14,14 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
-  imports: [
-    GridModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        GridModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupNcTypeList
     ],
-  declarations: [NcTypeSetupNcTypeList],})
+})
 class NcTypeSetupNcTypeListModule { }
 
 export { NcTypeSetupNcTypeListModule };

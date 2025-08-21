@@ -18,14 +18,16 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately,
         LocationFindFormModule,
-        WarehouseFindFormModule],
-  declarations: [RiMaintainLocByInspectionFormView],})
+        WarehouseFindFormModule,
+        RiMaintainLocByInspectionFormView
+    ],
+})
 class RiMaintainLocByInspectionFormViewModule { }
 
 export { RiMaintainLocByInspectionFormViewModule };

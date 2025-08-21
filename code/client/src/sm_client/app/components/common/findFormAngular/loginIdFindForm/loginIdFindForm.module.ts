@@ -12,19 +12,19 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        TipInfoDrilldownModule],
-    declarations: [
+        TipInfoDrilldownModule,
         LoginIdFindFormComponent
     ],
     exports: [
         LoginIdFindFormComponent
-    ],})
+    ],
+})
 class LoginIdFindFormModule { }
 
 export { LoginIdFindFormModule };

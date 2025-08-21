@@ -18,17 +18,18 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GridModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        GridModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CommodityCodeClauseCodeRelation
     ],
-  declarations: [CommodityCodeClauseCodeRelation],})
+})
 class CommodityCodeClauseCodeRelationModule { }
 
 export { CommodityCodeClauseCodeRelationModule };

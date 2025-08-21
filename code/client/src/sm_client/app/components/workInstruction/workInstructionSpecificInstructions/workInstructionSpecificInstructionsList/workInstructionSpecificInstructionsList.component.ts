@@ -15,8 +15,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
-    templateUrl: './workInstructionSpecificInstructionsList.html',
-    standalone: false
+    templateUrl: './workInstructionSpecificInstructionsList.html'
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 

@@ -57,8 +57,7 @@ import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder
 
 @Component({
     selector: 'item-master-list',
-    templateUrl: './itemMasterList.html',
-    standalone: false
+    templateUrl: './itemMasterList.html'
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;

@@ -11,8 +11,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'supplier-rating-module',
-    templateUrl: './supplierRatingModule.html',
-    standalone: false
+    templateUrl: './supplierRatingModule.html'
 })
 export class SupplierRatingModuleComponent {
     @Input() lang: any;

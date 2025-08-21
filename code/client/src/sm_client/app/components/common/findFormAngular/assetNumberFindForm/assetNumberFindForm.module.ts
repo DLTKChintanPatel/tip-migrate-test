@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
@@ -39,14 +39,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LocationFindFormModule,
         TipTreeListModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         AssetNumberFindFormComponent
     ],
     exports: [
         AssetNumberFindFormComponent
-    ],})
+    ],
+})
 class AssetNumberFindFormModule { }
 
 export { AssetNumberFindFormModule };

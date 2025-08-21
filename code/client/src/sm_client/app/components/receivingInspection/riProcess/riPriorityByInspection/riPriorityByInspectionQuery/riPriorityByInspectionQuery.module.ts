@@ -21,21 +21,22 @@ import { PoNumberFindFormModule } from '../../../../common/findFormAngular/poNum
 // import { ReceiverFindFormModule } from './riPriorityByInspectionQuery.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    SupplierFindFormModule,
-    PartNumberFindFormModule,
-    PoNumberFindFormModule,
-    // ReceiverFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        SupplierFindFormModule,
+        PartNumberFindFormModule,
+        PoNumberFindFormModule,
+        // ReceiverFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiPriorityByInspectionQuery
     ],
-  declarations: [RiPriorityByInspectionQuery],})
+})
 class RiPriorityByInspectionQueryModule { }
 
 export { RiPriorityByInspectionQueryModule };

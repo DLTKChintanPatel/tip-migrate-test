@@ -14,10 +14,11 @@ import { SfeWorkOrderPriorityList } from './sfeWorkOrderPriorityList.component';
 import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SfeWorkOrderPriorityList
     ],
-  declarations: [SfeWorkOrderPriorityList],})
+})
 export class SfeWorkOrderPriorityListModule {}

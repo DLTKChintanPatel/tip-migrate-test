@@ -17,14 +17,15 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
 import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipTreeListModule,
-    TipDownloadFileModule,
-    TipNodeViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTreeListModule,
+        TipDownloadFileModule,
+        TipNodeViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmReleasedDocumentComponent
     ],
-  declarations: [DmReleasedDocumentComponent],})
+})
 export class DmReleasedDocumentModule {}

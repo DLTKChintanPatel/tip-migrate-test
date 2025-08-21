@@ -16,15 +16,16 @@ import { NcTypeSetupCaTypeRelation } from './ncTypeSetupCaTypeRelation.component
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupCaTypeRelation
     ],
-  declarations: [NcTypeSetupCaTypeRelation],})
+})
 class NcTypeSetupCaTypeRelationModule { }
 
 export { NcTypeSetupCaTypeRelationModule };

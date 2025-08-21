@@ -19,19 +19,20 @@ import { AssetCategoryFindFormModule } from "../../../../common/findFormAngular/
 import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    AssetCategoryFindFormModule,
-    ManufacturerFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        AssetCategoryFindFormModule,
+        ManufacturerFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ConsumableItemQuery
     ],
-  declarations: [ConsumableItemQuery],})
+})
 class ConsumableItemQueryModule { }
 
 export { ConsumableItemQueryModule };

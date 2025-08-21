@@ -45,7 +45,7 @@ import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataser
 @Component({
 	selector: 'document-viewer-query',
 	templateUrl: './documentViewerQuery.html',
-    standalone: false
+    
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;

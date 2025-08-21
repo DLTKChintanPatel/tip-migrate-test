@@ -8,7 +8,7 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitSrMonthlyResult.html',
-    standalone: false
+    
 })
 export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, OnDestroy {
 

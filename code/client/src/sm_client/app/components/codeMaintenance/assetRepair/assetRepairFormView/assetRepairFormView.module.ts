@@ -23,26 +23,27 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    WorkOrderFindFormModule,
-    AssetNumberFindFormModule,
-    PoNumberFindFormModule,
-    CategoryCodeFindFormModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    LinkedNcCreationPromptModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        WorkOrderFindFormModule,
+        AssetNumberFindFormModule,
+        PoNumberFindFormModule,
+        CategoryCodeFindFormModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        LinkedNcCreationPromptModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [AssetRepairFormView],})
+        RouterModule.forChild([]),
+        AssetRepairFormView
+    ],
+})
 class AssetRepairFormViewModule { }
 
 export { AssetRepairFormViewModule };

@@ -14,8 +14,7 @@ import { AssetTransactionService } from './assetTransaction.service';
 
 @Component({
 	selector: 'asset-transaction',
-    templateUrl: './assetTransaction.html',
-    standalone: false
+    templateUrl: './assetTransaction.html'
 })
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;

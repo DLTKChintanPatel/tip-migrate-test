@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'industrial-security-classification-form-view',
-    templateUrl: './industrialSecurityClassificationFormView.html',
-    standalone: false
+    templateUrl: './industrialSecurityClassificationFormView.html'
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

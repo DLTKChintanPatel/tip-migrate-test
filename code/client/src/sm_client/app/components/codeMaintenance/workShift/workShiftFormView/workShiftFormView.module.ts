@@ -16,13 +16,13 @@ import {WorkShiftFormView} from "./workShiftFormView.component";
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        WorkShiftFormView
     ],
-    declarations: [WorkShiftFormView],
 })
 class WorkShiftFormViewModule { }
 

@@ -8,7 +8,7 @@ import { BusinessUnitRiRoutingsCommonController } from "./businessUnitRiRoutings
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitRiRoutings.html',
-    standalone: false
+    
 })
 export class BusinessUnitRiRoutingsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 

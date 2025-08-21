@@ -20,8 +20,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'product-group-list',
-	templateUrl: './productGroupList.html',
-    standalone: false
+	templateUrl: './productGroupList.html'
 })
 export class ProductGroupList extends ProductGroupCommonController implements OnInit, OnDestroy {
 

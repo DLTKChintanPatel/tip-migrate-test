@@ -18,15 +18,15 @@ import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      //child modules
+        CommonModule,
+        FormsModule,
+        GridModule,
+        //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanRoutingApprovalsComponent
     ],
-    declarations: [MdManufacturingPlanRoutingApprovalsComponent],
-  })
+})
 
 class MdManufacturingPlanRoutingApprovalsModule { }
 

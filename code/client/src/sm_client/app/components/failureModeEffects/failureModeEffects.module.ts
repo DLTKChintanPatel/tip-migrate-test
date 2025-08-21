@@ -35,11 +35,11 @@ import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar
         FmeReportsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    TipInfoDrilldownModule,
+        TipInfoDrilldownModule,
         TipAuditTrailModule,
         ReassigneeFindFormModule,
         GridModule,
-        TipDownloadFileModule ,
+        TipDownloadFileModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         FmeListModule,
@@ -52,8 +52,10 @@ import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar
         FmeTaskPlanModule,
         TipAttachmentBarModule
         // TODO: FmeNotificationTemplateModule commented out - module not found
+        ,
+        FailureModeEffectsComponent
     ],
-    declarations: [FailureModeEffectsComponent],})
+})
 
 class FailureModeEffectsModule {};
 export { FailureModeEffectsModule };

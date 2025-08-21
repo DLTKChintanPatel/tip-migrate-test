@@ -20,19 +20,20 @@ import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    AcWorkDayListModule,
-    AcWorkDayFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        AcWorkDayListModule,
+        AcWorkDayFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        AcWorkDay
     ],
-  declarations: [ AcWorkDay ],})
+})
 class AcWorkDayModule { }
 
 export { AcWorkDayModule };

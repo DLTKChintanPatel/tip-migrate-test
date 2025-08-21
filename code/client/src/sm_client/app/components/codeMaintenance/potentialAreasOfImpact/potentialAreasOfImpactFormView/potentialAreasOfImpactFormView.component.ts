@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'potential-areas-of-impact-form-view',
-    templateUrl: './potentialAreasOfImpactFormView.html',
-    standalone: false
+    templateUrl: './potentialAreasOfImpactFormView.html'
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;

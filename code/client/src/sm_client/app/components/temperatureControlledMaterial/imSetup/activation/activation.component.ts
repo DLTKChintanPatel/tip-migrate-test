@@ -13,7 +13,7 @@ import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLoca
 @Component({
     selector: 'imsetup-activation',
     templateUrl: './activation.html',
-    standalone: false
+    
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;

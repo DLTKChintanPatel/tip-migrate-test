@@ -24,8 +24,7 @@ import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 
 @Component({
 	selector: 'gt-process-list',
-	templateUrl: './gtProcessIdent.html',
-    standalone: false
+	templateUrl: './gtProcessIdent.html'
   })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;

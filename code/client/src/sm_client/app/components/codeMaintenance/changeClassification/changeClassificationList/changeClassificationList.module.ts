@@ -10,12 +10,13 @@ import { ChangeClassificationList } from './changeClassificationList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        ChangeClassificationList
     ],
-  declarations: [ChangeClassificationList],})
+})
 class ChangeClassificationListModule { }
 
 export { ChangeClassificationListModule };

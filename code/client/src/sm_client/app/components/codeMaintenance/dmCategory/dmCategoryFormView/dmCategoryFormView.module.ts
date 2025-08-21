@@ -16,19 +16,20 @@ import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxTextBoxModule,
-    ReassigneeFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxTextBoxModule,
+        ReassigneeFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DmCategoryFormView
     ],
-  declarations: [DmCategoryFormView],})
+})
 class DmCategoryFormViewModule { }
 
 export { DmCategoryFormViewModule };

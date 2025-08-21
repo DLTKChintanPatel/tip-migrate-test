@@ -23,14 +23,13 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        VmrQueryBuildModule,SupplierGridViewModule,
+        VmrQueryBuildModule, SupplierGridViewModule,
         BySupplierModule,
         ByPartNumberModule,
         ByCommodityCodeModule,
-        FormsModule
+        FormsModule,
+        ViewMonthlyResults
     ],
-    declarations: [ ViewMonthlyResults ],
 })
 
 export class ViewMonthlyResultsModule {};

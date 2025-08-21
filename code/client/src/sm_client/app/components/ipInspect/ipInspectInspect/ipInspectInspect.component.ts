@@ -48,8 +48,7 @@ var inputElem = null;
 
 @Component({
     selector: 'ip-inspect-inspect',
-    templateUrl: './ipInspectInspect.html',
-    standalone: false
+    templateUrl: './ipInspectInspect.html'
 })
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;

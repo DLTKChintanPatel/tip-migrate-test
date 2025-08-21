@@ -16,14 +16,15 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SnParamsComments
     ],
-    declarations: [ SnParamsComments ],})
+})
   @NgModule({
   imports: [],
   declarations: [],

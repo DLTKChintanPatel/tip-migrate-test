@@ -18,7 +18,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 @Component({
     selector: 'tcm-work-order-relation-list',
     templateUrl: './tcmWorkOrderRelationList.html',
-    standalone: false 
+     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

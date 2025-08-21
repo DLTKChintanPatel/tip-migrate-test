@@ -15,15 +15,14 @@ import { NcTypeSetupHistory }  from './ncTypeSetupHistory.component';
 import { GenericHistoryModule } from "../../../../tipTypeParameterComponents/genericHistory/genericHistory.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GenericHistoryModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcTypeSetupHistory
     ],
-  declarations: [ NcTypeSetupHistory ],
-  
 })
 class NcTypeSetupHistoryModule { }
 

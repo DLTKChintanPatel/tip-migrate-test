@@ -28,27 +28,28 @@ import { SpecificCriteriaReviewModule } from "./specificCriteriaReview/specificC
 import { SpecificCriteriaUsageModule } from "./specificCriteriaUsage/specificCriteriaUsage.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        SpecificCriteriaQueryModule,SpecificCriteriaListModule,
-    SpecificCriteriaFormViewModule,
-    SpecificCriteriaReviewModule,
-    SpecificCriteriaUsageModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    OperationFindFormModule,
-    ProcessFindFormModule,
-    CustomerFindFormModule,
-    PartNumberFindFormModule,
-    TipAttributeDirectivesModule],
-  declarations: [ SpecificCriteria ],})
+        SpecificCriteriaQueryModule, SpecificCriteriaListModule,
+        SpecificCriteriaFormViewModule,
+        SpecificCriteriaReviewModule,
+        SpecificCriteriaUsageModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        OperationFindFormModule,
+        ProcessFindFormModule,
+        CustomerFindFormModule,
+        PartNumberFindFormModule,
+        TipAttributeDirectivesModule,
+        SpecificCriteria
+    ],
+})
 class SpecificCriteriaModule { }
 
 export { SpecificCriteriaModule };

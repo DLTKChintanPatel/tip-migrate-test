@@ -19,17 +19,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMainte
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    ConsumableItemQueryModule,
-    ConsumableItemListModule,
-    ConsumableItemFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule],
-  declarations: [ ConsumableItem ],})
+        ConsumableItemQueryModule,
+        ConsumableItemListModule,
+        ConsumableItemFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ConsumableItem
+    ],
+})
 class ConsumableItemModule { }
 
 export { ConsumableItemModule };

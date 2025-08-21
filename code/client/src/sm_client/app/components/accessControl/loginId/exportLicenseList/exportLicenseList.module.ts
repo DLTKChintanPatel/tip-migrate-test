@@ -15,17 +15,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-    declarations: [
-        ExportLicenseListComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],})
+        RouterModule.forChild([]),
+        ExportLicenseListComponent
+    ],
+})
 class ExportLicenseListModule {};
 
 export { ExportLicenseListModule };

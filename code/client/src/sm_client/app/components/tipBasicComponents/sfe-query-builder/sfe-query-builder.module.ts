@@ -12,17 +12,19 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
         TipQaUiModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        LoginIdFindFormModule],
-    declarations: [SfeQueryBuilderComponent],
+        LoginIdFindFormModule,
+        SfeQueryBuilderComponent
+    ],
     exports: [
         SfeQueryBuilderComponent
-    ],})
+    ],
+})
 class SfeQueryBuilderModule { }
 
 export { SfeQueryBuilderModule };

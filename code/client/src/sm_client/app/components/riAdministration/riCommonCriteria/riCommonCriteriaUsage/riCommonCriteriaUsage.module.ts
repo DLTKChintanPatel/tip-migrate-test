@@ -14,12 +14,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 
 @NgModule({
     imports: [
-      CommonModule,
-      GridModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommonCriteriaUsage
     ],
-    declarations: [ RiCommonCriteriaUsage ],})
+})
 
 class RiCommonCriteriaUsageModule { }
 

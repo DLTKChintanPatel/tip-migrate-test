@@ -9,12 +9,13 @@ import { GenericCodeMaintenanceListComponent } from './genericCodeMaintenanceLis
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    RouterModule
+    imports: [
+        GridModule,
+        RouterModule,
+        GenericCodeMaintenanceListComponent
     ],
-  declarations: [GenericCodeMaintenanceListComponent],
-  exports: [GenericCodeMaintenanceListComponent],})
+    exports: [GenericCodeMaintenanceListComponent],
+})
 class GenericCodeMaintenanceListModule { }
 
 export { GenericCodeMaintenanceListModule };

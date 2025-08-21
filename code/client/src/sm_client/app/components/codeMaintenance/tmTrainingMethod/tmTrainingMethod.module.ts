@@ -16,16 +16,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TmTrainingMethodQueryModule,
-    TmTrainingMethodListModule,
-    TmTrainingMethodFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        TmTrainingMethodQueryModule,
+        TmTrainingMethodListModule,
+        TmTrainingMethodFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TmTrainingMethod
     ],
-  declarations: [ TmTrainingMethod ],})
+})
 export class TmTrainingMethodModule {}

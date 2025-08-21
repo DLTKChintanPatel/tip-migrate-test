@@ -14,7 +14,7 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 @Component({
 	selector: 'apq-notification',
 	templateUrl: './apqNotification.html',
-    standalone: false
+    
   })
 export class ApqNotification extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqNotificationService: ApqNotificationService;

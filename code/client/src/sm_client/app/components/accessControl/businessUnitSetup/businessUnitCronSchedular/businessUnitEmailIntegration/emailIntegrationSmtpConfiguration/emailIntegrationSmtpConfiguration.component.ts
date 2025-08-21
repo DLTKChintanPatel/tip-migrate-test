@@ -20,7 +20,7 @@ import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpC
 @Component({
     selector: 'email-integration-smtp-configuration',
     templateUrl: './emailntegrationSmtpConfiguration.html',
-    standalone: false
+    
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {

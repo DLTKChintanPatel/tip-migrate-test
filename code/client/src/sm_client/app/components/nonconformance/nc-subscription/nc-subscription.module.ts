@@ -8,8 +8,9 @@ import { NcSubscriptionComponent  } from './nc-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule
+        TipProcessSubscriptionModule,
+        NcSubscriptionComponent
     ],
-    declarations: [NcSubscriptionComponent],
-    exports: [NcSubscriptionComponent],})
+    exports: [NcSubscriptionComponent],
+})
 export class NcSubscriptionModule {}

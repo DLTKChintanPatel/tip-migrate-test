@@ -20,7 +20,7 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 @Component({
     selector: 'ac-security-group-spr-type-rel',
     templateUrl: './acSecurityGroupSprTypeRel.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

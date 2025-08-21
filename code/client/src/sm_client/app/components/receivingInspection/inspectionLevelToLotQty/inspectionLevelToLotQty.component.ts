@@ -11,8 +11,7 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'inspection-level-to-lot-qty',
-    templateUrl: './inspectionLevelToLotQty.html',
-    standalone: false
+    templateUrl: './inspectionLevelToLotQty.html'
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{

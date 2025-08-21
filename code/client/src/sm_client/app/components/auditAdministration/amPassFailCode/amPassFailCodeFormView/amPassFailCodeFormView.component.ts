@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'am-pass-fail-code-form-view',
-    templateUrl: './amPassFailCodeFormView.html',
-    standalone: false
+    templateUrl: './amPassFailCodeFormView.html'
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeFormViewService: AmPassFailCodeFormViewService;

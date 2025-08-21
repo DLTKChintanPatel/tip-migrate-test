@@ -17,8 +17,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'action-query',
-	templateUrl: './actionQuery.html',
-    standalone: false
+	templateUrl: './actionQuery.html'
   })
 export class ActionQuery extends BaseComponentController implements OnInit, OnDestroy {
     actionQueryService: ActionQueryService;

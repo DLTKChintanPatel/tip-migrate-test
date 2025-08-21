@@ -29,7 +29,7 @@ interface LocationCodeToSave extends GLocationCodes {
 @Component({
     selector: 'contract-to-location-relation-location-code',
     templateUrl: './contractToLocationRelationLocationCode.html',
-    standalone: false
+    
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService;

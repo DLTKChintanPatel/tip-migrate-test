@@ -24,7 +24,7 @@ import {ContractFindFormModule} from "../../../../common/findFormAngular/contrac
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,
@@ -34,9 +34,9 @@ import {ContractFindFormModule} from "../../../../common/findFormAngular/contrac
         LocationFindFormModule,
         ProjectFindFormModule,
         ContractFindFormModule,
-        // CustomerFindFormModule
-        ],
-    declarations: [InternalCustSerialNumRelFormView],})
+        InternalCustSerialNumRelFormView,
+    ],
+})
 class InternalCustSerialNumRelFormViewModule { }
 
 export { InternalCustSerialNumRelFormViewModule };

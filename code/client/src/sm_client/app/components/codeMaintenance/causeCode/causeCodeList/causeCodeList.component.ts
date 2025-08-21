@@ -18,8 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'cause-code-list',
-	templateUrl: './causeCodeList.html',
-    standalone: false
+	templateUrl: './causeCodeList.html'
   })
 export class CauseCodeList extends CauseCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     causeCodeListService: CauseCodeListService;

@@ -28,27 +28,29 @@ import { SupplierFindFormModule } from '../../common/findFormAngular/supplierFin
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    RiSpecificCriteriaQueryModule,
-    RiSpecificCriteriaListModule,
-    RiSpecificCriteriaFormViewModule,
-    RiSpecificCriteriaReviewModule,
-    RiSpecificCriteriaUsageModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    PartNumberFindFormModule,
-    CustomerFindFormModule,
-    SupplierFindFormModule,
-    ManufacturerFindFormModule,
-    TipAttributeDirectivesModule],
-  declarations: [ RiSpecificCriteria ],})
+        RiSpecificCriteriaQueryModule,
+        RiSpecificCriteriaListModule,
+        RiSpecificCriteriaFormViewModule,
+        RiSpecificCriteriaReviewModule,
+        RiSpecificCriteriaUsageModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        SupplierFindFormModule,
+        ManufacturerFindFormModule,
+        TipAttributeDirectivesModule,
+        RiSpecificCriteria
+    ],
+})
 class RiSpecificCriteriaModule { }
 
 export { RiSpecificCriteriaModule };

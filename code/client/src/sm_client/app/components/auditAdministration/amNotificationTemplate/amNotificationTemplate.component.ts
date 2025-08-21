@@ -6,8 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'am-notification-template',
-	templateUrl: './amNotificationTemplate.html',
-    standalone: false
+	templateUrl: './amNotificationTemplate.html'
 })
 export class AmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

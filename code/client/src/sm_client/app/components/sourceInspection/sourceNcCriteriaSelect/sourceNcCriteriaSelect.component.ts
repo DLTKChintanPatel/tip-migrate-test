@@ -22,8 +22,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 @Component({
     selector: 'source-nc-criteria-select',
-	templateUrl: './sourceNcCriteriaSelect.html',
-    standalone: false
+	templateUrl: './sourceNcCriteriaSelect.html'
 })
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     entryStateParams: any; // data from state params

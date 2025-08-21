@@ -15,7 +15,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 @Component({
 	selector: 'nc-void',
     templateUrl: './ncVoid.html',
-    standalone: false
+    
   })
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{
     ncVoidService: NcVoidService;

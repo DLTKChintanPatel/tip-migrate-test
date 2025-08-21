@@ -23,9 +23,9 @@ import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
         RouterModule,
         IpSkipLotQueryModule,
         IpSkipLotFormViewModule,
-        IpSkipLotListModule
+        IpSkipLotListModule,
+        IpSkipLotComponent
     ],
-    declarations: [IpSkipLotComponent],
 })
 
 class IpSkipLotModule {  }

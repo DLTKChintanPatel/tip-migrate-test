@@ -19,11 +19,11 @@ import { CommonModule } from "@angular/common";
         CommonModule,
         TipAttributeDirectivesModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmTypeIntegrationComponent
     ],
-    declarations: [AmTypeIntegrationComponent],
 })
 class AmTypeIntegrationModule {};
 

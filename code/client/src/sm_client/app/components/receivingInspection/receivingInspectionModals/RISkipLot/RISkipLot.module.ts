@@ -9,17 +9,16 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 // import { RITraceabilityModule } from './RISkipLot.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule,
-    // RITraceabilityModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        RISkipLot,
     ],
-  declarations: [RISkipLot],
-  
-  exports:[RISkipLot],})
+    exports: [RISkipLot],
+})
 export class RISkipLotModule {}
 

@@ -18,18 +18,19 @@ import { CommonModule } from '@angular/common';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipQaUiModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CaVoidFormView
     ],
-  declarations: [CaVoidFormView],})
+})
 class CaVoidFormViewModule { }
 
 export { CaVoidFormViewModule };

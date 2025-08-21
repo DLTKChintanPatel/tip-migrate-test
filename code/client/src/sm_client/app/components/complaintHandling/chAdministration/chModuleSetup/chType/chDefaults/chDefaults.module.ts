@@ -20,12 +20,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         ManufacturerFindFormModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChDefaultsComponent
     ],
-    declarations: [ChDefaultsComponent],})
+})
 
 @NgModule({
   imports: [],

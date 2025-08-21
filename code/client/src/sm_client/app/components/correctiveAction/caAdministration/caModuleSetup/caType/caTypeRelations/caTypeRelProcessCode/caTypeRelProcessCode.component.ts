@@ -22,7 +22,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 @Component({
     selector: 'ca-type-rel-process-code',
     templateUrl: './catypeRelProcessCode.html',
-    standalone: false
+    
 })
 export class CaTypeRelProcessCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeProcessCdRelDTO, CaTypeDomain, CaTypeRelProcessCodeService> {

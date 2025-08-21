@@ -25,8 +25,9 @@ import { IpMainListComponent } from "./ipMainList.component";
         DxCheckBoxModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpMainListComponent
     ],
-    declarations: [ IpMainListComponent ],})
+})
 
 export class IpMainListModule {};

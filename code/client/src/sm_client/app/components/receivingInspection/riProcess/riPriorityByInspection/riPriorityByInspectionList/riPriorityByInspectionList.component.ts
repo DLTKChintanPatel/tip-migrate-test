@@ -18,8 +18,7 @@ import { RiPriorityByInspDTO } from 'src/sm_client/app/common/dataservice/dto/ri
 
 @Component({
 	selector: 'ri-priority-by-inspection-list',
-	templateUrl: './riPriorityByInspectionList.html',
-    standalone: false
+	templateUrl: './riPriorityByInspectionList.html'
   })
 export class RiPriorityByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByInspectionListService: RiPriorityByInspectionListService;

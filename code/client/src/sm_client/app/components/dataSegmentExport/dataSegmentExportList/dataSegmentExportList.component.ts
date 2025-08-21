@@ -17,8 +17,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'data-segment-export-list',
-    templateUrl: './dataSegmentExportList.html',
-    standalone: false 
+    templateUrl: './dataSegmentExportList.html' 
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -21,18 +21,18 @@ import { MdRoutingRouteComponent } from "./mdRoutingRoute.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      MassUpdateWorkOrderModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        MassUpdateWorkOrderModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdRoutingRouteComponent
     ],
-    declarations: [MdRoutingRouteComponent],
-  })
+})
 
 class MdRoutingRouteModule { }
 

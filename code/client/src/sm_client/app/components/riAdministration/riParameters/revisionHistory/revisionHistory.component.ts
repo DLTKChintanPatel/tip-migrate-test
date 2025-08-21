@@ -18,8 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-parameters-revision-history',
-    templateUrl: './revisionHistory.html',
-    standalone: false
+    templateUrl: './revisionHistory.html'
 })
 export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;

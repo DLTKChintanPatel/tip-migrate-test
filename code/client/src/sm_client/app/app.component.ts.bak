@@ -43,8 +43,7 @@ import { UserData } from './common/user/user';
  let context1: AppComponent;
 @Component({
     selector: 'app',
-    templateUrl: './app.html',
-    standalone: false
+    templateUrl: './app.html'
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 

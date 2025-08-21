@@ -15,12 +15,13 @@ import { SourceCodeList } from './sourceCodeList.component';
 // import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    // GenericCodeMaintenanceListModule, // Commented out due to incorrect import
+    imports: [
+        // GenericCodeMaintenanceListModule, // Commented out due to incorrect import
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SourceCodeList
     ],
-  declarations: [SourceCodeList],})
+})
 class SourceCodeListModule { }
 
 export { SourceCodeListModule };

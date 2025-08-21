@@ -16,8 +16,7 @@ import { ProcessCodeListRequestDTO } from '../../../../common/dataservice/dto/pr
 
 @Component({
     selector: 'process-code-query',
-    templateUrl: './processCodeQuery.html',
-    standalone: false
+    templateUrl: './processCodeQuery.html'
 })
 
 export class ProcessCodeQuery extends ProcessCodeCommonController implements OnInit, OnDestroy {

@@ -19,19 +19,20 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TraceableElementTransactionsQueryModule,
-    TraceableElementTransactionsListModule,
-    TraceableElementTransactionsFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    FormsModule
+        TraceableElementTransactionsQueryModule,
+        TraceableElementTransactionsListModule,
+        TraceableElementTransactionsFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FormsModule,
+        TraceableElementTransactions
     ],
-  declarations: [ TraceableElementTransactions ],})
+})
 class TraceableElementTransactionsModule { }
 
 export { TraceableElementTransactionsModule };

@@ -24,7 +24,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 @Component({
 	selector: 'tm-skill-level',
     templateUrl: './tmSkillLevel.html',
-    standalone: false
+    
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
     tmSkillLevelService: TmSkillLevelService;

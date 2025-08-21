@@ -11,14 +11,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule],
-    declarations: [
+        TipAttributeDirectivesModule,
         ContractFindFormComponent
     ],
     exports: [

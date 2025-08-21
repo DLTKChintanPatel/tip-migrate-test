@@ -14,13 +14,13 @@ import { ErrorComponent } from "./error.component";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-      FormsModule,
-      CommonModule,
+    imports: [
+        FormsModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ErrorComponent
     ],
-  declarations: [ErrorComponent],
 })
 
 class ErrorModule { }

@@ -42,9 +42,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeCommentsModule,
         ChTypeRelationsModule,
         ChTypeUiConfigModule,
-        ChTypePopupModule
+        ChTypePopupModule,
+        ChTypeComponent
     ],
-    declarations: [ChTypeComponent],
 })
 
 @NgModule({

@@ -16,16 +16,14 @@ import { CriteriaStatus }  from './criteriaStatus.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        CriteriaStatusQueryModule,CriteriaStatusListModule,
-    CriteriaStatusFormViewModule
+        CriteriaStatusQueryModule, CriteriaStatusListModule,
+        CriteriaStatusFormViewModule,
+        CriteriaStatus
     ],
-  declarations: [ CriteriaStatus ],
-  
 })
 class CriteriaStatusModule { }
 

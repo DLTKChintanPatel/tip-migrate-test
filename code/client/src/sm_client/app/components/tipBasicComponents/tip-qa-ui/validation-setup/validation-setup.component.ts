@@ -3,8 +3,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'validation-setup',
-  templateUrl: './validation-setup.html',
-    standalone: false
+  templateUrl: './validation-setup.html'
 })
 
 export class ValidationSetupComponent {

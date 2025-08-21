@@ -16,14 +16,15 @@ import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
-        GenericCodeMaintenanceListModule ,
+        GenericCodeMaintenanceListModule,
         FormsModule,
         CommonModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        LoggedInUsersListComponent
     ],
-    declarations: [LoggedInUsersListComponent],})
+})
 
 class LoggedInUsersListModule { }
 export{ LoggedInUsersListModule }

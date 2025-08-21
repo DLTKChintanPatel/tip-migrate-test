@@ -20,13 +20,15 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule,
-        DxHtmlEditorModule],
-  declarations: [CmProcessReportTypeIntroduction],})
+        DxHtmlEditorModule,
+        CmProcessReportTypeIntroduction
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

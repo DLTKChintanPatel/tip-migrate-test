@@ -23,12 +23,11 @@ import { SfeListComponent } from "./sfeList.component";
         FormsModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SfeListComponent
     ],
     exports: [
         SfeListComponent
-    ],})
+    ],
+})
 export class SfeListModule {}

@@ -20,15 +20,16 @@ import { DesignAuthorityFindFormModule } from 'src/sm_client/app/components/comm
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        CountryCodeFindFormModule,LocationFindFormModule,
+        CountryCodeFindFormModule, LocationFindFormModule,
         DesignAuthorityFindFormModule,
-        TipAttributeDirectivesModule],
-    declarations: [ItemMasterIntegration],})
+        TipAttributeDirectivesModule,
+        ItemMasterIntegration
+    ],
+})
 class ItemMasterIntegrationModule {
 }
 

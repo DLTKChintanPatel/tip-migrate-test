@@ -16,13 +16,13 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         FindFormButtonRowModule,
         FindFormGridModule,
         FindFormTextAttachmentModule,
-        TipInfoDrilldownModule],
-    declarations: [
+        TipInfoDrilldownModule,
         ItemMasterControlFindFormComponent
     ],
     exports: [
         ItemMasterControlFindFormComponent
-    ],})
+    ],
+})
 class ItemMasterControlFindFormModule { }
 
 export { ItemMasterControlFindFormModule };

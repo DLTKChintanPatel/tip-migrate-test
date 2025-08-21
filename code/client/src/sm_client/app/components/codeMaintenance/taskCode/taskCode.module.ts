@@ -11,16 +11,15 @@ import { TaskCodeListModule } from "./taskCodeList/taskCodeList.module";
 import { TaskCodeQueryModule } from './taskCodeQuery/taskCodeQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TaskCodeFormViewModule,
-    TaskCodeListModule,
-    TaskCodeQueryModule
+        TaskCodeFormViewModule,
+        TaskCodeListModule,
+        TaskCodeQueryModule,
+        TaskCode
     ],
-  declarations: [ TaskCode ],
-  
 })
 class TaskCodeModule { }
 

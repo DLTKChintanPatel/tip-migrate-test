@@ -27,7 +27,7 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
 @Component({
     templateUrl: './apqList.html',
     selector: 'apq-list',
-    standalone: false
+    
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
     passedQuery: any;

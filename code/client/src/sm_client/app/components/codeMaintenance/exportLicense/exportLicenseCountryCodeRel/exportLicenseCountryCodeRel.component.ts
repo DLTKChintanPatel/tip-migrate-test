@@ -19,8 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'export-license-country-code-rel',
-    templateUrl: './exportLicenseCountryCodeRel.html',
-    standalone: false
+    templateUrl: './exportLicenseCountryCodeRel.html'
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

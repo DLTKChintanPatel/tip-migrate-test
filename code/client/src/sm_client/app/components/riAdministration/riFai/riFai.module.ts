@@ -23,21 +23,22 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
 
 @NgModule({
     imports: [
-      FormsModule,
-		TipTrimSpaceModule,
-      CommonModule,
-      PartNumberFindFormModule,
-      SupplierFindFormModule,
-      TipInfoDrilldownModule,
-      TipAuditTrailModule,
-      RiFaiQueryModule,
-      RiFaiListModule,
-      RiFaiInspectModule,
-      // TipDownloadFileModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        PartNumberFindFormModule,
+        SupplierFindFormModule,
+        TipInfoDrilldownModule,
+        TipAuditTrailModule,
+        RiFaiQueryModule,
+        RiFaiListModule,
+        RiFaiInspectModule,
+        // TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiFai
     ],
-    declarations: [ RiFai ],})
+})
   class RiFaiModule { }
 
 export { RiFaiModule };

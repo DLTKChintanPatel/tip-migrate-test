@@ -18,8 +18,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'record-lock-form-view',
-    templateUrl: './recordLockFormView.html',
-    standalone: false
+    templateUrl: './recordLockFormView.html'
 })
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{

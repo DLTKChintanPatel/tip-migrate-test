@@ -20,19 +20,20 @@ import { DxCheckBoxModule } from "devextreme-angular";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    LoginIdFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        LoginIdFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        LocationCodeQuery
     ],
-  declarations: [LocationCodeQuery],})
+})
 class LocationCodeQueryModule { }
 
 export { LocationCodeQueryModule };

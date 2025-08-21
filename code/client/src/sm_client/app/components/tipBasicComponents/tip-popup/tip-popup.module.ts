@@ -30,8 +30,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         WorkCenterFindFormModule,
         DefectCodeFindFormModule,
         CauseCodeFindFormModule,
-        PartNumberFindFormModule],
-    declarations: [ TipPopupComponent ],
+        PartNumberFindFormModule,
+        TipPopupComponent
+    ],
     exports: [
         TipPopupComponent
     ]

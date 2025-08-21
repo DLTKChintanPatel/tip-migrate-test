@@ -19,17 +19,18 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 // import { TipInfoDrilldownModule } from 'src/sm_client/app/components/tipBasicComponents/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    // TipInfoDrilldownModule, // MIGRATION: Module disabled during Angular 20 upgrade
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        // TipInfoDrilldownModule, // MIGRATION: Module disabled during Angular 20 upgrade
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CriteriaStatusFormView
     ],
-  declarations: [CriteriaStatusFormView],})
+})
 class CriteriaStatusFormViewModule { }
 
 export { CriteriaStatusFormViewModule };

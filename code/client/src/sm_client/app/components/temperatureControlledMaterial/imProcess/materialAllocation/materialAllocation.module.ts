@@ -24,20 +24,21 @@ import { MaterialAllocation } from "./materialAllocation.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
-      WorkOrderFindFormModule,
-      InventoryItemNumberFindFormModule,
-      TipTwoPaneFormModule,
-      TipAttributeDirectivesModule,
-      TipInfoDrilldownModule,
-      TipDownloadFileModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        WorkOrderFindFormModule,
+        InventoryItemNumberFindFormModule,
+        TipTwoPaneFormModule,
+        TipAttributeDirectivesModule,
+        TipInfoDrilldownModule,
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MaterialAllocation
     ],
-    declarations: [ MaterialAllocation ],})
+})
 export class MaterialAllocationModule { }

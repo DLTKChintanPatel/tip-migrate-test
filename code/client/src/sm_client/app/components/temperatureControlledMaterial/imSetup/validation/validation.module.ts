@@ -17,7 +17,7 @@ import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
@@ -26,8 +26,10 @@ import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
         NotificationTemplateFindFormModule,
         LocationFindFormModule,
         GridModule,
-        DxTextBoxModule],
-    declarations: [Validation],})
+        DxTextBoxModule,
+        Validation
+    ],
+})
 class ValidationModule {
 }
 

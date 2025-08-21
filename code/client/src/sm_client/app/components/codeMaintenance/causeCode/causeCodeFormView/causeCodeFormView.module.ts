@@ -12,15 +12,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CauseCodeFormView
     ],
-  declarations: [CauseCodeFormView],
 })
 class CauseCodeFormViewModule { }
 

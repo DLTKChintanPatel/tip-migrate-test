@@ -15,9 +15,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule],
-    declarations: [LetterList],})
+        GridModule,
+        LetterList
+    ],
+})
 class LetterListModule {
 }
 

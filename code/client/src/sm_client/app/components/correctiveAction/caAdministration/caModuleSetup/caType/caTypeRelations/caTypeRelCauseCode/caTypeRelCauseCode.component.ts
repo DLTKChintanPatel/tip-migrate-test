@@ -22,7 +22,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 @Component({
 	selector: 'ca-type-rel-cause-code',
 	templateUrl: './catypeRelCauseCode.html',
-    standalone: false
+    
 })
 export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCauseCdRelDTO, CaTypeDomain, CaTypeRelCauseCodeService> {

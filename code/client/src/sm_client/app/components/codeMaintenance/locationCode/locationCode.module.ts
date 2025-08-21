@@ -21,19 +21,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { LocationCodeBinLocationModule } from './locationCodeBinLocation/locationCodeBinLocation.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        LocationCodeQueryModule,LocationCodeListModule,
-    LocationCodeFormViewModule,
-    LocationCodeBinLocationModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        LocationCodeQueryModule, LocationCodeListModule,
+        LocationCodeFormViewModule,
+        LocationCodeBinLocationModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        LocationCode
     ],
-  declarations: [ LocationCode ],})
+})
 class LocationCodeModule { }
 
 export { LocationCodeModule };

@@ -14,14 +14,14 @@ import { CommonModule } from "@angular/common";
 // import { RouterModule } from './riwarningschedule.component';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiWarningSchedule
     ],
-  declarations: [RiWarningSchedule],
 })
 class RiWarningScheduleModule { }
 

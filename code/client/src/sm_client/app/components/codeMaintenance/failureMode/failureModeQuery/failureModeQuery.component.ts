@@ -15,8 +15,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'failure-mode-query',
-	templateUrl: './failureModeQuery.html',
-    standalone: false
+	templateUrl: './failureModeQuery.html'
   })
 export class FailureModeQuery extends BaseComponentController implements OnInit, OnDestroy {
     failureModeQueryService: FailureModeQueryService;

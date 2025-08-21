@@ -6,13 +6,14 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiSelectSI } from './riSelectSI.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        RiSelectSI
     ],
-  declarations: [RiSelectSI],exports:[RiSelectSI]
+    exports: [RiSelectSI]
 })
 export class RiSelectSIModule {}
 

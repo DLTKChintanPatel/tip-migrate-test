@@ -19,13 +19,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         SecurityGroupFindFormModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BusinessUnitGeneralInterfaceComponent
     ],
-    declarations: [BusinessUnitGeneralInterfaceComponent],})
+})
 export class BusinessUnitGeneralInterfaceModule {};

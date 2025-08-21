@@ -19,7 +19,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 @Component({
 	selector: 'defect-location-to-defect-relation-list',
 	templateUrl: './defectLocationToDefectRelationList.html',
-    standalone: false
+    
   })
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;

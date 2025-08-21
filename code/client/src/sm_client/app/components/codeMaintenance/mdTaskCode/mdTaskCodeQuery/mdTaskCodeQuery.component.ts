@@ -18,8 +18,7 @@ import { GTaskCodeRequestDTO } from "../../../../common/dataservice/dto/gTaskCod
 
 @Component({
 	selector: 'md-task-code-query',
-	templateUrl: './mdTaskCodeQuery.html',
-    standalone: false
+	templateUrl: './mdTaskCodeQuery.html'
   })
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     mdTaskCodeQueryService: MdTaskCodeQueryService;

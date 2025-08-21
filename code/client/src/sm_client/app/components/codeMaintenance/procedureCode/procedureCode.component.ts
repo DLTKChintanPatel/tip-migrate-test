@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'procedure-code',
-    templateUrl: './procedureCode.html',
-    standalone: false
+    templateUrl: './procedureCode.html'
   })
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
     procedureCodeService: ProcedureCodeService;

@@ -19,15 +19,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxHtmlEditorModule],
-    declarations: [Introduction],})
+        DxHtmlEditorModule,
+        Introduction
+    ],
+})
 class IntroductionModule {
 }
 

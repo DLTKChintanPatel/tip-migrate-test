@@ -26,29 +26,30 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    SupplierFindFormModule,
-    LocationFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    WorkCenterFindFormModule,
-    ToolTypeFindFormModule,
-    StockRoomFindFormModule,
-    StockRoomLocFindFormModule,
-    AssetNumberFindFormModule,
-    WorkOrderFindFormModule,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        SupplierFindFormModule,
+        LocationFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        WorkCenterFindFormModule,
+        ToolTypeFindFormModule,
+        StockRoomFindFormModule,
+        StockRoomLocFindFormModule,
+        AssetNumberFindFormModule,
+        WorkOrderFindFormModule,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtAssetHistory
     ],
-  declarations: [ GtAssetHistory ],})
+})
 class GtAssetHistoryModule { }
 
 export { GtAssetHistoryModule };

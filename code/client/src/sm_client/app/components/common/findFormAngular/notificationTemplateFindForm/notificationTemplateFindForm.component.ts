@@ -18,8 +18,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 
 @Component({
   selector: 'tip-notification-template-find-form',
-  templateUrl: './notificationTemplateFindForm.html',
-    standalone: false
+  templateUrl: './notificationTemplateFindForm.html'
 })
 
 export class NotificationTemplateFindFormComponent implements OnInit {

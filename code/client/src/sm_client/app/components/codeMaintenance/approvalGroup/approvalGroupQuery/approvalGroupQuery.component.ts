@@ -13,8 +13,7 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 
 @Component({
     selector: 'approval-group-query',
-	templateUrl: './approvalGroupQuery.html',
-    standalone: false
+	templateUrl: './approvalGroupQuery.html'
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
    

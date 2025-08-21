@@ -21,8 +21,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 
 @Component({
 	selector: 'inventory-status-list',
-	templateUrl: './inventoryStatusList.html',
-    standalone: false
+	templateUrl: './inventoryStatusList.html'
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;

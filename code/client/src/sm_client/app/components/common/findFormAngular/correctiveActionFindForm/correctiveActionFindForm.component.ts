@@ -24,8 +24,7 @@ import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.mod
 
 @Component({
   selector: 'tip-corrective-action-find-form',
-  templateUrl: './correctiveActionFindForm.html',
-    standalone: false
+  templateUrl: './correctiveActionFindForm.html'
 })
 
 export class CorrectiveActionFindFormComponent implements OnInit {

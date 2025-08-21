@@ -15,19 +15,20 @@ import { CommonModule } from '@angular/common';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        StandardClosureFormView
     ],
-  declarations: [StandardClosureFormView],})
+})
 class StandardClosureFormViewModule { }
 
 export { StandardClosureFormViewModule };

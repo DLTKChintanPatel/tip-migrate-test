@@ -18,8 +18,7 @@ import { objectIsEmpty } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'gt-process',
-    templateUrl: './gtProcess.html',
-    standalone: false
+    templateUrl: './gtProcess.html'
   })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;

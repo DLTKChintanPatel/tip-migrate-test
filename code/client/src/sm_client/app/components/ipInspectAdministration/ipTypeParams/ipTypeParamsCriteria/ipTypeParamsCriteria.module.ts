@@ -15,15 +15,15 @@ import { FormsModule } from '@angular/forms';
 import { IpTypeParamsCriteria } from './iptypeParamsCriteria.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpTypeParamsCriteria
     ],
-  declarations: [IpTypeParamsCriteria],
 })
 class IpTypeParamsCriteriaModule { }
 

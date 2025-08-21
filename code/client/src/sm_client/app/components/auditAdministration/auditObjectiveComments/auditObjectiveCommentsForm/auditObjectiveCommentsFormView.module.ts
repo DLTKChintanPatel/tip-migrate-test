@@ -15,16 +15,16 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxHtmlEditorModule,
-    TipDateFieldModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [AuditObjectiveCommentsFormView],})
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxHtmlEditorModule,
+        TipDateFieldModule,
+        AuditObjectiveCommentsFormView,
+    ],
+})
 class AuditObjectiveCommentsFormViewModule { }
 
 export { AuditObjectiveCommentsFormViewModule };

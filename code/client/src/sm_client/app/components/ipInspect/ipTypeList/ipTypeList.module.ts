@@ -21,9 +21,10 @@ import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/g
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule],
-    declarations: [IpTypeList],})
+        GridModule,
+        IpTypeList
+    ],
+})
 class IpTypeListModule { }
 
 export { IpTypeListModule };

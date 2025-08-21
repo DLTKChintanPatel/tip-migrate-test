@@ -22,22 +22,23 @@ import { NcReportsParetoModule } from "./ncReportsPareto/ncReportsPareto.module"
 import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module";
 
 @NgModule({
-  imports: [
-    NcReportsListingModule,
-    TipDownloadFileModule,
-    NcWorkOrderSpecificRouterModule,
-    NcNcToCaRelationModule,
-    NcNcToChRelationModule,
-    NcReportsParetoModule,
-    NcReportsHistoryModule,
-    NcReportsAgingModule,
-    NcDailyActivityLogModule,
-    FormsModule,
-    CommonModule,
+    imports: [
+        NcReportsListingModule,
+        TipDownloadFileModule,
+        NcWorkOrderSpecificRouterModule,
+        NcNcToCaRelationModule,
+        NcNcToChRelationModule,
+        NcReportsParetoModule,
+        NcReportsHistoryModule,
+        NcReportsAgingModule,
+        NcDailyActivityLogModule,
+        FormsModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcReports
     ],
-  declarations: [ NcReports ],})
+})
 class NcReportsModule { }
 
 export { NcReportsModule };

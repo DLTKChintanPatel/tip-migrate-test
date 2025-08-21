@@ -14,14 +14,14 @@ import { FormsModule } from '@angular/forms';
 import { IpTypeParamsCodeUsage } from './iptypeParamsCodeUsage.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpTypeParamsCodeUsage
     ],
-  declarations: [IpTypeParamsCodeUsage],
 })
 class IpTypeParamsCodeUsageModule { }
 

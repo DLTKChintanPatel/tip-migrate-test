@@ -6,9 +6,9 @@ import { ValidationSetupComponent  } from './validation-setup.component';
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule
+        CommonModule,
+        ValidationSetupComponent
     ],
-    declarations: [ValidationSetupComponent],
     exports: [
         ValidationSetupComponent
     ],

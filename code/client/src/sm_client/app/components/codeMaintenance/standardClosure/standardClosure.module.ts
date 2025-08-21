@@ -14,18 +14,19 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    StandardClosureQueryModule,
-    StandardClosureListModule,
-    StandardClosureFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        StandardClosureQueryModule,
+        StandardClosureListModule,
+        StandardClosureFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        StandardClosure
     ],
-  declarations: [ StandardClosure ],})
+})
 class StandardClosureModule { }
 
 export { StandardClosureModule };

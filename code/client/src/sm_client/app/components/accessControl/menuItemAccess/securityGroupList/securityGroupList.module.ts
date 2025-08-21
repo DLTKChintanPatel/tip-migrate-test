@@ -16,15 +16,16 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        SecurityGroupList
     ],
-  declarations: [ SecurityGroupList ],})
+})
 class SecurityGroupListModule { }
 
 export { SecurityGroupListModule };

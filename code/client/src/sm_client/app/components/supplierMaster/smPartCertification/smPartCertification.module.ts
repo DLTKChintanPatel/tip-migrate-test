@@ -21,14 +21,15 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         PartNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SmPartCertificationComponent
     ],
-    declarations: [SmPartCertificationComponent],
-    exports: [],})
+    exports: [],
+})
 export class SmPartCertificationModule {}

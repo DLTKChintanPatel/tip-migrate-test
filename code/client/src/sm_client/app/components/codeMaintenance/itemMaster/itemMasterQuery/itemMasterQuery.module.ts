@@ -34,8 +34,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        ProductGroupFindFormModule,ProductSubGroupFindFormModule,
+        ProductGroupFindFormModule, ProductSubGroupFindFormModule,
         PartNumberFindFormModule,
         RouteCodeFindFormModule,
         PartGroupFindFormModule,
@@ -47,11 +46,9 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         DxCheckBoxModule,
         TipUiSortableModule,
         TipQaUiModule,
-        // MIGRATION: Missing modules commented out
-        // TipInfoDrilldownModule,
-        // TipZoomMemoFormModule
+        ItemMasterQuery,
     ],
-    declarations: [ItemMasterQuery],})
+})
 class ItemMasterQueryModule {
 }
 

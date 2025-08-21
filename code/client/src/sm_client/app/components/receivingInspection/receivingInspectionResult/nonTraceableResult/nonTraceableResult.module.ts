@@ -34,38 +34,37 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        BrowserModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately,
-    GridModule,
-    DxCheckBoxModule, 
-    TipAttributeDirectivesModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipQaUiLabelModule,
-    TipAttachmentBarModule,
-    TipValidationTypeInfoModule,
-    LocationFindFormModule,
-    TipZoomMemoFormModule,
-    DataSegmentFindFormModule,
-    TipInfoDrilldownModule,
-    RiAuditTrailModule,
-    OperationFindFormModule, 
-    RiNcHistoryModule,
-    RiAssociatedSubTierSuppliersListingModule,
-    RiLabelModule,
-    SpcPastResultsStandaloneModule,
-    LinkedNcCreationPromptModule,
-    DxHtmlEditorModule,
-    DataSegmentFindFormModule,
-    SpcPastResultsDetailsModule,
-    // MemoTextFindFormModule
+        GridModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipQaUiLabelModule,
+        TipAttachmentBarModule,
+        TipValidationTypeInfoModule,
+        LocationFindFormModule,
+        TipZoomMemoFormModule,
+        DataSegmentFindFormModule,
+        TipInfoDrilldownModule,
+        RiAuditTrailModule,
+        OperationFindFormModule,
+        RiNcHistoryModule,
+        RiAssociatedSubTierSuppliersListingModule,
+        RiLabelModule,
+        SpcPastResultsStandaloneModule,
+        LinkedNcCreationPromptModule,
+        DxHtmlEditorModule,
+        DataSegmentFindFormModule,
+        SpcPastResultsDetailsModule,
+        NonTraceableResult,
     ],
-  
-  declarations: [NonTraceableResult],})
+})
 class NonTraceableResultModule { }
 
 export { NonTraceableResultModule };

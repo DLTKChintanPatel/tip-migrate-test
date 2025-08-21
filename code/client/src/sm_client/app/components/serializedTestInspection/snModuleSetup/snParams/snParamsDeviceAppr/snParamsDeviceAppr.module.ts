@@ -17,15 +17,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      SkillLevelFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        SkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SnParamsDeviceAppr
     ],
-    declarations: [ SnParamsDeviceAppr ],})
+})
   @NgModule({
   imports: [],
   declarations: [],

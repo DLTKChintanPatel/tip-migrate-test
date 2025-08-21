@@ -11,8 +11,7 @@ import { TIP_POPUP_IDS } from '../../../common/enums-angular';
 
 @Component({
     selector: 'am-type-pop-up',
-    templateUrl: './amTypePopUp.html',
-    standalone: false 
+    templateUrl: './amTypePopUp.html'
 })
 export class AmTypePopUpComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();

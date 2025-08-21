@@ -17,16 +17,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    LoginIdFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupActivationGeneral
     ],
-  declarations: [ NcTypeSetupActivationGeneral ],})
+})
 class NcTypeSetupActivationGeneralModule { }
 
 export { NcTypeSetupActivationGeneralModule };

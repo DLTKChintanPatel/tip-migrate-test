@@ -14,13 +14,14 @@ import { CountryCodeFindFormModule } from '../../../common/findFormAngular/count
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         CommonModule,
         CountryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ManufacturerFormView
     ],
-    declarations: [ManufacturerFormView],})
+})
 
 export class ManufacturerFormViewModule { };

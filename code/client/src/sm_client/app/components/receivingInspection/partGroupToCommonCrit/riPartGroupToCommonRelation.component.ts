@@ -15,8 +15,7 @@ import {
 
 @Component({
     selector: 'ri-part-group-to-common-relation',
-    templateUrl: './riPartGroupToCommonRelation.html',
-    standalone: false
+    templateUrl: './riPartGroupToCommonRelation.html'
 })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{

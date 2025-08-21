@@ -10,8 +10,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 
 @Component({
 	selector: 'tip-code-maintenance-tabs',
-	templateUrl: './genericCodeMaintenanceTabs.html',
-    standalone: false
+	templateUrl: './genericCodeMaintenanceTabs.html'
   })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     @Input() tabInfoList: TabInfo[] = [];

@@ -26,8 +26,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-group-to-common-crit-form-view',
-    templateUrl: './amPartGroupToCommonCrit.html',
-    standalone: false
+    templateUrl: './amPartGroupToCommonCrit.html'
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;

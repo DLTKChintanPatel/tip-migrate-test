@@ -6,16 +6,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [
-    TipAttachmentBarDmInsertComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    DmDocumentFindFormModule,
-    TipAttributeDirectivesModule],
-  exports: [
-    TipAttachmentBarDmInsertComponent
-  ]
-,})
+    imports: [
+        CommonModule,
+        FormsModule,
+        DmDocumentFindFormModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarDmInsertComponent
+    ],
+    exports: [
+        TipAttachmentBarDmInsertComponent
+    ],
+})
 export class TipAttachmentBarDmInsertModule { }

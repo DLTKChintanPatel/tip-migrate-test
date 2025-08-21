@@ -13,12 +13,13 @@ import { TransactionLogList } from './transactionLogList.component';
 import { GenericCodeMaintenanceListModule } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        TransactionLogList
     ],
-  declarations: [TransactionLogList],})
+})
 class TransactionLogListModule { }
 
 export { TransactionLogListModule };

@@ -24,23 +24,24 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { IpMasterRelationSamplingModule } from './ipMasterRelationSampling/ipMasterRelationSampling.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    TipInfoDrilldownModule,
-    PartNumberFindFormModule,
-    OperationFindFormModule,
-    IpMasterRelationQueryModule,
-    IpMasterRelationListModule,
-    IpMasterRelationSamplingModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        TipInfoDrilldownModule,
+        PartNumberFindFormModule,
+        OperationFindFormModule,
+        IpMasterRelationQueryModule,
+        IpMasterRelationListModule,
+        IpMasterRelationSamplingModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        IpMasterRelation
     ],
-  declarations: [ IpMasterRelation ],})
+})
 class IpMasterRelationModule { }
 
 export { IpMasterRelationModule };

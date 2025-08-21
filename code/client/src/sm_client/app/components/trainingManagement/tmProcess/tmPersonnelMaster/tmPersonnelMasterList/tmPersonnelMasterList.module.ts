@@ -14,14 +14,15 @@ import { TmPersonnelMasterListComponent } from './tmPersonnelMasterList.componen
 import { QueryBuilderModule } from '../../../../tipBasicComponents/query-builder/query-builder.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    TipPivotGridModule,
-    QueryBuilderModule,
+    imports: [
+        GridModule,
+        TipPivotGridModule,
+        QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmPersonnelMasterListComponent
     ],
-  declarations: [TmPersonnelMasterListComponent],})
+})
 class TmPersonnelMasterListModule { }
 
 export { TmPersonnelMasterListModule };

@@ -9,8 +9,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRelation.domain";
 @Component({
 	selector: 'program-to-plan-approval-relation',
-    templateUrl: './programToPlanApprovalRelation.html',
-    standalone: false
+    templateUrl: './programToPlanApprovalRelation.html'
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];

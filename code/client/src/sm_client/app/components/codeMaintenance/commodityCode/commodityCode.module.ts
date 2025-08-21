@@ -23,21 +23,21 @@ import { CommodityCodeClauseCodeRelationModule } from "./commodityCodeClauseCode
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        CommodityCodeQueryModule,CommodityCodeListModule,
-    CommodityCodeFormViewModule,
-    CommodityCodeLoginIdRelationModule,
-    CommodityCodeClauseCodeRelationModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        CommodityCodeQueryModule, CommodityCodeListModule,
+        CommodityCodeFormViewModule,
+        CommodityCodeLoginIdRelationModule,
+        CommodityCodeClauseCodeRelationModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CommodityCode
     ],
-  declarations: [ CommodityCode ],})
+})
 class CommodityCodeModule { }
 
 export { CommodityCodeModule };

@@ -11,8 +11,7 @@ import { SfeOperationsService } from "./sfeOperations.service";
 
 @Component({
     selector: "sfe-operations",
-    templateUrl: "./sfeOperations.html",
-    standalone: false
+    templateUrl: "./sfeOperations.html"
 })
 export class SfeOperationsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     

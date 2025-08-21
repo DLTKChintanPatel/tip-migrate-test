@@ -31,7 +31,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 @Component({
     selector: "ch-list",
     templateUrl: "./chList.html",
-    standalone: false
+    
 })
 
 export class ChListComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

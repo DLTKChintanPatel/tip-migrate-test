@@ -15,19 +15,20 @@ import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillL
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    CommonModule,
-    SkillLevelFindFormModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        CommonModule,
+        SkillLevelFindFormModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TaskCodeFormView
     ],
-  declarations: [TaskCodeFormView],})
+})
 class TaskCodeFormViewModule { }
 
 export { TaskCodeFormViewModule };

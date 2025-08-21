@@ -11,8 +11,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         GridModule,
         TipQaUiModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        SpecInstWithDataSegmentsComponent
     ],
-    declarations: [SpecInstWithDataSegmentsComponent],
-    exports: [SpecInstWithDataSegmentsComponent],})
+    exports: [SpecInstWithDataSegmentsComponent],
+})
 export class SpecInstWithDataSegmentsModule {};

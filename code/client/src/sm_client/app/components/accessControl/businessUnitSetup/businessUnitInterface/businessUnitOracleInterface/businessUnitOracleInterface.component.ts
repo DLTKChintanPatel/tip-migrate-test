@@ -8,7 +8,7 @@ import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterfac
 @Component({
     selector: 'business-unit-oracle-interface',
     templateUrl: './businessUnitOracleInterface.html',
-    standalone: false
+    
 })
 export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

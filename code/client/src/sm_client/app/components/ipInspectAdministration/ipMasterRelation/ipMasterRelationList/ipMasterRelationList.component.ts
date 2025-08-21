@@ -16,7 +16,7 @@ import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.cont
 @Component({
 	selector: 'ip-master-relation-list',
 	templateUrl: './ipMasterRelationList.html',
-    standalone: false
+    
   })
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipMasterRelationListService: IpMasterRelationListService;

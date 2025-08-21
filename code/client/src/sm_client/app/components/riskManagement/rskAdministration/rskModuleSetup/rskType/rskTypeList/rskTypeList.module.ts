@@ -15,14 +15,15 @@ import { CommonModule } from "@angular/common";
 // Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RskTypeListComponent
     ],
-  declarations: [ RskTypeListComponent ],})
+})
 class RskTypeListModule { }
 
 export { RskTypeListModule };

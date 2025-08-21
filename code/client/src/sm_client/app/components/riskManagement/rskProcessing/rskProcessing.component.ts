@@ -40,7 +40,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
 @Component({
     selector: 'rsk-processing',
     templateUrl: './rskProcessing.html',
-    standalone: false
+    
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;

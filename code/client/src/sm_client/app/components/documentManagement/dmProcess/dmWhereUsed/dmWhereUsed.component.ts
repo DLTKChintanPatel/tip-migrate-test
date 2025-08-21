@@ -14,8 +14,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'dm-where-used',
-    templateUrl: './dmWhereUsed.html',
-    standalone: false
+    templateUrl: './dmWhereUsed.html'
 })
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

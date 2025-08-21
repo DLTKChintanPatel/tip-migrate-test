@@ -23,13 +23,14 @@ import {TipInfoDrilldownModule} from 'src/sm_client/app/components/common/tipInf
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        TipAttributeDirectivesModule,TipAttachmentBarModule,
+        TipAttributeDirectivesModule, TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
         CommonModule,
-        TipInfoDrilldownModule],
-    declarations: [ItemMasterControl],})
+        TipInfoDrilldownModule,
+        ItemMasterControl
+    ],
+})
 class ItemMasterControlModule {
 }
 

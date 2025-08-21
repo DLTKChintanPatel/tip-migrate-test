@@ -6,13 +6,14 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiAuditTrail } from './RiAuditTrail.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxHtmlEditorModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxHtmlEditorModule,
+        RiAuditTrail
     ],
-  declarations: [RiAuditTrail],exports:[RiAuditTrail]
+    exports: [RiAuditTrail]
 })
 export class RiAuditTrailModule {}
 

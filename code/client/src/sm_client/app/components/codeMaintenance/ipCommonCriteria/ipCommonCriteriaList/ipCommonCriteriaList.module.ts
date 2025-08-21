@@ -12,15 +12,16 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpCommonCriterialist
     ],
-  declarations: [IpCommonCriterialist],})
+})
 class IpCommonCriteriaListModule { }
 
 export { IpCommonCriteriaListModule };

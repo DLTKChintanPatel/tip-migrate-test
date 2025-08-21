@@ -12,20 +12,19 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         RepairOrderFindFormComponent
     ],
     exports: [
         RepairOrderFindFormComponent
-    ],})
+    ],
+})
 class RepairOrderFindFormModule { }
 
 export { RepairOrderFindFormModule };

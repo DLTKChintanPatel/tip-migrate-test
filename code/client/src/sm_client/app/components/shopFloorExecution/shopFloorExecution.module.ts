@@ -53,7 +53,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         TipDownloadFileModule,
         TipSfeClockModule,
@@ -94,8 +94,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ShopFloorExecutionComponent
     ],
-    declarations: [ShopFloorExecutionComponent],})
+})
 
 export class ShopFloorExecutionModule {}

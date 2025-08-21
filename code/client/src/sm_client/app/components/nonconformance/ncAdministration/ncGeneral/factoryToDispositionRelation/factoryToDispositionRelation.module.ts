@@ -29,8 +29,10 @@ import { FactoryToDispositionRelation } from './factoryToDispositionRelation.com
         FactoryToDispositionRelationResultModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule],
-    declarations: [ FactoryToDispositionRelation ],})
+        GenericCodeMaintenanceTabsModule,
+        FactoryToDispositionRelation
+    ],
+})
 
 class FactoryToDispositionRelationModule {}
 

@@ -21,12 +21,13 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        WarehousePartNumber
     ],
-    declarations: [ WarehousePartNumber ],})
+})
 
 export class WarehousePartNumberModule {};

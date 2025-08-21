@@ -24,27 +24,28 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    AssetNumberFindFormModule,
-    StockRoomLocFindFormModule,
-    LoginIdFindFormModule,
-    FactoryFindFormModule,
-    WorkCenterFindFormModule,
-    SupplierFindFormModule,
-    LocationFindFormModule,
-    ToolTypeFindFormModule,
-    StockRoomFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        AssetNumberFindFormModule,
+        StockRoomLocFindFormModule,
+        LoginIdFindFormModule,
+        FactoryFindFormModule,
+        WorkCenterFindFormModule,
+        SupplierFindFormModule,
+        LocationFindFormModule,
+        ToolTypeFindFormModule,
+        StockRoomFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [ GtAssetsCurrentlyInUse ],})
+        RouterModule.forChild([]),
+        GtAssetsCurrentlyInUse
+    ],
+})
 class GtAssetsCurrentlyInUseModule { }
 
 export { GtAssetsCurrentlyInUseModule };

@@ -26,7 +26,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         TipAttachmentBarModule,
@@ -38,6 +38,8 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         TipAuditTrailModule,
         InventoryMasterListModule,
         InventoryModule,
-        TipDateFieldModule],
-    declarations: [InventoryMasterComponent],})
+        TipDateFieldModule,
+        InventoryMasterComponent
+    ],
+})
 export class InventoryMasterModule {}

@@ -19,18 +19,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMai
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChVoidComplaintQueryModule,
-    ChVoidComplaintListModule,
-    ChVoidComplaintFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ChVoidComplaintListModule,
+        ChVoidComplaintFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ChVoidComplaint
     ],
-  declarations: [ ChVoidComplaint ],})
+})
 class ChVoidComplaintModule { }
 
 export { ChVoidComplaintModule };

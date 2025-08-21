@@ -12,15 +12,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         CommonModule,
-        DxHtmlEditorModule
-    ],
-    declarations: [
+        DxHtmlEditorModule,
         NotificationTemplateFindFormComponent
     ],
     exports: [

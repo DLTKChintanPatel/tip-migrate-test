@@ -11,7 +11,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 @Component({
 	selector: 'ip-type-params-code-usage',
 	templateUrl: './ipTypeParamsCodeUsage.html',
-    standalone: false
+    
   })
 export class IpTypeParamsCodeUsage extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 

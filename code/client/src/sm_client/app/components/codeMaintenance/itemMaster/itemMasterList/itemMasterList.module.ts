@@ -24,19 +24,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        CountryCodeFindFormModule,PartNumberFindFormModule,
+        CountryCodeFindFormModule, PartNumberFindFormModule,
         TipPivotGridModule,
         RouteCodeFindFormModule,
         PartFamilyFindFormModule,
         PartGroupFindFormModule,
         TipAttributeDirectivesModule,
-        CommonModule],
-    declarations: [ItemMasterList],})
+        CommonModule,
+        ItemMasterList
+    ],
+})
 class ItemMasterListModule {
 }
 

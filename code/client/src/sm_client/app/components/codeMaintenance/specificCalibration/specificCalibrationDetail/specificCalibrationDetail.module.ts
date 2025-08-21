@@ -26,7 +26,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
@@ -34,9 +34,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        AssetNumberFindFormModule,AssetFamilyFindFormModule,
-        PartNumberFindFormModule],
-    declarations: [SpecificCalibrationDetailComponent],})
+        AssetNumberFindFormModule, AssetFamilyFindFormModule,
+        PartNumberFindFormModule,
+        SpecificCalibrationDetailComponent
+    ],
+})
 
 export class SpecificCalibrationDetailModule {}

@@ -19,9 +19,10 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        GlobalProductParametersCommentComponent
     ],
-    declarations: [GlobalProductParametersCommentComponent],})
+})
 class GlobalProductParametersCommentModule {
 }
 

@@ -22,8 +22,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'sample-method-to-sample-size-form-view',
-    templateUrl: './sampleMethodToSampleSizeFormView.html',
-    standalone: false
+    templateUrl: './sampleMethodToSampleSizeFormView.html'
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

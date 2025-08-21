@@ -23,23 +23,23 @@ import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.m
 import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    // MIGRATION: Angular Router will be configured separately
-    RouterModule,
-    GtTypeValidationModule,
-    GtTypeListModule,
-    GtTypeIntegrationModule,
-    GtTypeHistoryModule,
-    GtTypeEscalationModule,
-    GtTypeCommentsModule,
-    GtTypeActivationModule,
-    GtTypeCalibrationModule,
-    GtTypeUiConfigModule
-  ],
-  declarations: [ GtType ],
-  exports: [ GtType ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GtTypeValidationModule,
+        GtTypeListModule,
+        GtTypeIntegrationModule,
+        GtTypeHistoryModule,
+        GtTypeEscalationModule,
+        GtTypeCommentsModule,
+        GtTypeActivationModule,
+        GtTypeCalibrationModule,
+        GtTypeUiConfigModule,
+        GtType
+    ],
+    exports: [GtType]
 })
 class GtTypeModule { }
 

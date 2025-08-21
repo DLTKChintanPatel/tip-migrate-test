@@ -29,12 +29,11 @@ import { FmeClosureComponent } from "./fmeClosure.component";
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         FmeClosureComponent
     ],
     exports: [
         FmeClosureComponent
-    ],})
+    ],
+})
 export class FmeClosureModule {}

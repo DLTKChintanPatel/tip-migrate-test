@@ -29,27 +29,28 @@ import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.modu
 import { ApqReportsModule } from './apqReports/apqReports.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipInfoDrilldownModule,
-    GridModule,
-    TipAuditTrailModule,
-    TipDownloadFileModule,
-    DxHtmlEditorModule,
-    ReassigneeFindFormModule,
-    ApqSubscriptionModule,
-    ApqListModule,
-    ApqIdentificationModule,
-    ApqProcessingModule,
-    ApqTaskPlanModule,
-    ApqClosureModule,
-    ApqApprovalsModule,
-    ApqActionHistoryModule,
-    ApqStatusPresentationModalModule,
-    ApqReportsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipInfoDrilldownModule,
+        GridModule,
+        TipAuditTrailModule,
+        TipDownloadFileModule,
+        DxHtmlEditorModule,
+        ReassigneeFindFormModule,
+        ApqSubscriptionModule,
+        ApqListModule,
+        ApqIdentificationModule,
+        ApqProcessingModule,
+        ApqTaskPlanModule,
+        ApqClosureModule,
+        ApqApprovalsModule,
+        ApqActionHistoryModule,
+        ApqStatusPresentationModalModule,
+        ApqReportsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AdvProductQualityComponent
     ],
-  declarations: [ AdvProductQualityComponent ],})
+})
 export class AdvProductQualityModule { }

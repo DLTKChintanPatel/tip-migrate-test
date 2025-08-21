@@ -19,7 +19,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 @Component({
     selector: 'ip-skip-lot-query',
     templateUrl: './ipSkipLotQuery.html',
-    standalone: false
+    
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;

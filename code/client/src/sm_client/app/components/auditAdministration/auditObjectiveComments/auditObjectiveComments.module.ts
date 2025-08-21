@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    AuditObjectiveCommentsQueryModule,
-    AuditObjectiveCommentsListModule,
-    AuditObjectiveCommentsFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        AuditObjectiveCommentsQueryModule,
+        AuditObjectiveCommentsListModule,
+        AuditObjectiveCommentsFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        AuditObjectiveComments
     ],
-  declarations: [ AuditObjectiveComments ],})
+})
 class AuditObjectiveCommentsModule { }
 
 export { AuditObjectiveCommentsModule };

@@ -23,8 +23,10 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
         RevisionHistoryModule,
         ValidationModule,
         GenericCodeMaintenanceTabsModule,
-        DownloadModuleTypeSettingsModule],
-    declarations: [ImSetup],})
+        DownloadModuleTypeSettingsModule,
+        ImSetup
+    ],
+})
 class ImSetupModule {
 }
 

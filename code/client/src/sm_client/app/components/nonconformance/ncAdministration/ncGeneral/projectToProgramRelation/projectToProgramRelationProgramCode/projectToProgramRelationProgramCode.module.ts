@@ -16,16 +16,17 @@ import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    ProgramFindFormModule,
-    GridModule,
-    DxTextBoxModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        ProgramFindFormModule,
+        GridModule,
+        DxTextBoxModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProjectToProgramRelationProgramCode
     ],
-  declarations: [ProjectToProgramRelationProgramCode],})
+})
 class ProjectToProgramRelationProgramCodeModule { }
 
 export { ProjectToProgramRelationProgramCodeModule };

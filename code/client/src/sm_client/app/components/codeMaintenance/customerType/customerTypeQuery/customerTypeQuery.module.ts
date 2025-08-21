@@ -14,14 +14,14 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CustomerTypeQuery
     ],
-    declarations: [CustomerTypeQuery],
 })
 
 export class CustomerTypeQueryModule {}

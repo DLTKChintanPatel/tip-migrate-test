@@ -13,11 +13,12 @@ import { RouterModule } from "@angular/router";
 import { TmSkillClassificationList } from './tmSkillClassificationList.component';
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmSkillClassificationList
     ],
-  declarations: [TmSkillClassificationList],})
+})
 class TmSkillClassificationListModule { }
 
 export { TmSkillClassificationListModule };

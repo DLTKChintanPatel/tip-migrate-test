@@ -25,10 +25,10 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetNumberFindFormModule,
@@ -41,7 +41,9 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipDownloadFileModule,
-        TipDateFieldModule],
-    declarations: [InventoryComponent],})
+        TipDateFieldModule,
+        InventoryComponent
+    ],
+})
 class InventoryModule {};
 export {InventoryModule};

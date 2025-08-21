@@ -12,8 +12,9 @@ import { TipProcessSubscriptionComponent  } from './tip-process-subscription.com
         FormsModule,
         GridModule,
         LoginIdFindFormModule,
-        DxTextBoxModule
+        DxTextBoxModule,
+        TipProcessSubscriptionComponent
     ],
-    declarations: [TipProcessSubscriptionComponent],
-    exports: [TipProcessSubscriptionComponent],})
+    exports: [TipProcessSubscriptionComponent],
+})
 export class TipProcessSubscriptionModule {}

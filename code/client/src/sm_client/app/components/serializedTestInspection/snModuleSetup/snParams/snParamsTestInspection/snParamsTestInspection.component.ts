@@ -10,8 +10,7 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
 
 @Component({
 	selector: 'sn-params-test-inspection',
-    templateUrl: './snParamsTestInspection.html',
-    standalone: false
+    templateUrl: './snParamsTestInspection.html'
   })
 export class SnParamsTestInspection extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

@@ -122,7 +122,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
 @Component({
     selector: 'ch-product-complaint',
     templateUrl: './chProductComplaint.html',
-    standalone: false
+    
 })
 export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

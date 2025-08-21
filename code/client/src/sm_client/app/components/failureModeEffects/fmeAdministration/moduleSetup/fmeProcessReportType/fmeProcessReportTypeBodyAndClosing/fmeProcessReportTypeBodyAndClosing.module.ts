@@ -11,13 +11,14 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately,
-    DxHtmlEditorModule,
-        TipZoomMemoFormModule
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        FmeProcessReportTypeBodyAndClosing
     ],
-    declarations: [FmeProcessReportTypeBodyAndClosing],})
+})
 class FmeProcessReportTypeBodyAndClosingModule { }
 
 export { FmeProcessReportTypeBodyAndClosingModule };

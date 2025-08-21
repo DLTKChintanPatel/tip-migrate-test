@@ -20,20 +20,21 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    TipDownloadFileModule,
-    LoginIdFindFormModule,
-    PersonnelIdFindFormModule,
-    SkillLevelFindFormModule,
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
+    imports: [
+        TipDownloadFileModule,
+        LoginIdFindFormModule,
+        PersonnelIdFindFormModule,
+        SkillLevelFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmSkillLevelByPersonnel
     ],
-  declarations: [TmSkillLevelByPersonnel],})
+})
 class TmSkillLevelByPersonnelModule { }
 
 export { TmSkillLevelByPersonnelModule };

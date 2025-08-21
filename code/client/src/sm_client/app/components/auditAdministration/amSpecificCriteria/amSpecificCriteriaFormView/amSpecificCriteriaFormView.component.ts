@@ -28,8 +28,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'am-specific-criteria-form-view',
-    templateUrl: './amSpecificCriteriaFormView.html',
-    standalone: false
+    templateUrl: './amSpecificCriteriaFormView.html'
 })
 export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

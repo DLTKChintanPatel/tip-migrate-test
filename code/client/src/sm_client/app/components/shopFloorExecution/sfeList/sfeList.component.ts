@@ -35,8 +35,7 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 
 @Component({
     selector: "sfe-list",
-    templateUrl: "./sfeList.html",
-    standalone: false
+    templateUrl: "./sfeList.html"
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

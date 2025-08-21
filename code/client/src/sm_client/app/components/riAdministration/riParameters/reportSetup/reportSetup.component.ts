@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-parameters-report-setup',
-    templateUrl: './reportSetup.html',
-    standalone: false
+    templateUrl: './reportSetup.html'
 })
 export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     reportSetupService: ReportSetupService;

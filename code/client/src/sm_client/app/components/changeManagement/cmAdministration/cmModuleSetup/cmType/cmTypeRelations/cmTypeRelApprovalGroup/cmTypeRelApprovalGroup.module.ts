@@ -17,17 +17,18 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    ReassigneeFindFormModule,
-    LocationFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        ReassigneeFindFormModule,
+        LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeRelApprovalGroupComponent
     ],
-  declarations: [ CmTypeRelApprovalGroupComponent ],})
+})
 class CmTypeRelApprovalGroupModule { }
 
 export { CmTypeRelApprovalGroupModule };

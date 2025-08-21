@@ -17,8 +17,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'traceable-element-transactions',
-    templateUrl: './traceableElementTransactions.html',
-    standalone: false
+    templateUrl: './traceableElementTransactions.html'
   })
 export class TraceableElementTransactions extends BaseComponentController implements OnInit, OnDestroy{
     traceableElementTransactionsService: TraceableElementTransactionsService;

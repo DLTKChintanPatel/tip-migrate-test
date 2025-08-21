@@ -18,8 +18,7 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-list',
-    templateUrl: './mdRoutingList.html',
-    standalone: false
+    templateUrl: './mdRoutingList.html'
 })
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;

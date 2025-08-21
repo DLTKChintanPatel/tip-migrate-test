@@ -29,8 +29,7 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
 
 @Component({
     selector: 'audit-list',
-    templateUrl: './auditList.html',
-    standalone: false
+    templateUrl: './auditList.html'
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

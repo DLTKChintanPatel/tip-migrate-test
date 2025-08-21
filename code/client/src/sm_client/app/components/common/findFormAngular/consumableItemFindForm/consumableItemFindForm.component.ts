@@ -12,8 +12,7 @@ import { GtConsumables } from "../../../../common/dataservice/domain/gtConsumabl
 
 @Component({
   selector: 'tip-consumable-item-find-form',
-  templateUrl: './consumableItemFindForm.html',
-    standalone: false
+  templateUrl: './consumableItemFindForm.html'
 })
 
 export class ConsumableItemFindFormComponent implements OnInit {

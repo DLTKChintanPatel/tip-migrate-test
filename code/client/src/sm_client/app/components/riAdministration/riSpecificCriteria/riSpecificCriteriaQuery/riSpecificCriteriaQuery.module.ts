@@ -24,25 +24,26 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    PartNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    ManufacturerFindFormModule,
-    LoginIdFindFormModule,
-    SkillLevelFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        ManufacturerFindFormModule,
+        LoginIdFindFormModule,
+        SkillLevelFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiSpecificCriteriaQuery
     ],
-  declarations: [RiSpecificCriteriaQuery],})
+})
 class RiSpecificCriteriaQueryModule { }
 
 export { RiSpecificCriteriaQueryModule };

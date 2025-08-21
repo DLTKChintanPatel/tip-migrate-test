@@ -10,8 +10,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'sn-params-validation',
-    templateUrl: './snParamsValidation.html',
-    standalone: false
+    templateUrl: './snParamsValidation.html'
   })
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];

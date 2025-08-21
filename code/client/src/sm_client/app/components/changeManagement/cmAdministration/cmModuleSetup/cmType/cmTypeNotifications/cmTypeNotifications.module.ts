@@ -15,15 +15,15 @@ import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    CmTypeNotificationModule,
-    CmTypeEscalationModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CmTypeNotificationModule,
+        CmTypeEscalationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeNotificationsComponent
     ],
-  declarations: [ CmTypeNotificationsComponent ],
 })
 @NgModule({
   imports: [],

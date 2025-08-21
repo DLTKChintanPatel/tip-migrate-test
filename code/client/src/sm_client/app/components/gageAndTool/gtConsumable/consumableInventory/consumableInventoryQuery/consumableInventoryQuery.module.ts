@@ -20,20 +20,21 @@ import { ConsumableItemFindFormModule } from "../../../../common/findFormAngular
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    StockRoomLocFindFormModule,
-    ConsumableItemFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        StockRoomLocFindFormModule,
+        ConsumableItemFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ConsumableInventoryQuery
     ],
-  declarations: [ConsumableInventoryQuery],})
+})
 class ConsumableInventoryQueryModule { }
 
 export { ConsumableInventoryQueryModule };

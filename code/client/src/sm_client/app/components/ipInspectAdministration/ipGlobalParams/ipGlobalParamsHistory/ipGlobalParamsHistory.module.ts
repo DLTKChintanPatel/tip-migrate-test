@@ -15,13 +15,14 @@ import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       GridModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpGlobalParamsHistory
     ],
-    declarations: [IpGlobalParamsHistory],})
+})
 class IpGlobalParamsHistoryModule {};
 
 export { IpGlobalParamsHistoryModule };

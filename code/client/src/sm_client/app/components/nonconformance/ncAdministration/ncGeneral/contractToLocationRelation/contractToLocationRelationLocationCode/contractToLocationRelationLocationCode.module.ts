@@ -15,15 +15,16 @@ import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    LocationFindFormModule,
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
+    imports: [
+        LocationFindFormModule,
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ContractToLocationRelationLocationCode
     ],
-  declarations: [ContractToLocationRelationLocationCode],})
+})
 class ContractToLocationRelationLocationCodeModule { }
 
 export { ContractToLocationRelationLocationCodeModule };

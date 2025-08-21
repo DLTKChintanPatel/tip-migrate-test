@@ -15,13 +15,14 @@ import { RiFaiList } from "./riFaiList.component";
 
 @NgModule({
     imports: [
-      FormsModule,
-      CommonModule,
-      GridModule,
+        FormsModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiFaiList
     ],
-    declarations: [ RiFaiList ],})
+})
   class RiFaiListModule { }
 
 export { RiFaiListModule };

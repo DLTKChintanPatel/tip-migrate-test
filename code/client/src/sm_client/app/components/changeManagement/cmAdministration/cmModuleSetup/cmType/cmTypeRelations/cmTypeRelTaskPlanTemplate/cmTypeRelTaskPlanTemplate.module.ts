@@ -16,16 +16,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    TaskPlanTemplateFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        TaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeRelTaskPlanTemplateComponent
     ],
-  declarations: [CmTypeRelTaskPlanTemplateComponent],})
+})
 class CmTypeRelTaskPlanTemplateModule { }
 
 export { CmTypeRelTaskPlanTemplateModule };

@@ -24,15 +24,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
         DxSelectBoxModule,
         DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OptionsComponent
     ],
-    declarations: [ OptionsComponent ],})
+})
 
 export class OptionsModule {};

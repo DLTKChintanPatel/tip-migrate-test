@@ -9,7 +9,7 @@ import { CmReportsService } from "./cmReports.service";
 @Component({
     selector: 'cm-reports',
     templateUrl: './cmReports.html',
-    standalone: false
+    
 })
 
 export class CmReports extends CmReportsCommonController implements OnInit, OnDestroy{

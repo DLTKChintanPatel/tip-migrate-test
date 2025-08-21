@@ -18,17 +18,18 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AssetClassificationFormView
     ],
-  declarations: [AssetClassificationFormView],})
+})
 class AssetClassificationFormViewModule { }
 
 export { AssetClassificationFormViewModule };

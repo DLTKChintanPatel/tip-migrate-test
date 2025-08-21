@@ -22,7 +22,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 @Component({
     selector: 'ca-type-rel-defect-location',
     templateUrl: './catypeRelDefectLocation.html',
-    standalone: false
+    
 })
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeDefectLocRelDTO, CaTypeDomain, CaTypeRelDefectLocationService> {

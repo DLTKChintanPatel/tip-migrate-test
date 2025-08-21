@@ -17,20 +17,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { FormsModule } from "@angular/forms";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    ProcedureToCommonRelationQueryModule,
-    ProcedureToCommonRelationListModule,
-    ProcedureToCommonRelationFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProcedureToCommonRelationQueryModule,
+        ProcedureToCommonRelationListModule,
+        ProcedureToCommonRelationFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProcedureToCommonRelation
     ],
-  declarations: [ ProcedureToCommonRelation ],
-  
 })
 class ProcedureToCommonRelationModule { }
 

@@ -30,27 +30,28 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      AngularSplitModule,
-      //child modules
-      WorkOrderStepWorkOrderApprovalModule,
-      WorkOrderStepSpecificInstructionsModule,
-      WorkOrderStepSpecificCriteriaModule,
-      TipAttachmentBarModule,
-      OperationFindFormModule,
-      DepartmentFindFormModule,
-      RouteCodeFindFormModule,
-      WorkCenterFindFormModule,
-      WorkOrderFindFormModule,
-      TipAttributeDirectivesModule,
-      DxTextBoxModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        AngularSplitModule,
+        //child modules
+        WorkOrderStepWorkOrderApprovalModule,
+        WorkOrderStepSpecificInstructionsModule,
+        WorkOrderStepSpecificCriteriaModule,
+        TipAttachmentBarModule,
+        OperationFindFormModule,
+        DepartmentFindFormModule,
+        RouteCodeFindFormModule,
+        WorkCenterFindFormModule,
+        WorkOrderFindFormModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        WorkOrderStepRelationComponent
     ],
-    declarations: [WorkOrderStepRelationComponent],})
+})
 
 class WorkOrderStepRelationModule { }
 

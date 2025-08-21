@@ -18,18 +18,18 @@ import { MdRoutingModule } from './mdRouting/mdRouting.module';
 import { MasterDataComponent  } from './masterData.component';
 
 @NgModule({
-  declarations: [MasterDataComponent],
-  imports: [
-    CommonModule,
-    RouterModule,
-    MasterDataRoutingModule,
-    PlanningApprovalTypeModule,
-    ProjectToPlanApprovalRelationModule,
-    ProgramToPlanApprovalRelationModule,
-    MdManufacturingPlanModule,
-    MdWorkOrderModule,
-    MdRoutingModule
-  ],
-  providers: [NavigationService]
+    imports: [
+        CommonModule,
+        RouterModule,
+        MasterDataRoutingModule,
+        PlanningApprovalTypeModule,
+        ProjectToPlanApprovalRelationModule,
+        ProgramToPlanApprovalRelationModule,
+        MdManufacturingPlanModule,
+        MdWorkOrderModule,
+        MdRoutingModule,
+        MasterDataComponent
+    ],
+    providers: [NavigationService]
 })
 export class MasterDataModule { }

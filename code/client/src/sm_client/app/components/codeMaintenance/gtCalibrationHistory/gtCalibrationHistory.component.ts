@@ -23,8 +23,7 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 
 @Component({
 	selector: 'gt-calibration-history',
-    templateUrl: './gtCalibrationHistory.html',
-    standalone: false
+    templateUrl: './gtCalibrationHistory.html'
   })
 export class GtCalibrationHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {

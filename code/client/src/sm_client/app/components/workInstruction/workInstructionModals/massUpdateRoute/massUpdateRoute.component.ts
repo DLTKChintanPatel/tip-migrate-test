@@ -17,8 +17,7 @@ import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
     selector: 'mass-update-route',
-    templateUrl: './massUpdateRoute.html',
-    standalone: false
+    templateUrl: './massUpdateRoute.html'
   })
 export class MassUpdateRouteController implements AfterViewInit {
 

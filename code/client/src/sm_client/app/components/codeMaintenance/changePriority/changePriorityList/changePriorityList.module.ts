@@ -10,12 +10,13 @@ import { ChangePriorityList } from './changePriorityList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        ChangePriorityList
     ],
-  declarations: [ChangePriorityList],})
+})
 class ChangePriorityListModule { }
 
 export { ChangePriorityListModule };

@@ -33,8 +33,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'apq-login-id-relation',
-    templateUrl: './apqLoginIdRelation.html',
-    standalone: false
+    templateUrl: './apqLoginIdRelation.html'
 })
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ApqLoginIdRelationService> {

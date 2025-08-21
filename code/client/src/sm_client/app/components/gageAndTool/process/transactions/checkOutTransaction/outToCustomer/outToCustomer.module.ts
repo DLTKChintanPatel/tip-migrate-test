@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipTreeListModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
@@ -35,7 +35,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CustomerFindFormModule,
         ContractFindFormModule,
         ProgramFindFormModule,
-        TipInfoDrilldownModule],
-    declarations: [OutToCustomerComponent],})
+        TipInfoDrilldownModule,
+        OutToCustomerComponent
+    ],
+})
 export class OutToCustomerModule {}
 

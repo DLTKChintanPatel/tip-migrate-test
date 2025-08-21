@@ -19,8 +19,7 @@ import { Component, OnInit } from '@angular/core';
       <!-- Migration Note: This replaces <ui-view></ui-view> -->
     </div>
   `,
-  styleUrls: ['./app-shell.component.scss'],
-  standalone: false
+  styleUrls: ['./app-shell.component.scss']
 })
 export class AppShellComponent implements OnInit {
 

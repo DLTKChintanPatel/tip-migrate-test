@@ -18,17 +18,18 @@ import { ApqTypeUiConfigApqProcessingModule } from './uiConfigApqProcessing/uiCo
 import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigApqClosure.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    ApqTypeUiConfigApqIdentificationModule,
-    ApqTypeUiConfigApqProcessingModule,
-    ApqTypeUiConfigApqClosureModule
+        ApqTypeUiConfigApqIdentificationModule,
+        ApqTypeUiConfigApqProcessingModule,
+        ApqTypeUiConfigApqClosureModule,
+        ApqTypeUiConfig
     ],
-  declarations: [ ApqTypeUiConfig ],})
+})
 class ApqTypeUiConfigModule { }
 
 export { ApqTypeUiConfigModule };

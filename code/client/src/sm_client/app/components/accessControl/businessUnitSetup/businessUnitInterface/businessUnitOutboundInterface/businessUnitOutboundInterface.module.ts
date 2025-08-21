@@ -19,9 +19,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BusinessUnitOutboundInterfaceComponent
     ],
-    declarations: [BusinessUnitOutboundInterfaceComponent],
-    
 })
 export class BusinessUnitOutboundInterfaceModule {};

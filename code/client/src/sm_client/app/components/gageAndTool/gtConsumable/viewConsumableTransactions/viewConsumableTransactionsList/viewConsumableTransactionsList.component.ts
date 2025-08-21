@@ -20,7 +20,7 @@ import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gt
 @Component({
 	selector: 'view-consumable-transactions-list',
 	templateUrl: './viewConsumableTransactionsList.html',
-    standalone: false
+    
   })
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;

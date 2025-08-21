@@ -21,14 +21,15 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        EventsQueryComponent
     ],
-    declarations: [EventsQueryComponent],})
+})
 class EventsQueryModule { }
 
 export { EventsQueryModule };

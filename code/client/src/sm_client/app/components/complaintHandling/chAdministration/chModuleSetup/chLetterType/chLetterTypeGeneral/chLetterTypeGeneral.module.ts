@@ -16,12 +16,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChLetterTypeGeneral
     ],
-    declarations: [ ChLetterTypeGeneral ],
 })
 export class ChLetterTypeGeneralModule {}

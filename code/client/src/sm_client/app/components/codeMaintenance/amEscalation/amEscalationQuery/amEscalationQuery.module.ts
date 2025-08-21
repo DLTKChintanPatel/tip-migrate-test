@@ -10,15 +10,17 @@ import { AuditTypeFindFormModule } from "../../../common/findFormAngular/auditTy
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    AuditTypeFindFormModule,
-    TipDateFieldModule],
-  declarations: [AmEscalationQuery],
-  exports: [AmEscalationQuery],})
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        AuditTypeFindFormModule,
+        TipDateFieldModule,
+        AmEscalationQuery
+    ],
+    exports: [AmEscalationQuery],
+})
 class AmEscalationQueryModule { }
 
 export { AmEscalationQueryModule };

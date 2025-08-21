@@ -6,8 +6,10 @@ import { PersonnelToSkillRelPromptComponent  } from './personnelToSkillRelPrompt
 @NgModule({
     imports: [
         GridModule,
-        FormsModule],
-    declarations: [PersonnelToSkillRelPromptComponent],
-    exports: [PersonnelToSkillRelPromptComponent],})
+        FormsModule,
+        PersonnelToSkillRelPromptComponent
+    ],
+    exports: [PersonnelToSkillRelPromptComponent],
+})
 class PersonnelToSkillRelPromptModule{};
 export { PersonnelToSkillRelPromptModule };

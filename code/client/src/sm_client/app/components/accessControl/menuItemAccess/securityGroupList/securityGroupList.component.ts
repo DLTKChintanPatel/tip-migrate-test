@@ -22,7 +22,7 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
 @Component({
 	selector: 'security-group-list',
 	templateUrl: './securityGroupList.html',
-    standalone: false
+    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;

@@ -33,8 +33,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'export-license-form-view',
-    templateUrl: './exportLicenseFormView.html',
-    standalone: false
+    templateUrl: './exportLicenseFormView.html'
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

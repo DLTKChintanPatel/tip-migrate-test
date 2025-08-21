@@ -19,10 +19,9 @@ import { Manufacturer } from './manufacturer.component';
         RouterModule,
         ManufacturerQueryModule,
         ManufacturerFormViewModule,
-        ManufacturerListModule
+        ManufacturerListModule,
+        Manufacturer
     ],
-    declarations: [Manufacturer],
-    
 })
 
 export class ManufacturerModule { };

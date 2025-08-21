@@ -15,16 +15,16 @@ import { AutomaticSamplingModule } from './automaticSampling/automaticSampling.m
 import { GeneralModule } from './general/general.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    AutomaticSamplingModule,
-    GeneralModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        AutomaticSamplingModule,
+        GeneralModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        Sampling
     ],
-  declarations: [Sampling],
 })
 class SamplingModule { }
 

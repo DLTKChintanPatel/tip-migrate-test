@@ -16,16 +16,14 @@ import { Project }  from './project.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ProjectQueryModule,ProjectListModule,
-    ProjectFormViewModule
+        ProjectQueryModule, ProjectListModule,
+        ProjectFormViewModule,
+        Project
     ],
-  declarations: [ Project ],
-  
 })
 class ProjectModule { }
 

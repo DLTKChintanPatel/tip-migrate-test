@@ -21,7 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'tm-skills-expiration',
     templateUrl: './tmSkillsExpiration.html',
-    standalone: false
+    
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;

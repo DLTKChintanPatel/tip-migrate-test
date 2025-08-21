@@ -14,13 +14,14 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificCriteriaUsage
     ],
-  declarations: [SpecificCriteriaUsage],})
+})
 class SpecificCriteriaUsageModule { }
 
 export { SpecificCriteriaUsageModule };

@@ -16,15 +16,15 @@ import { NcTypeSetupCodeUsageForceModule } from "./ncTypeSetupCodeUsageForce/ncT
 import { NcTypeSetupCodeUsageGeneralModule } from "./ncTypeSetupCodeUsageGeneral/ncTypeSetupCodeUsageGeneral.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupCodeUsageForceModule,
-    NcTypeSetupCodeUsageGeneralModule],
-  declarations: [ NcTypeSetupCodeUsage ],
-  
+        NcTypeSetupCodeUsageGeneralModule,
+        NcTypeSetupCodeUsage
+    ],
 })
 class NcTypeSetupCodeUsageModule { }
 

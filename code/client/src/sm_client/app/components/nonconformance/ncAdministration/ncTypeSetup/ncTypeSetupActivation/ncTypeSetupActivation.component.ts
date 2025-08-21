@@ -10,7 +10,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 @Component({
 	selector: 'nc-type-setup-activation',
 	templateUrl: './ncTypeSetupActivation.html',
-    standalone: false
+    
   })
 export class NcTypeSetupActivation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupActivationService: NcTypeSetupActivationService, ncTypeSetupDomain: NcTypeSetupDomain, 

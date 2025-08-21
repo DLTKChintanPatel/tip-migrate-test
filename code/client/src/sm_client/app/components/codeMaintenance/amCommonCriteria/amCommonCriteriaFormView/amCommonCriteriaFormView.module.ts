@@ -20,19 +20,20 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    GridModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AmCommonCriteriaFormView
     ],
-  declarations: [AmCommonCriteriaFormView],})
+})
 class AmCommonCriteriaFormViewModule { }
 
 export { AmCommonCriteriaFormViewModule };

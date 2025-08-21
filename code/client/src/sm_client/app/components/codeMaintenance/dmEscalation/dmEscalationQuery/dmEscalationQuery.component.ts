@@ -18,8 +18,7 @@ import { DmTypeFindFormComponent } from '../../../common/findFormAngular/dmTypeF
 
 @Component({
 	selector: 'dm-escalation-query',
-	templateUrl: './dmEscalationQuery.html',
-    standalone: false
+	templateUrl: './dmEscalationQuery.html'
   })
 export class DmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationQueryService: DmEscalationQueryService;

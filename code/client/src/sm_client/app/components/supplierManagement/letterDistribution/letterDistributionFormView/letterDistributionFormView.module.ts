@@ -18,17 +18,18 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { GenericCodeMaintenanceFormViewModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    SupplierFindFormModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        SupplierFindFormModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        LetterDistributionFormViewComponent
     ],
-  declarations: [ LetterDistributionFormViewComponent ],})
+})
 class LetterDistributionFormViewModule { }
 
 export { LetterDistributionFormViewModule };

@@ -12,16 +12,15 @@ import { FindingCode }  from './findingCode.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FindingCodeQueryModule,
-    FindingCodeListModule,
-    FindingCodeFormViewModule
+        FindingCodeQueryModule,
+        FindingCodeListModule,
+        FindingCodeFormViewModule,
+        FindingCode
     ],
-  declarations: [ FindingCode ],
-  
 })
 class FindingCodeModule { }
 

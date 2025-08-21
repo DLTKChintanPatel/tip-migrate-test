@@ -16,17 +16,16 @@ import {SnProcessReportTypeBodyAndClosingModule} from "./snProcessReportTypeBody
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    SnProcessReportTypeListModule,
-    SnProcessReportTypeGeneralModule,
-    SnProcessReportTypeBodyAndClosingModule
+        SnProcessReportTypeListModule,
+        SnProcessReportTypeGeneralModule,
+        SnProcessReportTypeBodyAndClosingModule,
+        SnProcessReportType
     ],
-  declarations: [ SnProcessReportType ],
-  
 })
 @NgModule({
   imports: [],

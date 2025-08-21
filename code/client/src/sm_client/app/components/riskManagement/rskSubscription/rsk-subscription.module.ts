@@ -8,8 +8,9 @@ import { RskSubscriptionComponent  } from './rsk-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule
+        TipProcessSubscriptionModule,
+        RskSubscriptionComponent
     ],
-    declarations: [RskSubscriptionComponent],
-    exports: [RskSubscriptionComponent],})
+    exports: [RskSubscriptionComponent],
+})
 export class RskUsubscriptionModule {}

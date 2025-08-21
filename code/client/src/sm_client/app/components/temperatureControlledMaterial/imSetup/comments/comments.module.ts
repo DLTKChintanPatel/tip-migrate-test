@@ -23,8 +23,10 @@ import {TipAttachmentBarModule} from '../../../tipBasicComponents/tip-attachment
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         DxHtmlEditorModule,
-        TipAttachmentBarModule],
-    declarations: [Comments],})
+        TipAttachmentBarModule,
+        Comments
+    ],
+})
 class CommentsModule {
 }
 

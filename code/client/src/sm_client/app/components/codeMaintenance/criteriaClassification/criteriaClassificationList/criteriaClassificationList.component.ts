@@ -20,8 +20,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'criteria-classification-list',
-	templateUrl: './criteriaClassificationList.html',
-    standalone: false
+	templateUrl: './criteriaClassificationList.html'
 })
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    

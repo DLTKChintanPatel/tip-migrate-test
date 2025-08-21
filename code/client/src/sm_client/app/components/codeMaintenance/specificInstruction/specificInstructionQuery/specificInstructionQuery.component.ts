@@ -26,8 +26,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'specific-instruction-query',
-    templateUrl: './specificInstructionQuery.html',
-    standalone: false
+    templateUrl: './specificInstructionQuery.html'
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionQueryService: SpecificInstructionQueryService;

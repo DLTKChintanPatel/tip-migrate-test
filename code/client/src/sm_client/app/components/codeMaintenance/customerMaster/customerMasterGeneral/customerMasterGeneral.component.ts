@@ -15,8 +15,7 @@ import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservic
 
 @Component({
     selector: 'customer-master-general',
-    templateUrl: './customerMasterGeneral.html',
-    standalone: false
+    templateUrl: './customerMasterGeneral.html'
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;

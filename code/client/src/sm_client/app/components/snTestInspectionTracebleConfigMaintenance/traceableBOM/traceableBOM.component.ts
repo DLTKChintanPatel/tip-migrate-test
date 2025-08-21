@@ -30,7 +30,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'traceableBOM',
     templateUrl: './traceableBOM.html',
-    standalone: false
+    
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 

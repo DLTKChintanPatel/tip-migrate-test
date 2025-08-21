@@ -18,16 +18,18 @@ import { ProductGroupFindFormModule } from 'src/sm_client/app/components/common/
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ProductGroupFindFormModule],
-  declarations: [ChTypeRelProductGroupComponent],})
+        ProductGroupFindFormModule,
+        ChTypeRelProductGroupComponent
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

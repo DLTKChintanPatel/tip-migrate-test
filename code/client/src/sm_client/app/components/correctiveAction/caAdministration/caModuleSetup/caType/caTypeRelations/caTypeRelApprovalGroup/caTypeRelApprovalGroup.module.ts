@@ -17,17 +17,18 @@ import { ReassigneeFindFormModule } from "../../../../../../common/findFormAngul
 import { LocationFindFormModule } from './caTypeRelApprovalGroup.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    ReassigneeFindFormModule,
-    LocationFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        ReassigneeFindFormModule,
+        LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelApprovalGroup
     ],
-  declarations: [ CaTypeRelApprovalGroup ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

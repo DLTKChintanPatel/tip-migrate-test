@@ -24,25 +24,26 @@ import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    FactoryFindFormModule,
-    LocationFindFormModule,
-    WorkCenterFindFormModule,
-    TipDateFieldModule,
-    TipAttributeDirectivesModule,
-    GridModule
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        FactoryFindFormModule,
+        LocationFindFormModule,
+        WorkCenterFindFormModule,
+        TipDateFieldModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        TraceElementStatusFormView
     ],
-  declarations: [TraceElementStatusFormView],})
+})
 class TraceElementStatusFormViewModule { }
 
 export { TraceElementStatusFormViewModule };

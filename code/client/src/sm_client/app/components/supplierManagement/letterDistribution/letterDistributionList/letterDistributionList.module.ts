@@ -13,12 +13,13 @@ import { LetterDistributionListComponent } from "./letterDistributionList.compon
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GenericCodeMaintenanceListModule],
-  declarations: [ LetterDistributionListComponent ],})
+        GenericCodeMaintenanceListModule,
+        LetterDistributionListComponent
+    ],
+})
 class LetterdistributionListModule { }
 
 export { LetterdistributionListModule };

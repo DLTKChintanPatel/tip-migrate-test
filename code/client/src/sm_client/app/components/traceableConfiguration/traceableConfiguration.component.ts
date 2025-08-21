@@ -8,8 +8,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 
 @Component({
 	selector: 'traceable-configuration',
-    templateUrl: './traceableConfiguration.html',
-    standalone: false
+    templateUrl: './traceableConfiguration.html'
   })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 

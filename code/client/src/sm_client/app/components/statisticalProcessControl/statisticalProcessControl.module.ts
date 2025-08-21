@@ -13,14 +13,13 @@ import { RouterModule } from "@angular/router";
 import { StatisticalProcessControlComponent  } from './statisticalProcessControl.component';
 
 @NgModule({
-  imports: [
-    SpcParametersModule,
-    SpcPastResultsModule,
+    imports: [
+        SpcParametersModule,
+        SpcPastResultsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        StatisticalProcessControlComponent
     ],
-  declarations: [StatisticalProcessControlComponent],
-  
 })
 class StatisticalProcessControlModule { }
 

@@ -8,9 +8,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileModule
-    ],
-    declarations: [
+        TipDownloadFileModule,
         DownloadModuleTypeSettingsComponent
     ],
     exports: [

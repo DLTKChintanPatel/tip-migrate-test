@@ -17,17 +17,18 @@ import { ContractFindFormModule } from "src/sm_client/app/components/common/find
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ContractFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ContractFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ContractToProgramRelationQuery
     ],
-  declarations: [ContractToProgramRelationQuery],})
+})
 class ContractToProgramRelationQueryModule { }
 
 export { ContractToProgramRelationQueryModule };

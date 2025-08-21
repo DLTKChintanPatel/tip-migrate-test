@@ -65,8 +65,7 @@ let inputElem = null;
 
 @Component({
     selector: 'receiving-inspection-criteria',
-    templateUrl: './receivingInspectionCriteria.html',
-    standalone: false
+    templateUrl: './receivingInspectionCriteria.html'
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultAttachSettings: TipAttachmentSettings;

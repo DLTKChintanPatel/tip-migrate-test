@@ -23,23 +23,23 @@ import { UiConfigurationModule } from "./snParamsUiConfig/uiConfiguration.module
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    SnParamsHistListModule,
-    SnParamsValidationModule,
-    SnParamsCodeUsageModule,
-    SnParamsTraceableConfigModule,
-    SnParamsDeviceApprModule,
-    SnParamsTestInspectionModule,
-    SnParamsOperationRoutesModule,
-    SnParamsCommentsModule,
-    UiConfigurationModule,
-    DownloadModuleTypeSettingsModule],
-  declarations: [ SnParams ],
-  
+        SnParamsHistListModule,
+        SnParamsValidationModule,
+        SnParamsCodeUsageModule,
+        SnParamsTraceableConfigModule,
+        SnParamsDeviceApprModule,
+        SnParamsTestInspectionModule,
+        SnParamsOperationRoutesModule,
+        SnParamsCommentsModule,
+        UiConfigurationModule,
+        DownloadModuleTypeSettingsModule,
+        SnParams
+    ],
 })
 @NgModule({
   imports: [],

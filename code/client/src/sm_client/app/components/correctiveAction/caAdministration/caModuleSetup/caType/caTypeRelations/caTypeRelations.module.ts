@@ -23,24 +23,23 @@ import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelSt
 import { CaTypeRelTaskPlanTemplateModule } from './caTypeRelations.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    CaTypeRelApprovalGroupModule,
-    CaTypeRelCategoryCodeModule,
-    CaTypeRelCauseCodeModule,
-    CaTypeRelCorrectiveActionModule,
-    CaTypeRelDefectLocationModule,
-    CaTypeRelFactoryCodeModule,
-    CaTypeRelProcessCodeModule,
-    CaTypeRelStandardTextModule,
-    CaTypeRelTaskPlanTemplateModule,
-    CaTypeRelReportTypeModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CaTypeRelApprovalGroupModule,
+        CaTypeRelCategoryCodeModule,
+        CaTypeRelCauseCodeModule,
+        CaTypeRelCorrectiveActionModule,
+        CaTypeRelDefectLocationModule,
+        CaTypeRelFactoryCodeModule,
+        CaTypeRelProcessCodeModule,
+        CaTypeRelStandardTextModule,
+        CaTypeRelTaskPlanTemplateModule,
+        CaTypeRelReportTypeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelations
     ],
-  declarations: [ CaTypeRelations ],
-  
 })
 @NgModule({
   imports: [],

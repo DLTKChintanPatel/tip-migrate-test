@@ -18,19 +18,20 @@ import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/co
 import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    DxTextBoxModule,
-    CommonCriteriaFindFormModule,
-    WarehouseFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommodityToCommonCrit
     ],
-  declarations: [RiCommodityToCommonCrit],})
+})
 class RiCommodityToCommonCritModule { }
 
 export { RiCommodityToCommonCritModule };

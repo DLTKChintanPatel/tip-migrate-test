@@ -16,15 +16,16 @@ import { NcWorkOrderSpecificRouter }  from './ncWorkOrderSpecificRouter.componen
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    WorkOrderFindFormModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcWorkOrderSpecificRouter
     ],
-  declarations: [ NcWorkOrderSpecificRouter ],})
+})
 class NcWorkOrderSpecificRouterModule { }
 
 export { NcWorkOrderSpecificRouterModule };

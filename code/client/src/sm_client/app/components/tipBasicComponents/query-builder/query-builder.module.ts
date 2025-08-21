@@ -45,7 +45,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
         TipQaUiModule,
@@ -86,9 +86,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProcessFindFormModule,
         CommodityFindFormModule,
         CustomerFindFormModule,
-        //Find form module imports - end
+        QueryBuilderComponent,
     ],
-    declarations: [QueryBuilderComponent],
     exports: [
         QueryBuilderComponent
     ]

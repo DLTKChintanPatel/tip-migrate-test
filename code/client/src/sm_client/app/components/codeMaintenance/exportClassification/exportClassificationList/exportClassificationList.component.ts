@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'export-classification-list',
-    templateUrl: './exportClassificationList.html',
-    standalone: false
+    templateUrl: './exportClassificationList.html'
 })
 
 export class ExportClassificationList extends ExportClassificationCommonController implements OnInit, OnDestroy, AfterViewInit {

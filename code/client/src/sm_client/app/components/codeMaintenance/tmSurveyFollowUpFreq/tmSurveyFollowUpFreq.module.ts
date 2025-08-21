@@ -16,15 +16,16 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 // MIGRATION: GenericCodeMaintenanceTabsModule import removed - needs proper module path
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TmSurveyFollowUpFreqQueryModule,
-    TmSurveyFollowUpFreqListModule,
-    TmSurveyFollowUpFreqFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule
+        TmSurveyFollowUpFreqQueryModule,
+        TmSurveyFollowUpFreqListModule,
+        TmSurveyFollowUpFreqFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        TmSurveyFollowUpFreq
     ],
-  declarations: [ TmSurveyFollowUpFreq ],})
+})
 export class TmSurveyFollowUpFreqModule {}

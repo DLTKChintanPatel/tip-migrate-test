@@ -23,7 +23,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
     selector: 'spc-past-results-query',
     templateUrl: './spcPastResultsQuery.html',
-    standalone: false
+    
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsQueryService: SpcPastResultsQueryService;

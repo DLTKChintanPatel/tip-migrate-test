@@ -9,7 +9,7 @@ import { RskTypeNotificationsService } from "./rskTypeNotifications.svc";
 @Component({
     selector: 'rsk-type-notifications',
 	templateUrl: './rskTypeNotifications.html',
-    standalone: false
+    
 })
 export class RskTypeNotificationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 

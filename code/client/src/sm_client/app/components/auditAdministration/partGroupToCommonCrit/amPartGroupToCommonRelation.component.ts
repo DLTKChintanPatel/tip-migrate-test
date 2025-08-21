@@ -12,8 +12,7 @@ import { PartGroupToCommonCritService } from './amPartGroupToCommonRelation.serv
 
 @Component({
 	selector: 'part-group-to-common-crit',
-    templateUrl: './amPartGroupToCommonRelation.html',
-    standalone: false
+    templateUrl: './amPartGroupToCommonRelation.html'
   })
 export class PartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     partGroupToCommonCritService: PartGroupToCommonCritService;

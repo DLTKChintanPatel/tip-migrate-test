@@ -20,8 +20,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'sn-process-report-type-list',
-	templateUrl: './snProcessReportTypeList.html',
-    standalone: false
+	templateUrl: './snProcessReportTypeList.html'
   })
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeListService: SnProcessReportTypeListService;

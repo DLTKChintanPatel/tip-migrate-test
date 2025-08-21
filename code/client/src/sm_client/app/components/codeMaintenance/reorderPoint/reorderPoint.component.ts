@@ -17,8 +17,7 @@ import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInven
 
 @Component({
 	selector: 'reorder-point',
-    templateUrl: './reorderPoint.html',
-    standalone: false
+    templateUrl: './reorderPoint.html'
   })
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {

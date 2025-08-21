@@ -15,8 +15,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
     selector: 'manufacturer',
-    templateUrl: './manufacturer.html',
-    standalone: false
+    templateUrl: './manufacturer.html'
 })
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {

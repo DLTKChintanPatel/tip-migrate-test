@@ -20,11 +20,10 @@ import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WOSerialNumbersComponent
-    ],})
+    ],
+})
 class WOSerialNumbersModule {};
 
 export { WOSerialNumbersModule };

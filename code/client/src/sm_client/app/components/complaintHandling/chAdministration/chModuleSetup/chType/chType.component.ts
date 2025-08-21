@@ -21,7 +21,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'ch-type',
     templateUrl: './chType.html',
-    standalone: false
+    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

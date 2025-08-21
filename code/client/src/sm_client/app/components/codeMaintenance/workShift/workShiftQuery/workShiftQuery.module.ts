@@ -18,14 +18,14 @@ import {WorkShiftQuery} from './workShiftQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        WorkShiftQuery
     ],
-    declarations: [WorkShiftQuery],
 })
 class WorkShiftQueryModule { }
 

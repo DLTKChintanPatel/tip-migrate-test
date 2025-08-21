@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'work-order-type',
-    templateUrl: './workOrderType.html',
-    standalone: false
+    templateUrl: './workOrderType.html'
 })
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

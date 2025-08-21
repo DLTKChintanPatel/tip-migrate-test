@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'failure-mode-form-view',
-    templateUrl: './failureModeFormView.html',
-    standalone: false
+    templateUrl: './failureModeFormView.html'
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;

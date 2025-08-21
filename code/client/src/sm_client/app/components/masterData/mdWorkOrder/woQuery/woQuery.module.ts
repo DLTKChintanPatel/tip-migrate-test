@@ -31,7 +31,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipInfoDrilldownModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
@@ -46,11 +46,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WOQueryComponent
-    ],})
+    ],
+})
 class WOQueryModule {};
 
 export { WOQueryModule };

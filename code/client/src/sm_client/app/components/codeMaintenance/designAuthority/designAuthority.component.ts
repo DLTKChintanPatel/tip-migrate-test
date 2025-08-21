@@ -14,8 +14,7 @@ import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
     selector: 'design-authority',
-    templateUrl: './designAuthority.html',
-    standalone: false
+    templateUrl: './designAuthority.html'
 })
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityService: DesignAuthorityService;

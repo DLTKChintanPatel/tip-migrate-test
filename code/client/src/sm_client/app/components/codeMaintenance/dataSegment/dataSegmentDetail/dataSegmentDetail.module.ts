@@ -27,17 +27,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         DxTextBoxModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
         TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        AssetFamilyFindFormModule,AssetNumberFindFormModule,
-        InventoryItemNumberFindFormModule
+        AssetFamilyFindFormModule, AssetNumberFindFormModule,
+        InventoryItemNumberFindFormModule,
+        DataSegmentDetail
     ],
-    declarations: [DataSegmentDetail],})
+})
 class DataSegmentDetailModule { }
 
 export { DataSegmentDetailModule };

@@ -8,8 +8,7 @@ import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: 'business-unit',
-    templateUrl: './businessUnit.html',
-    standalone: false
+    templateUrl: './businessUnit.html'
 })
 
 export class BusinessUnitComponent implements OnInit {

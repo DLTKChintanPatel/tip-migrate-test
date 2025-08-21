@@ -19,8 +19,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'am-type-list',
-	templateUrl: './amTypeList.html',
-    standalone: false
+	templateUrl: './amTypeList.html'
 })
 
 export class AmTypeListComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

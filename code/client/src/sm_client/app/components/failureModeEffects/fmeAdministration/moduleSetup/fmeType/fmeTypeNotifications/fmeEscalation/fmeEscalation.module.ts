@@ -17,11 +17,12 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
         CommonModule,
         TipAttributeDirectivesModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeEscalationComponent
     ],
-    declarations: [FmeEscalationComponent],})
+})
 class FmeEscalationModule {};
 export { FmeEscalationModule };

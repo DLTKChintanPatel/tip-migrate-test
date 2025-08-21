@@ -16,15 +16,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-		TipTrimSpaceModule,
-       TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpGlobalParamsValidation
     ],
-    declarations: [IpGlobalParamsValidation],
-   
 })
 class IpGlobalParamsValidationModule {};
 

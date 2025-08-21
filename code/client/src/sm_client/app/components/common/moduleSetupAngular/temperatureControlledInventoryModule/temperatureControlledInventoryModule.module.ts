@@ -10,8 +10,7 @@ import { TemperatureControlledInventoryModuleComponent  } from './temperatureCon
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         TemperatureControlledInventoryModuleComponent
     ],
     exports: [

@@ -18,18 +18,17 @@ import {CaProcessReportTypeBodyAndClosingModule} from "./caProcessReportTypeBody
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    CaProcessReportTypeIntroductionModule,
-    CaProcessReportTypeListModule,
-    CaProcessReportTypeGeneralModule,
-    CaProcessReportTypeBodyAndClosingModule
+        CaProcessReportTypeIntroductionModule,
+        CaProcessReportTypeListModule,
+        CaProcessReportTypeGeneralModule,
+        CaProcessReportTypeBodyAndClosingModule,
+        CaProcessReportType
     ],
-  declarations: [ CaProcessReportType ],
-  
 })
 @NgModule({
   imports: [],

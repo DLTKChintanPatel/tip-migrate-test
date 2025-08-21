@@ -18,8 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './titleOccupationDetails.html',
-    standalone: false
+    templateUrl: './titleOccupationDetails.html'
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationDetailsService: TitleOccupationDetailsService;

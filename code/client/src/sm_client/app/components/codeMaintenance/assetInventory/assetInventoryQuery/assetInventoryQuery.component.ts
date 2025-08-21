@@ -18,8 +18,7 @@ import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplie
 
 @Component({
 	selector: 'asset-inventory-query',
-	templateUrl: './assetInventoryQuery.html',
-    standalone: false
+	templateUrl: './assetInventoryQuery.html'
 })
 
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {

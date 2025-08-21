@@ -17,15 +17,15 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         InTransactionModule,
         OutTransactionModule,
         LoginIdFindFormModule,
         ConsumableInventoryFindFormModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        ConsumableTransaction,
     ],
-    declarations: [ConsumableTransaction],})
+})
 
 export class ConsumableTransactionModule {};
 

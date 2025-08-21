@@ -18,7 +18,7 @@ import {
 @Component({
     selector: 'rsk-process-report-type-body-and-closing',
     templateUrl: './rskProcessReportTypeBodyAndClosing.html',
-    standalone: false
+    
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;

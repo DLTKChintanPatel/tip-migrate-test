@@ -15,7 +15,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
@@ -24,14 +24,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormModule,
         ProjectFindFormModule,
         TipInfoDrilldownModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         WorkOrderFindFormComponent
     ],
     exports: [
         WorkOrderFindFormComponent
-    ],})
+    ],
+})
 class WorkOrderFindFormModule { }
 
 export { WorkOrderFindFormModule };

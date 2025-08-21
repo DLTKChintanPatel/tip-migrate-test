@@ -13,8 +13,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 
 @Component({
 	selector: 'asset-inventory',
-    templateUrl: './assetInventory.html',
-    standalone: false
+    templateUrl: './assetInventory.html'
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{

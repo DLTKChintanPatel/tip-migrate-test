@@ -42,8 +42,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'common-calibration-detail',
-    templateUrl: './commonCalibrationDetail.html',
-    standalone: false
+    templateUrl: './commonCalibrationDetail.html'
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {
     commonCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

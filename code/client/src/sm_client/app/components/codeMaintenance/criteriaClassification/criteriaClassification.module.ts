@@ -17,16 +17,14 @@ import { CriteriaClassificationListModule } from "../criteriaClassification/crit
 import { CriteriaClassificationQueryModule } from './criteriaClassificationQuery/criteriaClassificationQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        CriteriaClassificationFormViewModule,CriteriaClassificationListModule,
-    CriteriaClassificationQueryModule
+        CriteriaClassificationFormViewModule, CriteriaClassificationListModule,
+        CriteriaClassificationQueryModule,
+        CriteriaClassification
     ],
-  declarations: [ CriteriaClassification ],
-  
 })
 
 class CriteriaClassificationModule { }

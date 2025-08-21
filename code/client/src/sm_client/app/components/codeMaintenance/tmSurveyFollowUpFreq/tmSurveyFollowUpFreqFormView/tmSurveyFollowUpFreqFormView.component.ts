@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'tm-survey-follow-up-freq-form-view',
-    templateUrl: './tmSurveyFollowUpFreqFormView.html',
-    standalone: false
+    templateUrl: './tmSurveyFollowUpFreqFormView.html'
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;

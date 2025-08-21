@@ -28,24 +28,25 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      WorkOrderFindFormModule,
-      ReceiverFindFormModule,
-      PartNumberFindFormModule,
-      OperationFindFormModule,
-      MachineCodeFindFormModule,
-      LoginIdFindFormModule,
-      WorkCenterFindFormModule,
-      TipAttributeDirectivesModule,
-      TipDateFieldModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        WorkOrderFindFormModule,
+        ReceiverFindFormModule,
+        PartNumberFindFormModule,
+        OperationFindFormModule,
+        MachineCodeFindFormModule,
+        LoginIdFindFormModule,
+        WorkCenterFindFormModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpcPastResultsQueryComponent
     ],
-    declarations: [SpcPastResultsQueryComponent],})
+})
 
 class SpcPastResultsQueryModule { }
 

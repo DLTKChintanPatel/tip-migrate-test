@@ -20,7 +20,7 @@ import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDa
 @Component({
 	selector: 'tm-personnel-type-list',
 	templateUrl: './tmPersonnelTypeList.html',
-    standalone: false
+    
 })
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {

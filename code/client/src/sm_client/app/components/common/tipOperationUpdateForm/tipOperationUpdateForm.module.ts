@@ -4,14 +4,13 @@ import { TipOperationUpdateFormComponent } from './tipOperationUpdateForm.compon
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  declarations: [
-    TipOperationUpdateFormComponent
-  ],
-  imports: [
-    CommonModule,
-    GridModule
+    imports: [
+        CommonModule,
+        GridModule,
+        TipOperationUpdateFormComponent
     ],
-  exports: [
-    TipOperationUpdateFormComponent
-  ],})
+    exports: [
+        TipOperationUpdateFormComponent
+    ],
+})
 export class TipOperationUpdateFormModule {}

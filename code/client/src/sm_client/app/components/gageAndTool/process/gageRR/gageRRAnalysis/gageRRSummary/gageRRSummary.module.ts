@@ -17,9 +17,9 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        FormsModule
+        FormsModule,
+        GageRRSummary
     ],
-    declarations: [ GageRRSummary ],
 })
 
 export class GageRRSummaryModule {};

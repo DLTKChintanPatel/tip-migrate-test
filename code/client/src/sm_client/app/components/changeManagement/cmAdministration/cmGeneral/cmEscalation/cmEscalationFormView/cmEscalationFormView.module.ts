@@ -20,20 +20,21 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmEscalationFormView
     ],
-  declarations: [CmEscalationFormView],})
+})
 class CmEscalationFormViewModule { }
 
 export { CmEscalationFormViewModule };

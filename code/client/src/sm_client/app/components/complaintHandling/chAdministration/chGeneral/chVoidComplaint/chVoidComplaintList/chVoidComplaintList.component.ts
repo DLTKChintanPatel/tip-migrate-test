@@ -19,7 +19,7 @@ import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice
 @Component({
 	selector: 'ch-void-complaint-list',
 	templateUrl: './chVoidComplaintList.html',
-    standalone: false
+    
   })
 export class ChVoidComplaintList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chVoidComplaintListService: ChVoidComplaintListService;

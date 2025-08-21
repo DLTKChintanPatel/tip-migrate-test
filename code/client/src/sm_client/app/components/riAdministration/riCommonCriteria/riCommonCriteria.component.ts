@@ -11,8 +11,7 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria',
-	templateUrl: './riCommonCriteria.html',
-    standalone: false
+	templateUrl: './riCommonCriteria.html'
   })
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	gridCanEdit: boolean;

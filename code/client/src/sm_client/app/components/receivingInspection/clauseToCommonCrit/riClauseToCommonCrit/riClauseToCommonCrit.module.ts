@@ -18,19 +18,20 @@ import { RiClauseToCommonCriteria } from './riClauseToCommonCrit.component';
 // import { WarehouseFindFormModule } from './riClauseToCommonCrit.component';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    DxTextBoxModule,
-    CommonCriteriaFindFormModule,
-    // WarehouseFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormModule,
+        // WarehouseFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiClauseToCommonCriteria
     ],
-  declarations: [RiClauseToCommonCriteria],})
+})
 class RiClauseToCommonCritModule { }
 
 export { RiClauseToCommonCritModule };

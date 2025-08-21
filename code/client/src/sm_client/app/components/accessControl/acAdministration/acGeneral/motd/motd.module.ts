@@ -25,8 +25,9 @@ import { FormsModule } from '@angular/forms';
         RouterModule,
         MotdQueryModule,
         MotdListModule,
-        MotdDetailModule
+        MotdDetailModule,
+        Motd
     ],
-    declarations: [ Motd ],})
+})
 
 export class MotdModule {};

@@ -19,8 +19,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'fme-type',
-    templateUrl: './fmeType.html',
-    standalone: false
+    templateUrl: './fmeType.html'
 })
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     warningYesNoMessage: string;

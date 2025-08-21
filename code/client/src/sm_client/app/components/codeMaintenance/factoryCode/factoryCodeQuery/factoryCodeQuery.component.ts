@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'factory-code-query',
-    templateUrl: './factoryCodeQuery.html',
-    standalone: false
+    templateUrl: './factoryCodeQuery.html'
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {

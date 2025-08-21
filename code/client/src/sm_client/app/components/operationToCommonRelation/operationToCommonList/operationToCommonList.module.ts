@@ -19,8 +19,10 @@ import {GridModule} from '../../tipBasicComponents/grid/grid.module';
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule],
-    declarations: [OperationToCommonList],})
+        GridModule,
+        OperationToCommonList
+    ],
+})
 class OperationToCommonListModule { }
 
 export { OperationToCommonListModule };

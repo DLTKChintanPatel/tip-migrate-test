@@ -16,19 +16,20 @@ import { DmCategoryListModule } from "./dmCategoryList/dmCategoryList.module";
 import { DmCategoryQueryModule } from './dmCategoryQuery/dmCategoryQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DmCategoryQueryModule,
-    DmCategoryListModule,
-    DmCategoryFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        DmCategoryQueryModule,
+        DmCategoryListModule,
+        DmCategoryFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        DmCategory
     ],
-  declarations: [ DmCategory ],})
+})
 class DmCategoryModule { }
 
 export { DmCategoryModule };

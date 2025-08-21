@@ -28,7 +28,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 @Component({
 	selector: 'record-tool-usage',
 	templateUrl: './recordToolUsage.html',
-    standalone: false
+    
 })
 
 export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{

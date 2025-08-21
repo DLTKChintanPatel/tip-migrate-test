@@ -15,7 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/en
 @Component({
 	selector: 'factory-to-operation-relation',
     templateUrl: './factoryToOperationRelation.html',
-    standalone: false
+    
   })
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
     factoryToOperationRelationService: FactoryToOperationRelationService;

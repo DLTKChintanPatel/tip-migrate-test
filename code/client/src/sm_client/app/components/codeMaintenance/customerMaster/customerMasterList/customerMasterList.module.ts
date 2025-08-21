@@ -18,8 +18,10 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        GenericCodeMaintenanceListModule],
-    declarations: [CustomerMasterList],})
+        GenericCodeMaintenanceListModule,
+        CustomerMasterList
+    ],
+})
 class CustomerMasterListModule {
 }
 

@@ -16,15 +16,15 @@ import { CaNotificationModule } from "./notification/notification.module";
 // import { CaEscalationModule } from './caNotifications.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    CaNotificationModule
-    // TODO: CaEscalationModule commented out - module not found
+        CaNotificationModule
+        // TODO: CaEscalationModule commented out - module not found
+        ,
+        CaTypeNotifications
     ],
-  declarations: [ CaTypeNotifications ],
-  
 })
 export class CaTypeNotificationsModule { }

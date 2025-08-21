@@ -23,7 +23,7 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
 @Component({
     selector: 'current-business-unit',
     templateUrl: './currentBusinessUnit.html',
-    standalone: false
+    
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

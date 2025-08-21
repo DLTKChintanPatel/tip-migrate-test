@@ -25,12 +25,11 @@ import { ApqActionHistoryComponent } from "./apqActionHistory.component";
         TipInfoDrilldownModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ApqActionHistoryComponent
     ],
     exports: [
         ApqActionHistoryComponent
-    ],})
+    ],
+})
 export class ApqActionHistoryModule {}

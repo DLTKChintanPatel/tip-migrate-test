@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'qualitative-indicator-form-view',
-    templateUrl: './qualitativeIndicatorFormView.html',
-    standalone: false
+    templateUrl: './qualitativeIndicatorFormView.html'
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;

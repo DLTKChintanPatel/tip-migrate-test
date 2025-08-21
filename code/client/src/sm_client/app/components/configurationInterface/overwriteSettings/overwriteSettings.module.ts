@@ -22,8 +22,9 @@ import { OverwriteSettingsComponent } from "./overwriteSettings.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OverwriteSettingsComponent
     ],
-    declarations: [ OverwriteSettingsComponent ],})
+})
 
 export class OverwriteSettingsModule {};

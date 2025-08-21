@@ -27,8 +27,9 @@ import { SmAssociatedDocumentsComponent } from "./smAssociatedDocuments.componen
         DmDocumentFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SmAssociatedDocumentsComponent
     ],
-    declarations: [SmAssociatedDocumentsComponent],
-    exports: [],})
+    exports: [],
+})
 export class SmAssociatedDocumentsModule {}

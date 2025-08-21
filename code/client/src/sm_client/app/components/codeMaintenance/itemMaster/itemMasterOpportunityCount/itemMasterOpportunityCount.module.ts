@@ -23,13 +23,14 @@ import {DxTextBoxModule} from 'devextreme-angular';
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        OperationFindFormModule,ProcessFindFormModule,
+        OperationFindFormModule, ProcessFindFormModule,
         LoginIdFindFormModule,
         GridModule,
         CommonModule,
-        DxTextBoxModule],
-    declarations: [ItemMasterOpportunityCount],})
+        DxTextBoxModule,
+        ItemMasterOpportunityCount
+    ],
+})
 class ItemMasterOpportunityCountModule {
 }
 

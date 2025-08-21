@@ -24,15 +24,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        SpecificCalibrationQueryModule,SpecificCalibrationListModule,
+        SpecificCalibrationQueryModule, SpecificCalibrationListModule,
         SpecificCalibrationDetailModule,
         SpecificCalibrationCopyWizardModalModule,
-        AssetNumberFindFormModule],
-    declarations: [SpecificCalibrationComponent],})
+        AssetNumberFindFormModule,
+        SpecificCalibrationComponent
+    ],
+})
 
 export class SpecificCalibrationModule {}

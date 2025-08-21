@@ -17,8 +17,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
 
 @Component({
 	selector: 'dm-department-to-approval-relation-list',
-	templateUrl: './dmDepartmentToApprovalRelationList.html',
-    standalone: false
+	templateUrl: './dmDepartmentToApprovalRelationList.html'
   })
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;

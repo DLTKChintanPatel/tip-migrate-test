@@ -33,7 +33,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
 	selector: 'nc-reports-listing',
     templateUrl: './ncReportsListing.html',
-    standalone: false
+    
   })
 export class NcReportsListing extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsListingService: NcReportsListingService;

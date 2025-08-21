@@ -23,13 +23,10 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-    declarations: [
-        CurrentBusinessUnitComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GridModule,
         SupplierFindFormModule,
@@ -40,8 +37,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CustomerFindFormModule,
         WorkShiftFindFormModule,
         PersonnelTitleFindFormModule,
-        LoginIdFindFormModule
-    ],})
+        LoginIdFindFormModule,
+        CurrentBusinessUnitComponent
+    ],
+})
 class CurrentBusinessUnitModule {};
 
 export { CurrentBusinessUnitModule };

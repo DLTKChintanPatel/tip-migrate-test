@@ -10,12 +10,13 @@ import { FindingCodeList } from './findingCodeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        FindingCodeList
     ],
-  declarations: [FindingCodeList],})
+})
 class FindingCodeListModule { }
 
 export { FindingCodeListModule };

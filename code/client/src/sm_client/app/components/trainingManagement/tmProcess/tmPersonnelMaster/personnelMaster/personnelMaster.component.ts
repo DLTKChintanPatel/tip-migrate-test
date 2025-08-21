@@ -28,7 +28,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 @Component({
     selector: 'personnel-master',
     templateUrl: './personnelMaster.html',
-    standalone: false
+    
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

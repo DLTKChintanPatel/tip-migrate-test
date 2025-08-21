@@ -12,12 +12,12 @@ import { RskTypeCommentsComponent } from "./rskTypeComments.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [ RskTypeCommentsComponent ],})
+    imports: [
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        RskTypeCommentsComponent,
+    ],
+})
 class RskTypeCommentsModule { }
 
 export { RskTypeCommentsModule };

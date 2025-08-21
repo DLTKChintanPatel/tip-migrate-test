@@ -50,8 +50,7 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
 
 @Component({
     selector: 'document-management-module',
-    templateUrl: './documentManagementModule.html',
-    standalone: false
+    templateUrl: './documentManagementModule.html'
 })
 export class DocumentManagementModuleComponent {
     @Input() lang: any;

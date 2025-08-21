@@ -18,8 +18,7 @@ import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
 	selector: 'ri-priority-by-part-number-query',
-	templateUrl: './riPriorityByPartNumberQuery.html',
-    standalone: false
+	templateUrl: './riPriorityByPartNumberQuery.html'
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;

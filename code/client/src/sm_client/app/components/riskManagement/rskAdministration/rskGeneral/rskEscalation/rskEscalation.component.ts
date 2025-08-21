@@ -16,7 +16,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 @Component({
 	selector: 'rsk-escalation',
     templateUrl: './rskEscalation.html',
-    standalone: false
+    
   })
 export class RskEscalation extends BaseComponentController implements OnInit, OnDestroy{
     rskEscalationService: RskEscalationService;

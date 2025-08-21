@@ -16,13 +16,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // Removed incorrect import - GenericCodeMaintenanceFormViewModule should come from proper module path
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmTrainingTypeFormView
     ],
-  declarations: [TmTrainingTypeFormView],exports: [TmTrainingTypeFormView]
+    exports: [TmTrainingTypeFormView]
 })
 export class TmTrainingTypeFormViewModule {}

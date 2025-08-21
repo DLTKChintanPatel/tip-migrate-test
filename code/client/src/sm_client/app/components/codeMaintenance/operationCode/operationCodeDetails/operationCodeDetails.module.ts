@@ -29,25 +29,26 @@ import { DxDataGridModule, DxCheckBoxModule, DxTextBoxModule } from 'devextreme-
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      DxDataGridModule,
-      DxCheckBoxModule,
-      DxTextBoxModule,
-      RouteCodeFindFormModule,
-      AssetNumberFindFormModule,
-      AssetFamilyFindFormModule,
-      ReassigneeFindFormModule,
-      NotificationTemplateFindFormModule,
-      TipAttachmentBarModule,
-      TipOperationUpdateFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        DxDataGridModule,
+        DxCheckBoxModule,
+        DxTextBoxModule,
+        RouteCodeFindFormModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        ReassigneeFindFormModule,
+        NotificationTemplateFindFormModule,
+        TipAttachmentBarModule,
+        TipOperationUpdateFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeDetailsComponent
     ],
-    declarations: [OperationCodeDetailsComponent],})
+})
 
 class OperationCodeDetailsModule { }
 

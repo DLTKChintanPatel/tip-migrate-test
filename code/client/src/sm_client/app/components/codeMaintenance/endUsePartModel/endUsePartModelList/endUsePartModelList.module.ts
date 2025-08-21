@@ -13,16 +13,17 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    LoginIdFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        EndUsePartModelList
     ],
-  declarations: [EndUsePartModelList],})
+})
 class EndUsePartModelListModule { }
 
 export { EndUsePartModelListModule };

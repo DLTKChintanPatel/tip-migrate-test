@@ -13,8 +13,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 
 @Component({
   selector: 'tip-program-find-form',
-  templateUrl: './programFindForm.html',
-    standalone: false
+  templateUrl: './programFindForm.html'
 })
 
 export class ProgramFindFormComponent implements OnInit {

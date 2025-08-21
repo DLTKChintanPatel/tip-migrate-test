@@ -29,8 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        PartNumberFindFormModule,SupplierFindFormModule,
+        PartNumberFindFormModule, SupplierFindFormModule,
         CommodityFindFormModule,
         PartGroupFindFormModule,
         PartCriticalityFindFormModule,
@@ -39,8 +38,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         DxCheckBoxModule,
-        RouteCodeFindFormModule
-    ],
-    declarations: [ QueryBuild ],})
+        RouteCodeFindFormModule, QueryBuild],
+})
 
 export class QueryBuildModule {};

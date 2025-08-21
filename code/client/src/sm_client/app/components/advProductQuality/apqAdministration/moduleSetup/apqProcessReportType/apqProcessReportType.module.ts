@@ -18,18 +18,17 @@ import {ApqProcessReportTypeBodyAndClosingModule} from "./apqProcessReportTypeBo
 import {FormsModule} from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    ApqProcessReportTypeIntroductionModule,
-    ApqProcessReportTypeListModule,
-    ApqProcessReportTypeGeneralModule,
-    ApqProcessReportTypeBodyAndClosingModule
+        ApqProcessReportTypeIntroductionModule,
+        ApqProcessReportTypeListModule,
+        ApqProcessReportTypeGeneralModule,
+        ApqProcessReportTypeBodyAndClosingModule,
+        ApqProcessReportType
     ],
-  declarations: [ ApqProcessReportType ],
-  
 })
 class ApqProcessReportTypeModule { }
 

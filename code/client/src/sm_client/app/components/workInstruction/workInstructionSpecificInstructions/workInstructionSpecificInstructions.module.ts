@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         GridModule,
         DxTextBoxModule,
@@ -38,11 +38,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkInstructionSpecificInstructionDataModule,
         WorkInstructionSpecificInstructionsListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WorkInstructionSpecificInstructionsComponent
-    ],})
+    ],
+})
 class WorkInstructionSpecificInstructionsModule {};
 
 export { WorkInstructionSpecificInstructionsModule };

@@ -44,7 +44,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
@@ -67,11 +67,10 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipInfoDrilldownModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WorkInstructionQueryComponent
-    ],})
+    ],
+})
 class WorkInstructionQueryModule {};
 
 export { WorkInstructionQueryModule };

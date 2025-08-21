@@ -9,7 +9,7 @@ import { RskTypeIntegrationService } from "./rskTypeIntegration.svc";
 @Component({
     selector: 'rsk-type-integration',
 	templateUrl: './rskTypeIntegration.html',
-    standalone: false
+    
 })
 export class RskTypeIntegrationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];

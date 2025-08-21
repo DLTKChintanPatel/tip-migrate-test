@@ -17,14 +17,14 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProcessCodeQuery
     ],
-    declarations: [ProcessCodeQuery],
 })
 
 export class ProcessCodeQueryModule {}

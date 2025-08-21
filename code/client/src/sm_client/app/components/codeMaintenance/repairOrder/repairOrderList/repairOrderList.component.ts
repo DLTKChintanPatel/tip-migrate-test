@@ -15,8 +15,7 @@ import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepa
 
 @Component({
 	selector: 'repair-order-list',
-	templateUrl: './repairOrderList.html',
-    standalone: false
+	templateUrl: './repairOrderList.html'
   })
 export class RepairOrderList extends RepairOrderCommonController implements OnInit, OnDestroy, AfterViewInit {
     repairOrderListService: RepairOrderListService;

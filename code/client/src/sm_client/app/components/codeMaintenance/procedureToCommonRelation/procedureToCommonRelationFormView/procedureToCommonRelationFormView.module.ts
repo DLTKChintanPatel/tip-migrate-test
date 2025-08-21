@@ -15,18 +15,19 @@ import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonCriteriaFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProcedureToCommonRelationFormView
     ],
-  declarations: [ProcedureToCommonRelationFormView],})
+})
 class ProcedureToCommonRelationFormViewModule { }
 
 export { ProcedureToCommonRelationFormViewModule };

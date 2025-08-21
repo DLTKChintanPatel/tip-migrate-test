@@ -19,7 +19,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 @Component({
 	selector: 'nc-nc-to-ca-relation',
     templateUrl: './ncNcToCaRelation.html',
-    standalone: false
+    
   })
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;

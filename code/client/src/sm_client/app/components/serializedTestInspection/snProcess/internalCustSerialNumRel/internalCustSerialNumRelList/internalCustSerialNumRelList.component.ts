@@ -16,8 +16,7 @@ import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/da
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 @Component({
     selector: 'internal-cust-serial-num-rel-list',
-    templateUrl: './internalCustSerialNumRelList.html',
-    standalone: false
+    templateUrl: './internalCustSerialNumRelList.html'
 })
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: InternalCustSerialNumRelDomain;

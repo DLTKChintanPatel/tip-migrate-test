@@ -27,7 +27,7 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 @Component({
     selector: 'project-to-ncr-approval-relation-form-view',
     templateUrl: './projectToNcrApprovalRelationResult.html',
-    standalone: false
+    
 })
 export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService;

@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
 	selector: 'task-code-query',
-	templateUrl: './taskCodeQuery.html',
-    standalone: false
+	templateUrl: './taskCodeQuery.html'
 })
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {

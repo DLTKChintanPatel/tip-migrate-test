@@ -12,8 +12,8 @@ import { FmeNotificationTemplateComponent } from './fmeNotificationTemplate.comp
     imports: [
         GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeNotificationTemplateComponent
     ],
-    declarations: [ FmeNotificationTemplateComponent ],
 })
 export class FmeNotificationTemplateModuleModule {}

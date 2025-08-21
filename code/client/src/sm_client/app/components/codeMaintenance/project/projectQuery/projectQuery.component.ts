@@ -17,8 +17,7 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'project-query',
-	templateUrl: './projectQuery.html',
-    standalone: false
+	templateUrl: './projectQuery.html'
   })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;

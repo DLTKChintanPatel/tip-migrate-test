@@ -12,7 +12,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
     selector: 'tm-setup-comments',
     templateUrl: './tmSetupComments.html',
-    standalone: false
+    
 })
 
 export class TmSetupComments extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

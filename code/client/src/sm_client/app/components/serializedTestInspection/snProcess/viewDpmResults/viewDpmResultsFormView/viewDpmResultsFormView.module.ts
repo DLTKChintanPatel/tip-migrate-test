@@ -12,13 +12,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        ViewDpmResultsFormView,
     ],
-  declarations: [ViewDpmResultsFormView],})
+})
 class ViewDpmResultsFormViewModule { }
 
 export { ViewDpmResultsFormViewModule };

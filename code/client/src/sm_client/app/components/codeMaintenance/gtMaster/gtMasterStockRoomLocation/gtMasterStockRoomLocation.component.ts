@@ -26,8 +26,7 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-stock-room-location',
-    templateUrl: './gtMasterStockRoomLocation.html',
-    standalone: false
+    templateUrl: './gtMasterStockRoomLocation.html'
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     assetToStockRoomLocationGridContainer: string;

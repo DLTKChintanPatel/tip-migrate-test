@@ -22,16 +22,17 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
         PartGroupFindFormModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpSkipLotQuery
     ],
-    declarations: [IpSkipLotQuery],})
+})
 
 class IpSkipLotQueryModule { }
 

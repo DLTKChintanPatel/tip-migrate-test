@@ -13,16 +13,17 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AssetLimitationFormView
     ],
-  declarations: [AssetLimitationFormView],})
+})
 class AssetLimitationFormViewModule { }
 
 export { AssetLimitationFormViewModule };

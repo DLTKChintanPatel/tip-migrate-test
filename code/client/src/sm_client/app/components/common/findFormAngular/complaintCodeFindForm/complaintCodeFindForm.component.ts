@@ -10,8 +10,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 
 @Component({
   selector: 'tip-complaint-code-find-form',
-  templateUrl: './complaintCodeFindForm.html',
-    standalone: false
+  templateUrl: './complaintCodeFindForm.html'
 })
 
 export class ComplaintCodeFindFormComponent implements OnInit {

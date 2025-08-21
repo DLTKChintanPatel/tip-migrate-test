@@ -4,8 +4,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { SpecInstWithNoDataSegmentComponent  } from './specInstWithNoDataSegment.component';
 
 @NgModule({
-    imports: [BrowserModule, FormsModule],
-    declarations: [SpecInstWithNoDataSegmentComponent],
+    imports: [BrowserModule, FormsModule, SpecInstWithNoDataSegmentComponent],
     exports: [SpecInstWithNoDataSegmentComponent],
 })
 export class SpecInstWithNoDataSegmentModule {};

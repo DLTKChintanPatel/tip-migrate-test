@@ -22,8 +22,10 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,
-        TipAttachmentBarModule],
-    declarations: [SpcParametersComments],})
+        TipAttachmentBarModule,
+        SpcParametersComments
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

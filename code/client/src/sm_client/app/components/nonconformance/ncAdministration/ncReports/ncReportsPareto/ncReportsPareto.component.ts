@@ -42,7 +42,7 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 @Component({
 	selector: 'nc-reports-pareto',
     templateUrl: './ncReportsPareto.html',
-    standalone: false
+    
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsParetoService: NcReportsParetoService;

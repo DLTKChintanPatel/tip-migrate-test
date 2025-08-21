@@ -24,23 +24,24 @@ import { CommodityFindFormModule } from "../../common/findFormAngular/commodityF
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipQaUiModule,
-    WorkOrderFindFormModule,
-    SupplierFindFormModule,
-    PartNumberFindFormModule,
-    ReceiverFindFormModule,
-    CommodityFindFormModule,
-    ReassigneeFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiModule,
+        WorkOrderFindFormModule,
+        SupplierFindFormModule,
+        PartNumberFindFormModule,
+        ReceiverFindFormModule,
+        CommodityFindFormModule,
+        ReassigneeFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcVoidQuery
     ],
-  declarations: [NcVoidQuery],})
+})
 class NcVoidQueryModule { }
 
 export { NcVoidQueryModule };

@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fme-escalation-form-view',
-    templateUrl: './fmeEscalationFormView.html',
-    standalone: false
+    templateUrl: './fmeEscalationFormView.html'
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationFormViewService: FmeEscalationFormViewService;

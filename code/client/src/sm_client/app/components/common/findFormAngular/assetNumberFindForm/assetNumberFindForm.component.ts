@@ -29,8 +29,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
-  templateUrl: './assetNumberFindForm.html',
-    standalone: false
+  templateUrl: './assetNumberFindForm.html'
 })
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {

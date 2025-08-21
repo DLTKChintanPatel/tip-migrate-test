@@ -15,15 +15,15 @@ import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component"
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    RskTypeNotificationModule,
-    RskTypeEscalationModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RskTypeNotificationModule,
+        RskTypeEscalationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RskTypeNotificationsComponent
     ],
-  declarations: [ RskTypeNotificationsComponent ],
 })
 @NgModule({
   imports: [],

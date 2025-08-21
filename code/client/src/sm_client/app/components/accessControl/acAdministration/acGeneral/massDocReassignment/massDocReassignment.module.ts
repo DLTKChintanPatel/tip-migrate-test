@@ -24,23 +24,24 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    ReassigneeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    MassDocReassignmentQueryModule,
-    MassDocReassignmentListModule,
-    MassDocReassignmentFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    TipAttributeDirectivesModule
+        MassDocReassignmentQueryModule,
+        MassDocReassignmentListModule,
+        MassDocReassignmentFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TipAttributeDirectivesModule,
+        MassDocReassignment
     ],
-  declarations: [ MassDocReassignment ],})
+})
 class MassDocReassignmentModule { }
 
 export { MassDocReassignmentModule };

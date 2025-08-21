@@ -22,8 +22,7 @@ import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/rout
 
 @Component({
     selector: 'grid-view',
-    templateUrl: './gridView.html',
-    standalone: false
+    templateUrl: './gridView.html'
 })
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     gridViewService: GridViewService;

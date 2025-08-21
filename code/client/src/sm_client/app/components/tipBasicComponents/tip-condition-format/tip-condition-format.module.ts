@@ -10,12 +10,13 @@ import { TipConditionFormatDetailModule } from "./tip-condition-format-detail/ti
         FormsModule,
         CommonModule,
         TipConditionFormatListModule,
-        TipConditionFormatDetailModule
+        TipConditionFormatDetailModule,
+        TipConditionFormatComponent
     ],
-    declarations: [TipConditionFormatComponent],
     exports: [
         TipConditionFormatComponent
-    ],})
+    ],
+})
 class TipConditionFormatModule { }
 
 export { TipConditionFormatModule };

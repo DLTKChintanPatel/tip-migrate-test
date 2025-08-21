@@ -12,15 +12,15 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceFormViewComponent  } from './genericCodeMaintenanceFormView.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    RouterModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        RouterModule,
+        GenericCodeMaintenanceFormViewComponent
     ],
-  declarations: [GenericCodeMaintenanceFormViewComponent],
-  exports: [GenericCodeMaintenanceFormViewComponent    ]
+    exports: [GenericCodeMaintenanceFormViewComponent]
 })
 class GenericCodeMaintenanceFormViewModule { }
 

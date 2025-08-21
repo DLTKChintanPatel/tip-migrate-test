@@ -19,13 +19,14 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        PartNumberFindFormModule,TipAttributeDirectivesModule,
-        CommonModule],
-    declarations: [ItemMasterSnControl],})
+        PartNumberFindFormModule, TipAttributeDirectivesModule,
+        CommonModule,
+        ItemMasterSnControl
+    ],
+})
 class ItemMasterSnControlModule {
 }
 

@@ -19,14 +19,15 @@ import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         SupplierFindFormModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ApprovalGroupQueryComponent
     ],
-    declarations: [ ApprovalGroupQueryComponent ],})
+})
 class ApprovalGroupQueryModule {};
 
 export { ApprovalGroupQueryModule };

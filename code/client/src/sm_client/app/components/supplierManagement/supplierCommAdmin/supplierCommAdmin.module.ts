@@ -25,17 +25,18 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        LetterListModule,HeaderModule,
+        LetterListModule, HeaderModule,
         IntroductionModule,
         ClosingModule,
         ChartModule,
         BodytextModule,
-        GenericCodeMaintenanceTabsModule],
-    declarations: [SupplierCommAdmin],})
+        GenericCodeMaintenanceTabsModule,
+        SupplierCommAdmin
+    ],
+})
 class SupplierCommAdminModule {
 }
 

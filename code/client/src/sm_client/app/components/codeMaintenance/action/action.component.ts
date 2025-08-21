@@ -14,8 +14,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'action',
-    templateUrl: './action.html',
-    standalone: false
+    templateUrl: './action.html'
   })
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
     actionService: ActionService;

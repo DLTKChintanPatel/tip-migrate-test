@@ -21,17 +21,18 @@ import { LetterdistributionListModule } from "./letterDistributionList/letterDis
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GenericCodeMaintenanceModule,GenericCodeMaintenanceHeaderButtonRowModule,
-      GenericCodeMaintenanceTabsModule,
-      LetterdistributionQueryModule,
-      LetterdistributionListModule,
-      LetterDistributionFormViewModule],
-    declarations: [ LetterDistributionComponent ],})
+        GenericCodeMaintenanceModule, GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        LetterdistributionQueryModule,
+        LetterdistributionListModule,
+        LetterDistributionFormViewModule,
+        LetterDistributionComponent
+    ],
+})
 
 class LetterDistributionModule {}
 

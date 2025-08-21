@@ -19,17 +19,16 @@ import { SessionVariablesModule } from "./sessionVariables/sessionVariables.modu
 import { DmProcessModule } from './dmProcess/dmProcess.module';
 
 @NgModule({
-  imports: [
-    // BrowserModule removed - CommonModule is sufficient for feature modules
-    FormsModule,
-    CommonModule,
-    DxHtmlEditorModule,
-    SessionVariablesModule,
-    DmProcessModule,
+    imports: [
+        // BrowserModule removed - CommonModule is sufficient for feature modules
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        SessionVariablesModule,
+        DmProcessModule,
         // MIGRATION: Angular Router will be configured separately
-        DocumentManagementRoutingModule
+        DocumentManagementRoutingModule,
+        DocumentManagement
     ],
-  declarations: [ DocumentManagement ],
-  
 })
 export class DocumentManagementModule { }

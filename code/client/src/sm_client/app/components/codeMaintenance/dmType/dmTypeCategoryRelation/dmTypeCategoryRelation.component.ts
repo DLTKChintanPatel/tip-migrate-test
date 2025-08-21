@@ -25,8 +25,7 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-category-relation',
-    templateUrl: './dmTypeCategoryRelation.html',
-    standalone: false
+    templateUrl: './dmTypeCategoryRelation.html'
 })
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {

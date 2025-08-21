@@ -8,9 +8,7 @@ import { InProcessInspectionModuleComponent  } from './inProcessInspectionModule
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         InProcessInspectionModuleComponent
     ],
     exports: [

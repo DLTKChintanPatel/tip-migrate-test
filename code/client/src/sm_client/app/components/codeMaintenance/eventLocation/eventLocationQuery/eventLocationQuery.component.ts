@@ -16,8 +16,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'event-location-query',
-	templateUrl: './eventLocationQuery.html',
-    standalone: false
+	templateUrl: './eventLocationQuery.html'
   })
 export class EventLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationQueryService: EventLocationQueryService;

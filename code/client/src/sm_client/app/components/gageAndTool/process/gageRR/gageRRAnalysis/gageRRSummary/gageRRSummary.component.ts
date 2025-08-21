@@ -12,7 +12,7 @@ import { GageRRDomain } from "../../gageRR.domain";
 @Component({
     selector: 'gage-rr-summary',
     templateUrl: './gageRRSummary.html',
-    standalone: false
+    
 })
 
 export class GageRRSummary extends GageRRCommonController implements OnInit, OnDestroy{

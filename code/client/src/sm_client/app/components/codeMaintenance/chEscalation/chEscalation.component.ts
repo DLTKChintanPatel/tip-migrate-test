@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'ch-escalation',
-    templateUrl: './chEscalation.html',
-    standalone: false
+    templateUrl: './chEscalation.html'
   })
 export class ChEscalation extends BaseComponentController implements OnInit, OnDestroy{
     chEscalationService: ChEscalationService;

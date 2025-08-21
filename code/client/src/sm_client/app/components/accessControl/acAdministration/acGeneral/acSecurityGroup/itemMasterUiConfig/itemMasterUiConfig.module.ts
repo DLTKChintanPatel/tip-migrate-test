@@ -21,20 +21,21 @@ import { ItemMasterUiConfigComponent  } from './itemMasterUiConfig.component';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      //child modules
-     // DxCheckBoxModule,
-     // TipAttachmentBarModule,
-      FindFormModule,
-      LanguageOptionsModule,
-      ItemMasterUiConfigPartNumberModule,
-      ItemMasterUiConfigQueryModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        //child modules
+        // DxCheckBoxModule,
+        // TipAttachmentBarModule,
+        FindFormModule,
+        LanguageOptionsModule,
+        ItemMasterUiConfigPartNumberModule,
+        ItemMasterUiConfigQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ItemMasterUiConfigComponent
     ],
-    declarations: [ItemMasterUiConfigComponent],})
+})
 
 class ItemMasterUiConfigModule { }
 

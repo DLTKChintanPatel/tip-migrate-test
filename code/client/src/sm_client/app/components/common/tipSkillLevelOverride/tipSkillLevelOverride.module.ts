@@ -12,11 +12,13 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         BrowserModule,
         FormsModule,
         GridModule,
-        TipAttachmentBarModule],
-    declarations: [TipSkillLevelOverrideComponent],
+        TipAttachmentBarModule,
+        TipSkillLevelOverrideComponent
+    ],
     exports: [
         TipSkillLevelOverrideComponent
-    ],})
+    ],
+})
 class TipSkillLevelOverrideModule { }
 
 export { TipSkillLevelOverrideModule };

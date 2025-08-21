@@ -15,8 +15,7 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
 
 @Component({
     selector: 'am-commodity-code-list',
-    templateUrl: './amCommodityCodeList.html',
-    standalone: false
+    templateUrl: './amCommodityCodeList.html'
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
     amCommodityCodeListGenericName: string;

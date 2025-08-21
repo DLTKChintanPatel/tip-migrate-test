@@ -22,10 +22,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,DxTextBoxModule,
-        LoginIdFindFormModule],
-    declarations: [ ProgramToNotificationRelationFormViewComponent],})
+        GridModule, DxTextBoxModule,
+        LoginIdFindFormModule,
+        ProgramToNotificationRelationFormViewComponent
+    ],
+})
 
 class ProgramToNotificationRelationFormViewModule { }
 

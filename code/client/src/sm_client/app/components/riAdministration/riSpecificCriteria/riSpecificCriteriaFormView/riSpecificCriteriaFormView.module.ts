@@ -23,28 +23,29 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    GridModule,
-    AssetNumberFindFormModule,
-    AssetFamilyFindFormModule,
-    PartNumberFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        PartNumberFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiSpecificCriteriaFormView
     ],
-  declarations: [RiSpecificCriteriaFormView],
-  exports: [
-    RiSpecificCriteriaFormView
-  ],})
+    exports: [
+        RiSpecificCriteriaFormView
+    ],
+})
 class RiSpecificCriteriaFormViewModule { }
 
 export { RiSpecificCriteriaFormViewModule };

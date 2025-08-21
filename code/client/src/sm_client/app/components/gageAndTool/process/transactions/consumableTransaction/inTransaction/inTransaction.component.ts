@@ -22,7 +22,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 @Component({
 	selector: 'in-transaction',
 	templateUrl: './inTransaction.html',
-    standalone: false
+    
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

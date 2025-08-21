@@ -10,8 +10,7 @@ import { RiskManagementModuleService } from "./riskManagementModule.service";
 
 @Component({
     selector: 'risk-management-module',
-    templateUrl: './riskManagementModule.html',
-    standalone: false
+    templateUrl: './riskManagementModule.html'
 })
 export class RiskManagementModuleComponent {
 

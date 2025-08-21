@@ -16,16 +16,17 @@ import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component
 import { CaTaskPlanTemplateFindFormModule } from './caTypeRelTaskPlanTemplate.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-	CaTaskPlanTemplateFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        CaTaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelTaskPlanTemplate
     ],
-  declarations: [ CaTypeRelTaskPlanTemplate ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

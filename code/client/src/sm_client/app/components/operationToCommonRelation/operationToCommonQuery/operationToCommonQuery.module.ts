@@ -19,12 +19,14 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,
-        OperationFindFormModule],
-    declarations: [OperationToCommonQuery],})
+        OperationFindFormModule,
+        OperationToCommonQuery
+    ],
+})
 class OperationToCommonQueryModule { }
 
 export { OperationToCommonQueryModule };

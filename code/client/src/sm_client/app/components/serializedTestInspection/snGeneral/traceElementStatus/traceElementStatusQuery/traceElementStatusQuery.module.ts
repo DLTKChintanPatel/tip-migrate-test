@@ -28,29 +28,30 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    FactoryFindFormModule,
-    LocationFindFormModule,
-    WorkCenterFindFormModule,
-    ReassigneeFindFormModule,
-    ProjectFindFormModule,
-    RouteCodeFindFormModule,
-    FormsModule,
-    TipDateFieldModule,
-    DxCheckBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        FactoryFindFormModule,
+        LocationFindFormModule,
+        WorkCenterFindFormModule,
+        ReassigneeFindFormModule,
+        ProjectFindFormModule,
+        RouteCodeFindFormModule,
+        FormsModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceElementStatusQuery
     ],
-  declarations: [TraceElementStatusQuery],})
+})
 class TraceElementStatusQueryModule { }
 
 export { TraceElementStatusQueryModule };

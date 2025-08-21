@@ -22,22 +22,23 @@ import { NcDailyActivityLog }  from './ncDailyActivityLog.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    TipDateFieldModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    LoginIdFindFormModule,
-    CommonModule,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        LoginIdFindFormModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcDailyActivityLog
     ],
-  declarations: [ NcDailyActivityLog ],})
+})
 class NcDailyActivityLogModule { }
 
 export { NcDailyActivityLogModule };

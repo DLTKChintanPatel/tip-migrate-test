@@ -42,7 +42,7 @@ import DataSource from "devextreme/data/data_source";
 @Component({
 	selector: 'ca-approvals',
 	templateUrl: './caApprovals.html',
-    standalone: false
+    
 })
 export class CaApprovalsComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

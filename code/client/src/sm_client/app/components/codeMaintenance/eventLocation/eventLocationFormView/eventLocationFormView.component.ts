@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'event-location-form-view',
-    templateUrl: './eventLocationFormView.html',
-    standalone: false
+    templateUrl: './eventLocationFormView.html'
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationFormViewService: EventLocationFormViewService;

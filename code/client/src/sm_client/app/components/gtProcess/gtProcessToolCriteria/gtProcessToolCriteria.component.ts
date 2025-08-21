@@ -47,8 +47,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-process-query',
-	templateUrl: './gtProcessToolCriteria.html',
-    standalone: false
+	templateUrl: './gtProcessToolCriteria.html'
   })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;

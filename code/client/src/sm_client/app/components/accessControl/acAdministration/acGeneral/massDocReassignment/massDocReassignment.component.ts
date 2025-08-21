@@ -19,7 +19,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'mass-doc-reassignment',
     templateUrl: './massDocReassignment.html',
-    standalone: false
+    
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
     massDocReassignmentService: MassDocReassignmentService;

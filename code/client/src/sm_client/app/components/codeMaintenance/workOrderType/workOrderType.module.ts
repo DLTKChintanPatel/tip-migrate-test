@@ -13,10 +13,9 @@ import {WorkOrderType} from './workOrderType.component';
         // MIGRATION: Angular Router will be configured separately,
         WorkOrderTypeQueryModule,
         WorkOrderTypeListModule,
-        WorkOrderTypeFormViewModule
+        WorkOrderTypeFormViewModule,
+        WorkOrderType
     ],
-    declarations: [WorkOrderType],
-    
 })
 
 class WorkOrderTypeModule { }

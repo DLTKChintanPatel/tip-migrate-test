@@ -8,7 +8,7 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
 @Component({
     selector: 'business-unit-setup',
     templateUrl: './businessUnitSetup.html',
-    standalone: false
+    
 })
 export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 

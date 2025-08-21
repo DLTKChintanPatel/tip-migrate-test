@@ -17,13 +17,15 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LoginIdFindFormModule,
-        TipAttributeDirectivesModule],
-    declarations: [GlobalProductParametersActivationComponent],})
+        TipAttributeDirectivesModule,
+        GlobalProductParametersActivationComponent
+    ],
+})
 class GlobalProductParametersActivationModule {
 }
 

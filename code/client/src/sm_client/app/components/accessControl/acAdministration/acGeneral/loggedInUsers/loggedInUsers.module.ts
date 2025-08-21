@@ -20,7 +20,7 @@ import { LoggedInUsersChartModule } from "./loggedInUsersChart/loggedInUsersChar
 import { LoggedInUsersListModule } from './loggedInUsersList/loggedInUsersList.module';
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
@@ -28,9 +28,10 @@ import { LoggedInUsersListModule } from './loggedInUsersList/loggedInUsersList.m
         LoggedInUsersListModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceTabsModule,
+        LoggedInUsersComponent
     ],
-    declarations: [LoggedInUsersComponent],})
+})
 
 class LoggedInUsersModule { }
 export {LoggedInUsersModule}

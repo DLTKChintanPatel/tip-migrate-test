@@ -28,14 +28,14 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        StandardTextFindFormModule,PartNumberFindFormModule,
+        StandardTextFindFormModule, PartNumberFindFormModule,
         WorkOrderFindFormModule,
         OperationFindFormModule,
         FactoryFindFormModule,
         LoginIdFindFormModule,
-        TipZoomMemoFormModule
-    ], 
-    declarations: [FaiInspectComponent],})
+        TipZoomMemoFormModule,
+        FaiInspectComponent
+    ],
+})
 class FaiInspectModule {}; 
 export { FaiInspectModule };

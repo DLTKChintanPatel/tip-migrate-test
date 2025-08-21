@@ -13,21 +13,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         RecordLockFindFormComponent
     ],
     exports: [
         RecordLockFindFormComponent
-    ],})
+    ],
+})
 class RecordLockFindFormModule { }
 
 export { RecordLockFindFormModule };

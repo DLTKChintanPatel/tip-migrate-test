@@ -23,8 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'commodity-code-login-id-relation',
-    templateUrl: './commodityCodeLoginIdRelation.html',
-    standalone: false
+    templateUrl: './commodityCodeLoginIdRelation.html'
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService;

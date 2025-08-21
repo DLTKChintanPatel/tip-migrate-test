@@ -17,8 +17,7 @@ import { DmTypeService } from "../dmType.service";
 
 @Component({
 	selector: 'dm-type-activation',
-    templateUrl: './dmTypeActivation.html',
-    standalone: false
+    templateUrl: './dmTypeActivation.html'
   })
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;

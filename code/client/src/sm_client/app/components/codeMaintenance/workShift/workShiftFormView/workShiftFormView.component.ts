@@ -15,8 +15,7 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'work-shift-form-view',
-    templateUrl: './workShiftFormView.html',
-    standalone: false
+    templateUrl: './workShiftFormView.html'
 })
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{

@@ -15,18 +15,19 @@ import { GtReprintReceipts }  from './gtReprintReceipts.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    TipDownloadFileModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    LoginIdFindFormModule,
-    AssetNumberFindFormModule,
+    imports: [
+        CommonModule,
+        TipDownloadFileModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        LoginIdFindFormModule,
+        AssetNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtReprintReceipts
     ],
-  declarations: [ GtReprintReceipts ],})
+})
 class GtReprintReceiptsModule { }
 
 export { GtReprintReceiptsModule };

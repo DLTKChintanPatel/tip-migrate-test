@@ -13,12 +13,13 @@ import { MassDocReassignmentList } from './massDocReassignmentList.component';
 import { GenericCodeMaintenanceListModule } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        MassDocReassignmentList
     ],
-  declarations: [MassDocReassignmentList],})
+})
 class MassDocReassignmentListModule { }
 
 export { MassDocReassignmentListModule };

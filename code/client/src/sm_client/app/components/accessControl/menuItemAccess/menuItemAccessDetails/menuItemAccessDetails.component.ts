@@ -46,7 +46,7 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
 @Component({
 	selector: 'menu-item-access-details',
 	templateUrl: './menuItemAccessDetails.html',
-    standalone: false
+    
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;

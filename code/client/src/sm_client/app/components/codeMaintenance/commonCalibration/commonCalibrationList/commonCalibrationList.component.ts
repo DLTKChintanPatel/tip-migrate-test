@@ -14,8 +14,7 @@ import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCr
 
 @Component({
     selector: 'common-calibration-list',
-    templateUrl: './commonCalibrationList.html',
-    standalone: false
+    templateUrl: './commonCalibrationList.html'
 })
 export class CommonCalibrationListComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridInfo: CodeMaintenanceGridInfo<GtCommCrit> = {};

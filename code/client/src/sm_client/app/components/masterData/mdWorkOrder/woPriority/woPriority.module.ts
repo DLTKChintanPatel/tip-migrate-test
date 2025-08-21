@@ -28,16 +28,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         ContractFindFormModule,
         ProjectFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         WOPriorityComponent
-    ],})
+    ],
+})
 class WOPriorityModule {};
 
 export { WOPriorityModule };

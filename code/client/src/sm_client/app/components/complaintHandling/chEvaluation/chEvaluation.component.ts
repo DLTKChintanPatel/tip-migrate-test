@@ -65,7 +65,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
 @Component({
     selector: 'ch-evaluation',
     templateUrl: './chEvaluation.html',
-    standalone: false
+    
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

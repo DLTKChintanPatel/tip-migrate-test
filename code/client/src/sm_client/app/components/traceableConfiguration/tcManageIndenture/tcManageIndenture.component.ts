@@ -43,8 +43,7 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
 
 @Component({
     selector: 'tc-manage-indenture',
-    templateUrl: './tcManageIndenture.html',
-    standalone: false
+    templateUrl: './tcManageIndenture.html'
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;

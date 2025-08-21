@@ -24,25 +24,26 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 // import { SupplierFindFormModule } from './riMasterRelationQuery.component';
 
 @NgModule({
-  imports: [
-  CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
-    PartCriticalityFindFormModule,
-    LoginIdFindFormModule,
-    PartNumberFindFormModule,
-    ManufacturerFindFormModule,
-    PartFamilyFindFormModule,
-    // SupplierFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
+        PartCriticalityFindFormModule,
+        LoginIdFindFormModule,
+        PartNumberFindFormModule,
+        ManufacturerFindFormModule,
+        PartFamilyFindFormModule,
+        // SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiMasterRelationQuery
     ],
-  declarations: [RiMasterRelationQuery],})
+})
 class RiMasterRelationQueryModule { }
 
 export { RiMasterRelationQueryModule };

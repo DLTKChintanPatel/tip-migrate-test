@@ -25,7 +25,7 @@ import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/tr
 @Component({
     selector: 'ip-main-serial',
     templateUrl: './ipMainSerial.html',
-    standalone: false
+    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;

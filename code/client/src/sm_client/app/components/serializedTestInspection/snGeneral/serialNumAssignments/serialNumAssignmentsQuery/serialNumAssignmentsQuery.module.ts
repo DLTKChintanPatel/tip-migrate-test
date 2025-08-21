@@ -24,22 +24,21 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
-    LoginIdFindFormModule,
-    OperationFindFormModule,
-    LocationFindFormModule,
-    CustomerFindFormModule,
-    ContractFindFormModule,
-    ModelNumberFindFormModule,
-    SerialAssignFindFormModule,
-    ProjectFindFormModule
-    ],
-  declarations: [ SerialNumAssignmentsQuery ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        LoginIdFindFormModule,
+        OperationFindFormModule,
+        LocationFindFormModule,
+        CustomerFindFormModule,
+        ContractFindFormModule,
+        ModelNumberFindFormModule,
+        SerialAssignFindFormModule,
+        ProjectFindFormModule, SerialNumAssignmentsQuery],
+})
 class SerialNumAssignmentsQueryModule { }
 
 export { SerialNumAssignmentsQueryModule };

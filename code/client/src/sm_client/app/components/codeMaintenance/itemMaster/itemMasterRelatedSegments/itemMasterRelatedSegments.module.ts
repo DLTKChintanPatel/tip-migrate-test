@@ -21,10 +21,11 @@ import { DataSegmentFindFormModule } from '../../../common/findFormAngular/dataS
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DataSegmentFindFormModule,GridModule,
-        DxTextBoxModule],
-    declarations: [ItemMasterRelatedSegments],})
+        DataSegmentFindFormModule, GridModule,
+        DxTextBoxModule,
+        ItemMasterRelatedSegments
+    ],
+})
 class ItemMasterRelatedSegmentsModule {
 }
 

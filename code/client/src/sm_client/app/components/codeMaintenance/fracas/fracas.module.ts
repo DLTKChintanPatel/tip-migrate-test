@@ -13,12 +13,11 @@ import {Fracas} from './fracas.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FracasQueryModule,
+        FracasQueryModule,
         FracasListModule,
-        FracasFormViewModule
+        FracasFormViewModule,
+        Fracas
     ],
-    declarations: [Fracas],
-    
 })
 class FracasModule { }
 

@@ -11,11 +11,11 @@ import { CmTypeModuleIntegrationComponent } from "./cmTypeModuleIntegration.comp
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        CmTypeModuleIntegrationComponent
     ],
-  declarations: [ CmTypeModuleIntegrationComponent ],
 })
 class CmTypeModuleIntegrationModule { }
 

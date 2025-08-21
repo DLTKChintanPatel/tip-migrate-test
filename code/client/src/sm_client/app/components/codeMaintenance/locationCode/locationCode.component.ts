@@ -17,8 +17,7 @@ import { SaveLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'location-code',
-    templateUrl: './locationCode.html',
-    standalone: false
+    templateUrl: './locationCode.html'
   })
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;

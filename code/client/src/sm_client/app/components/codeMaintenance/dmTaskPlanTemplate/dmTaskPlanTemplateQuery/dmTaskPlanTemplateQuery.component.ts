@@ -15,8 +15,7 @@ import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/datas
 
 @Component({
 	selector: 'dm-task-plan-template-query',
-	templateUrl: './dmTaskPlanTemplateQuery.html',
-    standalone: false
+	templateUrl: './dmTaskPlanTemplateQuery.html'
   })
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;

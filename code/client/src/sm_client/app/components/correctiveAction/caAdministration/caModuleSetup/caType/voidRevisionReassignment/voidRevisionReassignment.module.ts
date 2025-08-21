@@ -13,14 +13,13 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeVoidRevisionReassignment
     ],
-  declarations: [ CaTypeVoidRevisionReassignment ],
-  
 })
 @NgModule({
   imports: [],

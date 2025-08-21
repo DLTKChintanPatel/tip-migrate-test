@@ -8,9 +8,7 @@ import { SerialNumberModuleComponent  } from './serialNumberModule.component';
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         SerialNumberModuleComponent
     ],
     exports: [

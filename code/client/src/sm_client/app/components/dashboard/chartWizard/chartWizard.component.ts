@@ -18,8 +18,7 @@ import { Observable } from "rxjs";
 
 @Component({
     selector: 'chart-wizard',
-	templateUrl: './chartWizard.html',
-    standalone: false
+	templateUrl: './chartWizard.html'
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
     canSaveChart: boolean;

@@ -10,9 +10,9 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        TipZoomMemoFormComponent
     ],
-    declarations: [TipZoomMemoFormComponent],
     exports: [
         TipZoomMemoFormComponent
     ],

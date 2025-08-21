@@ -19,20 +19,21 @@ import { TipZoomMemoFormModule } from "../../../../../common/tipZoomMemoForm/tip
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    ProcessFindFormModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    TipZoomMemoFormModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        ProcessFindFormModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeCodeUsage
     ],
-  declarations: [ CaTypeCodeUsage ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

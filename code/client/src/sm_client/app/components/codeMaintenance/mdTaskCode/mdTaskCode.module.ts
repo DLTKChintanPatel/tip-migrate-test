@@ -21,18 +21,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        MdTaskCodeQueryModule,MdTaskCodeListModule,
-    MdTaskCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    TipAttachmentBarModule],
-  declarations: [ MdTaskCode ],})
+        MdTaskCodeQueryModule, MdTaskCodeListModule,
+        MdTaskCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TipAttachmentBarModule,
+        MdTaskCode
+    ],
+})
 class MdTaskCodeModule { }
 
 export { MdTaskCodeModule };

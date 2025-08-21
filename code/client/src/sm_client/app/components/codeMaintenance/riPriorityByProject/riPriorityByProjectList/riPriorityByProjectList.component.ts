@@ -18,8 +18,7 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'ri-priority-by-project-list',
-	templateUrl: './riPriorityByProjectList.html',
-    standalone: false
+	templateUrl: './riPriorityByProjectList.html'
   })
 export class RiPriorityByProjectList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByProjectListService: RiPriorityByProjectListService;

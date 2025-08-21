@@ -11,13 +11,14 @@ import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/g
 import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    AmEscalationQueryModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
+        AmEscalationQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmEscalationList
     ],
-  declarations: [AmEscalationList],})
+})
 class AmEscalationListModule { }
 
 export { AmEscalationListModule };

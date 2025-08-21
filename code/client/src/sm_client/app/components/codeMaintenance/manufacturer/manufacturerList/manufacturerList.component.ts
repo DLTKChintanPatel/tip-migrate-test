@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'manufacturer-list',
-    templateUrl: './manufacturerList.html',
-    standalone: false
+    templateUrl: './manufacturerList.html'
 })
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {

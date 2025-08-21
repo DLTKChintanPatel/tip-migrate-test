@@ -17,8 +17,9 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DataSegmentList
     ],
-    declarations: [ DataSegmentList ],})
+})
 
 export class DataSegmentListModule {};

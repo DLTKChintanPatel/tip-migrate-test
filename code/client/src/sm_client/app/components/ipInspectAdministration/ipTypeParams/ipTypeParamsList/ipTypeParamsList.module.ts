@@ -15,14 +15,15 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpTypeParamsList
     ],
-  declarations: [IpTypeParamsList],})
+})
 class IpTypeParamsListModule { }
 
 export { IpTypeParamsListModule };

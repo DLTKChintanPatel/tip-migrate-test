@@ -17,8 +17,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-training-type',
-    templateUrl: './tmTrainingType.html',
-    standalone: false
+    templateUrl: './tmTrainingType.html'
   })
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
     tmTrainingTypeService: TmTrainingTypeService;

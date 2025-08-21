@@ -24,13 +24,13 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-
         GridModule,
         DxCheckBoxModule,
         TipPivotGridModule,
-        QueryBuilderModule
+        QueryBuilderModule,
+        IpInspectListComponent
     ],
-    declarations: [IpInspectListComponent],})
+})
 
 export class IpInspectListModule {};
 

@@ -19,17 +19,17 @@ import { SpcPastResultsDetailsComponent  } from './spcPastResultsDetails.compone
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      BrowserModule,
-      DxChartModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        BrowserModule,
+        DxChartModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpcPastResultsDetailsComponent
     ],
-    declarations: [SpcPastResultsDetailsComponent],
-  })
+})
 
 class SpcPastResultsDetailsModule { }
 

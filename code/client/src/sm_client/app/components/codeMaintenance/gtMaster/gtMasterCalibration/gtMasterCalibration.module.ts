@@ -44,9 +44,10 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         DxCheckBoxModule,
         DxCheckBoxModule,
         AssetNumberFindFormModule,
-        TipZoomMemoFormModule
+        TipZoomMemoFormModule,
+        GtMasterCalibrationComponent
     ],
-    declarations: [GtMasterCalibrationComponent],})
+})
 
 class GtMasterCalibrationModule {};
 export { GtMasterCalibrationModule };

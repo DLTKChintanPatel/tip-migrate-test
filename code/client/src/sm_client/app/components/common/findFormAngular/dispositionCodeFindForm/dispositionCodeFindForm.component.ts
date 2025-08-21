@@ -13,8 +13,7 @@ import { GDispCodes } from "../../../../common/dataservice/domain/gDispCodes.mod
 
 @Component({
   selector: 'tip-disposition-code-find-form',
-  templateUrl: './dispositionCodeFindForm.html',
-    standalone: false
+  templateUrl: './dispositionCodeFindForm.html'
 })
 
 export class DispositionCodeFindFormComponent implements OnInit {

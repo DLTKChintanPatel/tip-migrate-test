@@ -16,17 +16,18 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
-    LoginIdFindFormModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SkipLot
     ],
-  declarations: [SkipLot],})
+})
 class SkipLotModule { }
 
 export { SkipLotModule };

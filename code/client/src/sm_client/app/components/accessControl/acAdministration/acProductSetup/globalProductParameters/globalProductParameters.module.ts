@@ -28,8 +28,10 @@ import { GlobalProductParametersDmViewerListModule } from "./globalProductParame
         GlobalProductParametersPasswordRequirementsModule,
         GlobalProductParametersDmViewerListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])],
-    declarations: [ GlobalProductParametersComponent ],})
+        RouterModule.forChild([]),
+        GlobalProductParametersComponent
+    ],
+})
 class GlobalProductParametersModule { }
 
 export { GlobalProductParametersModule };

@@ -18,18 +18,18 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        FederalSupplyCodeQueryModule,FederalSupplyCodeListModule,
-    FederalSupplyCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        FederalSupplyCodeQueryModule, FederalSupplyCodeListModule,
+        FederalSupplyCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FederalSupplyCode
     ],
-  declarations: [ FederalSupplyCode ],})
+})
 class FederalSupplyCodeModule { }
 
 export { FederalSupplyCodeModule };

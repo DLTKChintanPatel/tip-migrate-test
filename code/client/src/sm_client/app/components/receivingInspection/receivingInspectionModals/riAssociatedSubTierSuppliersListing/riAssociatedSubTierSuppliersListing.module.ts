@@ -6,13 +6,14 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiAssociatedSubTierSuppliersListing } from './riAssociatedSubTierSuppliersListing.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule, 
-    SupplierFindFormModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        SupplierFindFormModule,
+        RiAssociatedSubTierSuppliersListing
     ],
-  declarations: [RiAssociatedSubTierSuppliersListing],exports:[RiAssociatedSubTierSuppliersListing]
+    exports: [RiAssociatedSubTierSuppliersListing]
 })
 export class RiAssociatedSubTierSuppliersListingModule {}
 

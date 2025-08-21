@@ -22,8 +22,9 @@ import { FormsModule } from '@angular/forms';
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FaiListComponent
     ],
-    declarations: [FaiListComponent],})
+})
 class FaiListModule {}; 
 export { FaiListModule };

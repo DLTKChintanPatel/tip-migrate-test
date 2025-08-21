@@ -5,15 +5,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { ApqRiskStatusGanttChartComponent  } from './apq-risk-status-gantt-chart.component';
 
 @NgModule({
-  declarations: [
-    ApqRiskStatusGanttChartComponent
-  ],
-  imports: [
-    CommonModule,
-    TipGanttModule,
-    TipDateFieldModule
+    imports: [
+        CommonModule,
+        TipGanttModule,
+        TipDateFieldModule,
+        ApqRiskStatusGanttChartComponent
     ],
-  exports: [
-    ApqRiskStatusGanttChartComponent
-  ],})
+    exports: [
+        ApqRiskStatusGanttChartComponent
+    ],
+})
 export class ApqRiskStatusGanttChartModule {}

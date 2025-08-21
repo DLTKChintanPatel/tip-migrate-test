@@ -20,8 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'audit-objective-comments-form-view',
-    templateUrl: './auditObjectiveCommentsFormView.html',
-    standalone: false
+    templateUrl: './auditObjectiveCommentsFormView.html'
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;

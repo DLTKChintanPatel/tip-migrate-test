@@ -19,19 +19,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMainte
 import { GenericCodeMaintenanceTabsModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        ProgramToPlanApprovalRelationQueryModule,ProgramToPlanApprovalRelationListModule,
-    ProgramToPlanApprovalRelation,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProgramToPlanApprovalRelationQueryModule, ProgramToPlanApprovalRelationListModule,
+        ProgramToPlanApprovalRelation,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProgramToPlanApprovalRelation
     ],
-  declarations: [ ProgramToPlanApprovalRelation ],})
+})
 class ProgramToPlanApprovalRelationModule { }
 
 export { ProgramToPlanApprovalRelationModule };

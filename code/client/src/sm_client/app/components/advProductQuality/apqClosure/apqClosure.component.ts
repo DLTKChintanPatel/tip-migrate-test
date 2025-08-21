@@ -38,7 +38,7 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 @Component({
 	selector: 'apq-closure',
 	templateUrl: './apqClosure.html',
-    standalone: false
+    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord;

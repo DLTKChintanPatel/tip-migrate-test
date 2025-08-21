@@ -19,12 +19,11 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DataSegmentQuery
     ],
-    declarations: [ DataSegmentQuery ],
-    
 })
 
 export class DataSegmentQueryModule {};

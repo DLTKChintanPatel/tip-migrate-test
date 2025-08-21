@@ -12,12 +12,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: GenericCodeMaintenanceFormViewModule import removed - needs proper module path
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    // MIGRATION: Angular Router will be configured separately
-    RouterModule
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmSurveyFollowUpFreqFormView
     ],
-  declarations: [TmSurveyFollowUpFreqFormView],})
+})
 export class TmSurveyFollowUpFreqFormViewModule {}

@@ -25,7 +25,7 @@ import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-fil
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         SupplierFindFormModule,
         LocationFindFormModule,
@@ -38,8 +38,10 @@ import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-fil
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipDateFieldModule,
-        TipDownloadFileModule],
-    declarations: [ AmToCaRelationReport ],})
+        TipDownloadFileModule,
+        AmToCaRelationReport
+    ],
+})
 class AmToCaRelationReportModule { }
 
 export { AmToCaRelationReportModule };

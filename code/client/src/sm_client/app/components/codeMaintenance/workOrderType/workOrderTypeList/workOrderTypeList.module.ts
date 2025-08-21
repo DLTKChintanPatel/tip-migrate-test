@@ -7,9 +7,9 @@ import {WorkOrderTypeList} from './workOrderTypeList.component';
 @NgModule({
     imports: [
         GridModule,
-        // MIGRATION: Angular Router will be configured separately
+        WorkOrderTypeList,
     ],
-    declarations: [WorkOrderTypeList],})
+})
 class WorkOrderTypeListModule { }
 
 export { WorkOrderTypeListModule };

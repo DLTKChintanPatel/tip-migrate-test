@@ -22,8 +22,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttributeDirectivesModule,
         StockRoomLocFindFormModule,
-        DxDataGridModule
+        DxDataGridModule,
+        GtMasterStockRoomLocationComponent
     ],
-    declarations: [GtMasterStockRoomLocationComponent],})
+})
 class GtMasterStockRoomLocationModule {};
 export { GtMasterStockRoomLocationModule };

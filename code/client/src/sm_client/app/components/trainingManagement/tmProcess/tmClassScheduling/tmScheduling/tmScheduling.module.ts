@@ -30,7 +30,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxTextBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmSchedulingComponent
     ],
-    declarations: [TmSchedulingComponent],})
+})
 export class TmSchedulingModule {}

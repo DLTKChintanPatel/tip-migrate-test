@@ -23,8 +23,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'project-list',
-	templateUrl: './projectList.html',
-    standalone: false
+	templateUrl: './projectList.html'
   })
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;

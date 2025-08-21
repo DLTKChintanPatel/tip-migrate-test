@@ -26,7 +26,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'sm-qualitative-analysis',
     templateUrl: './smQualitativeAnalysis.html',
-    standalone: false
+    
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

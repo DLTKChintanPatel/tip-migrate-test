@@ -18,13 +18,14 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      TipPivotGridModule,
-      QueryBuilderModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipPivotGridModule,
+        QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmList
     ],
-    declarations: [ DmList ],})
+})
   export class DmListModule {}

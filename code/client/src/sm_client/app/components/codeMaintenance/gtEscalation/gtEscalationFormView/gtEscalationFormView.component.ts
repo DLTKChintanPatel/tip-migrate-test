@@ -26,8 +26,7 @@ import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataser
 
 @Component({
     selector: 'gt-escalation-form-view',
-    templateUrl: './gtEscalationFormView.html',
-    standalone: false
+    templateUrl: './gtEscalationFormView.html'
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

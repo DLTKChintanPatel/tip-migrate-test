@@ -19,12 +19,11 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
         GridModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SfeOrderStatusComponent
     ],
     exports: [
         SfeOrderStatusComponent
-    ],})
+    ],
+})
 export class SfeOrderStatusModule {}

@@ -13,14 +13,13 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         GridModule,
         FindFormTextAttachmentModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule
-    ],
-    declarations: [
+        DxHtmlEditorModule,
         MassUpdateWorkOrderController
     ],
     exports: [
         MassUpdateWorkOrderController
-    ],})
+    ],
+})
 class MassUpdateWorkOrderModule {};
 
 export { MassUpdateWorkOrderModule };

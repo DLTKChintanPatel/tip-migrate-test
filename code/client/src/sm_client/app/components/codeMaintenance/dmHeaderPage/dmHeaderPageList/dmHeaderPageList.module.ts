@@ -11,14 +11,15 @@ import { DmHeaderPageList } from './dmHeaderPageList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DmHeaderPageList
     ],
-  declarations: [DmHeaderPageList],})
+})
 class DmHeaderPageListModule { }
 
 export { DmHeaderPageListModule };

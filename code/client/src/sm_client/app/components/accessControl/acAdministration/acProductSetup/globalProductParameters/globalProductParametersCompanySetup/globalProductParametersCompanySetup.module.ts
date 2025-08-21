@@ -18,12 +18,14 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         TipAttributeDirectivesModule,
-        GridModule],
-    declarations: [GlobalProductParametersCompanySetupComponent],})
+        GridModule,
+        GlobalProductParametersCompanySetupComponent
+    ],
+})
 class GlobalProductParametersCompanySetupModule {
 }
 

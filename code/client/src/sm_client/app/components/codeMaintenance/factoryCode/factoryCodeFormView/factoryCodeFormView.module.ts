@@ -13,13 +13,13 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FactoryCodeFormView
     ],
-    declarations: [FactoryCodeFormView],
 })
 
 class FactoryCodeFormViewModule { }

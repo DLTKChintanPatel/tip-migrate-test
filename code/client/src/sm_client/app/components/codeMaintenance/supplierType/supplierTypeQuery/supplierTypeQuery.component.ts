@@ -16,8 +16,7 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
 
 @Component({
 	selector: 'supplier-type-query',
-	templateUrl: './supplierTypeQuery.html',
-    standalone: false
+	templateUrl: './supplierTypeQuery.html'
   })
 export class SupplierTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeQueryService: SupplierTypeQueryService;

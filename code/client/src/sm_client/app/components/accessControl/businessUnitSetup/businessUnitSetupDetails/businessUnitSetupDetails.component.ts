@@ -21,7 +21,7 @@ var inputElem = null;
 @Component({
     selector: 'business-unit-setup-details',
     templateUrl: './businessUnitSetupDetails.html',
-    standalone: false
+    
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

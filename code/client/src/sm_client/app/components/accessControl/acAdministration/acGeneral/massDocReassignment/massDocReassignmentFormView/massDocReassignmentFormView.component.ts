@@ -15,7 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'mass-doc-reassignment-form-view',
     templateUrl: './massDocReassignmentFormView.html',
-    standalone: false
+    
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentFormViewService: MassDocReassignmentFormViewService;

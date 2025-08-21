@@ -23,8 +23,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'operation-code-defect-relation',
-    templateUrl: './operationCodeDefectRelation.html',
-    standalone: false
+    templateUrl: './operationCodeDefectRelation.html'
   })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeDefectRelationService: OperationCodeDefectRelationService;

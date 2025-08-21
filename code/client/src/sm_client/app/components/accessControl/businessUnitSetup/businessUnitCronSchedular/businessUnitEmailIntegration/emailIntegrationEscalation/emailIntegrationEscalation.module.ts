@@ -21,9 +21,9 @@ import { ScheduleModule } from './schedule/schedule.module';
         AgentLogModule,
         ScheduleModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        EmailIntegrationEscalationComponent
     ],
-    declarations: [ EmailIntegrationEscalationComponent ],
 })
 
 export class EmailIntegrationEscalationModule {};

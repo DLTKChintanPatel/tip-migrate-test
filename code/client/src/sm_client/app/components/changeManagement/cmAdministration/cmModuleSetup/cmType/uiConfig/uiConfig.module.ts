@@ -17,17 +17,18 @@ import { CmTypeUiConfigCmIdentificationModule } from "./uiConfigCmIdentification
 import { CmTypeUiConfigCmProcessingModule } from './uiConfigCmProcessing/uiConfigCmProcessing.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    CmTypeUiConfigCmIdentificationModule,
-    CmTypeUiConfigCmProcessingModule,
-    CmTypeUiConfigCmClosureModule
+        CmTypeUiConfigCmIdentificationModule,
+        CmTypeUiConfigCmProcessingModule,
+        CmTypeUiConfigCmClosureModule,
+        CmTypeUiConfig
     ],
-  declarations: [ CmTypeUiConfig ],})
+})
 class CmTypeUiConfigModule { }
 
 export { CmTypeUiConfigModule };

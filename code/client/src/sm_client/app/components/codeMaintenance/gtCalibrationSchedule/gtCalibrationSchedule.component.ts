@@ -28,8 +28,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
 	selector: 'gt-calibration-schedule',
-    templateUrl: './gtCalibrationSchedule.html',
-    standalone: false
+    templateUrl: './gtCalibrationSchedule.html'
   })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];

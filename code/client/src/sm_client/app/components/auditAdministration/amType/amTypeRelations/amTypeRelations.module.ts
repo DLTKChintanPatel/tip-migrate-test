@@ -14,15 +14,15 @@ import { AmTypeCATypeRelationModule } from "./amTypeCATypeRelation/amTypeCATypeR
 import { PassOrFailCodeRelationModule } from './passOrFailCodeRelation/passOrFailCodeRelation.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    AmTypeCATypeRelationModule,
-    PassOrFailCodeRelationModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        AmTypeCATypeRelationModule,
+        PassOrFailCodeRelationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AmTypeRelations
     ],
-  declarations: [ AmTypeRelations ],
 })
 class AmTypeRelationsModule { }
 

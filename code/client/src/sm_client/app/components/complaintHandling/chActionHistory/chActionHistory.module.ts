@@ -13,13 +13,13 @@ import { ChActionHistoryComponent } from "./chActionHistory.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChActionHistoryComponent
     ],
-    declarations: [ChActionHistoryComponent],
 })
 
 export class ChActionHistoryModule {  }

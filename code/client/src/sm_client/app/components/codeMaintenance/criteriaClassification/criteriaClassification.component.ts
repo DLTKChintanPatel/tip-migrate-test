@@ -14,8 +14,7 @@ import * as lodash from 'lodash'
 
 @Component({
 	selector: 'criteria-classification',
-    templateUrl: './criteriaClassification.html',
-    standalone: false
+    templateUrl: './criteriaClassification.html'
   })
 
   export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {

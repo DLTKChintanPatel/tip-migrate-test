@@ -25,13 +25,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipTreeListModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CustomerFindFormModule,
         ContractFindFormModule,
-        StockRoomFindFormModule],
-    declarations: [CheckInTransactionFromCustomerComponent],})
+        StockRoomFindFormModule,
+        CheckInTransactionFromCustomerComponent
+    ],
+})
 export class FromCustomerModule {}
 

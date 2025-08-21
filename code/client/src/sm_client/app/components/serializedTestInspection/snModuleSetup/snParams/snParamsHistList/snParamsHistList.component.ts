@@ -17,8 +17,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-hist-list',
-    templateUrl: './snParamsHistList.html',
-    standalone: false
+    templateUrl: './snParamsHistList.html'
   })
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

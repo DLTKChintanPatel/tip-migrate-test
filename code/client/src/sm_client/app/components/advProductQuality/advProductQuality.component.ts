@@ -50,7 +50,7 @@ type ProcessReportOption = {
 @Component({
     selector: 'adv-product-quality',
     templateUrl: './advProductQuality.html',
-    standalone: false
+    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     nextTaskAfterApprovalGroupFindFormClickOk: string;

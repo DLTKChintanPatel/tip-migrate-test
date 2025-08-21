@@ -18,7 +18,7 @@ import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
 @Component({
 	selector: 'ca-reports-to-nc-relation',
     templateUrl: './caReportsToNcRelation.html',
-    standalone: false
+    
   })
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     domain: CaReportsDomain;

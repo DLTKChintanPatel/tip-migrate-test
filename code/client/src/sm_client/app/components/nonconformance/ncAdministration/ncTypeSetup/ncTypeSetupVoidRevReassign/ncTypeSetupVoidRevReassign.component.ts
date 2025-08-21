@@ -12,7 +12,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 @Component({
 	selector: 'nc-type-setup-void-rev-reassign',
 	templateUrl: './ncTypeSetupVoidRevReassign.html',
-    standalone: false
+    
   })
 export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

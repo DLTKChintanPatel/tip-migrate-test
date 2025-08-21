@@ -22,11 +22,10 @@ import { WOPickListComponent } from "./woPickList.component";
         DxCheckBoxModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WOPickListComponent
-    ],})
+    ],
+})
 class WOPickListModule {};
 
 export { WOPickListModule };

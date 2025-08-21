@@ -19,7 +19,7 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'program-to-project-relation-query',
 	templateUrl: './programToProjectRelationQuery.html',
-    standalone: false
+    
   })
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationQueryService: ProgramToProjectRelationQueryService;

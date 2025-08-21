@@ -11,7 +11,7 @@ import { ChCodeUsageService } from './chCodeUsage.service';
 @Component({
     selector: 'ch-code-usage',
     templateUrl: './chCodeUsage.html',
-    standalone: false
+    
 })
 export class ChCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

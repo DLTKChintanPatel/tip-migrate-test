@@ -19,7 +19,7 @@ import { ContractToLocationRelationService } from '../contractToLocationRelation
 @Component({
 	selector: 'contract-to-location-relation-list',
 	templateUrl: './contractToLocationRelationList.html',
-    standalone: false
+    
   })
 export class ContractToLocationRelationList extends ContractToLocationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToLocationRelationListService: ContractToLocationRelationListService;

@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'change-priority-form-view',
-    templateUrl: './changePriorityFormView.html',
-    standalone: false
+    templateUrl: './changePriorityFormView.html'
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityFormViewService: ChangePriorityFormViewService;

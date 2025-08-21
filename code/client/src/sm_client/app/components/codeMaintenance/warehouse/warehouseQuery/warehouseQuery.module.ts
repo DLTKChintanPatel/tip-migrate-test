@@ -19,13 +19,14 @@ import { LocationFindFormModule } from '../../../common/findFormAngular/location
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxCheckBoxModule],
-    declarations: [ WarehouseQuery ],})
+        DxCheckBoxModule,
+        WarehouseQuery
+    ],
+})
 
 export class WarehouseQueryModule {};

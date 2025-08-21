@@ -28,8 +28,7 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 
 @Component({
 	selector: 'gt-asset-history',
-    templateUrl: './gtAssetHistory.html',
-    standalone: false
+    templateUrl: './gtAssetHistory.html'
   })
 export class GtAssetHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {

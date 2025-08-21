@@ -6,14 +6,12 @@ import { TipNavigationBarComponent } from './tip-nav-bar.component';
 //import { DxButtonModule, DxChartModule, DxPivotGridFieldChooserModule, DxPivotGridModule, DxSelectBoxModule } from './tip-nav-bar.component';
 
 @NgModule({
-  declarations: [
-    TipNavigationBarComponent
-  ],
-  imports: [
-    CommonModule
+    imports: [
+        CommonModule,
+        TipNavigationBarComponent
     ],
-  exports: [
-    TipNavigationBarComponent
-  ]
+    exports: [
+        TipNavigationBarComponent
+    ]
 })
 export class TipNavigationBarModule { }

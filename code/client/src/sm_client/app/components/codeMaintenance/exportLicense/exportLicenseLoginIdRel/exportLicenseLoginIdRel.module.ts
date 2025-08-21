@@ -17,16 +17,17 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ExportLicenseLoginIdRel
     ],
-  declarations: [ExportLicenseLoginIdRel],})
+})
 class ExportLicenseLoginIdRelModule { }
 
 export { ExportLicenseLoginIdRelModule };

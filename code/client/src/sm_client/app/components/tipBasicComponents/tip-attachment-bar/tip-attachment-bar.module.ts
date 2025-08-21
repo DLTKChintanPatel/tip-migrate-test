@@ -14,25 +14,23 @@ import { TipAttachmentBarDmInsertModule } from './tip-attachment-bar-maintenance
 import { TipDownloadFileModule } from "../tip-download-file/tip-download-file.module";
 
 @NgModule({
-  declarations: [
-    TipAttachmentBarComponent,
-    TipAttachmentBarMaintenanceComponent,
-    TipAttachmentBarLinkUrlComponent,
-    TipAttachmentBarCameraComponent,
-    TipAttachmentBarListComponent,
-    TipAttachmentBarContentComponent,
-    TipAttachmentBarCoreComponent,
-    TipAttachmentBarFileInsertComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxPopoverModule,
-    TipAttachmentBarDmInsertModule,
-    TipDownloadFileModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxPopoverModule,
+        TipAttachmentBarDmInsertModule,
+        TipDownloadFileModule,
+        TipAttachmentBarComponent,
+        TipAttachmentBarMaintenanceComponent,
+        TipAttachmentBarLinkUrlComponent,
+        TipAttachmentBarCameraComponent,
+        TipAttachmentBarListComponent,
+        TipAttachmentBarContentComponent,
+        TipAttachmentBarCoreComponent,
+        TipAttachmentBarFileInsertComponent
     ],
-  exports: [
-    TipAttachmentBarComponent
-  ]
-,})
+    exports: [
+        TipAttachmentBarComponent
+    ],
+})
 export class TipAttachmentBarModule { }

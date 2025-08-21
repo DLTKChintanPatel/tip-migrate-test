@@ -17,8 +17,7 @@ import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'gt-master-tool-usage',
-    templateUrl: './gtMasterToolUsage.html',
-    standalone: false
+    templateUrl: './gtMasterToolUsage.html'
 })
 export class GtMasterToolUsageComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridToolUsageListContainer: string;

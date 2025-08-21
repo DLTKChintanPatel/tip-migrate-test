@@ -17,16 +17,17 @@ import { TcMassDataEntry } from "./tcMassDataEntry.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    GridModule,
-    TipUiSortableModule,
-    TipQaUiModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
+        TipUiSortableModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TcMassDataEntry
     ],
-  declarations: [ TcMassDataEntry ],})
+})
 export class TcMassDataEntryModule { }
 

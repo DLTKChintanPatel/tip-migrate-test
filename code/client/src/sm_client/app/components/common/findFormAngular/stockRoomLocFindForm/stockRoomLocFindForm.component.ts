@@ -12,8 +12,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
   selector: 'tip-stock-room-loc-find-form',
-  templateUrl: './stockRoomLocFindForm.html',
-    standalone: false
+  templateUrl: './stockRoomLocFindForm.html'
 })
 
 export class StockRoomLocFindFormComponent implements OnInit {

@@ -16,15 +16,15 @@ import { NcTypeSetupIntegrationModuleModule } from "./ncTypeSetupIntegrationModu
 import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/ncTypeSetupIntegrationType.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupIntegrationModuleModule,
-    NcTypeSetupIntegrationTypeModule],
-  declarations: [ NcTypeSetupIntegration ],
-  
+        NcTypeSetupIntegrationTypeModule,
+        NcTypeSetupIntegration
+    ],
 })
 class NcTypeSetupIntegrationModule { }
 

@@ -19,8 +19,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
 	selector: 'process-to-common-relation-list',
-	templateUrl: './amProcessToCommonRelationList.html',
-    standalone: false
+	templateUrl: './amProcessToCommonRelationList.html'
   })
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: AmProcessToCommonRelationListService;

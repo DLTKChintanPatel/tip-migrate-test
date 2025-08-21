@@ -21,20 +21,21 @@ import { StockRoomLocFindFormModule } from '../../../common/findFormAngular/stoc
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    AssetNumberFindFormModule,
-    SupplierFindFormModule,
-    StockRoomLocFindFormModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        AssetNumberFindFormModule,
+        SupplierFindFormModule,
+        StockRoomLocFindFormModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [AssetInventoryQuery],})
+        RouterModule.forChild([]),
+        AssetInventoryQuery
+    ],
+})
 class AssetInventoryQueryModule { }
 
 export { AssetInventoryQueryModule };

@@ -50,7 +50,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 @Component({
 	selector: 'ca-discrepancy',
 	templateUrl: './caDiscrepancy.html',
-    standalone: false
+    
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

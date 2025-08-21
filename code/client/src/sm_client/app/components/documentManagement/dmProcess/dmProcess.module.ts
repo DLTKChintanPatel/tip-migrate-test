@@ -36,32 +36,33 @@ import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GridModule,
-    ReassigneeFindFormModule,
-    TipInfoDrilldownModule,
-    LoginIdFindFormModule,
-    AuditFindFormModule,
-    ReceiverFindFormModule,
-    PoNumberFindFormModule,
-    LocationFindFormModule,
-    DxHtmlEditorModule,
-    DmSubscriptionModule,
-    DmEvaluationModule,
-    DmReleasedDocumentModule,
-    DmTaskPlanModule,
-    DmReleaseModule,
-    DmListModule,
-    DmApprovalsModule,
-    DmWhereUsedModule,
-    DmActionHistoryModule,
-    TipNavigationBarModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        ReassigneeFindFormModule,
+        TipInfoDrilldownModule,
+        LoginIdFindFormModule,
+        AuditFindFormModule,
+        ReceiverFindFormModule,
+        PoNumberFindFormModule,
+        LocationFindFormModule,
+        DxHtmlEditorModule,
+        DmSubscriptionModule,
+        DmEvaluationModule,
+        DmReleasedDocumentModule,
+        DmTaskPlanModule,
+        DmReleaseModule,
+        DmListModule,
+        DmApprovalsModule,
+        DmWhereUsedModule,
+        DmActionHistoryModule,
+        TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmProcessComponent
     ],
-  declarations: [ DmProcessComponent ],})
+})
 export class DmProcessModule { }

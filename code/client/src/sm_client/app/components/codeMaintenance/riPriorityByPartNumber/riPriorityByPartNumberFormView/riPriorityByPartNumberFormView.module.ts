@@ -15,16 +15,17 @@ import { CommonModule } from '@angular/common';
 // import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    PartNumberFindFormModule,
-    CommonModule,
-    GenericCodeMaintenanceFormViewModule,
-    // TipDateFieldModule, - commented out due to wrong import path
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormModule,
+        CommonModule,
+        GenericCodeMaintenanceFormViewModule,
+        // TipDateFieldModule, - commented out due to wrong import path
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RiPriorityByPartNumberFormView
     ],
-  declarations: [RiPriorityByPartNumberFormView],})
+})
 export class RiPriorityByPartNumberFormViewModule {}

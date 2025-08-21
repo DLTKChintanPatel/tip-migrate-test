@@ -16,8 +16,7 @@ import { StandardTextUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
 	selector: 'standard-text',
-    templateUrl: './standardText.html',
-    standalone: false
+    templateUrl: './standardText.html'
   })
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
     standardTextService: StandardTextService;

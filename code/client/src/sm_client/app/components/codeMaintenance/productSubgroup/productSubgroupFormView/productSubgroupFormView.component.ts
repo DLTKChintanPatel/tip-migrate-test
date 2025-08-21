@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'product-subgroup-form-view',
-    templateUrl: './productSubgroupFormView.html',
-    standalone: false
+    templateUrl: './productSubgroupFormView.html'
 })
 
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{

@@ -14,7 +14,7 @@ import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/
 @Component({
 	selector: 'nc-process-report-type',
     templateUrl: './ncProcessReportType.html',
-    standalone: false
+    
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
     ncProcessReportTypeService: NcProcessReportTypeService;

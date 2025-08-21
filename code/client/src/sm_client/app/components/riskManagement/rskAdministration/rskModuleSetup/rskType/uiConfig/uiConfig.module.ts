@@ -17,16 +17,16 @@ import { UiConfigRskIdentificationModule } from "./uiConfigRskIdentification/uiC
 import { UiConfigRskProcessingModule } from './uiConfigRskProcessing/uiConfigRskProcessing.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    UiConfigRskIdentificationModule,
-    UiConfigRskProcessingModule,
-    UiConfigRskClosureModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        UiConfigRskIdentificationModule,
+        UiConfigRskProcessingModule,
+        UiConfigRskClosureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-  declarations: [ RskTypeUiConfigComponent ]
+        RouterModule,
+        RskTypeUiConfigComponent
+    ]
 })
 export class RskTypeUiConfigModule {}

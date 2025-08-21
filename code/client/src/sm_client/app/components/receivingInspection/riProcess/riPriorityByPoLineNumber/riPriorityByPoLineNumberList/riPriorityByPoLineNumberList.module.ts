@@ -10,11 +10,11 @@ import { RiPriorityByPoLineNumberList } from './riPriorityByPoLineNumberList.com
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        GenericCodeMaintenanceListModule,
+        RiPriorityByPoLineNumberList,
     ],
-  declarations: [RiPriorityByPoLineNumberList],})
+})
 class RiPriorityByPoLineNumberListModule { }
 
 export { RiPriorityByPoLineNumberListModule };

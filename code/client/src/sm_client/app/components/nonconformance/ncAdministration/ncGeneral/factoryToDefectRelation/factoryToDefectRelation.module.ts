@@ -19,19 +19,20 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDefectRelationQueryModule,
-    FactoryToDefectRelationListModule,
-    FactoryToDefectRelationDefectCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        FactoryToDefectRelationListModule,
+        FactoryToDefectRelationDefectCodeModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FactoryToDefectRelation
     ],
-  declarations: [ FactoryToDefectRelation ],})
+})
 class FactoryToDefectRelationModule { }
 
 export { FactoryToDefectRelationModule };

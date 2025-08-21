@@ -18,8 +18,7 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 
 @Component({
 	selector: 'procedure-code-list',
-	templateUrl: './procedureCodeList.html',
-    standalone: false
+	templateUrl: './procedureCodeList.html'
   })
 export class ProcedureCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     procedureCodeListService: ProcedureCodeListService;

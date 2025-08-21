@@ -23,7 +23,7 @@ import { isNullOrEmpty } from "../../../../../utils/objectUtils";
 @Component({
 	selector: 'ch-pareto',
 	templateUrl: './chPareto.html',
-    standalone: false
+    
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 

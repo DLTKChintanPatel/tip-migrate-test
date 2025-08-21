@@ -12,8 +12,7 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
 
 @Component({
   selector: 'tip-product-group-find-form',
-  templateUrl: './productGroupFindForm.html',
-    standalone: false
+  templateUrl: './productGroupFindForm.html'
 })
 
 export class ProductGroupFindFormComponent implements OnInit {

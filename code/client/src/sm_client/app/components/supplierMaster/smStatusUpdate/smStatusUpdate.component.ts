@@ -28,7 +28,7 @@ import * as lodash from 'lodash';
 @Component({
     templateUrl: './smStatusUpdate.html',
     selector: 'sm-status-update',
-    standalone: false
+    
 })
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

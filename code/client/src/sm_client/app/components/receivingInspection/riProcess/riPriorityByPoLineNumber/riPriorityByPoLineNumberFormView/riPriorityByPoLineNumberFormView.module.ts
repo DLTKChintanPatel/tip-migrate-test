@@ -17,18 +17,19 @@ import { RouterModule } from "@angular/router";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    PoNumberFindFormModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        PoNumberFindFormModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiPriorityByPoLineNumberFormView
     ],
-  declarations: [RiPriorityByPoLineNumberFormView],})
+})
 class RiPriorityByPoLineNumberFormViewModule { }
 
 export { RiPriorityByPoLineNumberFormViewModule };

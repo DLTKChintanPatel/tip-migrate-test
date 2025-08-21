@@ -45,47 +45,46 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipInfoDrilldownModule,
-    TipValidationTypeInfoModule,
-    AlternatePartFindFormModule,
-    ContractFindFormModule,
-    CustomerFindFormModule,
-    FactoryFindFormModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProductGroupFindFormModule,
-    ProductSubGroupFindFormModule,
-    ProgramFindFormModule,
-    PoNumberFindFormModule,
-    ProcessFindFormModule,
-    ProjectFindFormModule,
-    SupplierFindFormModule,
-    WorkCenterFindFormModule,
-    WorkOrderFindFormModule,
-    DataSegmentFindFormModule,
-    TipZoomMemoFormModule,
-    LoginIdFindFormModule,
-    CommodityFindFormModule,
-    CorrectiveActionFindFormModule,
-    NonconformanceFindFormModule,
-    ComplaintFindFormModule,
-    AuditFindFormModule,
-    ChangeManagementFindFormModule,
-    DxTextBoxModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipInfoDrilldownModule,
+        TipValidationTypeInfoModule,
+        AlternatePartFindFormModule,
+        ContractFindFormModule,
+        CustomerFindFormModule,
+        FactoryFindFormModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProductGroupFindFormModule,
+        ProductSubGroupFindFormModule,
+        ProgramFindFormModule,
+        PoNumberFindFormModule,
+        ProcessFindFormModule,
+        ProjectFindFormModule,
+        SupplierFindFormModule,
+        WorkCenterFindFormModule,
+        WorkOrderFindFormModule,
+        DataSegmentFindFormModule,
+        TipZoomMemoFormModule,
+        LoginIdFindFormModule,
+        CommodityFindFormModule,
+        CorrectiveActionFindFormModule,
+        NonconformanceFindFormModule,
+        ComplaintFindFormModule,
+        AuditFindFormModule,
+        ChangeManagementFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaIdentificationComponent
     ],
-  declarations: [
-    CaIdentificationComponent
-  ],
-  exports: [
-    CaIdentificationComponent
-  ],})
+    exports: [
+        CaIdentificationComponent
+    ],
+})
 export class CaIdentificationModule { }

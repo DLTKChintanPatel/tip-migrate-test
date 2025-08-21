@@ -5,8 +5,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'tip-nav-bar',
-	templateUrl: './tip-nav-bar.html',
-    standalone: false
+	templateUrl: './tip-nav-bar.html'
 })
 
 export class TipNavigationBarComponent implements OnInit, AfterViewInit {

@@ -22,7 +22,7 @@ import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/
 @Component({
 	selector: 'ch-listing',
 	templateUrl: './chListing.html',
-    standalone: false
+    
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 

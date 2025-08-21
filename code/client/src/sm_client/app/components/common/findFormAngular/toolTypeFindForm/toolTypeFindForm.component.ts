@@ -11,8 +11,7 @@ import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model
 
 @Component({
   selector: 'tip-tool-type-find-form',
-  templateUrl: './toolTypeFindForm.html',
-    standalone: false
+  templateUrl: './toolTypeFindForm.html'
 })
 
 export class ToolTypeFindFormComponent implements OnInit {

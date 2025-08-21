@@ -7,9 +7,9 @@ import {ExportClassificationList} from './exportClassificationList.component';
 @NgModule({
     imports: [
         GridModule,
-        // MIGRATION: Angular Router will be configured separately
+        ExportClassificationList,
     ],
-    declarations: [ExportClassificationList],})
+})
 class ExportClassificationListModule { }
 
 export { ExportClassificationListModule };

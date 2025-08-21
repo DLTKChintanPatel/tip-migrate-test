@@ -17,13 +17,14 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
 import { DmTypeUiConfigDmParentDocumentModule } from './dmTypeUiConfigDmParentDocument/dmTypeUiConfigDmParentDocument.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DmTypeUiConfigDmParentDocumentModule],
-  declarations: [ DmTypeUiConfig ],})
+        DmTypeUiConfigDmParentDocumentModule,
+        DmTypeUiConfig
+    ],
+})
 export class DmTypeUiConfigModule {}

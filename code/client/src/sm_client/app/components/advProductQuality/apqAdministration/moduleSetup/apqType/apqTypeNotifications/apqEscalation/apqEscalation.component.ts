@@ -14,7 +14,7 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 @Component({
 	selector: 'apq-escalation',
 	templateUrl: './apqEscalation.html',
-    standalone: false
+    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;

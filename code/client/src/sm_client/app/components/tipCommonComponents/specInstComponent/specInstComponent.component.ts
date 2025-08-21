@@ -11,7 +11,7 @@ let specInstComponentScope: any;
 @Component({
     selector: "spec-inst-component",
     templateUrl: "./specInstComponent.html",
-    standalone: false
+    
 })
 export class SpecInstComponent implements OnInit {
 

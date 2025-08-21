@@ -14,14 +14,14 @@ import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        Validation
     ],
-  declarations: [Validation],
 })
 class ValidationModule { }
 

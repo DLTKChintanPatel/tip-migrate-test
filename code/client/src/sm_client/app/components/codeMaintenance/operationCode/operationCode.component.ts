@@ -26,8 +26,7 @@ import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
-    templateUrl: './operationCode.html',
-    standalone: false
+    templateUrl: './operationCode.html'
   })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;

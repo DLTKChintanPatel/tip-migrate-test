@@ -21,8 +21,9 @@ import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.compon
         BrowserModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SfeTestInspectNcCreateComponent
     ],
-    declarations: [SfeTestInspectNcCreateComponent],})
+})
 export class SfeTestInspectNcCreateModule {}
 

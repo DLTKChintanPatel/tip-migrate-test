@@ -15,15 +15,14 @@ import { TmJobType }  from './tmJobType.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         TmJobTypeQueryModule,
-    TmJobTypeListModule,
-    TmJobTypeFormViewModule
+        TmJobTypeListModule,
+        TmJobTypeFormViewModule,
+        TmJobType
     ],
-  declarations: [ TmJobType ],
-  
 })
 export class TmJobTypeModule { }

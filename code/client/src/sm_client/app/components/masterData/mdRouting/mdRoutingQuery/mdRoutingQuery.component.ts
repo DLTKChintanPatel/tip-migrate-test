@@ -24,8 +24,7 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-query',
-    templateUrl: './mdRoutingQuery.html',
-    standalone: false
+    templateUrl: './mdRoutingQuery.html'
 })
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
     domain: MdRoutingDomain;

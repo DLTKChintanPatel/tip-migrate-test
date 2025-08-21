@@ -10,8 +10,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 
 @Component({
 	selector: 'tip-code-maintenance-query',
-	templateUrl: './genericCodeMaintenanceQuery.html',
-    standalone: false
+	templateUrl: './genericCodeMaintenanceQuery.html'
   })
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;

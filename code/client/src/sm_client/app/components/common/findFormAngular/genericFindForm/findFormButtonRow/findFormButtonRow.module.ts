@@ -4,9 +4,9 @@ import { FindFormButtonRowComponent  } from './findFormButtonRow.component';
 
 @NgModule({
     imports: [
-        CommonModule
+        CommonModule,
+        FindFormButtonRowComponent
     ],
-    declarations: [FindFormButtonRowComponent],
     exports: [
         FindFormButtonRowComponent
     ],

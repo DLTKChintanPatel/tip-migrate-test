@@ -22,12 +22,10 @@ import { EnabledModulesComponent  } from './admin/userpref/enabledModules.compon
     imports: [
         BrowserModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
-        GridModule
-    ],
-    declarations: [
+        GridModule,
         ChangeLanguageComponent,
         EnableLanguageComponent,
         BusinessUnitComponent,

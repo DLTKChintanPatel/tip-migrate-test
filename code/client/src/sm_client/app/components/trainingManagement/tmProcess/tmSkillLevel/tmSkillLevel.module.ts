@@ -22,19 +22,20 @@ import { TmSkillLevelTrainingModule } from "./tmSkillLevelTraining/tmSkillLevelT
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSkillLevelQueryModule,
-    TmSkillLevelListModule,
-    TmSkillLevelDetailModule,
-    TmSkillLevelTrainingModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        TmSkillLevelListModule,
+        TmSkillLevelDetailModule,
+        TmSkillLevelTrainingModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TmSkillLevel
     ],
-  declarations: [ TmSkillLevel ],})
+})
 export class TmSkillLevelModule {}

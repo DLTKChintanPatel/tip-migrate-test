@@ -22,22 +22,23 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    LoginIdFindFormModule,
-    PartNumberFindFormModule,
-    CustomerFindFormModule,
-    DepartmentFindFormModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        LoginIdFindFormModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        DepartmentFindFormModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ChListing
     ],
-  declarations: [ ChListing],})
+})
 class ChListingModule { }
 
 export { ChListingModule };

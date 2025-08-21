@@ -16,7 +16,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'ip-skip-lot',
     templateUrl: './ipSkipLot.html',
-    standalone: false
+    
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;

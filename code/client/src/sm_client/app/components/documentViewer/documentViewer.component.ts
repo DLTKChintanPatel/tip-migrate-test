@@ -15,7 +15,7 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
-    standalone: false
+    
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;

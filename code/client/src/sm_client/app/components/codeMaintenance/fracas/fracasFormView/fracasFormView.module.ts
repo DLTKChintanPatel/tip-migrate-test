@@ -14,13 +14,13 @@ import {FracasFormView} from './fracasFormView.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FracasFormView
     ],
-    declarations: [FracasFormView],
 })
 class FracasFormViewModule { }
 

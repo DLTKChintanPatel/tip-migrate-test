@@ -16,17 +16,18 @@ import { DmTaskPlanTemplateListModule } from "./dmTaskPlanTemplateList/dmTaskPla
 import { DmTaskPlanTemplateQueryModule } from './dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DmTaskPlanTemplateQueryModule,
-    DmTaskPlanTemplateListModule,
-    DmTaskPlanTemplateFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        DmTaskPlanTemplateQueryModule,
+        DmTaskPlanTemplateListModule,
+        DmTaskPlanTemplateFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        DmTaskPlanTemplate
     ],
-  declarations: [ DmTaskPlanTemplate ],})
+})
 export class DmTaskPlanTemplateModule {}

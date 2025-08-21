@@ -22,8 +22,7 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
 
 @Component({
     selector: 'events-form-view',
-    templateUrl: './eventsFormView.html',
-    standalone: false
+    templateUrl: './eventsFormView.html'
 })
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;

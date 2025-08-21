@@ -10,9 +10,7 @@ import { FailureModeEffectsModuleComponent  } from './failureModeEffectsModule.c
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         FailureModeEffectsModuleComponent
     ],
     exports: [

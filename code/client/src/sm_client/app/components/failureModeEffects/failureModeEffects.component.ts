@@ -45,8 +45,7 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'failure-mode-effects',
-    templateUrl: './failureModeEffects.html',
-    standalone: false
+    templateUrl: './failureModeEffects.html'
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;

@@ -12,14 +12,13 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        FindFormTextAttachmentModule],
-    declarations: [
+        FindFormTextAttachmentModule,
         NcTaskCodeFindFormComponent
     ],
     exports: [

@@ -12,8 +12,7 @@ import { TipGanttConfig, TipGanttDefaultConfigOptions, TipGanttDependency, TipGa
 @Component({
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
-  styleUrls: ['./tip-gantt.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-gantt.component.scss']
 })
 export class TipGanttComponent implements OnInit {
   static APPEND_SPACE = " ";

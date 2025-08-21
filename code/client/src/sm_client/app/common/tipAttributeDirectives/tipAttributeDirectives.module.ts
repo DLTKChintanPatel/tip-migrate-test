@@ -12,11 +12,9 @@ import { TrimCommaSeparatedDirective } from './trimCommaSeparatedString/trimComm
 
 @NgModule({
     imports: [
-        CommonModule
-    ],
-    declarations: [
+        CommonModule,
         CapitalizeDirective,
-        TipTrueFalseValueDirective, 
+        TipTrueFalseValueDirective,
         ToLowerCaseDirective,
         ValidateNumber,
         MakeValidFloatingPointData,

@@ -29,8 +29,7 @@ import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
-    templateUrl: './serialNumAssignmentsFormView.html',
-    standalone: false
+    templateUrl: './serialNumAssignmentsFormView.html'
   })
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

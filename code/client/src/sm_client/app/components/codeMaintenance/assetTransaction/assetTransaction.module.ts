@@ -22,19 +22,19 @@ import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransa
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      //child modules
-      AssetTransactionQueryModule,
-      AssetTransactionGridviewModule,
-      AssetTransactionFormViewModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        //child modules
+        AssetTransactionQueryModule,
+        AssetTransactionGridviewModule,
+        AssetTransactionFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AssetTransactionComponent
     ],
-    declarations: [AssetTransactionComponent],
-  })
+})
 
 class AssetTransactionModule { }
 

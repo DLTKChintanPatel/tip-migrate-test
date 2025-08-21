@@ -39,36 +39,37 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    GridModule,
-    TipAdminUiDrawerModule,
-    TipUiSortableModule,
-    TipQaUiModule,
-    TipUidFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    SerialAssignFindFormModule,
-    ReceiverFindFormModule,
-    TipAttributeDirectivesModule,
-    InventoryItemNumberFindFormModule,
-    AssetNumberFindFormModule,
-    DataSegmentFindFormModule,
-    PartNumberFindFormModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    TipZoomMemoFormModule,
-    DeviceApprovalModule,
-    TipDownloadFileModule,
-    TipRiTraceSelectModule,
-    DxTextBoxModule,
-    TipSfeIncompleteOperationModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
+        TipAdminUiDrawerModule,
+        TipUiSortableModule,
+        TipQaUiModule,
+        TipUidFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        SerialAssignFindFormModule,
+        ReceiverFindFormModule,
+        TipAttributeDirectivesModule,
+        InventoryItemNumberFindFormModule,
+        AssetNumberFindFormModule,
+        DataSegmentFindFormModule,
+        PartNumberFindFormModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        DeviceApprovalModule,
+        TipDownloadFileModule,
+        TipRiTraceSelectModule,
+        DxTextBoxModule,
+        TipSfeIncompleteOperationModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TcDetail
     ],
-  declarations: [ TcDetail ],})
+})
 export class TcDetailModule { }
 

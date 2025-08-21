@@ -25,25 +25,23 @@ import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module"
 // import { // CaTypeUiConfigModule // TODO: Module not found } from './caType.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    CaTypeListModule,
-    CaTypeActivationModule,
-    CaTypeIntegrationModule,
-    CaTypeCodeUsageModule,
-    CaTypeCaPopUpModule,
-    CaTypeNotificationsModule,
-    CaTypeValidationModule,
-    CaTypeVoidRevisionReassignmentModule,
-    CaTypeRelationsModule,
-    CaTypeCommentsModule,
-    // CaTypeUiConfigModule // TODO: Module not found
+        CaTypeListModule,
+        CaTypeActivationModule,
+        CaTypeIntegrationModule,
+        CaTypeCodeUsageModule,
+        CaTypeCaPopUpModule,
+        CaTypeNotificationsModule,
+        CaTypeValidationModule,
+        CaTypeVoidRevisionReassignmentModule,
+        CaTypeRelationsModule,
+        CaTypeCommentsModule,
+        CaType,
     ],
-  declarations: [ CaType ],
-  
 })
 @NgModule({
   imports: [],

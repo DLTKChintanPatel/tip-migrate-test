@@ -12,8 +12,7 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
 
 @Component({
     selector: 'subscription-identifier-query',
-    templateUrl: './subscriptionIdentifierQuery.html',
-    standalone: false
+    templateUrl: './subscriptionIdentifierQuery.html'
   })
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;

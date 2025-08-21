@@ -15,8 +15,7 @@ import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'appr-reject',
-    templateUrl: './apprReject.html',
-    standalone: false
+    templateUrl: './apprReject.html'
   })
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    

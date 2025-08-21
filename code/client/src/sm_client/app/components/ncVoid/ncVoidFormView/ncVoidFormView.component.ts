@@ -23,7 +23,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasic
 @Component({
     selector: 'nc-void-form-view',
     templateUrl: './ncVoidFormView.html',
-    standalone: false
+    
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidFormViewService: NcVoidFormViewService;

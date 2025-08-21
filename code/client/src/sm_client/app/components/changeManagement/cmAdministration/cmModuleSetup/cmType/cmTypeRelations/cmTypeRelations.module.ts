@@ -15,16 +15,15 @@ import { CmTypeRelProcessReportModule } from "./cmTypeRelProcessReport/cmTypeRel
 import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmTypeRelTaskPlanTemplate.module';
 
 @NgModule({
-  imports: [
-    CmTypeRelApprovalGroupModule,
-    CmTypeRelTaskPlanTemplateModule,
-    CmTypeRelProcessReportModule,
-    CmTypeRelCaTypeModule,
+    imports: [
+        CmTypeRelApprovalGroupModule,
+        CmTypeRelTaskPlanTemplateModule,
+        CmTypeRelProcessReportModule,
+        CmTypeRelCaTypeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeRelationsComponent
     ],
-  declarations: [ CmTypeRelationsComponent ],
-  
 })
 @NgModule({
   imports: [],

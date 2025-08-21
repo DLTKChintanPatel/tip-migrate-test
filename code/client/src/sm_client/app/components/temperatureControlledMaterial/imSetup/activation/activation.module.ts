@@ -16,7 +16,7 @@ import { NotificationTemplateFindFormModule } from "../../../common/findFormAngu
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
@@ -24,8 +24,10 @@ import { NotificationTemplateFindFormModule } from "../../../common/findFormAngu
         DxHtmlEditorModule,
         ToolTypeFindFormModule,
         StockRoomFindFormModule,
-        NotificationTemplateFindFormModule],
-    declarations: [Activation],})
+        NotificationTemplateFindFormModule,
+        Activation
+    ],
+})
 class ActivationModule {
 }
 

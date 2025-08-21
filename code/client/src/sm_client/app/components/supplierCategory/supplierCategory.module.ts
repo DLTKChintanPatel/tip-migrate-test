@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
@@ -33,7 +33,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipInfoDrilldownModule,
         SupplierCategoryUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SupplierCategoryComponent
     ],
-    declarations: [SupplierCategoryComponent],})
+})
 export class SupplierCategoryModule { }

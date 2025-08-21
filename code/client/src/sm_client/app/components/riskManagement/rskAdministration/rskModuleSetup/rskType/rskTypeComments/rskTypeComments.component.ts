@@ -15,7 +15,7 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
 @Component({
     selector: 'rsk-type-comments',
 	templateUrl: './rskTypeComments.html',
-    standalone: false
+    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTypeAttachmentSettings: TipAttachmentSettings;

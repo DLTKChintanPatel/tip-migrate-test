@@ -14,14 +14,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpLotCertificationLetter
     ],
-  declarations: [IpLotCertificationLetter],})
+})
 class IpLotCertificationLetterModule { }
 export { IpLotCertificationLetterModule }

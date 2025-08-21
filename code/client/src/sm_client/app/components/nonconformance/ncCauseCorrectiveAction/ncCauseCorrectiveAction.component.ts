@@ -44,7 +44,7 @@ import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/ti
 @Component({
     selector: 'nc-cause-corrective-action',
     templateUrl: './ncCauseCorrectiveAction.html',
-    standalone: false
+    
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

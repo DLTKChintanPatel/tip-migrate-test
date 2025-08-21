@@ -24,27 +24,28 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    LocationFindFormModule,
-    ToolTypeFindFormModule,
-    StockRoomFindFormModule,
-    WorkCenterFindFormModule,
-    ProcedureCodeFindFormModule,
-    AssetStatusFindFormModule,
-    StockRoomLocFindFormModule,
-    AssetCategoryFindFormModule,
-    AssetNumberFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        LocationFindFormModule,
+        ToolTypeFindFormModule,
+        StockRoomFindFormModule,
+        WorkCenterFindFormModule,
+        ProcedureCodeFindFormModule,
+        AssetStatusFindFormModule,
+        StockRoomLocFindFormModule,
+        AssetCategoryFindFormModule,
+        AssetNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [ GtPMSchedule ],})
+        RouterModule.forChild([]),
+        GtPMSchedule
+    ],
+})
 class GtPMScheduleModule { }
 
 export { GtPMScheduleModule };

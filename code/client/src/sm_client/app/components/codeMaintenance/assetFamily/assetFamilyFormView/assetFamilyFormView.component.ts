@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-family-form-view',
-    templateUrl: './assetFamilyFormView.html',
-    standalone: false
+    templateUrl: './assetFamilyFormView.html'
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;

@@ -21,19 +21,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        AmCommonCriteriaQueryModule,AmCommonCriteriaListModule,
-    AmCommonCriteriaFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        AmCommonCriteriaQueryModule, AmCommonCriteriaListModule,
+        AmCommonCriteriaFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        AmCommonCriteria
     ],
-  declarations: [ AmCommonCriteria ],})
+})
 class AmCommonCriteriaModule { }
 
 export { AmCommonCriteriaModule };

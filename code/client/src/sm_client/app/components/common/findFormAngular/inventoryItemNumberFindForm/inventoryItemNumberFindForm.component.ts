@@ -20,8 +20,7 @@ import * as lodash from 'lodash';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
-  templateUrl: './inventoryItemNumberFindForm.html',
-    standalone: false
+  templateUrl: './inventoryItemNumberFindForm.html'
 })
 
 export class InventoryItemNumberFindFormComponent implements OnInit {

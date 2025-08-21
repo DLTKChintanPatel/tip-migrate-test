@@ -18,7 +18,7 @@ import { map } from 'rxjs/operators';
 @Component({
     selector: 'ac-security-group-login-id',
     templateUrl: './acSecurityGroupLoginId.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

@@ -24,7 +24,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
     selector: 'tm-skill-level-detail',
     templateUrl: './tmSkillLevelDetail.html',
-    standalone: false
+    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;

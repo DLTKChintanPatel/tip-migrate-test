@@ -24,22 +24,23 @@ import { DmNumberFindFormModule } from '../../../common/findFormAngular/dmNumber
 import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    ReassigneeFindFormModule,
-    DepartmentFindFormModule,
-    DmNumberFindFormModule,
-    DmCategoryFindFormModule,
-    LoginIdFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        ReassigneeFindFormModule,
+        DepartmentFindFormModule,
+        DmNumberFindFormModule,
+        DmCategoryFindFormModule,
+        LoginIdFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmVoidDocumentQuery
     ],
-  declarations: [DmVoidDocumentQuery],})
+})
 class DmVoidDocumentQueryModule { }
 
 export { DmVoidDocumentQueryModule };

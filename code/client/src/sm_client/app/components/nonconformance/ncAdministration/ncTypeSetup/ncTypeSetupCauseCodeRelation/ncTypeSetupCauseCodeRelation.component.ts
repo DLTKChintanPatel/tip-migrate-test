@@ -21,7 +21,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
     selector: 'nc-type-setup-cause-code-relation',
     templateUrl: './ncTypeSetupCauseCodeRelation.html',
-    standalone: false
+    
 })
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypeCcCdRel, NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService> {

@@ -15,8 +15,7 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-usage',
-	templateUrl: './riCommonCriteriaUsage.html',
-    standalone: false
+	templateUrl: './riCommonCriteriaUsage.html'
   })
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     critRecord: RiCommCrit;

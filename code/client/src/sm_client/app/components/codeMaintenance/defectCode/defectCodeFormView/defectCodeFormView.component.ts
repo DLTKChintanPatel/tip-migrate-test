@@ -15,8 +15,7 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './defectCodeFormView.html',
-    standalone: false
+    templateUrl: './defectCodeFormView.html'
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;

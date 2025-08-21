@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-fme-type-rel',
     templateUrl: './acSecurityGroupFmETypeRel.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService;

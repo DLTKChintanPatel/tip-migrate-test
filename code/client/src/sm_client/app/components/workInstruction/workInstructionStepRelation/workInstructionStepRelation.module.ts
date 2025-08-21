@@ -21,16 +21,15 @@ import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStep
     imports: [
         CommonModule,
         FormsModule,
-		WorkInstructionStepSpecificInstructionsModule,
+        WorkInstructionStepSpecificInstructionsModule,
         WorkInstructionStepSpecificCriteriaModule,
         GridModule,
         AngularSplitModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WorkInstructionStepRelationComponent
-    ],})
+    ],
+})
 class WorkInstructionStepRelationModule {};
 
 export { WorkInstructionStepRelationModule };

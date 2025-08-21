@@ -19,18 +19,19 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        MdTaskCodeFormView
     ],
-  declarations: [MdTaskCodeFormView],})
+})
 class MdTaskCodeFormViewModule { }
 
 export { MdTaskCodeFormViewModule };

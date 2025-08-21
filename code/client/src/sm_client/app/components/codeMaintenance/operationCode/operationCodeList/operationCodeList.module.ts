@@ -19,14 +19,15 @@ import { OperationCodeListComponent } from "./operationCodeList.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GridModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeListComponent
     ],
-    declarations: [OperationCodeListComponent],})
+})
 
 class OperationCodeListModule { }
 

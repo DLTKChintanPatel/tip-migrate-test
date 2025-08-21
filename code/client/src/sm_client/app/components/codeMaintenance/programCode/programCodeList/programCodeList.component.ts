@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'program-code-list',
-    templateUrl: './programCodeList.html',
-    standalone: false
+    templateUrl: './programCodeList.html'
 })
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

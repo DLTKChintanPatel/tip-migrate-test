@@ -16,16 +16,17 @@ import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component
 import { CaCodeFindFormModule } from './caTypeRelCorrectiveAction.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    CaCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        CaCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelCorrectiveAction
     ],
-  declarations: [ CaTypeRelCorrectiveAction ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

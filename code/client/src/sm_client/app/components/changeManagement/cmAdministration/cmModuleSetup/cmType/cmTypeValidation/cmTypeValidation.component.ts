@@ -10,7 +10,7 @@ import { CmTypeValidationService } from "./cmTypeValidation.svc";
 @Component({
     selector: 'cm-type-validation',
 	templateUrl: './cmTypeValidation.html',
-    standalone: false
+    
 })
 export class CmTypeValidationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
 

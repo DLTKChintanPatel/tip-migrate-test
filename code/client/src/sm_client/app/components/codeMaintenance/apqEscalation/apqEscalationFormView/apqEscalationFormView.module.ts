@@ -19,18 +19,19 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqEscalationFormView
     ],
-  declarations: [ApqEscalationFormView],})
+})
 class ApqEscalationFormViewModule { }
 
 export { ApqEscalationFormViewModule };

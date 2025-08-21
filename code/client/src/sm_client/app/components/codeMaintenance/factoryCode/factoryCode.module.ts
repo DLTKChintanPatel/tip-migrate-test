@@ -19,10 +19,9 @@ import { FactoryCode } from './factoryCode.component';
         RouterModule,
         FactoryCodeQueryModule,
         FactoryCodeFormViewModule,
-        FactoryCodeListModule
+        FactoryCodeListModule,
+        FactoryCode
     ],
-    declarations: [FactoryCode],
-    
 })
 
 class FactoryCodeModule { }

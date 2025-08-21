@@ -21,7 +21,7 @@ import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/
 @Component({
     templateUrl: './smRatingHistory.html',
     selector: 'sm-rating-history',
-    standalone: false
+    
 })
 export class SmRatingHistoryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     

@@ -19,18 +19,19 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    CommonCriteriaFindFormModule,
-    WarehouseFindFormModule,
-    DxTextBoxModule,
+    imports: [
+        GridModule,
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProcessToCommonCriteria
     ],
-  declarations: [ProcessToCommonCriteria],})
+})
 class ProcessToCommonCriteriaModule { }
 
 export { ProcessToCommonCriteriaModule };

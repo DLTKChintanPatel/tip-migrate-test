@@ -14,8 +14,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'product-group',
-    templateUrl: './productGroup.html',
-    standalone: false
+    templateUrl: './productGroup.html'
   })
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
     

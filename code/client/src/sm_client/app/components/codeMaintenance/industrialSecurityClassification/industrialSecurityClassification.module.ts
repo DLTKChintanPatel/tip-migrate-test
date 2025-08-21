@@ -18,18 +18,18 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        IndustrialSecurityClassificationQueryModule,IndustrialSecurityClassificationListModule,
-    IndustrialSecurityClassificationFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        IndustrialSecurityClassificationQueryModule, IndustrialSecurityClassificationListModule,
+        IndustrialSecurityClassificationFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        IndustrialSecurityClassification
     ],
-  declarations: [ IndustrialSecurityClassification ],})
+})
 class IndustrialSecurityClassificationModule { }
 
 export { IndustrialSecurityClassificationModule };

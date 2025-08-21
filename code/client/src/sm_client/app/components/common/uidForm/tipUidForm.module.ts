@@ -18,7 +18,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
@@ -26,14 +26,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormModule,
         GridModule,
         TipDownloadFileModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         TipUidFormComponent
     ],
     exports: [
         TipUidFormComponent
-    ],})
+    ],
+})
 class TipUidFormModule { }
 
 export { TipUidFormModule };

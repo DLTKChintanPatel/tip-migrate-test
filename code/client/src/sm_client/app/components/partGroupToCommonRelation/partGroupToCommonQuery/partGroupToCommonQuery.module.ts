@@ -20,17 +20,18 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      GenericCodeMaintenanceQueryModule,
-      GenericCodeMaintenanceQueryButtonRowModule,
-      PartGroupFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PartGroupToCommonQuery
     ],
-    declarations: [PartGroupToCommonQuery],})
+})
 
   class PartGroupToCommonQueryModule { }
 

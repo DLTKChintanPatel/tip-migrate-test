@@ -23,7 +23,7 @@ import { CmActionHistoryService } from "./cmActionHistory.svc";
 @Component({
     templateUrl: './cmActionHistory.html',
     selector: 'cm-action-history',
-    standalone: false
+    
 })
 
 export class CmActionHistoryComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

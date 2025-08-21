@@ -18,20 +18,18 @@ import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCom
 import { AuditAdministrationComponent  } from './auditAdministration.component';
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    AmPassFailCodeModule,
-    AuditCompletionReportModule,
-    AuditObjectiveCommentsModule,
-    AuditScheduleReportModule,
-    AuditScheduleCalendarReportModule,
-    AmToCaRelationReportModule,
-    AmTypeModule,
-    AmCommodityToCommonRealtionModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  
-  declarations: [AuditAdministrationComponent],
+    imports: [
+        BrowserModule,
+        AmPassFailCodeModule,
+        AuditCompletionReportModule,
+        AuditObjectiveCommentsModule,
+        AuditScheduleReportModule,
+        AuditScheduleCalendarReportModule,
+        AmToCaRelationReportModule,
+        AmTypeModule,
+        AmCommodityToCommonRealtionModule,
+        AuditAdministrationComponent,
+    ],
 })
 class AuditAdministrationModule { }
 

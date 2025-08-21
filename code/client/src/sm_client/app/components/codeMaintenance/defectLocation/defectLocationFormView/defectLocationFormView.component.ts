@@ -14,8 +14,7 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
 
 @Component({
     selector: 'defect-location-form-view',
-    templateUrl: './defectLocationFormView.html',
-    standalone: false
+    templateUrl: './defectLocationFormView.html'
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationFormViewService: DefectLocationFormViewService;

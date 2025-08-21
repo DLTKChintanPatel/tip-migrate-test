@@ -10,8 +10,7 @@ import { StatisticalProcessControlModuleComponent  } from './statisticalProcessC
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         StatisticalProcessControlModuleComponent
     ],
     exports: [

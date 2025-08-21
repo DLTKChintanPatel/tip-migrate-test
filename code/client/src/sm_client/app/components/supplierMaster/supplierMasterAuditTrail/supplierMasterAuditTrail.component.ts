@@ -68,7 +68,7 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
 @Component({
     selector: 'tip-supplier-master-audit-trail',
     templateUrl: './supplierMasterAuditTrail.html',
-    standalone: false
+    
 })
 export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit {
     @Input() vari: any;

@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'cm-void',
-    templateUrl: './cmVoid.html',
-    standalone: false
+    templateUrl: './cmVoid.html'
   })
 export class CmVoid extends BaseComponentController implements OnInit, OnDestroy{
     cmVoidService: CmVoidService;

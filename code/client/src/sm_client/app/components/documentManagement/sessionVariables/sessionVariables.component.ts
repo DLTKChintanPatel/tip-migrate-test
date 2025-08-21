@@ -14,8 +14,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'session-variables',
-    templateUrl: './sessionVariables.html',
-    standalone: false
+    templateUrl: './sessionVariables.html'
   })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {

@@ -36,7 +36,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../comm
 @Component({
     selector: 'sm-part-certification',
     templateUrl: './smPartCertification.html',
-    standalone: false
+    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

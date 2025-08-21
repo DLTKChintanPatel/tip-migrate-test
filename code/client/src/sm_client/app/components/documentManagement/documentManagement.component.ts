@@ -9,8 +9,7 @@ import { DocumentManagementService } from "./documentManagement.service";
 
 @Component({
 	selector: 'document-management',
-    templateUrl: './documentManagement.html',
-    standalone: false
+    templateUrl: './documentManagement.html'
   })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {
 

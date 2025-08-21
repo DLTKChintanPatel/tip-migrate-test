@@ -8,9 +8,9 @@ import { TipZoomZoomImageComponent  } from './tipZoomZoomImage.component';
     imports: [
         CommonModule,
         BrowserModule,
-        FormsModule
+        FormsModule,
+        TipZoomZoomImageComponent
     ],
-    declarations: [TipZoomZoomImageComponent],
     exports: [
         TipZoomZoomImageComponent
     ],

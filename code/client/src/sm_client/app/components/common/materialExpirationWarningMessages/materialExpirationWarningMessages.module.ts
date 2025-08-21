@@ -4,9 +4,10 @@ import { MaterialExpirationWarningMessagesComponent  } from './materialExpiratio
 
 @NgModule({
     imports: [
-        GridModule
+        GridModule,
+        MaterialExpirationWarningMessagesComponent
     ],
-    declarations: [MaterialExpirationWarningMessagesComponent],
-    exports: [MaterialExpirationWarningMessagesComponent],})
+    exports: [MaterialExpirationWarningMessagesComponent],
+})
 class MaterialExpirationWarningMessagesModule{};
 export {MaterialExpirationWarningMessagesModule};

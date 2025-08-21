@@ -18,13 +18,13 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChLetterTypeIntroduction
     ],
-    declarations: [ ChLetterTypeIntroduction ],
 })
 
 export class ChLetterTypeIntroductionModule {}

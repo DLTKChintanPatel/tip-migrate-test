@@ -8,7 +8,7 @@ import BaseComponentController from "../../baseComponent.controller";
 @Component({
     selector: 'tcm-notification-template',
 	templateUrl: './tcmNotificationTemplate.html',
-    standalone: false
+    
 })
 export class TcmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

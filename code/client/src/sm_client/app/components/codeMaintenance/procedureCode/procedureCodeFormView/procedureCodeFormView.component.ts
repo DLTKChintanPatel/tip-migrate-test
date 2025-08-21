@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'procedure-code-form-view',
-    templateUrl: './procedureCodeFormView.html',
-    standalone: false
+    templateUrl: './procedureCodeFormView.html'
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeFormViewService: ProcedureCodeFormViewService;

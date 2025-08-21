@@ -17,20 +17,21 @@ import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFind
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    DmNumberFindFormModule,
-    DmTypeFindFormModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        DmNumberFindFormModule,
+        DmTypeFindFormModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DmEscalationQuery
     ],
-  declarations: [DmEscalationQuery],})
+})
 class DmEscalationQueryModule { }
 
 export { DmEscalationQueryModule };

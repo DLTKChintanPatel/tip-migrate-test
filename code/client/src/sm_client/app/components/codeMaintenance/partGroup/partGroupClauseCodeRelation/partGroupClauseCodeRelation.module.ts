@@ -18,8 +18,9 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule,
         GridModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        PartGroupClauseCodeRelation
     ],
-    declarations: [ PartGroupClauseCodeRelation ],})
+})
 
 export class PartGroupClauseCodeRelationModule {};

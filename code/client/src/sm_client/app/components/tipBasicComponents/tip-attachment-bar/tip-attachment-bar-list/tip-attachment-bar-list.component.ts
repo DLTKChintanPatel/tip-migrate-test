@@ -13,8 +13,7 @@ type NameValue = {
 @Component({
   selector: 'tip-attachment-bar-list',
   templateUrl: './tip-attachment-bar-list.component.html',
-  styleUrls: ['./tip-attachment-bar-list.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-attachment-bar-list.component.scss']
 })
 export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;

@@ -31,9 +31,10 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         PartGroupToCommonQueryModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceTabsModule,
+        PartGroupToCommonRelation
     ],
-    declarations: [ PartGroupToCommonRelation ],})
+})
   class IPpartGroupToCommonRelationModule { }
 
   export {IPpartGroupToCommonRelationModule};

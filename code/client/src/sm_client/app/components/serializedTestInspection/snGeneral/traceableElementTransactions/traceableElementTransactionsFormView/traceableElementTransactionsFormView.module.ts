@@ -37,37 +37,38 @@ import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    LocationFindFormModule,
-    WorkShiftFindFormModule,
-    ProjectFindFormModule,
-    WorkCenterFindFormModule,
-    FactoryFindFormModule,
-    RouteCodeFindFormModule,
-    SupplierFindFormModule,
-    ReassigneeFindFormModule,
-    DefectCodeFindFormModule,
-    AssetNumberFindFormModule,
-    NonconformanceFindFormModule,
-    TipInfoDrilldownModule,
-    LinkedNcCreationPromptModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-    TipDateFieldModule,
-    TipQaUiModule,
-    GridModule
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        LocationFindFormModule,
+        WorkShiftFindFormModule,
+        ProjectFindFormModule,
+        WorkCenterFindFormModule,
+        FactoryFindFormModule,
+        RouteCodeFindFormModule,
+        SupplierFindFormModule,
+        ReassigneeFindFormModule,
+        DefectCodeFindFormModule,
+        AssetNumberFindFormModule,
+        NonconformanceFindFormModule,
+        TipInfoDrilldownModule,
+        LinkedNcCreationPromptModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        TipDateFieldModule,
+        TipQaUiModule,
+        GridModule,
+        TraceableElementTransactionsFormView
     ],
-  declarations: [TraceableElementTransactionsFormView],})
+})
 class TraceableElementTransactionsFormViewModule { }
 
 export { TraceableElementTransactionsFormViewModule };

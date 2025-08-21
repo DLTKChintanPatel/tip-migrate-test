@@ -12,7 +12,7 @@ import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.
 @Component({
     selector: 'nc-process-report-type-general',
     templateUrl: './ncProcessReportTypeGeneral.html',
-    standalone: false
+    
 })
 export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonController implements OnInit, OnDestroy {
     ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService;

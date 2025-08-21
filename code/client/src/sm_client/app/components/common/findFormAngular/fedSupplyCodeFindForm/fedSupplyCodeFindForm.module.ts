@@ -11,14 +11,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         BrowserModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        FedSupplyCodeFindFormComponent
     ],
-    declarations: [ FedSupplyCodeFindFormComponent ],
-    exports: [ FedSupplyCodeFindFormComponent ]
+    exports: [FedSupplyCodeFindFormComponent]
 })
 class FedSupplyCodeFindFormModule { }
 

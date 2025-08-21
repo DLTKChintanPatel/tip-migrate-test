@@ -18,8 +18,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule],
-    declarations: [ Receipts ],})
+        GridModule,
+        Receipts
+    ],
+})
 
 export class ReceiptsModule {};

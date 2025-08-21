@@ -15,9 +15,9 @@ import { RskReports } from "./rskReports.component";
         CommonModule,
         // RskTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskReports
     ],
-    declarations: [ RskReports ],
 })
 export class RskReportsModule {}
 

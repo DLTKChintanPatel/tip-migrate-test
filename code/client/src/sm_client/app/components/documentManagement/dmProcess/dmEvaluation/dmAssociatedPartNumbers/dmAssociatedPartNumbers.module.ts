@@ -18,14 +18,15 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    PartNumberFindFormModule,
-    DxTextBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        PartNumberFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmAssociatedPartNumbers
     ],
-  declarations: [DmAssociatedPartNumbers],})
+})
 export class DmAssociatedPartNumbersModule {}

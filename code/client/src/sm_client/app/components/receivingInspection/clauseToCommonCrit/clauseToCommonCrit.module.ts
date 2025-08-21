@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 // import { RiClauseToCommonCritModule } from './clauseToCommonCrit.component'; // MIGRATION: Module not exported, using ClauseToCommonCrit instead
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    ClauseToCommonCritQueryModule,
-    RiClauseIdListModule,
-    // RiClauseToCommonCritModule, // MIGRATION: Module not exported
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ClauseToCommonCritQueryModule,
+        RiClauseIdListModule,
+        // RiClauseToCommonCritModule, // MIGRATION: Module not exported
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ClauseToCommonCrit
     ],
-  declarations: [ ClauseToCommonCrit ],})
+})
 class ClauseToCommonCritModule { }
 
 export { ClauseToCommonCritModule };

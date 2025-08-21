@@ -14,8 +14,7 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
 
 @Component({
     selector: 'data-segment',
-    templateUrl: './dataSegment.html',
-    standalone: false
+    templateUrl: './dataSegment.html'
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;

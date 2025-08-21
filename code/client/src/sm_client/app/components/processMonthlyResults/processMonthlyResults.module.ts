@@ -24,9 +24,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately,
-    SupplierFindFormModule,
+        SupplierFindFormModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         GenericCodeMaintenanceTabsModule,
@@ -40,9 +40,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         PoDeliveryModule,
         PmrNonconformanceModule,
         PmrCorrectiveActionModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        ProcessMonthlyResults
     ],
-    declarations: [ProcessMonthlyResults],})
+})
 class ProcessMonthlyResultsModule {
 }
 

@@ -18,16 +18,16 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      //child modules
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanRoutingRouteComponent
     ],
-    declarations: [MdManufacturingPlanRoutingRouteComponent],
-  })
+})
 
 class MdManufacturingPlanRoutingRouteModule { }
 

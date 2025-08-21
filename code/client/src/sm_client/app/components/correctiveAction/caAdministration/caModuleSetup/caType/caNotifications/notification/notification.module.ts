@@ -16,16 +16,17 @@ import { NotificationTemplateFindFormModule } from "../../../../../../common/fin
 import { CaNotification } from './notification.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    NotificationTemplateFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaNotification
     ],
-  declarations: [CaNotification],})
+})
 @NgModule({
   imports: [],
   declarations: [],

@@ -43,8 +43,7 @@ import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 
 @Component({
     selector: "sfe-instructions",
-    templateUrl: "./sfeInstructions.html",
-    standalone: false
+    templateUrl: "./sfeInstructions.html"
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

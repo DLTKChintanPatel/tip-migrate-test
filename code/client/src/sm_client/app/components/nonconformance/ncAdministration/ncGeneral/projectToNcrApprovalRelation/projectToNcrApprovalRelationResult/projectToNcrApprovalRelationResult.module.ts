@@ -18,18 +18,19 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { ProjectToNcrApprovalRelationResult } from './projectToNcrApprovalRelationResult.component';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    LoginIdFindFormModule,
-    GridModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        LoginIdFindFormModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ProjectToNcrApprovalRelationResult
     ],
-  declarations: [ProjectToNcrApprovalRelationResult],})
+})
 class ProjectToNcrApprovalRelationResultModule { }
 
 export { ProjectToNcrApprovalRelationResultModule };

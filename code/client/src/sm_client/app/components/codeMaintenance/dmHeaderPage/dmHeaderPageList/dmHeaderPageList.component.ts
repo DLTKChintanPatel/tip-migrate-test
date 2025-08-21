@@ -19,8 +19,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'dm-header-page-list',
-	templateUrl: './dmHeaderPageList.html',
-    standalone: false
+	templateUrl: './dmHeaderPageList.html'
 })
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -12,7 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'ch-reports',
 	templateUrl: './chReports.html',
-    standalone: false
+    
 })
 export class ChReports extends ChReportsCommonController implements OnInit, OnDestroy {
 

@@ -13,19 +13,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipQaUiModule,
         GridModule,
         LoginIdFindFormModule,
         NotificationTemplateFindFormModule,
         DxColorBoxModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipConditionFormatDetailComponent
     ],
-    declarations: [TipConditionFormatDetailComponent],
     exports: [
         TipConditionFormatDetailComponent
-    ],})
+    ],
+})
 class TipConditionFormatDetailModule { }
 
 export { TipConditionFormatDetailModule };

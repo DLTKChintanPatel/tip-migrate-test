@@ -23,7 +23,7 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
@@ -31,7 +31,8 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
         TmClassModule,
         TmSchedulingModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmClassSchedulingComponent
     ],
-    declarations: [TmClassSchedulingComponent],})
+})
 export class TmClassSchedulingModule {}

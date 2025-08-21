@@ -11,16 +11,15 @@ import { BinLocationListModule } from "../binLocation/binLocationList/binLocatio
 import { BinLocationQueryModule } from './binLocationQuery/binLocationQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    BinLocationFormViewModule,
-    BinLocationListModule,
-    BinLocationQueryModule
+        BinLocationFormViewModule,
+        BinLocationListModule,
+        BinLocationQueryModule,
+        BinLocation
     ],
-  declarations: [ BinLocation ],
-  
 })
 class BinLocationModule { }
 

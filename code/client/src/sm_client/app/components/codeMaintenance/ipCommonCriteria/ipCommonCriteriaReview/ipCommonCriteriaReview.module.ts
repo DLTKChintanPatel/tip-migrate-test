@@ -12,15 +12,15 @@ import { IpCommonCriteriaReview } from "./ipCommonCriteriaReview.component";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    DxHtmlEditorModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpCommonCriteriaReview
     ],
-  declarations: [IpCommonCriteriaReview],
 })
 class IpCommonCriteriaReviewModule { }
 

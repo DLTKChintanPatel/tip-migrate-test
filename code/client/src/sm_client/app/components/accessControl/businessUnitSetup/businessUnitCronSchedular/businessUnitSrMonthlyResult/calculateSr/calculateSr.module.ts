@@ -21,14 +21,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CalculateSrComponent
     ],
-    declarations: [ CalculateSrComponent ],})
+})
 
 export class CalculateSrModule {};

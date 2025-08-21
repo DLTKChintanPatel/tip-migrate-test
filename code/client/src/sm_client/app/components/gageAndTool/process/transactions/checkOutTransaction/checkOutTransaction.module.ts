@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
@@ -33,7 +33,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         OutByEmployeeModule,
         OutToCustomerModule,
         OutToSupplierModule,
-        OutToTransferModule],
-    declarations: [CheckOutTransactionComponent],})
+        OutToTransferModule,
+        CheckOutTransactionComponent
+    ],
+})
 export class CheckOutTransactionModule {}
 

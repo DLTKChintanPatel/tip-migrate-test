@@ -10,8 +10,7 @@ type AllowedTypes = 'date' | 'datetime'
 @Component({
   selector: 'tip-date-field',
   templateUrl: './tip-date-field.component.html',
-  styleUrls: ['./tip-date-field.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-date-field.component.scss']
 })
 export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   /**

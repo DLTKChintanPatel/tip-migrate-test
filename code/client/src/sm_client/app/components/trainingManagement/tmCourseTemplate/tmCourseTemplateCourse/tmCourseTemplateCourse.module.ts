@@ -22,7 +22,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
@@ -30,8 +30,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SkillLevelFindFormModule,
         PersonnelIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmCourseTemplateCourse
     ],
-    declarations: [TmCourseTemplateCourse],})
+})
 class TmCourseTemplateCourseModule{};
 export { TmCourseTemplateCourseModule };

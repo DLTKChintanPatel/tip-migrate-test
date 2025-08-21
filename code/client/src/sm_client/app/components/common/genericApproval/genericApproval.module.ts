@@ -11,18 +11,18 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         ReassigneeFindFormModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
-        GridModule],
-    declarations: [
+        GridModule,
         GenericApprovalComponent
     ],
     exports: [
         GenericApprovalComponent
-    ],})
+    ],
+})
 class GenericApprovalModule { }
 
 export { GenericApprovalModule };

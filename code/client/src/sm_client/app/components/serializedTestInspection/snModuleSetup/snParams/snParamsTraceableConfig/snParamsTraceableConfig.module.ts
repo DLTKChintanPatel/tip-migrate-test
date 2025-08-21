@@ -15,15 +15,15 @@ import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigD
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      SnParamsTraceableConfigDetailsModule,
-      // SnParamsTraceableConfigReportModule,
+        CommonModule,
+        FormsModule,
+        SnParamsTraceableConfigDetailsModule,
+        // SnParamsTraceableConfigReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SnParamsTraceableConfig
     ],
-    declarations: [ SnParamsTraceableConfig ],
-  })
+})
   @NgModule({
   imports: [],
   declarations: [],

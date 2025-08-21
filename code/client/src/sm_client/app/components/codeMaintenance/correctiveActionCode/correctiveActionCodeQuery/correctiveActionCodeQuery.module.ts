@@ -18,17 +18,17 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    DxCheckBoxModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    BrowserModule,
-    CommonModule,
+    imports: [
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        BrowserModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CorrectiveActionCodeQuery
     ],
-  declarations: [CorrectiveActionCodeQuery],
 })
 class CorrectiveActionCodeQueryModule { }
  

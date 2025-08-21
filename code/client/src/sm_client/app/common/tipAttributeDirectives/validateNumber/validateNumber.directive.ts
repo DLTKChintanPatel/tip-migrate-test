@@ -4,8 +4,7 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { AngularDataService } from "../../dataservice/angularDataService.service";
 
 @Directive({
-    selector: 'input[validate-number]',
-    standalone: false
+    selector: 'input[validate-number]'
 })
 export class ValidateNumber{
   vari: any;

@@ -21,20 +21,20 @@ import { ApqTypeRelationsModule } from './apqTypeRelations/apqTypeRelations.modu
 import { ApqTypeUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    ApqTypeListModule,
-    ApqTypeActivationModule,
-    ApqTypeVoidRevisionReassignmentModule,
-    ApqTypeNotificationsModule,
-    ApqTypeCommentsModule,
-    ApqTypeRelationsModule,
-    ApqTypeUiConfigModule],
-  declarations: [ ApqType ],
-  
+        ApqTypeListModule,
+        ApqTypeActivationModule,
+        ApqTypeVoidRevisionReassignmentModule,
+        ApqTypeNotificationsModule,
+        ApqTypeCommentsModule,
+        ApqTypeRelationsModule,
+        ApqTypeUiConfigModule,
+        ApqType
+    ],
 })
 class ApqTypeModule { }
 

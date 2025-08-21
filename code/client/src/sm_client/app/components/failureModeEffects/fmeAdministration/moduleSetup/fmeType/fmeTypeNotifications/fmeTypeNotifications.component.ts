@@ -7,8 +7,7 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-notifications',
-    templateUrl: './fmeTypeNotifications.html',
-    standalone: false 
+    templateUrl: './fmeTypeNotifications.html' 
 })
 export class FmeTypeNotificationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

@@ -5,15 +5,14 @@ import { TipQaUiModule } from '../tip-qa-ui/tip-qa-ui.module';
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 
 @NgModule({
-  declarations: [
-    TipAdminUiDrawerComponent
-  ],
-  imports: [
-    CommonModule,
-    TipQaUiModule,
-    TipUiSortableModule
+    imports: [
+        CommonModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAdminUiDrawerComponent
     ],
-  exports: [
-    TipAdminUiDrawerComponent
-  ],})
+    exports: [
+        TipAdminUiDrawerComponent
+    ],
+})
 export class TipAdminUiDrawerModule { }

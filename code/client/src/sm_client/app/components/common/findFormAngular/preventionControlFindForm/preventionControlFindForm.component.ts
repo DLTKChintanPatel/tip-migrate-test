@@ -11,8 +11,7 @@ import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domai
 
 @Component({
   selector: 'tip-prevention-control-find-form',
-  templateUrl: './preventionControlFindForm.html',
-    standalone: false
+  templateUrl: './preventionControlFindForm.html'
 })
 export class PreventionControlFindFormComponent implements OnInit {
 	@Input() lang: any;

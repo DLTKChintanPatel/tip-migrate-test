@@ -19,20 +19,19 @@ import { ChToCaRelationModule } from "./chToCaRelation/chToCaRelation.module";
 import { ChToNcRelationModule } from './chToNcRelation/chToNcRelation.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    BrowserModule,
-    ChLetterModule,
-    ChListingModule,
-    ChParetoModule,
-    ChToCaRelationModule,
-    ChToNcRelationModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        ChLetterModule,
+        ChListingModule,
+        ChParetoModule,
+        ChToCaRelationModule,
+        ChToNcRelationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ChReports
     ],
-  declarations: [ ChReports],
-  
 })
 class ChReportsModule { }
 

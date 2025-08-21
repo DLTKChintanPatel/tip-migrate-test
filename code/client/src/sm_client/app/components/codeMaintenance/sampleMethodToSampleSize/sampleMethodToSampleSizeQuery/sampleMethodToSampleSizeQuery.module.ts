@@ -21,14 +21,15 @@ import { SampleMethodToSampleSizeQuery } from "./sampleMethodToSampleSizeQuery.c
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         SkillLevelFindFormModule,
         ToolTypeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SampleMethodToSampleSizeQuery
     ],
-    declarations: [SampleMethodToSampleSizeQuery],})
+})
 
 class SampleMethodToSampleSizeQueryModule {  }
 

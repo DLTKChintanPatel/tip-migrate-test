@@ -18,8 +18,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'manufacturer-site-list',
-	templateUrl: './manufacturerSiteList.html',
-    standalone: false
+	templateUrl: './manufacturerSiteList.html'
   })
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;

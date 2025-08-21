@@ -9,8 +9,7 @@ import {CustomerMasterQueryRequestDTO} from "../../../../common/dataservice/dto/
 
 @Component({
     selector: 'customer-master-query',
-    templateUrl: './customerMasterQuery.html',
-    standalone: false
+    templateUrl: './customerMasterQuery.html'
 })
 export class CustomerMasterQuery extends CustomerMasterCommonController implements OnInit, OnDestroy {
     customerMasterQueryService: CustomerMasterQueryService;

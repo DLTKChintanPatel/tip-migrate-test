@@ -14,7 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         BrowserModule,
         DxHtmlEditorModule,
@@ -23,10 +23,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         TipAttributeDirectivesModule,
         TipQaUiDropDownModule,
-        ValidationSetupModule],
-    declarations: [ TipPopupUiElements ],
+        ValidationSetupModule,
+        TipPopupUiElements
+    ],
     exports: [
         TipPopupUiElements
-    ],})
+    ],
+})
 
 export class TipPopupUiElementsModule {};

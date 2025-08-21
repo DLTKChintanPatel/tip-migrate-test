@@ -15,8 +15,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        InspectionLevelList
     ],
-    declarations: [ InspectionLevelList ],})
+})
 export class InspectionLevelListModule {}
 

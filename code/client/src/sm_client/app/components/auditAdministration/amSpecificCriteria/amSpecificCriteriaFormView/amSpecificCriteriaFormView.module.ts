@@ -19,21 +19,22 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    GridModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AmSpecificCriteriaFormView
     ],
-  declarations: [AmSpecificCriteriaFormView],})
+})
 class AmSpecificCriteriaFormViewModule { }
 
 export { AmSpecificCriteriaFormViewModule };

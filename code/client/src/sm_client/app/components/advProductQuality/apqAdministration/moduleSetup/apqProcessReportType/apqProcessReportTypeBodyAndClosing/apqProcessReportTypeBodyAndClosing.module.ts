@@ -19,13 +19,15 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,
-        TipZoomMemoFormModule],
-    declarations: [ApqProcessReportTypeBodyAndClosing],})
+        TipZoomMemoFormModule,
+        ApqProcessReportTypeBodyAndClosing
+    ],
+})
 class ApqProcessReportTypeBodyAndClosingModule { }
 
 export { ApqProcessReportTypeBodyAndClosingModule };

@@ -32,7 +32,7 @@ import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/
 @Component({
 	selector: 'ca-pop-up',
 	templateUrl: './capopup.html',
-    standalone: false
+    
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;

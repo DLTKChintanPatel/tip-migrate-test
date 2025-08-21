@@ -19,8 +19,7 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 @Component({
   selector: 'tip-standard-text-find-form',
-  templateUrl: './standardTextFindForm.html',
-    standalone: false
+  templateUrl: './standardTextFindForm.html'
 })
 
 export class StandardTextFindFormComponent implements OnInit {

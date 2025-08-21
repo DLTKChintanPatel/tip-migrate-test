@@ -27,7 +27,7 @@ import { EditorModule } from "@tinymce/tinymce-angular";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttachmentBarModule,
         DataSegmentFindFormModule,
@@ -38,11 +38,10 @@ import { EditorModule } from "@tinymce/tinymce-angular";
         DxTextBoxModule,
         EditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WorkInstructionSpecificInstructionsDataComponent
-    ],})
+    ],
+})
 class WorkInstructionSpecificInstructionDataModule {};
 
 export { WorkInstructionSpecificInstructionDataModule };

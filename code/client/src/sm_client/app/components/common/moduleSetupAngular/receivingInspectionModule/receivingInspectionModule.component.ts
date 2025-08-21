@@ -11,8 +11,7 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
 
 @Component({
     selector: 'receiving-inspection-module',
-    templateUrl: './receivingInspectionModule.html',
-    standalone: false
+    templateUrl: './receivingInspectionModule.html'
 })
 export class ReceivingInspectionModuleComponent {
 

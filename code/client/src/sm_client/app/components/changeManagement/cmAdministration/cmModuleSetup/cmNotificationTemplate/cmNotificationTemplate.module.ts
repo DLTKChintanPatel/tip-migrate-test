@@ -12,13 +12,12 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericNotificationTemplateModule,
+    imports: [
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        CmNotificationTemplate
     ],
-  declarations: [ CmNotificationTemplate],
-  
 })
 @NgModule({
   imports: [],

@@ -72,8 +72,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { map } from 'rxjs/operators';
 @Component({
 	selector: 'ip-inspect',
-	templateUrl: './ipInspect.html',
-    standalone: false
+	templateUrl: './ipInspect.html'
   })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -15,8 +15,7 @@ import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gS
 
 @Component({
 	selector: 'standard-closure-list',
-	templateUrl: './standardClosureList.html',
-    standalone: false
+	templateUrl: './standardClosureList.html'
   })
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;

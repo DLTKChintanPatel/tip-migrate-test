@@ -17,7 +17,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'tm-course-template',
     templateUrl: './tmCourseTemplate.html',
-    standalone: false
+    
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {

@@ -8,9 +8,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         FormsModule,
         CommonModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipTaskPlanCommonComponent
     ],
-    declarations: [TipTaskPlanCommonComponent],
     exports: [TipTaskPlanCommonComponent],
 })
 class TipTaskPlanCommonModule {

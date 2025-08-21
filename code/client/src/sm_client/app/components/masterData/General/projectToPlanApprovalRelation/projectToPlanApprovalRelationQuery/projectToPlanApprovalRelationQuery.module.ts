@@ -20,19 +20,20 @@ import { ContractFindFormModule } from "src/sm_client/app/components/common/find
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    LoginIdFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProjectToPlanApprovalRelationQuery
     ],
-  declarations: [ProjectToPlanApprovalRelationQuery],})
+})
 class ProjectToPlanApprovalRelationQueryModule { }
 
 export { ProjectToPlanApprovalRelationQueryModule };

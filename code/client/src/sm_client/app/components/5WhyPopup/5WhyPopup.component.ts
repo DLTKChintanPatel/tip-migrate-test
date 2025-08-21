@@ -18,7 +18,7 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.compone
 @Component({
     selector: 'tip-5why-popup',
     templateUrl: './5WhyPopup.html',
-    standalone: false
+    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

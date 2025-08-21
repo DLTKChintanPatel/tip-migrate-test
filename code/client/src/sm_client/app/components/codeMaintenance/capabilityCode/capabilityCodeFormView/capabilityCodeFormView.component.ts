@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'capability-code-form-view',
-    templateUrl: './capabilityCodeFormView.html',
-    standalone: false
+    templateUrl: './capabilityCodeFormView.html'
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeFormViewService: CapabilityCodeFormViewService;

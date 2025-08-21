@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    AmAuditTypeQueryModule,
-    AmAuditTypeListModule,
-    AmAuditTypeToCommonCritModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        AmAuditTypeQueryModule,
+        AmAuditTypeListModule,
+        AmAuditTypeToCommonCritModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        AmAuditTypeToCommonRelation
     ],
-  declarations: [ AmAuditTypeToCommonRelation ],})
+})
 class AmAuditTypeToCommonRelationModule { }
 
 export { AmAuditTypeToCommonRelationModule };

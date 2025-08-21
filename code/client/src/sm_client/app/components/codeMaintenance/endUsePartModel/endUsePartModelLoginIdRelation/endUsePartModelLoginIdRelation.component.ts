@@ -23,8 +23,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
-	templateUrl: './endUsePartModelLoginIdRelation.html',
-    standalone: false
+	templateUrl: './endUsePartModelLoginIdRelation.html'
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;

@@ -82,8 +82,7 @@
             file: 'templates.js',
             options: {
                 module: 'app.core',
-                root: 'app/',
-                standalone: false
+                root: 'app/'
             }
         },
 

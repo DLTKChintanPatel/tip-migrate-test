@@ -18,8 +18,9 @@ import { SpecificCalibrationListComponent } from "./specificCalibrationList.comp
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificCalibrationListComponent
     ],
-    declarations: [SpecificCalibrationListComponent],})
+})
 
 export class SpecificCalibrationListModule {}

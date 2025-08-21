@@ -12,14 +12,15 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    CommonModule,
-    FormsModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProcedureToCommonRelationList
     ],
-  declarations: [ProcedureToCommonRelationList],})
+})
 class ProcedureToCommonRelationListModule { }
 
 export { ProcedureToCommonRelationListModule };

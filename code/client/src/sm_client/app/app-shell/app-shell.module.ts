@@ -376,12 +376,10 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [
-    AppShellComponent
-  ],
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes)
-  ]
+    imports: [
+        CommonModule,
+        RouterModule.forChild(routes),
+        AppShellComponent
+    ]
 })
 export class AppShellModule { }

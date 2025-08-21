@@ -21,7 +21,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         LoginIdFindFormModule,
         WorkOrderFindFormModule,
         AssetNumberFindFormModule,
@@ -31,7 +31,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         ProgramFindFormModule,
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        IssuedToUpdate,
     ],
-    declarations: [IssuedToUpdate],})
+})
 export class IssuedToUpdateModule {}

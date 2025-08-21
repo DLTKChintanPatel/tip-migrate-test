@@ -6,8 +6,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
     selector: 'dm-viewer-list',
-    template: '<div>Document Viewer List</div>',
-    standalone: false
+    template: '<div>Document Viewer List</div>'
 })
 export class DmViewerListComponent extends BaseComponentController implements OnInit, OnDestroy {
     
@@ -29,8 +28,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-    imports: [CommonModule],
-    declarations: [DmViewerListComponent],
+    imports: [CommonModule, DmViewerListComponent],
     exports: [DmViewerListComponent]
 })
 export class TipTreeListModule {}// Missing CommonModule export

@@ -26,9 +26,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonCriteriaFindFormModule,
         WarehouseFindFormModule,
         DxTextBoxModule,
-        GridModule
+        GridModule,
+        OperationToCommonCrit
     ],
-    declarations: [OperationToCommonCrit],})
+})
 class OperationToCommonCritModule { }
 
 export { OperationToCommonCritModule };

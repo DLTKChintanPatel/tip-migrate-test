@@ -7,8 +7,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'tip-crit-rec-measurements-pop-up-angular',
-    templateUrl: './critRecMeasurementsPopUp.html',
-    standalone: false
+    templateUrl: './critRecMeasurementsPopUp.html'
 })
 export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;

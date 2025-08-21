@@ -10,7 +10,7 @@ import { CmTypeIntegrationService } from "./cmTypeIntegration.svc";
 @Component({
     selector: 'cm-type-integration',
 	templateUrl: './cmTypeIntegration.html',
-    standalone: false
+    
 })
 export class CmTypeIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

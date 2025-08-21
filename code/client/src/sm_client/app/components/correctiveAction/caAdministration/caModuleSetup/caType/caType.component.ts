@@ -17,7 +17,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
 	selector: 'ca-type',
     templateUrl: './caType.html',
-    standalone: false
+    
   })
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeService: CaTypeService;

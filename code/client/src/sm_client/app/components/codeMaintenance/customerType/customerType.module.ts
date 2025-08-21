@@ -18,10 +18,9 @@ import { CustomerType } from './customerType.component';
         RouterModule,
         CustomerTypeQueryModule,
         CustomerTypeFormViewModule,
-        CustomerTypeListModule
+        CustomerTypeListModule,
+        CustomerType
     ],
-    declarations: [CustomerType],
-    
 })
 
 export class CustomerTypeModule {};

@@ -14,8 +14,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
 	selector: 'gt-reprint-receipts',
-    templateUrl: './gtReprintReceipts.html',
-    standalone: false
+    templateUrl: './gtReprintReceipts.html'
   })
 export class GtReprintReceipts extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {

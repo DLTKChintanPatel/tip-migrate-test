@@ -15,8 +15,7 @@ type KeyValueType = {
 
 @Component({
 	selector: 'download-module-type-settings', 
-	templateUrl: './downloadModuleTypeSettings.html',
-    standalone: false
+	templateUrl: './downloadModuleTypeSettings.html'
   })
 export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;

@@ -37,12 +37,9 @@ import { SmRatingHistoryComponent } from "./smRatingHistory.components";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SmRatingHistoryComponent
     ],
-    exports: [
-    ],
+    exports: [],
 })
 export class SmRatingHistoryModule {}

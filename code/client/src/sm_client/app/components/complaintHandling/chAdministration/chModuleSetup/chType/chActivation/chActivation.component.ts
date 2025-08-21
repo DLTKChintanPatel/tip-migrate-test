@@ -28,7 +28,7 @@ interface ReassigneeFindFormSettings  {
 @Component({
     selector: 'ch-activation',
     templateUrl: './chActivation.html',
-    standalone: false
+    
 })
 
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{

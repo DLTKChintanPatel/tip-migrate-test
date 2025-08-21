@@ -16,8 +16,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'am-type',
-    templateUrl: './amType.html',
-    standalone: false
+    templateUrl: './amType.html'
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     isScreenReadOnly: boolean;

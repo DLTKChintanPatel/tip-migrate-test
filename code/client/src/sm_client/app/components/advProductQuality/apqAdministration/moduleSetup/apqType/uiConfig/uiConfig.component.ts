@@ -11,7 +11,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'apq-type-ui-config',
     templateUrl: './uiConfig.html',
-    standalone: false
+    
   })
 export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

@@ -10,13 +10,11 @@ import { ClauseIdFindFormComponent  } from './clauseCodeFindForm.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
-    ],
-    declarations: [
+        FindFormGridModule,
         ClauseIdFindFormComponent
     ],
     exports: [

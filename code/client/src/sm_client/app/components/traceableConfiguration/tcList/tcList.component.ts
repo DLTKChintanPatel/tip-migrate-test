@@ -26,8 +26,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 @Component({
 	selector: 'tc-list',
-    templateUrl: './tcList.html',
-    standalone: false
+    templateUrl: './tcList.html'
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;

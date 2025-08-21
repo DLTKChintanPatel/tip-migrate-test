@@ -32,8 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        TipAttributeDirectivesModule
-    ],
-    declarations: [ GageRRQuery ],})
+        TipAttributeDirectivesModule, GageRRQuery],
+})
 
 export class GageRRQueryModule {};

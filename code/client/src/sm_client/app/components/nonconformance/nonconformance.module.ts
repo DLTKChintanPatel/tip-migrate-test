@@ -49,7 +49,7 @@ import { NcTypeListModalModule } from '../common/ncTypeListModal/ncTypeListModal
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAuditTrailModule,
         NcAdministrationModule,
         TipDownloadFileModule,
@@ -82,8 +82,9 @@ import { NcTypeListModalModule } from '../common/ncTypeListModal/ncTypeListModal
         TipNavigationBarModule,
         NcTypeListModalModule,
         // MIGRATION: Import the routing module
-        NonconformanceRoutingModule
+        NonconformanceRoutingModule,
+        NonconformanceComponent
     ],
-    declarations: [NonconformanceComponent],})
+})
 
 export class NonconformanceModule {};

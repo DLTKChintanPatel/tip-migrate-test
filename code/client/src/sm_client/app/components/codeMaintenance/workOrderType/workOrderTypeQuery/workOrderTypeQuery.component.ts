@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'work-order-type-query',
-    templateUrl: './workOrderTypeQuery.html',
-    standalone: false
+    templateUrl: './workOrderTypeQuery.html'
 })
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {

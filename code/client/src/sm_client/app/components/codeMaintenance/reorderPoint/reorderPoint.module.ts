@@ -15,18 +15,19 @@ import { ReorderPoint }  from './reorderPoint.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipDownloadFileModule,
-    ToolTypeFindFormModule,
-    StockRoomFindFormModule,
-    ConsumableInventoryFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDownloadFileModule,
+        ToolTypeFindFormModule,
+        StockRoomFindFormModule,
+        ConsumableInventoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ReorderPoint
     ],
-  declarations: [ ReorderPoint ],})
+})
 class ReorderPointModule { }
 
 export { ReorderPointModule };

@@ -15,13 +15,13 @@ import { DmTypeValidation } from './dmTypeValidation.component';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeValidation
     ],
-    declarations: [ DmTypeValidation ],
-  })
+})
   class DmTypeValidationModule { }
   
   export { DmTypeValidationModule };

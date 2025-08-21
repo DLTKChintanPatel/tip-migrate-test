@@ -23,10 +23,10 @@ import { SampleMethodToSampleSizeQueryModule } from './sampleMethodToSampleSizeQ
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        SampleMethodToSampleSizeQueryModule,SampleMethodToSampleSizeListModule,
-        SampleMethodToSampleSizeFormViewModule],
-    declarations: [SampleMethodToSampleSize],
+        SampleMethodToSampleSizeQueryModule, SampleMethodToSampleSizeListModule,
+        SampleMethodToSampleSizeFormViewModule,
+        SampleMethodToSampleSize
+    ],
 })
 
 class SampleMethodToSampleSizeModule {  }

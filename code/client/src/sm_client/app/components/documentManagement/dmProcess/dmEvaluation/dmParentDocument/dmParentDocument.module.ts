@@ -38,36 +38,37 @@ import { LinkedNcCreationPromptModule } from "../../../../tipProcessComponents/l
 import { FileFormModule } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.module";
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    // BrowserModule removed - CommonModule is sufficient for feature modules
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    GridModule,
-    TipTreeListModule,
-    TipZoomMemoFormModule,
-    ProjectFindFormModule,
-    ProgramFindFormModule,
-    ContractFindFormModule,
-    DepartmentFindFormModule,
-    DmCategoryFindFormModule,
-    ProductGroupFindFormModule,
-    ProductSubGroupFindFormModule,
-    KeywordFindFormModule,
-    FracasIdentifierFindFormModule,
-    FactoryFindFormModule,
-    TipLinkedCaCreationPromptModule,
-    DataSegmentFindFormModule,
-    TipDownloadFileModule,
-    DxHtmlEditorModule,
-    DxTextBoxModule,
-    TipNodeViewModule,
-    TipUiSortableModule,
-    LinkedNcCreationPromptModule,
-    FileFormModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        // BrowserModule removed - CommonModule is sufficient for feature modules
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        GridModule,
+        TipTreeListModule,
+        TipZoomMemoFormModule,
+        ProjectFindFormModule,
+        ProgramFindFormModule,
+        ContractFindFormModule,
+        DepartmentFindFormModule,
+        DmCategoryFindFormModule,
+        ProductGroupFindFormModule,
+        ProductSubGroupFindFormModule,
+        KeywordFindFormModule,
+        FracasIdentifierFindFormModule,
+        FactoryFindFormModule,
+        TipLinkedCaCreationPromptModule,
+        DataSegmentFindFormModule,
+        TipDownloadFileModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipNodeViewModule,
+        TipUiSortableModule,
+        LinkedNcCreationPromptModule,
+        FileFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmParentDocumentComponent
     ],
-  declarations: [ DmParentDocumentComponent ],})
+})
 export class DmParentDocumentModule {}

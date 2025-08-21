@@ -4,12 +4,13 @@ import { FindFormGridComponent  } from './findFormGrid.component';
 
 @NgModule({
     imports: [
-        GridModule
+        GridModule,
+        FindFormGridComponent
     ],
-    declarations: [FindFormGridComponent],
     exports: [
         FindFormGridComponent
-    ],})
+    ],
+})
 class FindFormGridModule { }
 
 export { FindFormGridModule };

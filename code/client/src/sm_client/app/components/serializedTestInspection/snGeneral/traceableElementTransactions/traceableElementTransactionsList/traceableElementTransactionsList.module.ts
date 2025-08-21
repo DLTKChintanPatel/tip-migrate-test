@@ -10,11 +10,11 @@ import { TraceableElementTransactionsList } from './traceableElementTransactions
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        GenericCodeMaintenanceListModule,
+        TraceableElementTransactionsList,
     ],
-  declarations: [TraceableElementTransactionsList],})
+})
 class TraceableElementTransactionsListModule { }
 
 export { TraceableElementTransactionsListModule };

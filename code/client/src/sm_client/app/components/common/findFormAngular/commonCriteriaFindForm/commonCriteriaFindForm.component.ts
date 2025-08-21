@@ -18,8 +18,7 @@ import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCr
 
 @Component({
   selector: 'tip-common-criteria-find-form',
-  templateUrl: './commonCriteriaFindForm.html',
-    standalone: false
+  templateUrl: './commonCriteriaFindForm.html'
 })
 
 export class CommonCriteriaFindFormComponent implements OnInit {

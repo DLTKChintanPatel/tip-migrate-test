@@ -21,19 +21,20 @@ import { FormsModule } from "@angular/forms";
 import { RepairOrderWorkOrdersModule } from './repairOrderWorkOrders/repairOrderWorkOrders.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        RepairOrderQueryModule,RepairOrderListModule,
-    RepairOrderFormViewModule,
-    RepairOrderWorkOrdersModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule],
-  declarations: [ RepairOrder ],})
+        RepairOrderQueryModule, RepairOrderListModule,
+        RepairOrderFormViewModule,
+        RepairOrderWorkOrdersModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        RepairOrder
+    ],
+})
 class RepairOrderModule { }
 
 export { RepairOrderModule };

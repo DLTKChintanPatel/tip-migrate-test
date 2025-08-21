@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'am-escalation',
-    templateUrl: './amEscalation.html',
-    standalone: false
+    templateUrl: './amEscalation.html'
   })
 export class AmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     amEscalationService: AmEscalationService;

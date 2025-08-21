@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
@@ -40,8 +40,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PoNumberFindFormModule,
         PartNumberFindFormModule,
         LocationFindFormModule,
-        ReceiverFindFormModule],
-  declarations: [RiMaintainLocByInspectionQuery],})
+        ReceiverFindFormModule,
+        RiMaintainLocByInspectionQuery
+    ],
+})
 class RiMaintainLocByInspectionQueryModule { }
 
 export { RiMaintainLocByInspectionQueryModule };

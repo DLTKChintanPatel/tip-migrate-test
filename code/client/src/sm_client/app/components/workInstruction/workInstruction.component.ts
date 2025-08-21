@@ -34,8 +34,7 @@ import { isNullOrEmpty } from '../../utils/objectUtils';
 
 @Component({
 	selector: 'work-instruction',
-    templateUrl: './workInstruction.html',
-    standalone: false
+    templateUrl: './workInstruction.html'
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     

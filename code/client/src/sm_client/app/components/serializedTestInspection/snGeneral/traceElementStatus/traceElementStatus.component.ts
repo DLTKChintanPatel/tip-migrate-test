@@ -19,8 +19,7 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/comm
 
 @Component({
 	selector: 'trace-element-status',
-    templateUrl: './traceElementStatus.html',
-    standalone: false
+    templateUrl: './traceElementStatus.html'
   })
 export class TraceElementStatus extends BaseComponentController implements OnInit, OnDestroy{
     traceElementStatusService: TraceElementStatusService;

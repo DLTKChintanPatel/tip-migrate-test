@@ -6,8 +6,10 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         GridModule,
-        CommonModule],
-    declarations: [ TipSfeMultiOpClockComponent ],
-    exports: [ TipSfeMultiOpClockComponent ],})
+        CommonModule,
+        TipSfeMultiOpClockComponent
+    ],
+    exports: [TipSfeMultiOpClockComponent],
+})
 class TipSfeMultiOpClockModule {};
 export { TipSfeMultiOpClockModule };

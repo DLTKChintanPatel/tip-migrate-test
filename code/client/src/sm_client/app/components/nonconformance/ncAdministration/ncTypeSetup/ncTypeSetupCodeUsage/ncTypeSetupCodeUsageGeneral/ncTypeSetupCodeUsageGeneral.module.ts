@@ -18,17 +18,18 @@ import { StandardDispositionFindFormModule } from "src/sm_client/app/components/
 import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StandardDispositionFindFormModule,
-    DispositionCodeFindFormModule
+        DispositionCodeFindFormModule,
+        NcTypeSetupCodeUsageGeneral
     ],
-  declarations: [ NcTypeSetupCodeUsageGeneral ],})
+})
 class NcTypeSetupCodeUsageGeneralModule { }
 
 export { NcTypeSetupCodeUsageGeneralModule };

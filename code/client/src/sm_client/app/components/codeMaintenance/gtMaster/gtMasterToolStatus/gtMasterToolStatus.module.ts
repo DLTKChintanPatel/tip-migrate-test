@@ -32,9 +32,10 @@ import { AssetCriticalityFindFormModule } from '../../../common/findFormAngular/
         TipInfoDrilldownModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
-        TipQaUiModule
+        TipQaUiModule,
+        GtMasterToolStatusComponent
     ],
-    declarations: [GtMasterToolStatusComponent],})
+})
 
 class GtMasterToolStatusModule {};
 export { GtMasterToolStatusModule };

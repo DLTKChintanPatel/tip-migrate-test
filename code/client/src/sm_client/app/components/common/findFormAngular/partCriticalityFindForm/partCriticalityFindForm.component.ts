@@ -12,8 +12,7 @@ import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dat
 
 @Component({
   selector: 'tip-part-criticality-find-form',
-  templateUrl: './partCriticalityFindForm.html',
-    standalone: false
+  templateUrl: './partCriticalityFindForm.html'
 })
 
 export class PartCriticalityFindFormComponent implements OnInit {

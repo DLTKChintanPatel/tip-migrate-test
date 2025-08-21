@@ -12,13 +12,12 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericNotificationTemplateModule,
+    imports: [
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        ChNotificationTemplate
     ],
-  declarations: [ ChNotificationTemplate],
-  
 })
 class ChNotificationTemplateModule { }
 

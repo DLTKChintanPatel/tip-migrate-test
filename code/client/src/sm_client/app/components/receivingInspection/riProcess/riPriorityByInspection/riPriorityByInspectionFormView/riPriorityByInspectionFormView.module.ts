@@ -14,15 +14,16 @@ import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenanc
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiPriorityByInspectionFormView
     ],
-  declarations: [RiPriorityByInspectionFormView],})
+})
 class RiPriorityByInspectionFormViewModule { }
 
 export { RiPriorityByInspectionFormViewModule };

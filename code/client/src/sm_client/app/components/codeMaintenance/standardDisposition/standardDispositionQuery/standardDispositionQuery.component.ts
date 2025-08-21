@@ -14,8 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'standard-disposition-query',
-	templateUrl: './standardDispositionQuery.html',
-    standalone: false
+	templateUrl: './standardDispositionQuery.html'
   })
 export class StandardDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -12,8 +12,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'training-management-module',
-    templateUrl: './trainingManagementModule.html',
-    standalone: false
+    templateUrl: './trainingManagementModule.html'
 })
 export class TrainingManagementModuleComponent {
     @Input() lang: any;

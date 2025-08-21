@@ -16,15 +16,14 @@ import { TmPersonnelTypeQueryModule } from "./tmPersonnelTypeQuery/tmPersonnelTy
 // import { TmPersonnelTypeListModule } from "./tmPersonnelTypeList/tmPersonnelTypeList.module"; // Module file missing
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         TmPersonnelTypeFormViewModule,
-    // TmPersonnelTypeListModule, // Module file missing
-    TmPersonnelTypeQueryModule
+        // TmPersonnelTypeListModule, // Module file missing
+        TmPersonnelTypeQueryModule,
+        TmPersonnelType
     ],
-  declarations: [ TmPersonnelType ],
-  
 })
 export class TmPersonnelTypeModule { }

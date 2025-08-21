@@ -12,13 +12,12 @@ import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 import { GenericNotificationTemplateModule } from './caNotificationTemplate.component';
 
 @NgModule({
-  imports: [
-    GenericNotificationTemplateModule,
+    imports: [
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        CaNotificationTemplate
     ],
-  declarations: [ CaNotificationTemplate],
-  
 })
 class CaNotificationTemplateModule { }
 

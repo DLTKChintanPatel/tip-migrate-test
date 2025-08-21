@@ -22,13 +22,14 @@ import { SourceIdentificationComponent } from "./sourceIdentification.component"
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipInfoDrilldownModule,
         TipQaUiModule,
         TipUiSortableModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SourceIdentificationComponent
     ],
-    declarations: [ SourceIdentificationComponent],})
+})
 export class SourceIdentificationModule {}
 

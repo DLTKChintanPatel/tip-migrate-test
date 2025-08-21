@@ -46,7 +46,7 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
 @Component({
     selector: 'tm-skill-level-training',
     templateUrl: './tmSkillLevelTraining.html',
-    standalone: false
+    
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
    

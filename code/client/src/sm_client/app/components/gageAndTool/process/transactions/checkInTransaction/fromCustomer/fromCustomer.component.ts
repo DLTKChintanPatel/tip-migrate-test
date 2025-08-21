@@ -20,7 +20,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 @Component({
     selector: 'check-in-transaction-from-customer',
     templateUrl: './fromCustomer.html',
-    standalone: false
+    
 })
 export class CheckInTransactionFromCustomerComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerNumberMRUValues: string[];

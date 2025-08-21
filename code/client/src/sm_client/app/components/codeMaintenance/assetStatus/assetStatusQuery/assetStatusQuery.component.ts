@@ -17,8 +17,7 @@ import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetSta
 
 @Component({
 	selector: 'asset-status-query',
-	templateUrl: './assetStatusQuery.html',
-    standalone: false
+	templateUrl: './assetStatusQuery.html'
   })
 export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusQueryService: AssetStatusQueryService;

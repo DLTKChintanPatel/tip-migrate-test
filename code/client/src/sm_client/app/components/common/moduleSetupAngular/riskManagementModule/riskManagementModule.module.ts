@@ -10,8 +10,7 @@ import { RiskManagementModuleComponent  } from './riskManagementModule.component
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         RiskManagementModuleComponent
     ],
     exports: [

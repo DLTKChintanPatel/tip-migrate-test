@@ -16,8 +16,10 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately,
         DxHtmlEditorModule,
-        TipZoomMemoFormModule],
-    declarations: [SnProcessReportTypeBodyAndClosing],})
+        TipZoomMemoFormModule,
+        SnProcessReportTypeBodyAndClosing
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

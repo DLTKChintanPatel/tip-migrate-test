@@ -25,7 +25,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,    
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule,
@@ -37,7 +37,8 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         FailureModeFindFormModule,
         ReassigneeFindFormModule,
         DxTextBoxModule,
-        TipTaskPlanCommonModule
+        TipTaskPlanCommonModule,
+        FmeTaskPlanComponent
     ],
-    declarations: [FmeTaskPlanComponent],})
+})
 export class FmeTaskPlanModule {};

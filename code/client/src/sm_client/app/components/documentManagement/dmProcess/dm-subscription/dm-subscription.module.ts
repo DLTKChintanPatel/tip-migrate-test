@@ -8,8 +8,9 @@ import { DmSubscriptionComponent  } from './dm-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule
+        TipProcessSubscriptionModule,
+        DmSubscriptionComponent
     ],
-    declarations: [DmSubscriptionComponent],
-    exports: [DmSubscriptionComponent],})
+    exports: [DmSubscriptionComponent],
+})
 export class DmSubscriptionModule {}

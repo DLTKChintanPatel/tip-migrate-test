@@ -18,8 +18,7 @@ let childScope = {};
 let parentScope = {};
 @Component({
     selector: 'sfe-routing-mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html',
-    standalone: false
+    templateUrl: './massUpdateWorkOrder.html'
   })
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;

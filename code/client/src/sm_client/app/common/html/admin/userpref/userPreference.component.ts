@@ -2,8 +2,7 @@ import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'user-preference',
-    templateUrl: './userPreference.html',
-    standalone: false
+    templateUrl: './userPreference.html'
 })
 
 export class UserPreferenceComponent {

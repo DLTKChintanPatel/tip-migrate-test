@@ -21,8 +21,9 @@ import { TmSkillRelationListModule } from './tmSkillRelationList/tmSkillRelation
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmPersonnelToSkillRelationListModule,
-        TmSkillRelationListModule],
-    declarations: [TmPersonnelToSkillRelationComponent],
+        TmSkillRelationListModule,
+        TmPersonnelToSkillRelationComponent
+    ],
 })
 
 class TmPersonnelToSkillRelationModule {};

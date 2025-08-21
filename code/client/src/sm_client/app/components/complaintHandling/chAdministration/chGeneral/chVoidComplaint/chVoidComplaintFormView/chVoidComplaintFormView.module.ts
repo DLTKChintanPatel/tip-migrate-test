@@ -18,18 +18,19 @@ import { CommonModule } from '@angular/common';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChVoidComplaintFormView
     ],
-  declarations: [ChVoidComplaintFormView],})
+})
 class ChVoidComplaintFormViewModule { }
 
 export { ChVoidComplaintFormViewModule };

@@ -15,15 +15,14 @@ import { NcTypeSetupVoidRevReassign }  from './ncTypeSetupVoidRevReassign.compon
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupVoidRevReassign
     ],
-  declarations: [ NcTypeSetupVoidRevReassign ],
-  
 })
 class NcTypeSetupVoidRevReassignModule { }
 

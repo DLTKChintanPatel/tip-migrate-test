@@ -17,16 +17,17 @@ import { CountryCodeFindFormModule } from "../../../common/findFormAngular/count
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    CountryCodeFindFormModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        CountryCodeFindFormModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ExportLicenseCountryCodeRel
     ],
-  declarations: [ExportLicenseCountryCodeRel],})
+})
 class ExportLicenseCountryCodeRelModule { }
 
 export { ExportLicenseCountryCodeRelModule };

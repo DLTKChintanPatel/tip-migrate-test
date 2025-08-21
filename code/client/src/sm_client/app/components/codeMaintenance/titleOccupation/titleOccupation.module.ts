@@ -12,16 +12,15 @@ import { TitleOccupation }  from './titleOccupation.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TitleOccupationQueryModule,
-    TitleOccupationListModule,
-    TitleOccupationDetailsModule
+        TitleOccupationQueryModule,
+        TitleOccupationListModule,
+        TitleOccupationDetailsModule,
+        TitleOccupation
     ],
-  declarations: [ TitleOccupation ],
-  
 })
 class TitleOccupationModule { }
 

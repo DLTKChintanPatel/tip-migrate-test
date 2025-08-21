@@ -15,9 +15,9 @@ import { EventsUiConfigComponent } from './eventsUiConfig.component';
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        EventsUiConfigComponent
     ],
-    declarations: [EventsUiConfigComponent],
 })
 class EventsUiConfigModule { }
 

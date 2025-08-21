@@ -24,11 +24,12 @@ import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
         GenericCodeMaintenanceFormViewModule,
         DxRadioGroupModule,
         DxTemplateModule,
-        DxChartModule,     
+        DxChartModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        LoggedInUsersChartComponent
     ],
-    declarations: [LoggedInUsersChartComponent],})
+})
 
 class LoggedInUsersChartModule { }
 export { LoggedInUsersChartModule }

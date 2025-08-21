@@ -14,13 +14,14 @@ import {GenericCodeMaintenanceListModule} from "../../../../../codeMaintenance/g
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GridModule,
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqProcessReportTypeList
     ],
-  declarations: [ApqProcessReportTypeList],})
+})
 class ApqProcessReportTypeListModule { }
 
 export { ApqProcessReportTypeListModule };

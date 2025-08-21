@@ -17,16 +17,17 @@ import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfo
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmVoidDocumentFormView
     ],
-  declarations: [DmVoidDocumentFormView],})
+})
 class DmVoidDocumentFormViewModule { }
 
 export { DmVoidDocumentFormViewModule };

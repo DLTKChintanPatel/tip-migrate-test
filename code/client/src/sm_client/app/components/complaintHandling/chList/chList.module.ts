@@ -23,12 +23,11 @@ import { ChListComponent } from "./chList.component";
         TipPivotGridModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ChListComponent
     ],
     exports: [
         ChListComponent
-    ],})
+    ],
+})
 export class ChListModule {}

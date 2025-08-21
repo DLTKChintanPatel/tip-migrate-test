@@ -15,14 +15,13 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         DataSegmentFindFormComponent
     ],
     exports: [

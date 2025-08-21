@@ -16,8 +16,7 @@ import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/gen
 
 @Component({
 	selector: 'ri-clause-query',
-	templateUrl: './riClauseQuery.html',
-    standalone: false
+	templateUrl: './riClauseQuery.html'
   })
 export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
     riClauseQueryService: RiClauseQueryService;

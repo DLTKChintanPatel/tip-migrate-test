@@ -34,8 +34,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 
 @Component({
     selector: 'ri-initiation-modal',
-    templateUrl: './RIInitiation.html',
-    standalone: false
+    templateUrl: './RIInitiation.html'
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;

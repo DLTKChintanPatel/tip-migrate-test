@@ -32,31 +32,31 @@ import { NcTypeSetupDispCodeRelationModule } from "./ncTypeSetupDispCodeRelation
 import { NcTypeSetupUiConfigModule } from "./ncTypeSetupUiConfig/ncTypeSetupUiConfig.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupNcTypeListModule,
-    NcTypeSetupActivationModule,
-    NcTypeSetupIntegrationModule,
-    NcTypeSetupCodeUsageModule,
-    NcTypeSetupPopupModule,
-    NcTypeSetupValidationModule,
-    NcTypeSetupVoidRevReassignModule,
-    NcTypeSetupNotificationsModule,
-    NcTypeSetupCommentsModule,
-    NcTypeSetupHistoryModule,
-    NcTypeSetupApprovalGroupModule,
-    NcTypeSetupTaskPlanTemplateModule,
-    NcTypeSetupCaTypeRelationModule,
-    NcTypeSetupProcessReportTypeRelationModule,
-    NcTypeSetupCauseCodeRelationModule,
-    NcTypeSetupDefectCodeRelationModule,
-    NcTypeSetupDispCodeRelationModule,
-    NcTypeSetupUiConfigModule],
-  declarations: [ NcTypeSetup ],
-  
+        NcTypeSetupActivationModule,
+        NcTypeSetupIntegrationModule,
+        NcTypeSetupCodeUsageModule,
+        NcTypeSetupPopupModule,
+        NcTypeSetupValidationModule,
+        NcTypeSetupVoidRevReassignModule,
+        NcTypeSetupNotificationsModule,
+        NcTypeSetupCommentsModule,
+        NcTypeSetupHistoryModule,
+        NcTypeSetupApprovalGroupModule,
+        NcTypeSetupTaskPlanTemplateModule,
+        NcTypeSetupCaTypeRelationModule,
+        NcTypeSetupProcessReportTypeRelationModule,
+        NcTypeSetupCauseCodeRelationModule,
+        NcTypeSetupDefectCodeRelationModule,
+        NcTypeSetupDispCodeRelationModule,
+        NcTypeSetupUiConfigModule,
+        NcTypeSetup
+    ],
 })
 class NcTypeSetupModule { }
 

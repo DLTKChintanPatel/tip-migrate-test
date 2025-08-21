@@ -26,7 +26,7 @@ import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/data
 @Component({
     selector: 'factory-to-operation-relation-operation-code',
     templateUrl: './factoryToOperationRelationOperationCode.html',
-    standalone: false
+    
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService;

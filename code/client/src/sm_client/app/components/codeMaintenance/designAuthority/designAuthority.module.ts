@@ -18,10 +18,9 @@ import { DesignAuthority } from './designAuthority.component';
         RouterModule,
         DesignAuthorityQueryModule,
         DesignAuthorityListModule,
-        DesignAuthorityFormViewModule
+        DesignAuthorityFormViewModule,
+        DesignAuthority
     ],
-    declarations: [ DesignAuthority ],
-    
 })
 class DesignAuthorityModule {};
 

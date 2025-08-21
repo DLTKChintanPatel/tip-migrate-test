@@ -16,16 +16,14 @@ import {ComplaintCodeFormViewModule} from "./complaintCodeFormView/complaintCode
 import {ComplaintCode} from './complaintCode.component';
 
 @NgModule({
-  imports: [
-      CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ComplaintCodeQueryModule,ComplaintCodeListModule,
-      ComplaintCodeFormViewModule
+        ComplaintCodeQueryModule, ComplaintCodeListModule,
+        ComplaintCodeFormViewModule,
+        ComplaintCode
     ],
-    declarations: [ComplaintCode],
-    
 })
 class ComplaintCodeModule { }
  

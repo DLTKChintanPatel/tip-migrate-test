@@ -17,9 +17,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-    declarations: [
-        LoginIdProgramCodeAccessComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
@@ -27,8 +24,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         ProgramFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],})
+        RouterModule.forChild([]),
+        LoginIdProgramCodeAccessComponent
+    ],
+})
 class LoginIdProgramCodeAccessModule {};
 
 export { LoginIdProgramCodeAccessModule };

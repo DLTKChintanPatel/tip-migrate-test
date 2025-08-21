@@ -18,7 +18,7 @@ import {
 @Component({
     selector: 'nc-process-report-type-body-and-closing',
     templateUrl: './ncProcessReportTypeBodyAndClosing.html',
-    standalone: false
+    
 })
 export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService;

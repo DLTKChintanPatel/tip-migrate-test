@@ -16,16 +16,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipInfoDrilldownModule,
         ManufacturerFindFormModule,
         PartNumberFindFormModule,
         PoNumberFindFormModule,
         SupplierFindFormModule,
         TipAttributeDirectivesModule,
-        TipDateFieldModule
+        TipDateFieldModule,
+        SourceCreateComponent
     ],
-    declarations: [ SourceCreateComponent],
-    exports: [SourceCreateComponent],})
+    exports: [SourceCreateComponent],
+})
 
 export class SourceCreateModule {};

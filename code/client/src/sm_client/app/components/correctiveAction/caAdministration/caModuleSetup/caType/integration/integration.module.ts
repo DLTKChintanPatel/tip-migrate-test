@@ -13,14 +13,13 @@ import { RouterModule } from "@angular/router";
 import { CaTypeIntegration } from './integration.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeIntegration
     ],
-  declarations: [ CaTypeIntegration ],
-  
 })
 @NgModule({
   imports: [],

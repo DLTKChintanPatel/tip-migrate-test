@@ -36,8 +36,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 
 @Component({
 	selector: 'fme-tracking-report',
-    templateUrl: './fmeTrackingReport.html',
-    standalone: false
+    templateUrl: './fmeTrackingReport.html'
   })
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;

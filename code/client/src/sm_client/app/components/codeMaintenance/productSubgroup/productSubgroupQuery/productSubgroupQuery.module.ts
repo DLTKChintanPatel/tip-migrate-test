@@ -11,13 +11,12 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        ProductSubgroupQuery,
     ],
-    declarations: [ProductSubgroupQuery],
 })
 class ProductSubgroupQueryModule { }
 

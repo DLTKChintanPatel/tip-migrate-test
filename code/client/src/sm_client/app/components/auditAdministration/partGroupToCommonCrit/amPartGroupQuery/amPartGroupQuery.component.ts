@@ -18,8 +18,7 @@ import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservic
 
 @Component({
 	selector: 'part-group-to-common-crit-query',
-	templateUrl: './amPartGroupQuery.html',
-    standalone: false
+	templateUrl: './amPartGroupQuery.html'
   })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;

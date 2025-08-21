@@ -17,8 +17,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 
 @Component({
 	selector: 'gt-type-list',
-    templateUrl: './gtTypeList.html',
-    standalone: false
+    templateUrl: './gtTypeList.html'
   })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

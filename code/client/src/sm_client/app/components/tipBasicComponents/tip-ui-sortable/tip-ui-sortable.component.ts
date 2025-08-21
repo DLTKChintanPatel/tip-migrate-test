@@ -55,8 +55,7 @@ export type TipUiSortableOptions = {
 @Component({
   selector: 'tip-ui-sortable',
   templateUrl: './tip-ui-sortable.component.html',
-  styleUrls: ['./tip-ui-sortable.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-ui-sortable.component.scss']
 })
 export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges {
   /**

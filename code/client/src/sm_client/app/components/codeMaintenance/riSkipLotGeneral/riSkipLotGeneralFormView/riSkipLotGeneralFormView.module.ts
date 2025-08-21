@@ -13,14 +13,15 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 import { PartGroupFindFormModule } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    PartGroupFindFormModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        PartGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiSkipLotGeneralFormView
     ],
-  declarations: [RiSkipLotGeneralFormView],})
+})
 export class RiSkipLotGeneralFormViewModule {}

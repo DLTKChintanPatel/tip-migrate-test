@@ -13,17 +13,18 @@ import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        EndUsePartModelFormView
     ],
-  declarations: [EndUsePartModelFormView],})
+})
 class EndUsePartModelFormViewModule { }
 
 export { EndUsePartModelFormViewModule };

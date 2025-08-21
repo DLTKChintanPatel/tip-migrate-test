@@ -17,16 +17,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DispositionCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DispositionCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcTypeSetupDispCodeRelation
     ],
-  declarations: [NcTypeSetupDispCodeRelation],})
+})
 class NcTypeSetupDispCodeRelationModule { }
 
 export { NcTypeSetupDispCodeRelationModule };

@@ -20,19 +20,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ProgramFindFormModule,
-    LoginIdFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ProgramFindFormModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProgramToPlanApprovalRelationQuery
     ],
-  declarations: [ProgramToPlanApprovalRelationQuery],})
+})
 class ProgramToPlanApprovalRelationQueryModule { }
 
 export { ProgramToPlanApprovalRelationQueryModule };

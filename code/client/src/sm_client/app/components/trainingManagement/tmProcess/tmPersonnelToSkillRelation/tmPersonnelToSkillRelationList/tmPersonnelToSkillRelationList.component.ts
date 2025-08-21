@@ -19,7 +19,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
 	templateUrl: './tmPersonnelToSkillRelationList.html',
-    standalone: false
+    
 })
 
 export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

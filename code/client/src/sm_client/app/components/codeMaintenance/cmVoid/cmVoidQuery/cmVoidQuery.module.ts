@@ -21,20 +21,21 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { PoNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipQaUiModule,
-    PartNumberFindFormModule,
-    PoNumberFindFormModule,
-    ChangeManagementFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipQaUiModule,
+        PartNumberFindFormModule,
+        PoNumberFindFormModule,
+        ChangeManagementFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CmVoidQuery
     ],
-  declarations: [CmVoidQuery],})
+})
 class CmVoidQueryModule { }
 
 export { CmVoidQueryModule };

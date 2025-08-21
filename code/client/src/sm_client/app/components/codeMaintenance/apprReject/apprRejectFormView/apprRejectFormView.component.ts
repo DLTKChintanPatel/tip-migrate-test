@@ -16,8 +16,7 @@ import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.m
 
 @Component({
 	selector: 'appr-reject-form-view',
-	templateUrl: './apprRejectFormView.html',
-    standalone: false
+	templateUrl: './apprRejectFormView.html'
 })
 
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {

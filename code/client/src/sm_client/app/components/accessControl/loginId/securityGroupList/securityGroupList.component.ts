@@ -25,7 +25,7 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
 @Component({
     selector: 'security-group-list',
     templateUrl: './securityGroupList.html',
-    standalone: false
+    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

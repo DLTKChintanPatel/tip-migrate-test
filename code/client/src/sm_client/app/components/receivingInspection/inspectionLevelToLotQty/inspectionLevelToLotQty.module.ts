@@ -22,8 +22,9 @@ import { FormsModule } from '@angular/forms';
         InspectionlevellotqtyrelModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        InspectionLevelToLotQty
     ],
-    declarations: [ InspectionLevelToLotQty ],})
+})
 export class InspectionLevelToLotQtyModule {}
 

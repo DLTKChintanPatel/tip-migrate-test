@@ -37,8 +37,7 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
 @Component({
   selector: 'tip-attachment-bar-core',
   templateUrl: './tip-attachment-bar-core.component.html',
-  styleUrls: ['./tip-attachment-bar-core.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-attachment-bar-core.component.scss']
 })
 export class TipAttachmentBarCoreComponent implements OnChanges {
   static numberOfAttachmentBar = 1;

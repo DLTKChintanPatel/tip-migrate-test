@@ -10,7 +10,7 @@ import { CmTypeVoidRevisionReassignService } from "./cmTypeVoidRevisionReassign.
 @Component({
     selector: 'cm-type-void-revision-reassign',
 	templateUrl: './cmTypeVoidRevisionReassign.html',
-    standalone: false
+    
 })
 export class CmTypeVoidRevisionReassignComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

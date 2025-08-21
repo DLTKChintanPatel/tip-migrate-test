@@ -23,10 +23,9 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-    declarations: [ExportLicenseFormView],
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxCheckBoxModule,
@@ -38,9 +37,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        TipInfoDrilldownModule
-    ],})
+        TipInfoDrilldownModule,
+        ExportLicenseFormView
+    ],
+})
 class ExportLicenseFormViewModule { }
 
 export { ExportLicenseFormViewModule };

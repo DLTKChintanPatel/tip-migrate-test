@@ -16,8 +16,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-part-number-find-form',
-  templateUrl: './partNumberFindForm.html',
-    standalone: false
+  templateUrl: './partNumberFindForm.html'
 })
 
 export class PartNumberFindFormComponent implements AfterViewInit {

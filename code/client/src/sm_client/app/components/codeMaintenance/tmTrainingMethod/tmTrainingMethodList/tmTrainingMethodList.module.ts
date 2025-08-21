@@ -9,9 +9,10 @@ import { RouterModule } from "@angular/router";
 import { TmTrainingMethodList } from './tmTrainingMethodList.component';
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmTrainingMethodList
     ],
-  declarations: [TmTrainingMethodList],})
+})
 export class TmTrainingMethodListModule {}

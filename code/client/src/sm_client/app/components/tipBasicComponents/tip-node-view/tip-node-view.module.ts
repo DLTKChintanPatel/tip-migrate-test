@@ -3,14 +3,12 @@ import { CommonModule } from '@angular/common';
 import { TipNodeViewComponent  } from './tip-node-view.component';
 
 @NgModule({
-  declarations: [
-    TipNodeViewComponent
-  ],
-  imports: [
-    CommonModule
+    imports: [
+        CommonModule,
+        TipNodeViewComponent
     ],
-  exports: [
-    TipNodeViewComponent
-  ]
+    exports: [
+        TipNodeViewComponent
+    ]
 })
 export class TipNodeViewModule { }

@@ -16,7 +16,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
 	selector: 'tm-personnel-class',
     templateUrl: './tmPersonnelClass.html',
-    standalone: false
+    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;

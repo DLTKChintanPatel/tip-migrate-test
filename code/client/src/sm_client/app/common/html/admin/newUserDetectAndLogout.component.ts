@@ -2,8 +2,7 @@ import { Component, Input } from "@angular/core";
 
 @Component({
     selector: 'new-user-detect-and-logout',
-    templateUrl: './newUserDetectAndLogout.html',
-    standalone: false
+    templateUrl: './newUserDetectAndLogout.html'
 })
 
 export class NewUserDetectAndLogoutComponent {

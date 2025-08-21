@@ -17,8 +17,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
-    templateUrl: './riMaintainLocByInspectionFormView.html',
-    standalone: false
+    templateUrl: './riMaintainLocByInspectionFormView.html'
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;

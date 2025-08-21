@@ -21,9 +21,9 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmCourseTemplateListModule,
-        TmCourseTemplateCourseModule],
-    declarations: [TmCourseTemplate],
-    
+        TmCourseTemplateCourseModule,
+        TmCourseTemplate
+    ],
 })
 class TmCourseTemplateModule{}
 export {TmCourseTemplateModule};

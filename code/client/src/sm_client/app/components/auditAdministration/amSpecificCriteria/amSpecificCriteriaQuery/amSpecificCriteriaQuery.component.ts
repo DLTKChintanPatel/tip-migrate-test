@@ -22,8 +22,7 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 
 @Component({
 	selector: 'am-specific-criteria-query',
-	templateUrl: './amSpecificCriteriaQuery.html',
-    standalone: false
+	templateUrl: './amSpecificCriteriaQuery.html'
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

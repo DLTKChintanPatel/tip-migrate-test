@@ -19,9 +19,9 @@ import { CommonModule } from "@angular/common";
         TipAttributeDirectivesModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmTypeCriteriaComponent
     ],
-    declarations: [AmTypeCriteriaComponent],
 })
 class AmTypeCriteriaModule {};
 

@@ -12,8 +12,7 @@ import { ChProductSubgroup } from "../../../../common/dataservice/domain/chProdu
 
 @Component({
   selector: 'tip-product-sub-group-find-form',
-  templateUrl: './productSubGroupFindForm.html',
-    standalone: false
+  templateUrl: './productSubGroupFindForm.html'
 })
 
 export class ProductSubGroupFindFormComponent implements OnInit {

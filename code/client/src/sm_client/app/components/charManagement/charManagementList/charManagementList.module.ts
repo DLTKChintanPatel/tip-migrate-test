@@ -10,11 +10,11 @@ import { CharManagementList } from './charManagementList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        GridModule,
+        CharManagementList,
     ],
-  declarations: [CharManagementList],})
+})
 class CharManagementListModule { }
 
 export { CharManagementListModule };

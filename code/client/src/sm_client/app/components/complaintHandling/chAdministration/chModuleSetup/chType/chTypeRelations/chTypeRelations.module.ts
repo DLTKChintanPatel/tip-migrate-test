@@ -35,8 +35,9 @@ import { ChTypeRelSourceCodeModule } from './chTypeRelSourceCode/ChTypeRelSource
         ChTypeRelProductSubgroupModule,
         ChTypeRelProgramCodeModule,
         ChTypeRelApprovalGroupModule,
-        ChTypeRelProcessReportTypeModule],
-    declarations: [ChTypeRelationsComponent],
+        ChTypeRelProcessReportTypeModule,
+        ChTypeRelationsComponent
+    ],
 })
 
 @NgModule({

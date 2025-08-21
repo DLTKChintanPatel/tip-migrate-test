@@ -15,7 +15,7 @@ import { DefectLocationToDefectRelationCommonController } from './defectLocation
 @Component({
 	selector: 'defect-location-to-defect-relation',
     templateUrl: './defectLocationToDefectRelation.html',
-    standalone: false
+    
   })
 export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;

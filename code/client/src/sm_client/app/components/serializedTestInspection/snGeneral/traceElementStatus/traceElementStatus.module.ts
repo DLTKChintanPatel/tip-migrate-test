@@ -19,19 +19,20 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    TraceElementStatusQueryModule,
-    TraceElementStatusListModule,
-    TraceElementStatusFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    WorkOrderFindFormModule,
+    imports: [
+        CommonModule,
+        TraceElementStatusQueryModule,
+        TraceElementStatusListModule,
+        TraceElementStatusFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceElementStatus
     ],
-  declarations: [ TraceElementStatus ],})
+})
 class TraceElementStatusModule { }
 
 export { TraceElementStatusModule };

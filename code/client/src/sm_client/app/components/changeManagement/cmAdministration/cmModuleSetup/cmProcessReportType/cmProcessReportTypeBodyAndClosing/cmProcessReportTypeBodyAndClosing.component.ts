@@ -18,7 +18,7 @@ import {
 @Component({
     selector: 'cm-process-report-type-body-and-closing',
     templateUrl: './cmProcessReportTypeBodyAndClosing.html',
-    standalone: false
+    
 })
 export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService;

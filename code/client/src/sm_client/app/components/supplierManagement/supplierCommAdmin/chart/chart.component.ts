@@ -6,8 +6,7 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
 
 @Component({
     selector: 'supplier-comm-admin-chart',
-    templateUrl: './chart.html',
-    standalone: false
+    templateUrl: './chart.html'
 })
 export class Chart extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     domain: SupplierCommAdminDomain;

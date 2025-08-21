@@ -15,8 +15,7 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-default',
-    templateUrl: './default.html',
-    standalone: false
+    templateUrl: './default.html'
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
     defaultService: DefaultService;

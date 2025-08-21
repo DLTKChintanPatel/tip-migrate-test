@@ -16,14 +16,15 @@ import { FactoryFindFormModule } from "src/sm_client/app/components/common/findF
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    FactoryFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        LocationToFactoryRelationResultComponent
     ],
-  declarations: [LocationToFactoryRelationResultComponent],})
+})
 export class LocationToFactoryRelationResultModule {}

@@ -16,7 +16,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 @Component({
 	selector: 'ch-person-or-approval-group',
     templateUrl: './chPersonOrApprovalGroup.html',
-    standalone: false
+    
   })
 export class ChPersonOrApprovalGroup extends BaseComponentController implements OnInit, OnDestroy{
    

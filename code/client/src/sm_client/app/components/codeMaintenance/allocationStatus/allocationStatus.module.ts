@@ -16,18 +16,19 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    AllocationStatusListModule,
-    AllocationStatusFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    GridModule
+        AllocationStatusListModule,
+        AllocationStatusFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        GridModule,
+        AllocationStatus
     ],
-  declarations: [ AllocationStatus ],})
+})
 class AllocationStatusModule { }
 
 export { AllocationStatusModule };

@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../codeM
 // import { FactoryFindFormModule } from './factoryToDefectRelationQuery.component'; // MIGRATION: Module not exported
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    // FactoryFindFormModule, // MIGRATION: Module not exported
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        // FactoryFindFormModule, // MIGRATION: Module not exported
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FactoryToDefectRelationQuery
     ],
-  declarations: [FactoryToDefectRelationQuery],})
+})
 class FactoryToDefectRelationQueryModule { }
 
 export { FactoryToDefectRelationQueryModule };

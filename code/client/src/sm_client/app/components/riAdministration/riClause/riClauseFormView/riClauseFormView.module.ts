@@ -17,13 +17,15 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately,
         TipAttachmentBarModule,
-        DxHtmlEditorModule],
-  declarations: [RiClauseFormView],})
+        DxHtmlEditorModule,
+        RiClauseFormView
+    ],
+})
 class RiClauseFormViewModule { }
 
 export { RiClauseFormViewModule };

@@ -16,16 +16,15 @@ import { NcTypeSetupCodeUsageForce }  from './ncTypeSetupCodeUsageForce.componen
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcTypeSetupCodeUsageForce
     ],
-  declarations: [ NcTypeSetupCodeUsageForce ],
-  
 })
 class NcTypeSetupCodeUsageForceModule { }
 

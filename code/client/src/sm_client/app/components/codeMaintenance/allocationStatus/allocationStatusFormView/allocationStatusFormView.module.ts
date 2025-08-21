@@ -14,17 +14,18 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    GridModule,
-    DxTextBoxModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        GridModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AllocationStatusFormView
     ],
-  declarations: [AllocationStatusFormView],})
+})
 class AllocationStatusFormViewModule { }
 
 export { AllocationStatusFormViewModule };

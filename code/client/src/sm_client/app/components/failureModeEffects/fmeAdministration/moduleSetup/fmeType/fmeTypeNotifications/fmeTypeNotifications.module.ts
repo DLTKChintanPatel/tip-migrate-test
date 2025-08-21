@@ -19,10 +19,10 @@ import { FmeEscalationModule } from './fmeEscalation/fmeEscalation.module';
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    FmeEscalationModule,
-        FmeNotificationModule
+        FmeEscalationModule,
+        FmeNotificationModule,
+        FmeTypeNotificationsComponent
     ],
-    declarations: [FmeTypeNotificationsComponent],
 })
 class FmeTypeNotificationsModule {};
 export { FmeTypeNotificationsModule };

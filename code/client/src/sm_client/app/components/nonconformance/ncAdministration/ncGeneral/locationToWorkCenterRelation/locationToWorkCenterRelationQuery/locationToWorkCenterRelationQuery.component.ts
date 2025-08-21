@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 @Component({
     selector: 'location-to-work-center-relation-query',
     templateUrl: './locationToWorkCenterRelationQuery.html',
-    standalone: false
+    
 })
 export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy {
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();

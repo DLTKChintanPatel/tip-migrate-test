@@ -18,17 +18,18 @@ import { FormsModule } from "@angular/forms";
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    PartNumberFindFormModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        PartNumberFindFormModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ExportLicensePartNumberRel
     ],
-  declarations: [ExportLicensePartNumberRel],})
+})
 class ExportLicensePartNumberRelModule { }
 
 export { ExportLicensePartNumberRelModule };

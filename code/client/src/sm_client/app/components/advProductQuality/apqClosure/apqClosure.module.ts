@@ -19,22 +19,21 @@ import { TipValidationTypeInfoModule } from '../../tipBasicComponents/tip-valida
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipAdminUiDrawerModule,
-    TipZoomMemoFormModule,
-    TipInfoDrilldownModule,
-    DataSegmentFindFormModule,
-    TipValidationTypeInfoModule,
+    imports: [
+        CommonModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAdminUiDrawerModule,
+        TipZoomMemoFormModule,
+        TipInfoDrilldownModule,
+        DataSegmentFindFormModule,
+        TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqClosureComponent
     ],
-  declarations: [
-      ApqClosureComponent
-  ],
-  exports: [
-      ApqClosureComponent
-  ],})
+    exports: [
+        ApqClosureComponent
+    ],
+})
 export class ApqClosureModule {}

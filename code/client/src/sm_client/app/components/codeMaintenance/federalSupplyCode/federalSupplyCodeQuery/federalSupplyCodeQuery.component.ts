@@ -14,8 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'federal-supply-code-query',
-	templateUrl: './federalSupplyCodeQuery.html',
-    standalone: false
+	templateUrl: './federalSupplyCodeQuery.html'
   })
 export class FederalSupplyCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

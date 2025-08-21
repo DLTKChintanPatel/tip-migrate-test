@@ -14,15 +14,16 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RevisionHistory
     ],
-  declarations: [RevisionHistory],})
+})
 class RevisionHistoryModule { }
 
 export { RevisionHistoryModule };

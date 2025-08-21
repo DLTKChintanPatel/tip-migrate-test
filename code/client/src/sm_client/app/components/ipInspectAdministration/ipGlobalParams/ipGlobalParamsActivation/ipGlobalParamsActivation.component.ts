@@ -8,7 +8,7 @@ import { IpGlobalParamsActivationService } from "./ipGlobalParamsActivation.serv
 @Component({
     selector: 'ip-global-params-activation',
     templateUrl: './ipGlobalParamsActivation.html',
-    standalone: false
+    
 })
 export class IpGlobalParamsActivation extends IpGlobalParamsController implements OnInit, OnDestroy {
 

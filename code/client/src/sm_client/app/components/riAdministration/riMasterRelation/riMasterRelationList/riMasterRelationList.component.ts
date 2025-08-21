@@ -18,8 +18,7 @@ import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
 	selector: 'ri-master-relation-list',
-	templateUrl: './riMasterRelationList.html',
-    standalone: false
+	templateUrl: './riMasterRelationList.html'
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiMasterRelationDomain;

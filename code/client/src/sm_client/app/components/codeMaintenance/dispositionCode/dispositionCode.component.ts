@@ -11,8 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'disposition-code',
-    templateUrl: './dispositionCode.html',
-    standalone: false
+    templateUrl: './dispositionCode.html'
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

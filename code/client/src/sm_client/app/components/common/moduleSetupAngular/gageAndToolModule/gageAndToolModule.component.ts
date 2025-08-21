@@ -58,8 +58,7 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
 
 @Component({
     selector: 'gage-and-tool-module',
-    templateUrl: './gageAndToolModule.html',
-    standalone: false
+    templateUrl: './gageAndToolModule.html'
 })
 export class GageAndToolModuleComponent {
     @Input() lang: any;

@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'cost-work-type-form-view',
-    templateUrl: './costWorkTypeFormView.html',
-    standalone: false
+    templateUrl: './costWorkTypeFormView.html'
 })
 export class CostWorkTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeFormViewService: CostWorkTypeFormViewService;

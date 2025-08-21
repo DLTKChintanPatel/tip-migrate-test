@@ -7,7 +7,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 @Component({
     selector: 'nc-notification-template',
 	templateUrl: './ncNotificationTemplate.html',
-    standalone: false
+    
 })
 export class NcNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

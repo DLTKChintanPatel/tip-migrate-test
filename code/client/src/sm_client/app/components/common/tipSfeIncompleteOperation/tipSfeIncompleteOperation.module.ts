@@ -10,11 +10,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         BrowserModule,
         FormsModule,
-        GridModule],
-    declarations: [TipSfeIncompleteOperationComponent],
+        GridModule,
+        TipSfeIncompleteOperationComponent
+    ],
     exports: [
         TipSfeIncompleteOperationComponent
-    ],})
+    ],
+})
 class TipSfeIncompleteOperationModule { }
 
 export { TipSfeIncompleteOperationModule };

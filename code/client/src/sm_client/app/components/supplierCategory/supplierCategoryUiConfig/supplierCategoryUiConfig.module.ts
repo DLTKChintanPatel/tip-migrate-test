@@ -19,17 +19,18 @@ import { SupplierCategoryUiConfigReportSetupModule } from "./supplierCategoryUiC
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      LanguageOptionsModule,
-      SupplierCategoryUiConfigAddressModule,
-      SupplierCategoryUiConfigGeneralModule,
-      SupplierCategoryUiConfigCurrentRatingModule,
-      SupplierCategoryUiConfigReportSetupModule,
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        SupplierCategoryUiConfigAddressModule,
+        SupplierCategoryUiConfigGeneralModule,
+        SupplierCategoryUiConfigCurrentRatingModule,
+        SupplierCategoryUiConfigReportSetupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        SupplierCategoryUiConfigComponent
     ],
-    declarations: [ SupplierCategoryUiConfigComponent ],})
+})
   class SupplierCategoryUiConfigModule { }
 
 export { SupplierCategoryUiConfigModule };

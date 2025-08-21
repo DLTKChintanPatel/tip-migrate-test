@@ -17,15 +17,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    // GenericCodeMaintenanceFormViewModule, // Commented out due to incorrect import
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        // GenericCodeMaintenanceFormViewModule, // Commented out due to incorrect import
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SourceCodeFormView
     ],
-  declarations: [SourceCodeFormView],})
+})
 class SourceCodeFormViewModule { }
 
 export { SourceCodeFormViewModule };

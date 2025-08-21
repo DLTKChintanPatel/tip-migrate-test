@@ -18,17 +18,18 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxTextBoxModule,
-    GridModule,
-    LoginIdFindFormModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxTextBoxModule,
+        GridModule,
+        LoginIdFindFormModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProjectToPlanApprovalRelationFormView
     ],
-  declarations: [ProjectToPlanApprovalRelationFormView],})
+})
 class ProjectToPlanApprovalRelationFormViewModule { }
 
 export { ProjectToPlanApprovalRelationFormViewModule };

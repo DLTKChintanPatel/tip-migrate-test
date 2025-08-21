@@ -10,12 +10,11 @@ import {ExportClassificationFormView} from './exportClassificationFormView.compo
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        ExportClassificationFormView,
     ],
-    declarations: [ExportClassificationFormView],
 })
 class ExportClassificationFormViewModule { }
 

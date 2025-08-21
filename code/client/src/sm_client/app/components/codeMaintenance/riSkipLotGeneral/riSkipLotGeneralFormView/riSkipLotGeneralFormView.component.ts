@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-skip-lot-general-form-view',
-    templateUrl: './riSkipLotGeneralFormView.html',
-    standalone: false
+    templateUrl: './riSkipLotGeneralFormView.html'
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;

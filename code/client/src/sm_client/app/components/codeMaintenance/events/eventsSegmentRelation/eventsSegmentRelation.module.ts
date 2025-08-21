@@ -20,9 +20,10 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule],
-    declarations: [EventsSegmentRelationComponent],})
+        GridModule,
+        EventsSegmentRelationComponent
+    ],
+})
 class EventsSegmentRelationModule {
 }
 

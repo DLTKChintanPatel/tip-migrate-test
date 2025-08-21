@@ -34,34 +34,35 @@ import { ReceivingInspectionModuleModule } from "../../../common/moduleSetupAngu
 import { ShopFloorExecutionModuleModule } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipDownloadFileModule,
-    AccessControlModuleModule,
-    AdvProductQualityModuleModule,
-    AuditManagementModuleModule,
-    ChangeManagementModuleModule,
-    ComplaintHandlingModuleModule,
-    CorrectiveActionModuleModule,
-    DocumentManagementModuleModule,
-    FailureModeEffectsModuleModule,
-    TrainingManagementModuleModule,
-    TemperatureControlledInventoryModuleModule,
-    SupplierRatingModuleModule,
-    StatisticalProcessControlModuleModule,
-    RiskManagementModuleModule,
-    GageAndToolModuleModule,
-    InProcessInspectionModuleModule,
-    NonConformanceModuleModule,
-    SerialNumberModuleModule,
-    ReceivingInspectionModuleModule,
-    ShopFloorExecutionModuleModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipDownloadFileModule,
+        AccessControlModuleModule,
+        AdvProductQualityModuleModule,
+        AuditManagementModuleModule,
+        ChangeManagementModuleModule,
+        ComplaintHandlingModuleModule,
+        CorrectiveActionModuleModule,
+        DocumentManagementModuleModule,
+        FailureModeEffectsModuleModule,
+        TrainingManagementModuleModule,
+        TemperatureControlledInventoryModuleModule,
+        SupplierRatingModuleModule,
+        StatisticalProcessControlModuleModule,
+        RiskManagementModuleModule,
+        GageAndToolModuleModule,
+        InProcessInspectionModuleModule,
+        NonConformanceModuleModule,
+        SerialNumberModuleModule,
+        ReceivingInspectionModuleModule,
+        ShopFloorExecutionModuleModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        MenuItemAccessDetails
     ],
-  declarations: [ MenuItemAccessDetails ],})
+})
 class MenuItemAccessDetailsModule { }
 
 export { MenuItemAccessDetailsModule };

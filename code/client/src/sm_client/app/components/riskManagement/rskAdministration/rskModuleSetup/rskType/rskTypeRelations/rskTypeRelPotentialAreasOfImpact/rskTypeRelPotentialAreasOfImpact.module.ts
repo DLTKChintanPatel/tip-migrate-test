@@ -16,16 +16,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 // import { PotentialAreasOfImpactFindFormModule } from './rskTypeRelPotentialAreasOfImpact.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    // PotentialAreasOfImpactFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // PotentialAreasOfImpactFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RskTypeRelPotentialAreasOfImpact
     ],
-  declarations: [ RskTypeRelPotentialAreasOfImpact ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

@@ -27,9 +27,8 @@ import { BusinessUnitOutboundInterfaceModule } from './businessUnitOutboundInter
         BusinessUnitOracleInterfaceModule,
         BusinessUnitOutboundInterfaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BusinessUnitInterfaceComponent
     ],
-    declarations: [BusinessUnitInterfaceComponent],
-    
 })
 export class BusinessUnitInterfaceModule {};

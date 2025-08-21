@@ -22,8 +22,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
     selector: 'warehouse-part-number',
-    templateUrl: './warehousePartNumber.html',
-    standalone: false
+    templateUrl: './warehousePartNumber.html'
 })
 
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{

@@ -23,7 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'apq-type-list',
 	templateUrl: './apqTypeList.html',
-    standalone: false
+    
   })
 export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqTypeListService: ApqTypeListService;

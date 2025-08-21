@@ -42,8 +42,7 @@ export type WoOpStepRelAuditParam = {
 
 @Component({
     selector: 'work-order-operation-step',
-    templateUrl: './woOpStepRel.html',
-    standalone: false
+    templateUrl: './woOpStepRel.html'
 })
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

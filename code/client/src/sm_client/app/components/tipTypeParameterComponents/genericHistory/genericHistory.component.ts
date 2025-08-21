@@ -20,7 +20,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'generic-history',
 	templateUrl: './genericHistory.html',
-    standalone: false
+    
   })
 export class GenericHistory implements AfterViewInit {
     commentAttachmentSetting: TipAttachmentSettings;

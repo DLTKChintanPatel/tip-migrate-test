@@ -15,8 +15,7 @@ import { DmCategoryListService } from './dmCategoryList.service';
 
 @Component({
 	selector: 'dm-category-list',
-	templateUrl: './dmCategoryList.html',
-    standalone: false
+	templateUrl: './dmCategoryList.html'
   })
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmCategoryListService: DmCategoryListService;

@@ -8,8 +8,7 @@ import { TipCritRecMeasurementPopUpComponent  } from './critRecMeasurementsPopUp
     imports: [
         BrowserModule,
         FormsModule,
-		TipTrimSpaceModule],
-    declarations: [
+        TipTrimSpaceModule,
         TipCritRecMeasurementPopUpComponent
     ],
     exports: [

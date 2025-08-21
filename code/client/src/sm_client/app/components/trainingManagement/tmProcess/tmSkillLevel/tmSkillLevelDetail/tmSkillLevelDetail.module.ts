@@ -19,20 +19,21 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-    GridModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        GridModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmSkillLevelDetail
     ],
-  declarations: [TmSkillLevelDetail],})
+})
 class TmSkillLevelDetailModule { }
 
 export { TmSkillLevelDetailModule };

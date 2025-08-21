@@ -95,8 +95,7 @@ type CriteriaMemoType = {
 
 @Component({
     selector: 'audit-result',
-    templateUrl: './auditResult.html',
-    standalone: false
+    templateUrl: './auditResult.html'
 })
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

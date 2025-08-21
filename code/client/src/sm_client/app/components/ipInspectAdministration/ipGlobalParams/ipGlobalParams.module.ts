@@ -22,21 +22,20 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       IpGlobalParamsActivationModule,
-       IpGlobalParamsAutoSamplingModule,
-       IpGlobalParamsHistoryModule,
-       IpGlobalParamsCommentsModule,
-       IpGlobalParamsCriteriaModule,
-       IpGlobalParamsDefaultModule,
-       IpGlobalParamsValidationModule,
-       DownloadModuleTypeSettingsModule,
+        CommonModule,
+        FormsModule,
+        IpGlobalParamsActivationModule,
+        IpGlobalParamsAutoSamplingModule,
+        IpGlobalParamsHistoryModule,
+        IpGlobalParamsCommentsModule,
+        IpGlobalParamsCriteriaModule,
+        IpGlobalParamsDefaultModule,
+        IpGlobalParamsValidationModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpGlobalParams
     ],
-    declarations: [IpGlobalParams],
-   
 })
 class IpGlobalParamsModule {};
 

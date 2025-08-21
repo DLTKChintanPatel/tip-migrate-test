@@ -20,11 +20,10 @@ import { ProcessCode } from './processCode.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ProcessCodeQueryModule,ProcessCodeFormViewModule,
-        ProcessCodeListModule],
-    declarations: [ProcessCode],
-    
+        ProcessCodeQueryModule, ProcessCodeFormViewModule,
+        ProcessCodeListModule,
+        ProcessCode
+    ],
 })
 
 export class ProcessCodeModule {}; 

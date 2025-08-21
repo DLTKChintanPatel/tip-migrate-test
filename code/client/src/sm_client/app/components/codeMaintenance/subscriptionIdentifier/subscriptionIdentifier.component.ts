@@ -12,8 +12,7 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
 
 @Component({
     selector: 'subscription-identifier',
-    templateUrl: './subscriptionIdentifier.html',
-    standalone: false
+    templateUrl: './subscriptionIdentifier.html'
   })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierService: SubscriptionIdentifierService;

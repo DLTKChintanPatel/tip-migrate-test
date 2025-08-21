@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../codeMainte
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    RiMaintainLocByInspectionQueryModule,
-    RiMaintainLocByInspectionListModule,
-    RiMaintainLocByInspectionFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        RiMaintainLocByInspectionQueryModule,
+        RiMaintainLocByInspectionListModule,
+        RiMaintainLocByInspectionFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        RiMaintainLocByInspection
     ],
-  declarations: [ RiMaintainLocByInspection ],})
+})
 class RiMaintainLocByInspectionModule { }
 
 export { RiMaintainLocByInspectionModule };
