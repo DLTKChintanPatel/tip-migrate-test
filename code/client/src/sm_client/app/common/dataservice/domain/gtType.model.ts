@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
-// CIRCULAR DEPENDENCY FIX: Removed GtTypeExt import - not used in interface definition
-// import { GtTypeExt } from "./gtTypeExt.model";
+import { GtTypeExt } from "./gtTypeExt.model";
 
 export interface GtType  extends BaseInterface {
      gtTypePk?: number;

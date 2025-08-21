@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
-// CIRCULAR DEPENDENCY FIX: Removed AmTypeExt import - not used in interface definition
-// import { AmTypeExt } from "./amTypeExt.model";
+import { AmTypeExt } from "./amTypeExt.model";
 
 export interface AmType extends BaseInterface {
     amTypePk?: number;

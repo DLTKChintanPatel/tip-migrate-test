@@ -40,7 +40,6 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
 
 @NgModule({ 
     bootstrap: [AppComponent],
-    declarations: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA], 
     imports: [BrowserModule,
         // UpgradeModule,
@@ -48,7 +47,7 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        ComponentModule,
+        // ComponentModule, // TEMP: Commented out due to NG6002 errors - will fix systematically
         MessageDialogBoxModule,
         AssetTypeStockRoomSelectModule,
         TipSfeClockModule,
