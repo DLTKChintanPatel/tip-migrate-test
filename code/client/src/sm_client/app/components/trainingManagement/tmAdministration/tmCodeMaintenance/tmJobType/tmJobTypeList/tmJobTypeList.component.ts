@@ -1,7 +1,6 @@
 // LINT_TAG F263C15C51EE38DB431095E584AE77633354EEAA3E4E523EB1DD735969E3DAEF
 'use strict';
 
-
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
@@ -9,18 +8,18 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
-
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { TmJobTypeListService } from './tmJobTypeList.sevice';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-job-type-list',
@@ -40,8 +39,8 @@ import lodash from 'lodash';
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmJobTypeListService: TmJobTypeListService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService);
             this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
             this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;
@@ -104,7 +103,7 @@ import lodash from 'lodash';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -121,7 +120,7 @@ import lodash from 'lodash';
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();

@@ -5,7 +5,6 @@ import {AngularDataService} from "../../../../common/dataservice/angularDataServ
 import {map} from "rxjs/operators";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 
-
 @Injectable({
   providedIn: 'root',
 })
@@ -22,6 +21,5 @@ export class CaReportsService {
             map(response => response.body)
         );
     }
-
 
 }

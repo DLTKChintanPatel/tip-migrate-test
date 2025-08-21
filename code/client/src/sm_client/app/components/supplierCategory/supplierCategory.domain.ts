@@ -5,6 +5,7 @@ import { SrCategoryDTO } from '../../common/dataservice/dto/srCategoryDTO.model'
 import { SrCategoryListResponseDTO } from '../../common/dataservice/dto/srCategoryListResponseDTO.model';
 import { SrCategoryResponseDTO } from '../../common/dataservice/dto/srCategoryResponseDTO.model';
 import { LocalizationService } from '../../common/localizationService/localizationService';
+import { DomainInterface } from "../../interfaces/domain.interface";
 export type SupplierCategoryDomainEventTypes = 'UI_CONFIG_LANGUAGE_CHANGED_BROADCAST' | 'CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES' | 'SR_CATEGORY_UI_CONFIG_LOADED';
 
 @Injectable({

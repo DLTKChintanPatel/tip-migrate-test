@@ -119,4 +119,4 @@ export class TrainingTypeFindFormComponent implements OnInit {
 type FindFormDataType = {
     trainingType?: string;
     trainingTypeDesc?: string;
-}
+}// Missing CommonModule export

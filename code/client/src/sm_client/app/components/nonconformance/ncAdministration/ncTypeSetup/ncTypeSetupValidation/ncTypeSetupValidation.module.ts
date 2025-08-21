@@ -1,15 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 import { NcTypeSetupValidation }  from './ncTypeSetupValidation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncTypeSetupValidationState } from ...;
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [

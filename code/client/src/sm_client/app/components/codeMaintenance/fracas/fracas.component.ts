@@ -1,16 +1,16 @@
 // LINT_TAG 48242B530A2603C8ABD2BCDD4B21BD2BC9F88606F3503CCC569A2FE651271C8A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "./fracas.domain";
 import {FracasService} from "./fracas.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {FracasCommonController} from "./fracasCommon.controller";
 import {MESSAGE_DIALOG_BOX} from "../../common/enums-angular";
 import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracasIdentifierRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'fracas',
@@ -25,7 +25,7 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     navigationService: NavigationService;
     vari: any[];
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fracas", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
         this.domain = fracasDomain;
         this.angularDataService = angularDataService;
@@ -69,7 +69,7 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier(params)
             .subscribe( data => {
-                $log.info( 'saveFracasIdentifier: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -137,7 +137,7 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier( params )
             .subscribe( data => {
-                $log.info( 'saveFracasIdentifier: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -165,7 +165,7 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
                     this.fracasService.saveUpdateFracasIdentifier( params )
                         .subscribe( data => {
-                            $log.info( 'saveFracasIdentifier: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.getVariMessage(data.message);
@@ -233,4 +233,4 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
-}
+}// Missing CommonModule export

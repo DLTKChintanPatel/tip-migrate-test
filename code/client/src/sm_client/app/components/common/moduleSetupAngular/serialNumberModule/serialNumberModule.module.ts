@@ -1,14 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { SerialNumberModuleComponent } from "./serialNumberModule.component";
+import { SerialNumberModuleComponent  } from './serialNumberModule.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
         DxCheckBoxModule
     ],
@@ -17,8 +15,7 @@ import { SerialNumberModuleComponent } from "./serialNumberModule.component";
     ],
     exports: [
         SerialNumberModuleComponent
-    ]
+    ],
 })
 
-class SerialNumberModuleModule { }
-export {SerialNumberModuleModule}
+export class SerialNumberModuleModule {}

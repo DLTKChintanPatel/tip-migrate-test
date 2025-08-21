@@ -2,19 +2,19 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ApqEscalationFormViewService } from './apqEscalationFormView.service';
 import { ApqEscalationDomain } from '../apqEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'apq-escalation-form-view',
@@ -70,7 +70,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
             };
             this.apqEscalationFormViewService.saveApqEscalationData(params)
                 .subscribe(data => {
-                    $log.info('saveApqEscalationData: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveApqEscalationData: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -84,8 +84,6 @@ export class ApqEscalationFormView extends BaseComponentController implements On
           }
         });
     }
-  
-  
 
     openLoginIdFindForm() {
       if(!this.readOnly){
@@ -135,13 +133,12 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         this.infoDrillDown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

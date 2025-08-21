@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RepairOrderQuery} from './repairOrderQuery.component';
 
 export const repairOrderQueryState: Ng2StateDeclaration = { 

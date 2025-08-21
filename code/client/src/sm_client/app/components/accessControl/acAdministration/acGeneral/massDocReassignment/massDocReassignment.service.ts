@@ -14,5 +14,4 @@ export class MassDocReassignmentService {
     this.angularDataService = angularDataService;
   }
 
-
 }

@@ -6,14 +6,11 @@ import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/custo
 import { IpCommCritWithText } from "src/sm_client/app/common/dataservice/dto/ipCommCritWithText.model";
 import { EventQueueService } from "../../../appEvent/event.queue.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-
-
-
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type IpCommonCriteriaDomainEventType = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" 
                                               | "UPDATE_DOMAIN_OBJ"
                                               | "CREATE_NEW_CRIT" ;
-
 
 type modifiedType = "critDate" | "dateApproved" | "dateCompleted"
 export interface IpCommCritMod extends Omit<IpCommCrit, modifiedType>, Omit<IpCommCritWithText, modifiedType> {
@@ -24,9 +21,6 @@ export interface IpCommCritMod extends Omit<IpCommCrit, modifiedType>, Omit<IpCo
     isInstTextRevised?: string;
     isReviewTextRevised?: string;
 }
-
-
-
 
 export interface CustomElementDTOExt extends CustomElementDTO {
     moduleName?: string,
@@ -185,7 +179,6 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         return this.gridSettings;
     }
 }
-
 
 type headerType = {
     critCode?: string,

@@ -1,13 +1,14 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
- import {UIRouter} from '@uirouter/angular';
-import { SubscriptionIdentifierDomain } from './subscriptionIdentifier.domain';
+ import { SubscriptionIdentifierDomain } from './subscriptionIdentifier.domain';
 import BaseComponentController from '../../baseComponent.controller';
- 
- 
+
 export class SubscriptionIdentifierCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
     }
 }

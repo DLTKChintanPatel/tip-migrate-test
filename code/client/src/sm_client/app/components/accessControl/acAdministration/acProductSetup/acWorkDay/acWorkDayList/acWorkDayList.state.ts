@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AcWorkDayList} from './acWorkDayList.component';
 
 export const acWorkDayListState: Ng2StateDeclaration = { 

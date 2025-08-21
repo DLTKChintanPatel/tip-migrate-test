@@ -1,11 +1,14 @@
 import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// import {tcManageIndentureViewEventState} from "./tcManageIndentureViewEvent.state";
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: Component import disabled - component file missing
 
 @NgModule({
     imports: [
@@ -13,7 +16,7 @@ import {FormsModule} from "@angular/forms";
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
-    ]
+    ],
 })
 
 class TcManageIndentureViewEventModule{ }

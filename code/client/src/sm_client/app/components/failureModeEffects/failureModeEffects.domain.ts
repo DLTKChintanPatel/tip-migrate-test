@@ -18,6 +18,7 @@ import { FmeTypeExtendedType } from "./fmeAdministration/moduleSetup/fmeType/fme
 import { FmeTypeHist } from "../../common/dataservice/domain/fmeTypeHist.model";
 import { FmeAdditionalInfoDTO } from "../../common/dataservice/dto/fmeAdditionalInfoDTO.model";
 import { FmeRecord } from "../../common/dataservice/domain/fmeRecord.model";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FmeHeaderProcessInfo = {
     fmenumber?: string,

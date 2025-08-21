@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ReceivingDelivery} from "./receivingDelivery.component";
 
 export const ReceivingDeliveryState: Ng2StateDeclaration = {

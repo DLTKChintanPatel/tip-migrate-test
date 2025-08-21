@@ -4,8 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import $log from 'hlog';
-import { UIRouter } from '@uirouter/core';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -14,6 +13,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
 import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-job-to-skill-query',
@@ -25,12 +25,11 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
-        tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmJobToSkillQuery", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
         
         this.tmJobToSkillQueryService = tmJobToSkillQueryService;
@@ -50,7 +49,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetTmJobCodeListRequestDTO = {
             "jobCode":      this.domain.queryData.jobCode,
             "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
@@ -59,7 +58,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
         };
         this.tmJobToSkillQueryService.getTmJobCodeList(params)
             .subscribe(data => {
-                $log.info('tmJobToSkillList: ', data);
+                // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

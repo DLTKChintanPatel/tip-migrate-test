@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmPersonnelTypeQuery} from './tmPersonnelTypeQuery.component';
 
 export const TmPersonnelTypeQueryState: Ng2StateDeclaration = { 

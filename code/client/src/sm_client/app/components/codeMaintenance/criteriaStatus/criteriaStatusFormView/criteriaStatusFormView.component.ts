@@ -1,15 +1,14 @@
 // LINT_TAG 8F92A74C707F7D2F0EB709B2AC0D0A065E172828AE695057AE1E9081CA956899
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusFormViewService } from './criteriaStatusFormView.service';
 import { CriteriaStatusService } from '../criteriaStatus.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
 import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
@@ -22,6 +21,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -117,8 +117,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
         this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
     }
-
-    
 
     getNewCriteriaStatusRecord() {
         return {
@@ -219,7 +217,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                 "businessUnit": this.userData.businessUnit
             };
             this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
-                $log.info( 'criteriaStatusAuditTrailList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'criteriaStatusAuditTrailList: ', data );
                 if (data.message) {
                     let warningMessage = this.getVariMessage(this.vari[0][data.message]);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -255,7 +253,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -297,11 +295,11 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -316,5 +314,4 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         return true;
     }
 }
-
 

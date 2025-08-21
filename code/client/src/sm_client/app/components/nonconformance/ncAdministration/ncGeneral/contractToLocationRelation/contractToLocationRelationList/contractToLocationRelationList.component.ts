@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ContractToLocationRelationListService } from './contractToLocationRelationList.service';
 import {ContractToLocationRelationDomain, ContractToLocationRelationDomainEventTypes} from '../contractToLocationRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -32,10 +32,9 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
 
     constructor(contractToLocationRelationListService: ContractToLocationRelationListService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
         super("contractToLocationRelationList", contractToLocationRelationService, angularDataService, messageDialogBoxService,
-            uiRouter, contractToLocationRelationDomain, tipSharedService);
-
+            navigationService, contractToLocationRelationDomain, tipSharedService);
 
         this.contractToLocationRelationListService = contractToLocationRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -1,12 +1,13 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import { UIRouter } from "@uirouter/core";
 import { AuditScheduleReportDomain } from "./auditScheduleReport.domain";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 
 export class AuditScheduleReportCommonController extends BaseComponentController {
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, auditScheduleReportDomain: AuditScheduleReportDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, auditScheduleReportDomain: AuditScheduleReportDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, auditScheduleReportDomain, tipSharedService);
     }
 }

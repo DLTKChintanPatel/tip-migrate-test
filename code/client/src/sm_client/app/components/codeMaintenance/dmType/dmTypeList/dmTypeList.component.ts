@@ -1,13 +1,12 @@
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeListService } from './dmTypeList.service';
-import { StateParams } from '@uirouter/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -19,7 +18,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     templateUrl: './dmTypeList.html'
   })
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	dmTypeListGridContainer: string;
 	dmTypeListGenericName: string;
 	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>;
@@ -36,7 +36,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -72,9 +72,9 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 			};
 			this.dmTypeListService.getDMTypeList(params)
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.uiRouter.stateService.go( 'error', { "data": data.message } );
+						this.navigationService.goToState( 'error', { "data": data.message } );
                     } else {
                         if (data.dmTypeList.length > 0) {
                             this.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
@@ -113,7 +113,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
 			e.component.beginUpdate();
 			superOnContentReady(e);
 			if (this.domain.originalGridData.length > 0) {
@@ -131,7 +131,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 		gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentRecordIndex = this.domain.dmTypeListGridData.findIndex(row => row.dmTypePk == e.data.dmTypePk);
                 this.domain.dmType = this.domain.dmTypeListGridData[this.domain.currentRecordIndex];
@@ -139,7 +139,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.dmtype.dmtypeactivation");
+                    this.navigationService.goToState("app.dmtype.dmtypeactivation");
                 }
             }
         };

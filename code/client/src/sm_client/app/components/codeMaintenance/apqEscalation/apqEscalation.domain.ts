@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ApqEscalationDomainEventTypes = DomainEventTypes;
 
@@ -187,7 +188,6 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
     }
 
 }
-
 
 interface QueryType {
     selectedStatus?: string[];

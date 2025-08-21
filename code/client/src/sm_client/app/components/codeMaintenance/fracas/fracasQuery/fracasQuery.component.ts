@@ -1,16 +1,16 @@
 // LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {FracasQueryService} from "./fracasQuery.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasCommonController} from "../fracasCommon.controller";
 import {FracasIdentifierListRequestDTO} from "../../../../common/dataservice/dto/fracasIdentifierListRequestDTO.model";
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'fracas-query',
@@ -24,7 +24,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     navigationService: NavigationService;
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fracasQuery", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasQueryService = fracasQueryService;
         this.domain = fracasDomain;
@@ -34,7 +34,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -43,7 +43,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             fracasIdentifier: "",
             description: "",
@@ -53,7 +53,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : FracasIdentifierListRequestDTO= {
             "fracasIdentifier": this.domain.queryData.fracasIdentifier,
             "description":      this.domain.queryData.description,
@@ -63,7 +63,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
         };
         this.fracasQueryService.getFracasIdentifierList( params )
             .subscribe( data => {
-                $log.info( 'getFracasList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getFracasList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

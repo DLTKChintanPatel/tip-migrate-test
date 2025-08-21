@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ApqEscalationService} from './apqEscalation.service';
 import {ApqEscalationDomain} from './apqEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
 
     constructor(apqEscalationService: ApqEscalationService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("apqEscalation", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 
         this.domain = apqEscalationDomain;
@@ -38,7 +39,6 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -52,7 +52,5 @@ export class ApqEscalation extends BaseComponentController implements OnInit, On
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-  
 
 }

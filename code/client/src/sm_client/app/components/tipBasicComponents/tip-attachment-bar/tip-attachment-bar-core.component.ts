@@ -1,4 +1,4 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
@@ -19,7 +19,19 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
   docTitle?: string;
   documentRevision?: string;
   documentIdentifier?: string;
-  moduleType?: TipAttachmentModuleType
+  moduleType?: TipAttachmentModuleType;
+  // Additional properties from AttachmentResponseDTO that may not be properly inherited
+  attachmentGrp?: number;
+  filename?: string;
+  storeFile?: string;
+  storeDoc?: string;
+  dmsn?: number;
+  page?: number;
+  atSn?: number;
+  atRev?: number;
+  businessUnit?: string;
+  docRev?: string;
+  docViewed?: string;
 }
 
 @Component({

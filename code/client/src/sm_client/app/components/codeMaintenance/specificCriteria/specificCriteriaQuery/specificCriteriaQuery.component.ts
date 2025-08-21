@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SpecificCriteriaQueryService } from './specificCriteriaQuery.service';
 import {SpecificCriteriaDomain} from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -18,7 +19,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../commo
 import { DefectLocationFindFormComponent, DefectLocationFindFormEvent } from '../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
@@ -74,7 +75,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = specificCriteriaDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -130,7 +131,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params)
             .subscribe( data => {
-                $log.info( 'specificCriteriaList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'specificCriteriaList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -4,14 +4,15 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmAuditTypeQueryService } from './amAuditTypeQuery.service';
 import {AmAuditTypeToCommonRelationDomain} from '../amAuditTypeToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 
 @Component({
@@ -25,11 +26,10 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(amAuditTypeQueryService: AmAuditTypeQueryService, angularDataService: AngularDataService, 
-        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amAuditTypeQuery", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
         
         this.amAuditTypeQueryService = amAuditTypeQueryService;

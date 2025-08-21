@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaActionHistoryComponent } from "./caActionHistory.component";
 
 export const CaActionHistoryState: Ng2StateDeclaration = {

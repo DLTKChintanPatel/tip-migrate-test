@@ -1,19 +1,23 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 
 import { DmAssociatedChildDocument } from './dmAssociatedChildDocument.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmAssociatedChildDocumentState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DmNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -27,9 +31,5 @@ import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComp
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [DmAssociatedChildDocument],
-  
-})
-class DmAssociatedChildDocumentModule { }
-
-export { DmAssociatedChildDocumentModule };
+  declarations: [DmAssociatedChildDocument],})
+export class DmAssociatedChildDocumentModule {}

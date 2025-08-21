@@ -1,16 +1,14 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
 import { TraceableElementTransactionsDomain } from '../traceableElementTransactions.domain';
-import { StateParams } from "@uirouter/core";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { SnSpecInstructionsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsResponseDTO.model';
@@ -51,6 +49,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/snTransHistAudit.model';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -67,7 +66,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     isFromSfe: boolean;
     historyListGridContainer: string;
     historyListGenericName: string;
@@ -217,13 +217,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
-
     fldName: string;
     lookupParams: any;
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
@@ -290,7 +289,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
+                this.navigationService.goToState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
             }
         } );
 
@@ -369,7 +368,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 self.springlogout();
             }
         });
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.stateParams.ncsn && this.stateParams.ncsn > 0 && this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.nonconformance")) {
             self.loadData();
             this.updateRecordAndSave(this.stateParams.ncsn);
@@ -401,7 +400,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.domain.clearFlags();
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -411,7 +409,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     // filterBy(record, item): boolean {
     //     // return item.countryCode == record.countryCode;
     // }
-
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         switch (eventType) {

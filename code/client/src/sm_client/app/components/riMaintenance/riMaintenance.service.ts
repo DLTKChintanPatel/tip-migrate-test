@@ -79,8 +79,6 @@ export class ReceivingMaintenanceService {
         return this.angularDataService.getSiPwAdmin(params).pipe(map(response => response.body));
     }
 
-   
-
     getPurchasingDetailsColumns(lang: Map<string, string>,) {
         let columns: TipGridColumn[] = [
         {    
@@ -147,7 +145,6 @@ export class ReceivingMaintenanceService {
         ];
     return columns
     }
-    
 
 }
 

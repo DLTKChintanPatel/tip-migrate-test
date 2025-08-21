@@ -1,6 +1,6 @@
 // LINT_TAG C057D7B6C3272FBA53DC58C71D98544A467E3A27E3859C360E70F5A5D663DBE3
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -9,6 +9,7 @@ import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMa
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/FactoryDisposionCommentRelDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | 'RECORD_CHANGED';
 

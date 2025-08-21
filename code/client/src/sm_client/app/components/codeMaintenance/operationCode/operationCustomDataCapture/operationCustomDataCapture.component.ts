@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
@@ -39,7 +40,6 @@ import { Column } from 'devextreme/ui/data_grid';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-
 
 @Component({
 	selector: 'operation-custom-data-capture',
@@ -131,10 +131,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.assetFamilyFindFormComponent.componentSetter(element);
     }
 
-
     constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, 
         public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService) {
-        super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     
         super.activate();
         let self = this;
@@ -155,7 +154,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.angularDataService = tipSharedService.angularDataService;
         
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.clickedElement = {};
         this.customDataCalcGridData = {};
@@ -188,14 +187,12 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         
         super.activate();
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
-       
-        
-      
+
     }
 
     ngOnInit(): void {
@@ -232,21 +229,20 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 
-
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigationService.goToState( 'error', { "data": this.warningMessage } );
             }
         } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
-        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             if (!lodash.isEqual(this.operationRecord, {})) {
                 if (this.operationRecord.planApprovalStatus != "NEW") {
                     this.screenIsViewOnly = true;
@@ -503,9 +499,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
+            // TODO: Fix hlog usage - $log.info("params: ", params);
             this.operationCustomDataCaptureService.getAllCustomElements(params).subscribe(data => {
-                $log.info("getAllCustomElements: ", data);
+                // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1261,7 +1257,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if ( result && lodash.isString( result.layoutObject ) ) {
                 let uiLayoutObj = JSON.parse( result.layoutObject );
                 if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
+                    // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                     let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.customDataCaptureView ] );
                     let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.customDataCaptureView ] );
                     if ( uiLayoutObj.customDataCaptureView ) {
@@ -1301,7 +1297,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info( "UI Layout save obj:", params );
+        // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result =>{
             if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1311,11 +1307,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1394,7 +1390,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1430,7 +1426,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         gridConfig['height'] = 400;
         return gridConfig;
     }
-
 
     cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
         let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
@@ -1492,7 +1487,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe( map(response => response.body))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
@@ -1523,7 +1518,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-
     getOperationCodes() {
         let params: any = {
             "businessUnit": this.userData.businessUnit,
@@ -1539,7 +1533,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
 
         return firstValueFrom(this.angularDataService.getRoutingOpCodes(params).pipe( map(response => response.body ) )).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             let temp : GOperation[] = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1757,7 +1751,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.invItemNumberGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
@@ -1772,7 +1766,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
         };
 
@@ -1899,7 +1893,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }
@@ -1984,4 +1978,4 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.customDataCaptureView.forEach(element => element.canPrint = false);
         }
     }
-}
+}// Missing CommonModule export

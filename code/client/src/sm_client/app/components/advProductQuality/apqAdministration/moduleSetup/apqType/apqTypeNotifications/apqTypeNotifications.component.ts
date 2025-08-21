@@ -1,7 +1,8 @@
 // LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeNotificationsService } from './apqTypeNotifications.service';
 import { ApqTypeService } from '../apqType.service';
@@ -18,8 +19,8 @@ export class ApqTypeNotifications extends ApqTypeCommonController implements OnI
     domain: ApqTypeDomain;
 
     constructor(apqTypeNotificationsService: ApqTypeNotificationsService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeNotifications", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqTypeNotifications", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqTypeNotificationsService = apqTypeNotificationsService;
         this.domain = apqTypeDomain;
     }
@@ -41,4 +42,4 @@ export class ApqTypeNotifications extends ApqTypeCommonController implements OnI
         }
         this.dataModified();
     }
-}
+}// Missing CommonModule export

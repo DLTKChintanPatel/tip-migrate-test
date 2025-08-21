@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCriteriaList } from '../../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
 
 export const WorkOrderStepSpecCritListState: Ng2StateDeclaration = { 
@@ -11,7 +10,6 @@ export const WorkOrderStepSpecCritListState: Ng2StateDeclaration = {
   url: "/workorderstepspeccritlist",
   component: SpecificCriteriaList,
 };
-
 
 */
 

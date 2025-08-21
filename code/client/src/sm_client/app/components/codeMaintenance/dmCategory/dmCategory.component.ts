@@ -1,8 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmCategoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -22,7 +21,7 @@ export class DmCategory extends BaseComponentController implements OnInit, OnDes
     domain: DmCategoryDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, uiRouter : UIRouter,
+    constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, navigationService: NavigationService,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService) {
         super("dmCategory", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
 

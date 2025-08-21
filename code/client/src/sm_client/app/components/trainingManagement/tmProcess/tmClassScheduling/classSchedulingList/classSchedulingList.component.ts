@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from '../tmClassScheduling.domain';
@@ -105,8 +105,8 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             this.tmTrainingClassListDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
             });
@@ -115,10 +115,10 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             });
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.currentRecordIndex > -1) {
                 this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                 this.getClassPurpose(this.domain.currentSelectedRecord);
@@ -129,7 +129,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -156,12 +156,12 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = params;
-        $log.info(`queryClassSchedule start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryClassSchedule start: ${new Date().getTime() - this.domain.startMs}`);
         this.classSchedulingListService.queryClassSchedule(params).subscribe(data => {
-            $log.info(`queryClassSchedule received: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('queryClassSchedule: ', data);
+            // TODO: Fix hlog usage - $log.info(`queryClassSchedule received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info('queryClassSchedule: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {

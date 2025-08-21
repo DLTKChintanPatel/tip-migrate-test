@@ -14,5 +14,4 @@ export class RiPriorityByInspectionService {
     this.angularDataService = angularDataService;
   }
 
-
 }

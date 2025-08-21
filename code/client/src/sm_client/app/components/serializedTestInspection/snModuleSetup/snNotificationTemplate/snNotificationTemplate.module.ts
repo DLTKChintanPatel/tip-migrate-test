@@ -1,19 +1,23 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GenericNotificationTemplateModule } from "../../../codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
 import { SnNotificationTemplate } from "./snNotificationTemplate.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { snNotificationTemplateState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     GenericNotificationTemplateModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule  
+        // MIGRATION: Angular Router will be configured separately  
   ],
   declarations: [ SnNotificationTemplate],
   
 })
 class SnNotificationTemplateModule { }
 
+export { SnNotificationTemplateModule };

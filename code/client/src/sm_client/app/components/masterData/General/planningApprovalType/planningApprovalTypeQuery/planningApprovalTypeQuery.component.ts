@@ -1,7 +1,7 @@
 // LINT_TAG C80852FC967359A08749C38B8B614BD8CBBF183C75133EBE19A573F11E744008
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -17,7 +17,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
     constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
         planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeQuery", uiRouter, planningApprovalTypeDomain, tipSharedService);
+        super("planningApprovalTypeQuery", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.setQueryModeBtnState();
     }
@@ -72,7 +72,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
 
                     //Move to list
                     this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
-                    this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypelist');
+                    this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypelist');
                 }
             });
     }

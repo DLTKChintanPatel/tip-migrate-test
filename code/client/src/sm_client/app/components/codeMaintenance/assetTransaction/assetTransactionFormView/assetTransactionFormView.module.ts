@@ -1,12 +1,15 @@
 // LINT_TAG 7C34847EE5B947640EC72DB428EFD82358BAB20FF61A1A1062DA00BD93016A99
 
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -16,8 +19,9 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { assetTransactionFromViewState } from ...;
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// 
+// MIGRATION: State import disabled
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -34,11 +38,9 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [AssetTransactionFormViewComponent]
-  })
+    declarations: [AssetTransactionFormViewComponent],})
 
 class AssetTransactionFormViewModule { }
 
 export { AssetTransactionFormViewModule };
-
 

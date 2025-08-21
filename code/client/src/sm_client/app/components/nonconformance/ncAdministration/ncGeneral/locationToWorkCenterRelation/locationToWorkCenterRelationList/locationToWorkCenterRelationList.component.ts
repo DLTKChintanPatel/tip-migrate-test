@@ -40,4 +40,4 @@ export class LocationToWorkCenterRelationListComponent extends LocationToWorkCen
             this.locationToWorkCenterRelationListService.getLocationCodeListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}
+}// Missing CommonModule export

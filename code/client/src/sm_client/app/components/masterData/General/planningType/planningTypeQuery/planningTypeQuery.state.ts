@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {PlanningTypeQuery} from './planningTypeQuery.component';
 
 export const planningTypeQueryState: Ng2StateDeclaration = { 

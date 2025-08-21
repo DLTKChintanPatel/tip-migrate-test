@@ -1,17 +1,21 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { standardTextFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { StandardTextFormView } from './standardTextFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
   imports: [
@@ -24,9 +28,8 @@ import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachme
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [StandardTextFormView]
-})
+    ],
+  declarations: [StandardTextFormView],})
 class StandardTextFormViewModule { }
 
 export { StandardTextFormViewModule };

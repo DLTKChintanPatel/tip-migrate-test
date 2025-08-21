@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { KeyWordQueryService } from './keyWordQuery.service';
 import {KeyWordDomain} from '../keyWord.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class KeyWordQuery extends BaseComponentController implements OnInit, OnD
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(keyWordQueryService: KeyWordQueryService, angularDataService: AngularDataService, 
-        keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("keyWordQuery", angularDataService, navigationService, keyWordDomain, tipSharedService);
         
         this.keyWordQueryService = keyWordQueryService;

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { NcProcessReportTypeGeneralService } from './ncProcessReportTypeGeneral.service';
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -24,7 +24,7 @@ export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonControl
     constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeGeneral", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportTypeGeneral", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.ncProcessReportTypeGeneralService = ncProcessReportTypeGeneralService;
         this.domain = ncProcessReportTypeDomain;

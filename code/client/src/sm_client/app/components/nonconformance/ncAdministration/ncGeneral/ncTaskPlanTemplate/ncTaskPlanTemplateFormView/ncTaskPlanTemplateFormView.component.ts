@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -243,7 +243,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             "mode": 'standard'
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
             if (!this.currentNcTaskPlanTemplateRelationGridData || this.currentNcTaskPlanTemplateRelationGridData.length == 0) {
@@ -264,7 +264,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.relationDataEdited) {
                     this.setRelationRecord(e.data);
@@ -295,13 +295,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             e.editorOptions.onValueChanged = (args) => {
                 if (e.dataField == "taskCode") {
                     e.row.data.taskCode = args.value;
@@ -734,7 +734,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             };
             this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params)
                 .subscribe(data => {
-                    $log.info('saveUpdateNcTaskPlanTemplate: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateNcTaskPlanTemplate: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -754,11 +754,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

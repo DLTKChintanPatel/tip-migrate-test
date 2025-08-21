@@ -1,15 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipGlobalParamsCommentsState } from ...;
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -20,9 +23,7 @@ import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [IpGlobalParamsComments]
-   
-})
+    declarations: [IpGlobalParamsComments],})
 class IpGlobalParamsCommentsModule {};
 
 export { IpGlobalParamsCommentsModule };

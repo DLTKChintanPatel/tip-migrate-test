@@ -162,7 +162,6 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             });
     }
 
-
     caTaskPlanTemplateGridClickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
@@ -193,4 +192,4 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 type CaTaskPlanTemplateFindFormType = {
     templateName?: string;
     templateDesc?: string;
-}
+}// Missing CommonModule export

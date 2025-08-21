@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmEvaluationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DmEvaluationComponent } from "./dmEvaluation.component";
 import { DmParentDocumentModule } from "./dmParentDocument/dmParentDocument.module";
 import { DmAssociatedSuppliersModule } from "./dmAssociatedSuppliers/dmAssociatedSuppliers.module";
@@ -12,7 +16,6 @@ import { DmAssociatedCustomersModule } from "./dmAssociatedCustomers/dmAssociate
 import { DmAssociatedPartNumbersModule } from "./dmAssociatedPartNumbers/dmAssociatedPartNumbers.module";
 import { DmAssociatedChildDocumentModule } from "./dmAssociatedChildDocument/dmAssociatedChildDocument.module";
 import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocument.module";
-
 
 @NgModule({
   imports: [
@@ -25,8 +28,6 @@ import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocu
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ DmEvaluationComponent ]
+  declarations: [ DmEvaluationComponent ],
 })
-class DmEvaluationModule { }
-
-export { DmEvaluationModule };
+export class DmEvaluationModule {}

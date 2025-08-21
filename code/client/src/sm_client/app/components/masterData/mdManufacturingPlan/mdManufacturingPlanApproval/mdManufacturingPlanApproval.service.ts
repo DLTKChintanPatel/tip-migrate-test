@@ -1,8 +1,8 @@
 // LINT_TAG ECDEB1A24EC002E56C9F7E8652AD5D42478EA4BA4656CF56A6B9F1241C7F9BC1
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CancelPlanApprovalRequestDTO } from '../../../../common/dataservice/dto/cancelPlanApprovalRequestDTO.model';
@@ -35,7 +35,6 @@ export class MdManufacturingPlanApprovalService {
     validateApprovedGrp(param: ValidateApprovedGrpRequestDTO) {
         return this.angularDataService.validateApprovedGrp(param).pipe(map(response => response.body ));
     }
-    
 
     getMemoText(request: MemoRequestDTO) {
         return this.angularDataService.getMemoText(request).pipe(map(response => response.body ));
@@ -124,5 +123,4 @@ export class MdManufacturingPlanApprovalService {
     }
 
 }
-
 

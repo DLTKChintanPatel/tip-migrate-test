@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {EventLocationService} from './eventLocation.service';
 import {EventLocationDomain} from './eventLocation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -29,7 +30,7 @@ export class EventLocation extends BaseComponentController implements OnInit, On
 
     constructor(eventLocationService: EventLocationService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("eventLocation", angularDataService, navigationService, eventLocationDomain, tipSharedService);
 
         this.domain = eventLocationDomain;

@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
@@ -92,7 +91,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -307,12 +306,12 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         // this.domain.uiLayout = result; // TODO:
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -354,7 +353,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -504,7 +503,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -997,7 +996,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.uiRouter.stateService.go('app.advproductquality.apqtaskplan');
+        this.navigationService.goToState('app.advproductquality.apqtaskplan');
     }
 
     updateDmWhereUsedList(): void {
@@ -1015,4 +1014,4 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

@@ -73,4 +73,4 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
         triStateCheckBoxToggled(event);
     }
 
-}
+}// Missing CommonModule export

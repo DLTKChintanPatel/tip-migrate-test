@@ -1,10 +1,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
-
 import BaseComponentController from './../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
@@ -12,7 +10,7 @@ import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.s
 import { PartGroupToCommonRelationDomain } from '../partGroupToCommonRelation.domain';
 import { PartGroupToCommonCriteriaService } from './partGroupToCommonCriteria.service';
 import { GridHelper } from './../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
 import { PartGroupToCommonCriteriaRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
 import { PartGroupToCommonCriteriaListRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
@@ -28,6 +26,7 @@ import {WarehouseFindFormComponent} from "./../../common/findFormAngular/warehou
 import { OperationFindFormComponent } from './../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
 import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'part-group-to-common-criteria',
@@ -150,7 +149,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         }
     }
 
-    
     partGroupToCommonCriteriaSetGridConfig (  ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGroupToCommonCriteriaGridContainer);
@@ -181,7 +179,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         // };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             if (this.partGroupToCommonCriteriaGridData && this.partGroupToCommonCriteriaGridData.length > 0) {
                 let selectedRowKeys = e.component.getSelectedRowKeys();
@@ -195,7 +193,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (!e.row) {
                 return;
             }
@@ -249,7 +247,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (!this.isSaveBtnEnable() && e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentCriteriaRecord = e.data;
                 this.changeSelectedRow();
@@ -312,7 +310,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         };
 
         this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
                     this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
@@ -477,7 +475,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         this.operationFindForm.showFindForm(false);
     }
 
-
     operationFindFormGridClickOk ( rowData ) {
         hideModal("#OperationFind");
        // angular.element('#OperationFind').modal('hide');
@@ -487,7 +484,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             this.relationDataEdited = true;
         }
     }
-
 
     openWarehouseFindFormModal(index) {
         let dataGrid =  this.dataGrid.getGridInstance();
@@ -544,8 +540,5 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         options.data.warehouse = e.value ? e.value.toUpperCase() : '';
         this.relationDataEdited = true;
     }
-
-    
-
 
 }

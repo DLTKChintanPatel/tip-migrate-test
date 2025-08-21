@@ -1,7 +1,7 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -16,7 +16,7 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
-		super("planningApprovalType", uiRouter, planningApprovalTypeDomain, tipSharedService);
+		super("planningApprovalType", navigationService, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.resetDomain();
         this.domain.setUserData(this.userData);
@@ -59,7 +59,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
-        this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
+        this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypeformview');
     }
 
     deleteOrReactiveRecord(btnName) {
@@ -106,4 +106,4 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setBrowseModeBtnState();
         this.domain.dispatchEvent('APPROVAL_TYPE_RECORD_CHANGED');
     }
-}
+}// Missing CommonModule export

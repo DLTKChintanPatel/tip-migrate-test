@@ -2,7 +2,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ReportSetupService } from './reportSetup.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,6 +10,7 @@ import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoo
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RiParametersService } from '../riParameters.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-report-setup',
@@ -67,7 +67,6 @@ export class ReportSetup extends RiParametersCommonController implements OnInit,
         this.setEditorConfigHeader();
         this.setEditorConfigFooter();
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();

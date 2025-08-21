@@ -1,17 +1,22 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {FormsModule} from "@angular/forms";
 import {CustomerMasterPartNumber} from "./customerMasterPartNumber.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {CustomerMasterPartNumberState} from "./customerMasterPartNumber.state";
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterPartNumberState} from [state file];
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {PartFamilyFindFormModule} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {CommonModule} from "@angular/common";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
@@ -23,10 +28,8 @@ import {CommonModule} from "@angular/common";
         GridModule,
         PartNumberFindFormModule,
         PartFamilyFindFormModule,
-        TipAttributeDirectivesModule,
-    ],
-    declarations: [CustomerMasterPartNumber]
-})
+        TipAttributeDirectivesModule],
+    declarations: [CustomerMasterPartNumber],})
 class CustomerMasterPartNumberModule {
 }
 

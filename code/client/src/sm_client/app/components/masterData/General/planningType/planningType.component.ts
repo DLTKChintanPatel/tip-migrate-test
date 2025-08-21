@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,7 +11,6 @@ import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
 import { PlanningTypeCommonController } from './planningTypeCommon.controller';
 import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
-
 
 @Component({
 	selector: 'planning-type',
@@ -26,8 +26,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     readOnly: boolean;
     constructor(planningTypeService: PlanningTypeService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningType", planningTypeService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
@@ -76,8 +76,6 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
             this.setRecord(this.domain.originalGridDataResults[this.domain.currentRecordIndex]);
         }
     }
-
-
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
@@ -155,7 +153,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.masterdata.planningtype.planningtypeformview');
+        this.navigationService.goToState('app.masterdata.planningtype.planningtypeformview');
     }
 
     cancelChanges() {

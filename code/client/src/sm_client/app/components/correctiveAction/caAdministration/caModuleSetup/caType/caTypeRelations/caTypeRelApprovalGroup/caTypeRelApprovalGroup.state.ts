@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 
 export const caTypeRelApprovalGroupState: Ng2StateDeclaration = { 

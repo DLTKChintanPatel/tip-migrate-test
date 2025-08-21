@@ -1,17 +1,18 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ChartWizardService } from "./ChartWizard.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 import Globalize from "jquery/globalize";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 import { Observable } from "rxjs";
 
@@ -36,7 +37,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     yAxisColumn: any;
 
     constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService) {
-        super("chartWizard", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("chartWizard", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -91,7 +92,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.loadQueries();
         this.loadChartTypes();
     }
-
 
     setLanguage(): void {
         this.vari = this.angularDataService.returnLanguage();
@@ -193,16 +193,15 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     loadChartWizardGrid(): void {
          this.chartWizardService.getCharts({})
             .subscribe(data => {
-                $log.info('loadChartWizardGrid Received: ', data);
+                // TODO: Fix hlog usage - $log.info('loadChartWizardGrid Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data[0].message });
+                    this.navigationService.goToState('error', { "data": data[0].message });
                 } else {
                     this.chartWizardGridData = data;
                   
                 }
             });
     }
-   
 
     loadQueries(): void {
         this
@@ -313,13 +312,10 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.dashboard');
+        this.navigationService.goToState('app.dashboard');
     }
 
-
-
 }
-
 
 type ChartType = {
 
@@ -331,4 +327,4 @@ type ChartType = {
     chartPointsToPlot?: number;
     dataSource?: string
 
-}
+}// Missing CommonModule export

@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 
@@ -10,10 +13,12 @@ import { FactoryToOperationRelationListModule } from './factoryToOperationRelati
 import { FactoryToOperationRelationOperationCodeModule } from './factoryToOperationRelationOperationCode/factoryToOperationRelationOperationCode.module';
 import { FactoryToOperationRelation }  from './factoryToOperationRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { factoryToOperationRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -26,10 +31,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ FactoryToOperationRelation ],
-  
-})
+    ],
+  declarations: [ FactoryToOperationRelation ],})
 class FactoryToOperationRelationModule { }
 
 export { FactoryToOperationRelationModule };

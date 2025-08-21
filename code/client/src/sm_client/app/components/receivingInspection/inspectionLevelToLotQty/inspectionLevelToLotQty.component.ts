@@ -1,14 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "./inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
 import { InspectionLevelToLotQtyService } from "./inspectionLevelToLotQty.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'inspection-level-to-lot-qty',
@@ -47,7 +46,7 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
-            $log.info("InspectionLevelToLotQty tip:logout");
+            // TODO: Fix hlog usage - $log.info("InspectionLevelToLotQty tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (lodash.isUndefined(doLogout) ) {
@@ -65,4 +64,4 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

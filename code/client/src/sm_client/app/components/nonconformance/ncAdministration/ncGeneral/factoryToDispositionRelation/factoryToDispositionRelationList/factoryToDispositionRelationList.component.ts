@@ -45,4 +45,4 @@ export class FactoryToDispositionRelationList extends FactoryToDispositionRelati
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

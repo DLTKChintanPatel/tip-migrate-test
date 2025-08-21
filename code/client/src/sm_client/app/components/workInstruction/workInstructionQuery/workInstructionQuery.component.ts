@@ -3,7 +3,7 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -31,10 +31,9 @@ import { showModal } from "../../../utils/htmlComponentUtils";
 import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-
 
 @Component({
     selector: 'work-instruction-query',
@@ -152,10 +151,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.infoDrillDown.componentSetter(element);
     }
 
-
     constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
         super('workinstructionquery', workInstructionDomain, tipSharedService);
-
 
     }
 
@@ -167,7 +164,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     onConstructor(): void {
 
         this.domain = this.workInstructionDomain;
-        this.stateParam = this.tipSharedService.uiRouter.globals.params;
+        this.stateParam = this.tipSharedService.navigationService.getCurrentParams();
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -289,7 +286,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.angularDataService.getRoutingList(params).pipe(map(response => response.body))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage = data.message;
@@ -434,7 +431,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         }
 
         this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {
-            $log.info( "getWOQueryResult: ", data );
+            // TODO: Fix hlog usage - $log.info( "getWOQueryResult: ", data );
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage = this.getVariMessage( data.message );
@@ -784,4 +781,4 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 type WoStatusType = {
     key: string,
     display: string;
-}
+}// Missing CommonModule export

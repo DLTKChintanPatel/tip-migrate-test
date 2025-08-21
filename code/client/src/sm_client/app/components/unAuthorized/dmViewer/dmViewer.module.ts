@@ -1,23 +1,29 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
-// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { unauthorizedDocumentViewerState } from ...;
+// 
+// MIGRATION: State import disabled
 import { UnauthorizedDocumentViewerListModule } from "./dmViewerList/dmViewerList.module";
-import { UnauthorizedDocumentViewerQueryModule } from "./dmViewerQuery/dmViewerQuery.module";
+import { UnauthorizedDocumentViewerQueryModule } from './dmViewer.component';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    UnauthorizedDocumentViewerQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    UnauthorizedDocumentViewerQueryModule,
     UnauthorizedDocumentViewerListModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceTabsModule
-  ],
+    ],
   
 })
 class UnauthorizedDocumentViewerModule { }

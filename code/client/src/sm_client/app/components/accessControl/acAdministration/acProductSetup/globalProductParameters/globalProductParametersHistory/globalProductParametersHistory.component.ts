@@ -8,11 +8,11 @@ import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.compone
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GSetupDTO} from "../../../../../../common/dataservice/dto/gSetupDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'GPP-revision-history',
@@ -100,7 +100,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -139,7 +139,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
 
     getHistoryGridData() : void {
         this.globalProductParametersHistoryService.getGSetupHist().subscribe(data => {
-            $log.info("getGSetupHist results: ", data);
+            // TODO: Fix hlog usage - $log.info("getGSetupHist results: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {

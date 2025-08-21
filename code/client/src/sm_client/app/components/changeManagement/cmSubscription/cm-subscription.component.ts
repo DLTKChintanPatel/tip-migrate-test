@@ -39,4 +39,4 @@ export class CmSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

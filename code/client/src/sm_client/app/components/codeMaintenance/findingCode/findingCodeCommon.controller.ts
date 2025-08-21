@@ -1,20 +1,21 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {FindingCodeDomain} from './findingCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
- 
- 
+
 export class FindingCodeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     findingCodeService: any;
     domain: FindingCodeDomain;
  
-    constructor(name: string,findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, findingCodeDomain, tipSharedService);
+    constructor(name: string,findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, findingCodeDomain, tipSharedService);
         this.domain = findingCodeDomain;
         this.findingCodeService = findingCodeService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -134,7 +135,7 @@ export class FindingCodeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.findingcode.findingcodeformview');
+        this.navigationService.goToState('app.codemaintenance.findingcode.findingcodeformview');
     }
 
     cancelChanges() {

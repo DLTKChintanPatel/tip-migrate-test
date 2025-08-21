@@ -418,4 +418,4 @@ type FindFormDataType = {
     altMfgPart?: string;
 }
 
-export type PartNumberFindFormEvent = GItemMaster[];
+export type PartNumberFindFormEvent = GItemMaster[];// Missing CommonModule export

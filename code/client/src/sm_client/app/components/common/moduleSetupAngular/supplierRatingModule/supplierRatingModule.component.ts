@@ -25,7 +25,6 @@ export class SupplierRatingModuleComponent {
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('supplierRatingModule') supplierRatingModule: ElementRef;
 
-
     constructor(private supplierRatingModuleService: SupplierRatingModuleService, private tipSharedService: TipSharedService) {
         this.name = 'supplierRatingModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -83,4 +82,4 @@ export class SupplierRatingModuleComponent {
 
 type CheckboxFieldsType = {
     modSpecificMotd?: boolean;
-}
+}// Missing CommonModule export

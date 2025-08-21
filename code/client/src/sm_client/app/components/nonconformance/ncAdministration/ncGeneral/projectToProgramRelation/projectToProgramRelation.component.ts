@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ProjectToProgramRelationService} from './projectToProgramRelation.service';
 import {ProjectToProgramRelationDomain} from './projectToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
@@ -11,7 +11,6 @@ import { AngularDataService } from "../../../../../common/dataservice/angularDat
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ProjectToProgramRelationCommonController } from './projectToProgramRelationCommon.controller';
-
 
 @Component({
 	selector: 'project-to-program-relation',
@@ -28,8 +27,8 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
 
     constructor(projectToProgramRelationService: ProjectToProgramRelationService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToProgramRelation", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("projectToProgramRelation", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService);
 
         this.domain = projectToProgramRelationDomain;
         this.angularDataService = angularDataService;
@@ -51,6 +50,5 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
 }

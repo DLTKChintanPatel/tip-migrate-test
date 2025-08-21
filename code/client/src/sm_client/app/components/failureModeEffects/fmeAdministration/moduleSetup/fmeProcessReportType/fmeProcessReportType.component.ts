@@ -2,12 +2,13 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {FmeProcessReportTypeService} from './fmeProcessReportType.service';
 import {FmeProcessReportTypeDomain} from './fmeProcessReportType.domain';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {FmeProcessReportTypeCommonController} from "./fmeProcessReportTypeCommon.controller";
 import {FmeProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/fmeProcessReportDeleteRequestDTO.model";
 import {FmeProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/fmeProcessReportUpdateSaveRequestDTO.model";
@@ -29,8 +30,8 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.domain = fmeProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -157,7 +158,7 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
         this.fmeProcessReportTypeService.deleteFmeProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

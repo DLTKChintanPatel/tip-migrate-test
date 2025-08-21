@@ -27,4 +27,4 @@ export class ProgramToNotificationRelationComponent extends ProgramToNotificatio
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

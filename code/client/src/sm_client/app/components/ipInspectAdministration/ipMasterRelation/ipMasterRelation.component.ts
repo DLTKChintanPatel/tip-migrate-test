@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpMasterRelationService} from './ipMasterRelation.service';
 import {IpMasterRelationDomain} from './ipMasterRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -47,7 +47,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.ipMasterRelationService = ipMasterRelationService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -74,7 +74,6 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(true,false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isDeleting: boolean, isReactivating: boolean) {
         this.saveDataToDb(isDeleting, isReactivating);

@@ -9,7 +9,7 @@ import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.doma
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';

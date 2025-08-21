@@ -1,8 +1,8 @@
 // LINT_TAG 951031106FA66DF2C6F2C6F66B4FD88EA4BAE2EF60EC27237DE2E2052E97E2E5
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -18,11 +18,11 @@ import { RiMaintenanceListService } from './riMaintenanceList.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -51,7 +51,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
@@ -152,10 +152,10 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         if (qsource == 'QF') {
             this.qfQuery = lodash.cloneDeep(params);
         }
-        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.riMaintenanceListService.queryRIList(params).subscribe( data => {
-            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info("queryRIList result: ", data);
+            // TODO: Fix hlog usage - $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info("queryRIList result: ", data);
             if ( data.message && data.messageType != "INFO") {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -201,7 +201,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -230,7 +230,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.uiRouter.stateService.go("app.rimaintenance.rimaintenanceidentification");
+                        this.navigationService.goToState("app.rimaintenance.rimaintenanceidentification");
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

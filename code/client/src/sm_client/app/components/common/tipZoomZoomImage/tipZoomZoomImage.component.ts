@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -50,7 +50,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.visibleImage+'');
         
         ($(this.sfeInstructionImageDiv) as any).draggable({ "handle": 'img' });
-        $log.info("isVisible: ", this.isVisible);
+        // TODO: Fix hlog usage - $log.info("isVisible: ", this.isVisible);
     }
 
     zoomIn () {
@@ -84,7 +84,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
 
     zoomFit() {
         let h = this.visibleImage.naturalHeight;
-        $log.info("zoomFit h: ", h);
+        // TODO: Fix hlog usage - $log.info("zoomFit h: ", h);
         if (this.expanded) {
             this.zoom = 1080 / h;
         } else {

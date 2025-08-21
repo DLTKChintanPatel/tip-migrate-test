@@ -7,6 +7,7 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { CaType } from './../../../../../common/dataservice/domain/CaType.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaEscalationDomainEventTypes = DomainEventTypes;
 

@@ -141,4 +141,4 @@ type FindFormDataType = {
     autoCompleteReceiver?: boolean;
 }
 
-export type WarehouseFindFormEvent = GWarehouse[]
+export type WarehouseFindFormEvent = GWarehouse[]// Missing CommonModule export

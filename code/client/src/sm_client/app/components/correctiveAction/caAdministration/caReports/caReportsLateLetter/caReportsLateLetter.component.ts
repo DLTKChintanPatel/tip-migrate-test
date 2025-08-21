@@ -2,14 +2,15 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaReportsLateLetterService} from './caReportsLateLetter.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { CaReportsDomain } from '../caReports.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -21,7 +22,6 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { CaLateLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLateLetterRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-
 
 @Component({
 	selector: 'ca-reports-late-letter',
@@ -115,8 +115,8 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
 	
     constructor(caReportsLateLetterService: CaReportsLateLetterService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caReportsLateLetter", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
+        super("caReportsLateLetter", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.caReportsLateLetterService = caReportsLateLetterService;

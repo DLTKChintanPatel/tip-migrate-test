@@ -1,12 +1,13 @@
 // LINT_TAG DABD5A7B2EF3AE95814E48277B7D4A9D793D269FC3B0BABC1EFB14F789E7D49A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
-
+import * as lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
@@ -22,13 +23,12 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     domain: OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, operationcodedomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, operationcodedomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = operationcodedomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
-        
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
             console.log('Record Refreshed');
@@ -36,7 +36,6 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         });
     }
 
-  
     viewOnlyCheckForMfgPlan() {
         return this.isFromMfgPlan
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -87,7 +86,4 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         }
     }
 }
-
-
-
 

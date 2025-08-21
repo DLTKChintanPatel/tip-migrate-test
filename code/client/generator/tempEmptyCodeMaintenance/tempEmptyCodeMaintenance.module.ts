@@ -10,19 +10,20 @@ import { TempEmptyCodeMaintenanceFormViewModule } from './tempEmptyCodeMaintenan
 import { TempEmptyCodeMaintenance }  from './tempEmptyCodeMaintenance.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // import { tempEmptyCodeMaintenanceState } from ...;
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 @NgModule({
   imports: [
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    TempEmptyCodeMaintenanceQueryModule,
+        RouterModule,
+    TempEmptyCodeMaintenanceQueryModule,
     TempEmptyCodeMaintenanceListModule,
     TempEmptyCodeMaintenanceFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+    GenericCodeMaintenanceTabsModule,
   ],
   declarations: [ TempEmptyCodeMaintenance ],
   

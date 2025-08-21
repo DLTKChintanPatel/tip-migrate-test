@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
 

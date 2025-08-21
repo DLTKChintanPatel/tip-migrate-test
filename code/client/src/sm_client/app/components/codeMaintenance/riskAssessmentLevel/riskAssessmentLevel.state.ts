@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiskAssessmentLevel} from './riskAssessmentLevel.component';
  
 export const riskAssessmentLevelState: Ng2StateDeclaration = {

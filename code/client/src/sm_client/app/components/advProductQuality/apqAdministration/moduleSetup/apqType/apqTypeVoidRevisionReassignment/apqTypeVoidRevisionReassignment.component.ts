@@ -2,11 +2,13 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeVoidRevisionReassignmentService } from './apqTypeVoidRevisionReassignment.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
-import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
@@ -19,8 +21,8 @@ export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController imp
     domain: ApqTypeDomain;
 
     constructor(apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeVoidRevisionReassignment", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqTypeVoidRevisionReassignment", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqTypeVoidRevisionReassignmentService = apqTypeVoidRevisionReassignmentService;
         this.domain = apqTypeDomain;
         

@@ -2,17 +2,14 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { RiNcHistory } from "./RiNcHistory.component";
+import { RiNcHistory } from './RiNcHistory.component';
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    GridModule,
-],
-  declarations: [RiNcHistory],
-  
-  exports:[RiNcHistory]
+    GridModule],
+  declarations: [RiNcHistory],exports:[RiNcHistory]
 })
-export class RiNcHistoryModule { }
-
+export class RiNcHistoryModule {}
 

@@ -1,21 +1,26 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {IpInspectCreateUi} from "./ipInspectCreateUi.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {IpInspectCreateUiState} from "./ipInspectCreateUi.state";
+// 
+// MIGRATION: State import disabled
+// import {IpInspectCreateUiState} from [state file];
 import {DataSegmentFindFormModule} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {TipZoomMemoFormModule} from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import {TipAdminUiDrawerModule} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import {TipUiSortableModule} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import {TipValidationTypeInfoModule} from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
     imports: [
@@ -30,10 +35,8 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipValidationTypeInfoModule,
-        TipQaUiModule,
-    ],
-    declarations: [IpInspectCreateUi]
-})
+        TipQaUiModule],
+    declarations: [IpInspectCreateUi],})
 class IpInspectCreateUiModule { }
 
 export { IpInspectCreateUiModule };

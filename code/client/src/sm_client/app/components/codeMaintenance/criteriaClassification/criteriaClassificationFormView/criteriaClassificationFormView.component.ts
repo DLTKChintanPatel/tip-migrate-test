@@ -1,6 +1,6 @@
 // LINT_TAG F51AB833FC68B954590350BFF495AB2529CB4DD4CE934F00A30584EC3B99FAA6
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
@@ -9,10 +9,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {  GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import lodash from "lodash"
-
+import * as lodash from 'lodash'
 
 @Component({
 	selector: 'criteria-classification-form-view',
@@ -26,7 +26,7 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     record: GClassCode;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('criteriaClassificationFormView', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
        
         this.criteriaClassificationFormViewService = criteriaClassificationFormViewService;
@@ -54,7 +54,6 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
         this.subscribeToEventQueueService(this.domain, "SAVE_CRITERIA_CLASSIFICATION_CHANGES", () => {
             this.saveData();
         });
-
 
     }
 
@@ -137,11 +136,11 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

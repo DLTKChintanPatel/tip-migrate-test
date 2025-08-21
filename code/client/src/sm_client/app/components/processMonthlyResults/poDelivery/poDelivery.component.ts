@@ -10,7 +10,6 @@ import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import {SupplierPODelivery} from "../../../common/dataservice/domain/supplierPODelivery.model";
 import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model";
 
-
 @Component({
     selector: 'pmr-po-delivery',
     templateUrl: './poDelivery.html'
@@ -76,4 +75,4 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
         delete gridConfig['columnChooser'];
         return gridConfig;
     }
-}
+}// Missing CommonModule export

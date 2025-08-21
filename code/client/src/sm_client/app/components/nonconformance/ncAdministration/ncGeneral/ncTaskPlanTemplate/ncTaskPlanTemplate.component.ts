@@ -1,8 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameDeleteRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -21,7 +20,7 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
     domain: NcTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, uiRouter : UIRouter,
+    constructor(angularDataService: AngularDataService, ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, navigationService: NavigationService,
         tipSharedService: TipSharedService, private ncTaskPlanTemplateService: NcTaskPlanTemplateService) {
         super("ncTaskPlanTemplate", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
 

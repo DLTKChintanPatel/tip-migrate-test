@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AssetStatusList} from './assetStatusList.component';
 
 export const assetStatusListState: Ng2StateDeclaration = { 

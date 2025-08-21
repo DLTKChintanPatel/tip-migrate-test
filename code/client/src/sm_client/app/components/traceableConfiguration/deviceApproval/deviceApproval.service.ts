@@ -14,8 +14,6 @@ export class DeviceApprovalService {
        
     }
 
-   
-
     getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
        
        return this.angularDataService.getCheckDeviceApproval(qryParms).pipe(map(response => response.body));                   

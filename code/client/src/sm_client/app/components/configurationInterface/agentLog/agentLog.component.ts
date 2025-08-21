@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import CustomStore from "devextreme/data/custom_store";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -12,14 +12,13 @@ import { ConfigurationInterfaceService } from "../configurationInterface.service
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 
 import { AgentLogService } from "./agentLog.service";
-import  $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadOptions } from "devextreme/data";
-
 
 @Component({
     selector: 'agentLog',
@@ -37,7 +36,6 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
     @ViewChild("agentLog") gridComponent: GridComponent;
 
-    
     constructor(private agentLogService: AgentLogService,public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
         super("agentLog",configurationInterfaceService,  domain, tipSharedService);
@@ -48,7 +46,6 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         this.subscribeToEventQueueService(this.domain, 'RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
-
 
     }
     ngOnDestroy(): void {
@@ -63,8 +60,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
 
-        if (this.tipSharedService.uiRouter.globals.params.agentData) {
-            this.queryData = this.tipSharedService.uiRouter.globals.params.agentData;
+        if (this.tipSharedService.navigationService.getCurrentParams().agentData) {
+            this.queryData = this.tipSharedService.navigationService.getCurrentParams().agentData;
         } else if(this.domain.currentSelectedAgent) {
             this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
         }
@@ -175,7 +172,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -205,7 +202,6 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
         }
     }
 
-
     disableForceStopButton() {
         return !( this.domain.currentSelectedAgent.agentStatus  == 'RunOnce' ||  this.domain.currentSelectedAgent.agentStatus == 'Running');
     }
@@ -224,4 +220,4 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 });
         }
     }
-}
+}// Missing CommonModule export

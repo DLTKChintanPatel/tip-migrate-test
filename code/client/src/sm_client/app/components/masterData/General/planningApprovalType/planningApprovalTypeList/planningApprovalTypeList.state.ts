@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {PlanningApprovalTypeListComponent} from './planningApprovalTypeList.component';
 
 export const PlanningApprovalListState: Ng2StateDeclaration = {

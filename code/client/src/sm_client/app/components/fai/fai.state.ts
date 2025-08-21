@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FaiComponent } from "./fai.component";
 
 export const faiState: Ng2StateDeclaration = {

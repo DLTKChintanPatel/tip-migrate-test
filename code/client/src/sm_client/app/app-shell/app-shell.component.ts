@@ -33,4 +33,4 @@ export class AppShellComponent implements OnInit {
     // that was previously handled in UI-Router app state
   }
 
-}
+}// Missing CommonModule export

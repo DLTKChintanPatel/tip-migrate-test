@@ -15,11 +15,10 @@ import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import {  RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
-
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -83,9 +82,9 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     ngOnInit(): void {
         super.onInit();
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.changeSelectedRow(false);
@@ -194,7 +193,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                             if (newFilter || newSortOptions) {
                                 this.rskMapSource.load()
                                     .then((items) => {
-                                        $log.info('My filtered datasource', items);
+                                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedRskListRow) {
                                             this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedRskListRow);
@@ -224,21 +223,21 @@ export class RskListComponent extends RiskManagementCommonController implements 
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     this.getDataAndGo(e.data);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
                     this.clickTimer = setTimeout( () => {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
                             if (this.userData.restrictSupplier) {
@@ -278,7 +277,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     getDataAndGo(source): void {
         this.getRskData( source ).subscribe( data => {
-            $log.info( 'Received Selected Row Data: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
@@ -299,11 +298,11 @@ export class RskListComponent extends RiskManagementCommonController implements 
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.rskListService.queryRskList( params )
             .subscribe( data => {
-                $log.info( 'loadRskList Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'loadRskList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.showWarningMessage(data.message);
                 } else {
-                    $log.info( "loadRskList.messageType: " + data.messageType );
+                    // TODO: Fix hlog usage - $log.info( "loadRskList.messageType: " + data.messageType );
                     this.rskListGridData = data.rskResultDTOList ? data.rskResultDTOList : [];
                     this.domain.originalRskGridData = this.rskListGridData;
                     this.buildAdditionalGridColumns();
@@ -392,4 +391,4 @@ export class RskListComponent extends RiskManagementCommonController implements 
             return '#00ff00';
         }
     }
-}
+}// Missing CommonModule export

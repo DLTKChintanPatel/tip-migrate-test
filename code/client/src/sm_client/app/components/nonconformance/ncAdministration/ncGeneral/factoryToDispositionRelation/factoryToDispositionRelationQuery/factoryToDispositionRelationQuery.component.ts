@@ -1,6 +1,6 @@
 // LINT_TAG 105178F06285FFBB20BCAE0AB8FBC4058C7303B04D798FA00EA8B9A54C7E7882
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
@@ -46,7 +46,7 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
         };
         this.factoryToDispositionRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
-                $log.info('FactoryList: ', data);
+                // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -66,4 +66,4 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     findFormOkClicked(selectedRows: FactoryFindFormEvent) {
         this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
     }
-}
+}// Missing CommonModule export

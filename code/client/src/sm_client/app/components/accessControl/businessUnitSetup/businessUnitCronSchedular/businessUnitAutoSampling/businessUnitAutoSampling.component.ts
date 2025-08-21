@@ -4,10 +4,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "./businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "./businessUnitAutoSampling.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'AUTOSAMP';
@@ -26,7 +25,7 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
 
     constructor(private businessUnitAutoSamplingService: BusinessUnitAutoSamplingService, 
     public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("businessUnitAutoSampling", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, 
+        super("businessUnitAutoSampling", tipSharedService.angularDataService, tipSharedService.navigationService, domain, 
         tipSharedService);
     }
 
@@ -48,7 +47,6 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     onConstructor(): void {     
         this.initializeComponent();
@@ -128,13 +126,12 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
             });
     }
 
-
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -148,4 +145,4 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
         }
         return true;
     }
-}
+}// Missing CommonModule export

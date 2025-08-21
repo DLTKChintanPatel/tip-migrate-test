@@ -6,7 +6,7 @@ import { SpecificCalibrationService } from '../specificCalibration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCalibrationDomain } from '../specificCalibration.domain';
 import { SpecificCalibrationQueryService } from './specificCalibrationQuery.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -113,7 +113,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
+                this.navigationService.goToState('app.specificcalibration.specificcalibrationlist');
             }
         });
     }

@@ -1,16 +1,20 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtProcessListState } from ...;
+// 
+// MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
-import { GtProcessListComponent } from "./gtProcessList.component";
+import { GtProcessListComponent  } from './gtProcessList.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule ({
     imports: [
@@ -22,7 +26,6 @@ import { GtProcessListComponent } from "./gtProcessList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [GtProcessListComponent]
-})
+    declarations: [GtProcessListComponent],})
 
-export class GtProcessListModule {  }
+export class GtProcessListModule {}

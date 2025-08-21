@@ -9,7 +9,6 @@ import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Injectable({
   providedIn: 'root'
 })
-  
 
 export class ApqVoidService {
     angularDataService: AngularDataService;

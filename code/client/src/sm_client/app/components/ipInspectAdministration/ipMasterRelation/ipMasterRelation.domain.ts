@@ -16,7 +16,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { IpSampLevel } from 'src/sm_client/app/common/dataservice/domain/ipSampLevel.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type IpMasterRelationDomainEventTypes = DomainEventTypes;
 
@@ -61,10 +62,8 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         super();
 
         this.buIndependent = false;
-        
 
         this.menuAccessKey = 'IPfrmIPCurrAutoLevel121';
-
 
         this.tabInfoList = this.getDefaultTabInfoList("app.ipmasterrelation", "SAMPLING");
         this.clear();
@@ -116,8 +115,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
         this.newQueryExecuted = false;
         this.saveDataDisable = true;
         this.dataChanged = false;
-        
-    
+
         this.originalRecord = {};
         
         this.currentRecordIndex = 0;

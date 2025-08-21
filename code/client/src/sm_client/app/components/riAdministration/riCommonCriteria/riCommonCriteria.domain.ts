@@ -1,15 +1,15 @@
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
-
 
 export interface ExtendedRiCommCrit extends RiCommCrit {
 operationCode?: any;

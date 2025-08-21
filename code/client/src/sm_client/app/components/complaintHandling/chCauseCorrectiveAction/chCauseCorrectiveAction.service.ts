@@ -122,5 +122,4 @@ export class ChCauseCorrectiveActionService {
         return columns;
     }
 
-    
 }

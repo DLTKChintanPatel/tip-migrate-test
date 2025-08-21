@@ -1,15 +1,17 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 
-import { UIRouter } from "@uirouter/core";
 import {FactoryCodeDomain} from './factoryCode.domain';
 import BaseComponentController from "../../baseComponent.controller";
 
 export class FactoryCodeCommonController extends BaseComponentController {
     domain: FactoryCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
         factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService){
-            super(name, angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+            super(name, angularDataService, navigationService, factoryCodeDomain, tipSharedService);
 
             this.domain = factoryCodeDomain;
     }
@@ -31,14 +33,14 @@ export class FactoryCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodelist');
+        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodequery');
+        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodeformview');
+        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodeformview');
     }
 }

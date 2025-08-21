@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AmTypeRelations } from "../amTypeRelations.component";
 import { AmTypeCommonController } from "../../amTypeCommon.controller";
@@ -136,7 +136,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow' && e.dataField == 'pfCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.pfCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -257,12 +257,12 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.relationDataEdited ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -277,10 +277,10 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
                 break;
             case "tip:logout":
                 super.cleanup(eventType); 
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-} 
+} // Missing CommonModule export

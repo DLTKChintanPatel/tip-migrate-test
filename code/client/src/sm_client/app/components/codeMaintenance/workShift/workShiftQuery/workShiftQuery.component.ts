@@ -1,10 +1,10 @@
 // LINT_TAG 35070666654FB5217F20B7E93FE4E0CA7885FC24754104D527A51B256BA2EBE3
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -37,7 +37,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -46,7 +46,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false
@@ -54,7 +54,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params: WorkShiftListRequestDTO = {
             workShift: this.domain.queryData.workShift,
             workShiftDesc: this.domain.queryData.workShiftDesc,
@@ -64,7 +64,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
         };
         this.workShiftQueryService.getWorkShiftList(params)
             .subscribe( data => {
-                $log.info('workShiftList: ', data);
+                // TODO: Fix hlog usage - $log.info('workShiftList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -73,7 +73,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-					this.uiRouter.stateService.go('app.codemaintenance.workshift.workshiftlist');
+					this.navigationService.goToState('app.codemaintenance.workshift.workshiftlist');
                 }
             });
     }

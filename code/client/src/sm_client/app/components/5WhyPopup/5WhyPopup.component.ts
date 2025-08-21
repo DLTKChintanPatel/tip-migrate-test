@@ -50,7 +50,6 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     isPreview: boolean;
     isRequired: boolean;
 
-
     constructor(public popup5WhyService: Popup5WhyService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'popup5Why';

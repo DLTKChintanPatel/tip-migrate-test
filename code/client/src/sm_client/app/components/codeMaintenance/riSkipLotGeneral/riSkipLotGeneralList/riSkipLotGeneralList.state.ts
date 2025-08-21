@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiSkipLotGeneralList} from './riSkipLotGeneralList.component';
 
 export const riSkipLotGeneralListState: Ng2StateDeclaration = { 

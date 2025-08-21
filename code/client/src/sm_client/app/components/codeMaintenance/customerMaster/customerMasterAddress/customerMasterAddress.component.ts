@@ -5,11 +5,11 @@ import {CustomerMasterCommonController} from "../customerMasterCommon.controller
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterAddressService} from "./customerMasterAddress.service";
 import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSites.model";
 import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
 import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
@@ -247,11 +247,11 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
 	}
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.addressDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -265,4 +265,4 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         }
         return true;
     }
-}
+}// Missing CommonModule export

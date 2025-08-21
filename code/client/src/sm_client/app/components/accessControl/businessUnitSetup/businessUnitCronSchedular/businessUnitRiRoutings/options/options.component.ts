@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -10,8 +10,6 @@ import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
 import { BusinessUnitRiRoutingsCommonController } from "../businessUnitRiRoutingsCommon.controller";
 import { OptionsService } from "./options.service";
-
-
 
 @Component({
     selector: 'options',
@@ -29,7 +27,6 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         super("options", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService);
     }
 
-    
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
@@ -135,7 +132,6 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     }
 }
 
-
 interface ExtTRIRoutingsOptions extends TRIRoutingsOptions {
     SchemaPassword?: string
-}
+}// Missing CommonModule export

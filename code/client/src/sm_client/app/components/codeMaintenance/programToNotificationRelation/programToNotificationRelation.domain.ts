@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProgramToNotificationRelationDomainEventTypes = DomainEventTypes | 'PROGRAM_CODE_CHANGED';
 

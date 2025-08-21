@@ -2,7 +2,8 @@
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ItemMasterDomain} from './itemMaster.domain';
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
 import {ItemMasterCommonController} from "./itemMasterCommon.controller";
@@ -17,10 +18,10 @@ import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "../../../utils/dateUtils";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {showModal} from "../../../utils/htmlComponentUtils";
 import {UpdateTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
@@ -47,7 +48,6 @@ import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 import { Subscription } from 'rxjs';
-
 
 @Component({
     selector: 'item-master',
@@ -216,7 +216,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.uiRouter.stateService.go('app.itemmaster.itemmasterlist');
+                    this.navigationService.goToState('app.itemmaster.itemmasterlist');
                 }
             });
         }
@@ -230,7 +230,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
          return this.domain.saveDataDisable ? true : false;
     }
 
-    
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
     }
@@ -285,7 +284,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     saveDataToDb(): void {
-        $log.info("saveDataToDb");
+        // TODO: Fix hlog usage - $log.info("saveDataToDb");
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord) && this.intervalControlValidation()) {
             TipAttachmentBarComponent.saveAttachmentBars([this.itemHoldAttachment, ...this.domain.allAttachmentBarComponents]).then(() => {
                 this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
@@ -305,7 +304,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     "isActivate": false,
                 };
                 this.itemMasterService.createOrUpdateItemMaster(params).subscribe(data => {
-                    $log.info("createOrUpdateItemMaster result: ", data);
+                    // TODO: Fix hlog usage - $log.info("createOrUpdateItemMaster result: ", data);
                     if (data.message) {
                         if (data.message == "ITEM_MASTER_RECORD_NOT_FOUND") {
                             this.showWarningMessage(this.vari[0][data.message]);

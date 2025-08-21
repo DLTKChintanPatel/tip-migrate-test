@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
 
     constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("apqEscalationList", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
 
         this.apqEscalationListService = apqEscalationListService;

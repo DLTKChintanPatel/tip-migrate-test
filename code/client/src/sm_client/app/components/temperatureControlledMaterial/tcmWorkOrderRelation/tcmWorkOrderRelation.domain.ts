@@ -1,6 +1,7 @@
 import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TcmWorkOrderRelationDomainEventType = "TCM_WORK_ORDER_RECORD_CHANGED" | "NEW_QUERY";
 
@@ -29,7 +30,6 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
     currentBuffer: any[]; 
     buttonDisableState: { first: boolean; prev: boolean; next: boolean; last: boolean; new: boolean; delete: boolean; accept: boolean; cancel: boolean; }; 
     mode: string;
-
 
     constructor () {
         super();

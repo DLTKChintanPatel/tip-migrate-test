@@ -1,7 +1,9 @@
 'use strict';
 
-import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmReportsDomain } from "./cmReports.domain";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -11,8 +13,8 @@ import { CmReportsService } from "./cmReports.service";
 export class CmReportsCommonController extends BaseComponentController {
     domain: CmReportsDomain;
     supplierRestricted: boolean;
-    constructor(name: string, private cmReportsService: CmReportsService, uiRouter: UIRouter, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, cmReportsDomain, tipSharedService);
+    constructor(name: string, private cmReportsService: CmReportsService, navigationService: NavigationService, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, navigationService, cmReportsDomain, tipSharedService);
 
         this.domain = cmReportsDomain;
         this.supplierRestricted = this.getSupplierRestrictionInformation().supplierRestricted;

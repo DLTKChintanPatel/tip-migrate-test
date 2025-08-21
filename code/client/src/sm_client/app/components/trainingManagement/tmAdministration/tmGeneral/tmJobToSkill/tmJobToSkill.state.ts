@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmJobToSkill} from './tmJobToSkill.component';
 
 export const tmJobToSkillState: Ng2StateDeclaration = { 

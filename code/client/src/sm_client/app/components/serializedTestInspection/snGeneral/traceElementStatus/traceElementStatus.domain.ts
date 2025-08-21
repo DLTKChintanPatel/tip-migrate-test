@@ -8,6 +8,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD' ;
 

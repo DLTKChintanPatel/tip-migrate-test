@@ -10,7 +10,7 @@ import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';

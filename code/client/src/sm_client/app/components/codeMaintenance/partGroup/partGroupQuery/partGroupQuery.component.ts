@@ -4,14 +4,15 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { PartGroupQueryService } from './partGroupQuery.service';
 import {PartGroupDomain} from '../partGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupListRequestDTO.model';
 
 @Component({
@@ -30,13 +31,13 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
 
     constructor(partGroupQueryService: PartGroupQueryService, 
             partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupQuery", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService);
         
         this.partGroupQueryService = partGroupQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -44,7 +45,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            $log.info('recordChanged');
+            // TODO: Fix hlog usage - $log.info('recordChanged');
         })
     }
 
@@ -53,7 +54,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             active: true,
             usingChildren: false,
@@ -64,7 +65,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : PartGroupListRequestDTO = {
             partGroup:     this.domain.queryData.partGroup ? this.domain.queryData.partGroup : null,
             partGroupDesc: this.domain.queryData.partGroupDesc ? this.domain.queryData.partGroupDesc : null,
@@ -75,7 +76,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
         };
         this.partGroupQueryService.listPartGroups( params )
             .subscribe( data => {
-                $log.info( 'listPartGroups: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listPartGroups: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

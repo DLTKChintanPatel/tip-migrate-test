@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { RiPriorityByInspectionQueryService } from './riPriorityByInspectionQuery.service';
 import {RiPriorityByInspectionDomain} from '../riPriorityByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -30,7 +31,6 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
@@ -47,7 +47,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     poNumberMRUValues?: string[];
     receiverNumberMRUValues?: string[];
     constructor(riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService, angularDataService: AngularDataService, 
-        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByInspectionQuery", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
         
         this.riPriorityByInspectionQueryService = riPriorityByInspectionQueryService;

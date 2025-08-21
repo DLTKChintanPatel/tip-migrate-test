@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CaHumanFactoryCategory} from './caHumanFactoryCategory.component';
 
 export const caHumanFactoryCategoryState: Ng2StateDeclaration = { 

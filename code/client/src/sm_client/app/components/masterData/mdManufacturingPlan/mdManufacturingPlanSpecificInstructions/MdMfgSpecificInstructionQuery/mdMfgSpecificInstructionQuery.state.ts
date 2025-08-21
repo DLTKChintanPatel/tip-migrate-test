@@ -5,7 +5,6 @@
 /*
 // LINT_TAG 1E9CAB55A230CFB546803760C4606C8101826F4845B656BE86AB0F47369A9BC7
 // 'use strict';
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificInstructionQueryComponent } from "../../../../codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component";
 
 export const mdManufacturingPlanSpecificInstructionQueryState: Ng2StateDeclaration = { 
@@ -16,7 +15,6 @@ export const mdManufacturingPlanSpecificInstructionQueryState: Ng2StateDeclarati
     operationCode : null,   //Used on create of new NC
 },
 };
-
 
 */
 

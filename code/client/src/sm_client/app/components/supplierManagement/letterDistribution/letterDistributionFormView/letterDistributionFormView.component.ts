@@ -1,7 +1,7 @@
 // LINT_TAG FB20C13578EFAAF15793BBBE63D7802F7BBC252D8D4A2EF86DC000BD3D5BB9D5
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LetterDistributionFormViewService } from './letterDistributionFormView.svc';
@@ -391,11 +391,11 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

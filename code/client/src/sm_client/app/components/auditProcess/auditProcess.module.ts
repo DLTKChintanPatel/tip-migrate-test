@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { auditProcessState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { AuditProcessComponent } from "./auditProcess.component";
 import { AuditListModule } from "./auditList/auditList.module";
@@ -18,9 +22,7 @@ import { OfflineAuditModule } from "./offlineAudit/offlineAudit.module";
 import { AuditResultModule } from "./auditResult/auditResult.module";
 import { FormsModule } from "@angular/forms";
 import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
-
-
+// TipNavigationBarModule import removed - invalid reference
 
 @NgModule({
     imports: [
@@ -37,10 +39,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         AuditIdentificationModule,
         AuditResultModule,
         OfflineAuditModule,
-        TipPopupModule,
-        TipNavigationBarModule
+        TipPopupModule
     ],
-    declarations: [AuditProcessComponent]
-})
+    declarations: [AuditProcessComponent],})
 class AuditProcessModule {};
 export { AuditProcessModule };

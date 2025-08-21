@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { DmRelease } from "./dmRelease.component";
 
 export const dmReleaseState: Ng2StateDeclaration = {

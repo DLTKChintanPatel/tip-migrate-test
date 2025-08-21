@@ -3,7 +3,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetClassificationListService } from './assetClassificationList.service';
 import {AssetClassificationDomain, AssetClassificationDomainEventTypes} from '../assetClassification.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -26,7 +27,7 @@ export class AssetClassificationList extends BaseComponentController implements 
 
     constructor(assetClassificationListService: AssetClassificationListService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetClassificationList", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
 
         this.assetClassificationListService = assetClassificationListService;

@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
 import {DetectionControlDomain} from '../detectionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +23,11 @@ export class DetectionControlQuery extends BaseComponentController implements On
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 
-        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("detectionControlQuery", angularDataService, navigationService, detectionControlDomain, tipSharedService);
         
         this.detectionControlQueryService = detectionControlQueryService;
@@ -69,7 +68,6 @@ export class DetectionControlQuery extends BaseComponentController implements On
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
-
 
     }
 

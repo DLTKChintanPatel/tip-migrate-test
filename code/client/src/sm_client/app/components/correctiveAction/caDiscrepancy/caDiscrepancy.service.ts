@@ -76,5 +76,4 @@ export class CaDiscrepancyService {
         return columns;
     }
 
-
 }

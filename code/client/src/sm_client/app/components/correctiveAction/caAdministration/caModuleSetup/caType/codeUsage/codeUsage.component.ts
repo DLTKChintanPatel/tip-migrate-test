@@ -1,9 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
@@ -21,7 +20,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'code-usage',
@@ -53,7 +52,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 
 	constructor(caTypeCodeUsageService: CaTypeCodeUsageService,
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("codeUsage", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		super("codeUsage", caTypeService, caTypeDomain, navigationService, tipSharedService);
 		this.caTypeCodeUsageService = caTypeCodeUsageService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
@@ -186,7 +185,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"rStatus": 'A'
 		};
 		const data = await firstValueFrom(this.caTypeCodeUsageService.getStandardTextList(params));
-		$log.info('Received: ', data);
+		// TODO: Fix hlog usage - $log.info('Received: ', data);
 		if (data?.message) {
 			this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
@@ -216,7 +215,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 		gridConfig.columns = this.getStandardTextGridColumns(this.vari[0]);
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			$log.info('onContentReady');
+			// TODO: Fix hlog usage - $log.info('onContentReady');
 			superOnContentReady(e);
 			e.component.selectRowsByIndexes([0]);
 			let keys = e.component.getSelectedRowKeys();
@@ -231,13 +230,13 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"pageSize": 3
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			$log.info('onSelectionChanged', e);
+			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 			if (e && e.selectedRowsData[0]) {
 				this.getStandardTextMemo(e.selectedRowsData[0]);
 			}
 		};
 		gridConfig.onRowClick = (e) => {
-			$log.info('onRowClick', e);
+			// TODO: Fix hlog usage - $log.info('onRowClick', e);
 			if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
 				this.standardTextRowData = e.data;
 				this.currentRowIndex = e.rowIndex;

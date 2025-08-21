@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { RskReportsCommonController } from "./rskReportsCommon.controller";
@@ -33,4 +32,4 @@ export class RskReports extends RskReportsCommonController implements OnInit, On
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

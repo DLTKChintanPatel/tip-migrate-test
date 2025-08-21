@@ -7,6 +7,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DmCategoryDomainEventTypes = DomainEventTypes;
 

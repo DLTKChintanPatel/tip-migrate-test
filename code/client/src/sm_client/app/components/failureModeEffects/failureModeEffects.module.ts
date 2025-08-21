@@ -1,14 +1,15 @@
 import { FmeActionHistoryModule } from './fmeActionHistory/fmeActionHistory.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FmeReportsModule } from "./fmeReports/fmeReports.module";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { failureModeEffectsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
@@ -18,13 +19,14 @@ import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.m
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { FmeSubscriptionModule } from "./fmeSubscription/fme-subscription.module";
+import { FmeUsubscriptionModule } from "./fmeSubscription/fme-subscription.module";
 import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
 import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
 import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
 import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import { FmeNotificationTemplateModule } from './fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplateModule.module';
+// TODO: Missing module - FmeNotificationTemplateModule not exported from component
+// import { FmeNotificationTemplateModule } from './failureModeEffects.component';
 
 @NgModule({
     imports: [
@@ -32,7 +34,8 @@ import { FmeNotificationTemplateModule } from './fmeAdministration/moduleSetup/f
         FormsModule,
         FmeReportsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule        TipInfoDrilldownModule,
+        RouterModule,
+    TipInfoDrilldownModule,
         TipAuditTrailModule,
         ReassigneeFindFormModule,
         GridModule,
@@ -40,18 +43,17 @@ import { FmeNotificationTemplateModule } from './fmeAdministration/moduleSetup/f
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         FmeListModule,
-        FmeSubscriptionModule,
+        FmeUsubscriptionModule,
         FmeIdentificationModule,
         FmeClosureModule,
         FmeApprovalsModule,
         FmeProcessingModule,
         FmeActionHistoryModule,
         FmeTaskPlanModule,
-        TipAttachmentBarModule,
-        FmeNotificationTemplateModule
+        TipAttachmentBarModule
+        // TODO: FmeNotificationTemplateModule commented out - module not found
     ],
-    declarations: [FailureModeEffectsComponent],
-})
+    declarations: [FailureModeEffectsComponent],})
 
 class FailureModeEffectsModule {};
 export { FailureModeEffectsModule };

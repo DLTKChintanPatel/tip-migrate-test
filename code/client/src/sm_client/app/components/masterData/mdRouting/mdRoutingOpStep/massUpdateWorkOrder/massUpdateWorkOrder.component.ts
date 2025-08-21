@@ -1,7 +1,7 @@
 // LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { $injector, UIRouter } from "@uirouter/core";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
@@ -53,7 +53,6 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     stepOrderNoteText: string;
     newRouteCodeRev: any;
 
-
     constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -70,7 +69,6 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
     ngOnInit(): void {
     }
-
 
     ngAfterViewInit(): void {
       
@@ -640,5 +638,4 @@ export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev, s
     this.initialize();
     this.refreshDataGrids();
 }
-
 

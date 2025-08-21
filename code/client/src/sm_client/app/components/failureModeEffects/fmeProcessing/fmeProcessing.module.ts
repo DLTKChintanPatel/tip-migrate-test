@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -10,14 +14,15 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { FmeProcessingComponent } from "./fmeProcessing.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { fmeProcessingState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 
 @NgModule({
     imports: [
-        CommonModule, 
+        CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
@@ -30,5 +35,5 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
         TipAttachmentBarModule,
         ReassigneeFindFormModule
     ],
-    declarations: [FmeProcessingComponent]
-})
+    declarations: [FmeProcessingComponent],})
+export class FmeProcessingModule {};

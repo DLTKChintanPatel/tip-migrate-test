@@ -1,11 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riCommonCriteriaListState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -14,8 +19,8 @@ import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ RiCommonCriteriaList ],
-})
+    declarations: [ RiCommonCriteriaList ],})
 
 class RiCommonCriteriaListModule { }
 
+export { RiCommonCriteriaListModule };

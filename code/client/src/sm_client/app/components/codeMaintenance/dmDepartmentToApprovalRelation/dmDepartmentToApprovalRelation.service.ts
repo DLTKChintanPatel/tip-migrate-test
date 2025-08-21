@@ -14,5 +14,4 @@ export class DmDepartmentToApprovalRelationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

@@ -1,9 +1,8 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeRelTaskPlanTemplateService } from './apqTypeRelTaskPlanTemplate.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -18,6 +17,7 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
@@ -46,7 +46,7 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
 
     constructor(relationService: ApqTypeRelTaskPlanTemplateService, tempEmptyParentDomain: ApqTypeDomain,
         tempEmptyParentService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, uiRouter, tipSharedService);
+        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, navigationService, tipSharedService);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;
     }

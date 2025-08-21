@@ -5,7 +5,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChListService } from "./chList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
@@ -17,7 +17,7 @@ import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "..
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
@@ -67,9 +67,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.chListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COMPLAINT_HANDLING_LIST_GRID_CONTAINER;
@@ -305,4 +305,4 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo?.woOperationStepRecord?.launchExternalType == 'N' 
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C');
     }
-}
+}// Missing CommonModule export

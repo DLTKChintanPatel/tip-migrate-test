@@ -1,15 +1,20 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {FormsModule} from "@angular/forms";
 import {ItemMasterSnControl} from "./itemMasterSnControl.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {ItemMasterSnControlState} from "./itemMasterSnControl.state";
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterSnControlState} from [state file];
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {CommonModule} from "@angular/common";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
@@ -19,10 +24,8 @@ import {CommonModule} from "@angular/common";
         RouterModule,
 
         PartNumberFindFormModule,TipAttributeDirectivesModule,
-        CommonModule,
-    ],
-    declarations: [ItemMasterSnControl]
-})
+        CommonModule],
+    declarations: [ItemMasterSnControl],})
 class ItemMasterSnControlModule {
 }
 

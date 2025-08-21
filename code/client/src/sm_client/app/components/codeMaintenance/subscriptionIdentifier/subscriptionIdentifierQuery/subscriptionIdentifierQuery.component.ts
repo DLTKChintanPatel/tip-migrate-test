@@ -1,8 +1,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -41,7 +41,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
         this.domain.queryData = {
             includeChild: false,
@@ -51,7 +51,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             subscriptionIdent: this.domain.queryData.subscriptionIdent,
             subscriptionDesc: this.domain.queryData.subscriptionDesc,
@@ -61,7 +61,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)
             .subscribe(data => {
-                $log.info('subscriptionIdentifierList: ', data);
+                // TODO: Fix hlog usage - $log.info('subscriptionIdentifierList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -70,9 +70,9 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.uiRouter.stateService.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist');
+                    this.navigationService.goToState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist');
                 }
             });
     }
 
-}
+}// Missing CommonModule export

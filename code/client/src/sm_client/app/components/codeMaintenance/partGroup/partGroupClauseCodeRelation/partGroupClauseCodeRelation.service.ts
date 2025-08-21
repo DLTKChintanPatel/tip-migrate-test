@@ -29,7 +29,6 @@ export class PartGroupClauseCodeRelationService {
         );
     }
 
-    
     listClauseCodes( params: ClauseCodeListRequestDTO ) {
         return this.angularDataService.listClauseCodes(params).pipe(
             map(response => response.body)

@@ -1,6 +1,6 @@
 // LINT_TAG C04D7CA849F43A7A6A19C66C0D17882F0D4CBBE7E6EE9EA3F81E7AC17D26E17A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -75,7 +75,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
     }
 
     showInfoDrilldown(caption: string, params: InfoDrilldownRequestDTO): void {
-        $log.info("showInfoDrilldown");
+        // TODO: Fix hlog usage - $log.info("showInfoDrilldown");
         this.clearData();
         this.formCaption = caption;
 
@@ -96,7 +96,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "drilldownType":  type as INFO_DRILLDOWN_TYPE
             };
             if (type == INFO_DRILLDOWN_TYPE.SPCCRITERIA) {
                 params.drilldownSn = parseInt(value);

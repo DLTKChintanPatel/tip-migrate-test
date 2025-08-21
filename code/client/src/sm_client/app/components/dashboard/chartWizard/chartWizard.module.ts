@@ -1,14 +1,20 @@
-// MIGRATION: Replacing UI-Router with Angular Routerimport { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: Replacing UI-Router with Angular Router
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NotificationTemplateFindFormModule } from '../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chartWizardState } from ...;
-import { ChartWizardComponent } from './chartWizard.component';
+// 
+// MIGRATION: State import disabled
+import { ChartWizardComponent  } from './chartWizard.component';
+
 @NgModule({
     imports: [ 
         CommonModule,
@@ -19,6 +25,7 @@ import { ChartWizardComponent } from './chartWizard.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ChartWizardComponent]
-})
+    declarations: [ChartWizardComponent],})
 class ChartWizardModule { }
+
+export { ChartWizardModule };

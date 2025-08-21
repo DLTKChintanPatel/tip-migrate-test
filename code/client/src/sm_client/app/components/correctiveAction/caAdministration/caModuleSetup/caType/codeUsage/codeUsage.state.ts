@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaTypeCodeUsage } from "./codeUsage.component";
 
 export const caTypeCodeUsageState: Ng2StateDeclaration = { 

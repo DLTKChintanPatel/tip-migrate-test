@@ -1,16 +1,17 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { TaskCodeDomain } from './taskCode.domain'
-
 
 export class TaskCodeCommonController extends BaseComponentController {
 
     domain: TaskCodeDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
     }
 
@@ -23,8 +24,6 @@ export class TaskCodeCommonController extends BaseComponentController {
             this.domain.viewOnly = true;
         }
     }
-
-
 
     prevRecord() {
         if (this.domain.currentTaskCodeGridResults && this.domain.currentTaskCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
@@ -68,16 +67,15 @@ export class TaskCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodelist');
+        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodequery');
+        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview');
+        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodeformview');
     }
 
-   
 }

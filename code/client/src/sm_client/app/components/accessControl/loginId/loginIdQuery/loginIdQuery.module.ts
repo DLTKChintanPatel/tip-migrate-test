@@ -1,12 +1,14 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CountryCodeFindFormModule } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
@@ -15,8 +17,10 @@ import { SecurityGroupFindFormModule } from "../../../common/findFormAngular/sec
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { LoginIdQueryComponent } from "./loginIdQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { loginIdQueryState } from ...;
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// 
+// MIGRATION: State import disabled
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -38,8 +42,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     ],
     declarations: [
         LoginIdQueryComponent
-    ]
-})
+    ],})
 class LoginIdQueryModule {};
 
 export { LoginIdQueryModule };

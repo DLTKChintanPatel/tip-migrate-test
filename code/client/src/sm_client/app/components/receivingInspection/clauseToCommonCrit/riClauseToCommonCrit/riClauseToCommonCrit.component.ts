@@ -3,18 +3,17 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiClauseToCommonCritService } from './riClauseToCommonCrit.service';
 import { ClauseToCommonCritDomain } from '../clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
 import DataSource from 'devextreme/data/data_source';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GetRiClauseToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiClauseToCommonCritListRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -25,6 +24,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'clause-to-common-crit-form-view',
@@ -72,10 +72,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     riClauseToCommonCritListGridConfig: TipGridConfig<RiClauseToCommonCrit>;
     riClauseToCommonCritListGridHelper: GridHelper;
 
-
     constructor(riClauseToCommonCritService: RiClauseToCommonCritService,
         clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riClauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("riClauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
 
         this.riClauseToCommonCritService = riClauseToCommonCritService;
         this.domain = clauseToCommonCritDomain;
@@ -108,7 +107,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.riClauseToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riClauseToCommonCritListGridContainer, 
                 this.riClauseToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
     }
-
 
     refreshMapSource() {
         this.mapSource = new DataSource({
@@ -158,9 +156,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
            let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             let lastSelectedRow = self.currentSelectedRecord;
@@ -179,14 +177,14 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .then(function (items) {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         self_.domain.clauseCritList = items;
                     });
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -195,7 +193,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((JSON.stringify(this.currentSelectedRecord) !== JSON.stringify( e.data)) && this.relationDataEdited) {
                 e.cancel = true;
             } else {
@@ -212,7 +210,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             }
         };
         gridConfig['onRowPrepared'] = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
             //e.rowElement.addClass('myRow').data('keyValue', e.key);
@@ -237,7 +235,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             showDragIcons: false
         };
 
-    
         return gridConfig;
     }
 
@@ -460,13 +457,12 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         return !this.domain.isViewOnly() && !this.objectIsNullOrEmpty(currentClauseCode) && currentClauseCode.RStatus === "A";
     }
 
-
     cleanup(eventType: CleanUpEvents, transitionInfo: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

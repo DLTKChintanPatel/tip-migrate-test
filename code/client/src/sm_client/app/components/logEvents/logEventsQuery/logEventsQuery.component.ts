@@ -3,8 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -17,7 +16,7 @@ import { LogEventsQueryService } from "./logEventsQuery.service";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
 import {LogEventSummaryListRequestDTO} from "../../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'log-events-query',
@@ -53,13 +52,12 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 		this.dataSegmentFindForm.componentSetter(element)
 	}
 
-
     constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
         super("logEventsQuery", logEventsDomain, tipSharedService);
         this.logEventsQueryService = logEventsQueryService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -148,7 +146,6 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         }
     }
 
-
     openWorkOrderFindForm() : void {
         setTimeout(() => {
             this.workOrderFindForm.loadComponent().then(element => {
@@ -180,5 +177,4 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         }
     }
 }
-
 

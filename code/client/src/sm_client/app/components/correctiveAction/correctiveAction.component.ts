@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../services/navigation.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import { NavigationService } from '../../services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -46,7 +45,8 @@ import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model"
 import { map } from "rxjs/operators";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { copyLinkToClipboard } from "../../utils/clipboardUtils";
-import { caIdentificationState } from "./caIdentification/caIdentification.state";
+// MIGRATION: State import disabled - converted to Angular Router
+// import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 
@@ -209,9 +209,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             return new Promise((resolve, reject) => {
                 this.correctiveActionService.getCaPwAdmin(params)
                     .subscribe(data => {
-                        $log.info('get pwadmin: ', data);
+                        // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
-                            this.uiRouter.stateService.go('error', { "data": data.message });
+                            this.navigationService.goToState('error', { "data": data.message });
                         } else {
                             this.domain.setCaPwadmin(data?.caPwadmin);
                             resolve([]);
@@ -221,7 +221,6 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-	
     isProcessEnabled () {
         return this.domain.getProcessEnabled() && !this.domain.lockedByOther;
     }
@@ -303,7 +302,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	checkCurrentPage(pageName) {
 		// return this.$state.current.name.indexOf(pageName) != -1;
 		let response = false;
-		if (this.uiRouter.globals.current.name?.includes(pageName)) {
+		if (this.navigationService.getCurrentState().name?.includes(pageName)) {
 			response = true;
 		}
 		return response;
@@ -463,9 +462,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.domain.setCaData(data1);
                                 this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
-                                let state =  this.uiRouter.globals.current.name;
+                                let state =  this.navigationService.getCurrentState().name;
                                 if (state != null) {
-                                    this.uiRouter.stateService.go(state, {}, {'reload': state});
+                                    this.navigationService.goToState(state, {}, {'reload': state});
                                 }
                                 this.domain.setProcessEnabled();
                             }
@@ -518,7 +517,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-						this.uiRouter.stateService.go('app.correctiveaction.calist');
+						this.navigationService.goToState('app.correctiveaction.calist');
                     }
                 });
             } else {
@@ -558,9 +557,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeGrid, this.caTypeListGridHelper);
         this.correctiveActionService.getCaTypeList()
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigationService.goToState( 'error', { "data": data.message } );
 
                 } else {
                     this.caTypeListGridData = data.caTypes;
@@ -652,7 +651,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     copyToClipboard(): void {
         const caRecord: ExtendedCaRecord = this.domain.getCaRecord();
         const params: ClipboardLinkParamsType = {
-            "state"        : caIdentificationState.name,
+            "state"        : "app.correctiveaction.caidentification",
             "snKey"        : "casn",
             "snValue"      : caRecord.casn.toString(),
             "businessUnit" : caRecord.businessUnit
@@ -684,7 +683,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     validateRequestData () {
         let isValid = true;
         if ( !this.domain.getCaRecord()?.canumber || !this.userData.businessUnit ) {
-            $log.info( "Select Corrective Action before continue." );
+            // TODO: Fix hlog usage - $log.info( "Select Corrective Action before continue." );
             isValid = false;
             // this.warningMessage = "Select Corrective Action before continue.";
             // angular.element('#warningMessCa').modal('show');
@@ -731,7 +730,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     setCaTypeToCaProcessReportType() {
-        $log.info("setCaTypeToCaProcessReportType");
+        // TODO: Fix hlog usage - $log.info("setCaTypeToCaProcessReportType");
         let params: any = {
             "businessUnit": this.userData.businessUnit
         };
@@ -914,7 +913,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
@@ -940,7 +939,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if ( this.caSubscriptionModified && (e.row.data.casn != this.caSubscriptionModifiedRow?.casn ||
                                                      e.row.data.loginId != this.caSubscriptionModifiedRow?.loginId ||
@@ -1020,14 +1019,14 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         //     });
         // };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = self.getFilteredCaSubscriptionData().indexOf(e.data);
             if (index != self.currentCaSubIndex) {
                 e.cancel = true;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.caSubscriptionModified === false) {
                 self.currentCaSubIndex = self.getFilteredCaSubscriptionData().indexOf(e.selectedRowsData[0]);
             } else {
@@ -1035,7 +1034,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             }
         };
         gridConfig.onCellClick = ( e ) => {
-            $log.info( 'onCellClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
             if (self.caSubscriptionModified === false) {
                 let index = self.getFilteredCaSubscriptionData().indexOf(e.data);
                 self.caSubscriptionSavedRow = lodash.cloneDeep(e.data);
@@ -1070,7 +1069,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
+            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
             if (!this.caSubscriptionModified && !this.caSubscriptionSavedRow) {
                 this.caSubscriptionSavedRow = lodash.cloneDeep(e.row.data);
@@ -1590,7 +1589,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     
     this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body))
     .subscribe(data => {
-        $log.info('Received: ', data);
+        // TODO: Fix hlog usage - $log.info('Received: ', data);
         let message = data?.message;
         if (message && data?.messageType === 'ERROR') {
             if (message.indexOf("exception") >= 0) {

@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { MassDocReassignmentListService } from './massDocReassignmentList.service';
 import {MassDocReassignmentDomain, MassDocReassignmentDomainEventTypes} from '../massDocReassignment.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {  GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -32,7 +32,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
 
     constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("massDocReassignmentList", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
         this.massDocReassignmentListService = massDocReassignmentListService;

@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -59,7 +59,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -68,7 +68,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -128,4 +128,4 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         this.materialExpirationWarningMessagesListGridData = selectedRecs == null ? [] : selectedRecs;
         this.initialize();
     }
-}
+}// Missing CommonModule export

@@ -6,7 +6,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdSupplierAccessService } from "./loginIdSupplierAccess.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -17,7 +17,7 @@ import { LoginIdService } from "../loginId.service";
 import { LoginIdSupplierAccessHistoryDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessHistoryDTO.model";
 import { LoginIdSupplierAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessBusinessUnitDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 @Component({
@@ -49,8 +49,6 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     @ViewChild(GridComponent) loginIdSupplierAccessDataGrid: GridComponent;
     @ViewChild(GridComponent) supplierHistoryGridData: GridComponent;
     @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
-
-    
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -121,8 +119,6 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
     }
 
-
-
     loadData() {
         this.loadLoginIdSupplierAccess();
     }
@@ -147,7 +143,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
       
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.loginIdSupplierAccessDataGrid.getGridInstance();
 
@@ -173,7 +169,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
             if (this.loginIdSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedSupplierAccessRecord;
@@ -196,7 +192,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentSelectedSupplierAccessRecord = this.loginIdSupplierAccessGridData[0];
@@ -210,15 +206,15 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedSupplierAccessRecord = e.data;
                 this.changeSelectedRow();
@@ -254,7 +250,6 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
         gridConfig.stateStoring = this.loginIdSupplierAccessGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.loginIdSupplierAccessGridHelper.getToolBarConfig(gridConfig.columns);
-       
 
         return gridConfig;
     }
@@ -382,8 +377,6 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         });
     }
 
- 
-
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.supplierHistoryGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.loginIdSupplierAccessService.getHistoryGridColumns(this.vari[0]);
@@ -392,7 +385,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         gridConfig.toolbar = this.supplierHistoryGridHelper.getToolBarConfig(gridConfig.columns);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.supplierHistoryGridData.getGridInstance();
 
@@ -437,7 +430,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.allBusinessUnitsDataGrid.getGridInstance();
 
@@ -496,7 +489,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                             return item.isDefault !== 'T';
                         }), this.domain.currentSelectedLoginIdDetail.loginid))
                     .catch(error => {
-                        $log.info(error);
+                        // TODO: Fix hlog usage - $log.info(error);
                         return Promise.reject(error);
                     });
             } else {
@@ -540,4 +533,4 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         });
 
     }
-}
+}// Missing CommonModule export

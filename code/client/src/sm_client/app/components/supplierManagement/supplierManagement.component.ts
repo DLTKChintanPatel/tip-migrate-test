@@ -8,4 +8,4 @@ import { Component } from '@angular/core';
 export class SupplierManagementComponent {
 
     constructor() {}
-}
+}// Missing CommonModule export

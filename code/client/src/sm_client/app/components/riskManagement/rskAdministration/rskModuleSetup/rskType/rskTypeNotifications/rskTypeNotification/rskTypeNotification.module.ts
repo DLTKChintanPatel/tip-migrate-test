@@ -1,14 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// 
 import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { RskTypeNotificationComponent } from "./rskTypeNotification.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { rskTypeNotificationState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -19,9 +24,12 @@ import { RskTypeNotificationComponent } from "./rskTypeNotification.component";
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [ RskTypeNotificationComponent ],
-})
+    ],
+  declarations: [ RskTypeNotificationComponent ],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class RskTypeNotificationModule { }
 
 export { RskTypeNotificationModule };

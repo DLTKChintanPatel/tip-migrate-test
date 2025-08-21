@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {BinLocationFormView} from './binLocationFormView.component';
 
 export const BinLocationFormViewState: Ng2StateDeclaration = { 

@@ -1,13 +1,16 @@
 'use strict';
 // Generic
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { WorkInstructionRoutingModule } from './workInstruction-routing.module'; 
-import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';''
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
@@ -15,11 +18,12 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 // Module
 import { WorkInstructionController } from "./workInstruction.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { workInstructionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { WorkInstructionQueryModule } from "./workInstructionQuery/workInstructionQuery.module";
 import { WorkInstructionListModule } from "./workInstructionList/workInstructionList.module";
 import { WorkInstructionSpecificCriteriaModule } from "./workInstructionSpecificCriteria/workInstructionSpecificCriteria.module";
-import { WorkInstructionSpecificInstructionsModule} from "./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module"
+import { WorkInstructionSpecificInstructionsModule} from "./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module";
 import { WorkOrderApprovalModule } from "./workOrderApproval/workOrderApproval.module";
 import { WorkInstructionStepRelationModule } from "./workInstructionStepRelation/workInstructionStepRelation.module";
 import { WorkOrderStepRelationModule } from "./workOrderStepRelation/workOrderStepRelation.module";
@@ -32,7 +36,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { MassUpdateRouteModule } from "./workInstructionModals/massUpdateRoute/massUpdateRoute.module";
 import { MassUpdateWorkOrderModule } from "./workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
+// TipZoomMemoFormModule import removed - not exported from component
 
 @NgModule({
     imports: [
@@ -60,12 +64,11 @@ import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm
       DxCheckBoxModule,
       DxHtmlEditorModule,
       TipAttachmentBarModule,
-      TipZoomMemoFormModule,
+      // TipZoomMemoFormModule removed - not exported from component
         // MIGRATION: Angular Router will be configured separately
         WorkInstructionRoutingModule
     ],
-    declarations: [WorkInstructionController]
-  })
+    declarations: [WorkInstructionController],})
 
 class WorkInstructionModule { }
 

@@ -1,4 +1,7 @@
 import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import {SupplierCommAdminModule} from "./supplierCommAdmin/supplierCommAdmin.module";
 import { LetterDistributionModule } from "./letterDistribution/letterDistribution.module";
 import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResults.module";
@@ -6,12 +9,13 @@ import { PurchasingDetailModule } from "./purchasingDetail/purchasingDetail.modu
 import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.module";
 import { BidCalculatorModule } from "./bidCalculator/bidCalculator.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { supplierManagementState } from ...;
+// 
+// MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
-import { SupplierManagementComponent } from "./supplierManagement.component";
+import { SupplierManagementComponent  } from './supplierManagement.component';
 
 @NgModule({
     imports: [
@@ -24,7 +28,7 @@ import { SupplierManagementComponent } from "./supplierManagement.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [SupplierManagementComponent]
+    declarations: [SupplierManagementComponent],
 })
 class SupplierManagementModule { }
 

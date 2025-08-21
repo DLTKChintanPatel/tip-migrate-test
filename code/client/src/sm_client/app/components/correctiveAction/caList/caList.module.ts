@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { MassReassCommForNcCaModule } from "../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -11,7 +14,8 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { CaListComponent } from "./caList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caListState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -30,6 +34,5 @@ import { CaListComponent } from "./caList.component";
     ],
     exports: [
       CaListComponent
-    ]
-})
+    ],})
 export class CaListModule {}

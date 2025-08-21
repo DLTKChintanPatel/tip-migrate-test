@@ -2,12 +2,12 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {NcProcessReportTypeService} from './ncProcessReportType.service';
 import {NcProcessReportTypeDomain} from './ncProcessReportType.domain';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {NcProcessReportTypeCommonController} from "./ncProcessReportTypeCommon.controller";
 import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
 
@@ -25,8 +25,8 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportType", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncProcessReportType", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.domain = ncProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -137,7 +137,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
         this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

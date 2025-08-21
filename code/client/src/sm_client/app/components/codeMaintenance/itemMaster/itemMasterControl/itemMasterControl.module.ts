@@ -1,32 +1,35 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {FormsModule} from "@angular/forms";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {ItemMasterControlState} from "./itemMasterControl.state";
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterControlState} from [state file];
 import {ItemMasterControl} from "./itemMasterControl.component";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipInfoDrilldownModule} from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
     imports: [
         FormsModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
 
         TipAttributeDirectivesModule,TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
         CommonModule,
-        TipInfoDrilldownModule,
-    ],
-    declarations: [ItemMasterControl]
-})
+        TipInfoDrilldownModule],
+    declarations: [ItemMasterControl],})
 class ItemMasterControlModule {
 }
 

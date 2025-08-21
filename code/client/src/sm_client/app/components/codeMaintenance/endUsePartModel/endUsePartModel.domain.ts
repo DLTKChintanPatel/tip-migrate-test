@@ -5,6 +5,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GModelNumber } from '../../../common/dataservice/domain/gModelNumber.model';
 import DataSource from 'devextreme/data/data_source';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type EndUsePartModelDomainEventTypes = 'SAVE_END_USE_PART_MODEL_CHANGES' |
     'CREATE_END_USE_PART_MODEL_RECORD' |

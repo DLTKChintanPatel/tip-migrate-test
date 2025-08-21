@@ -1,12 +1,16 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncTypeSetupUiConfigState } from ...;
+// 
+// MIGRATION: State import disabled
 import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { NcTypeSetupUiConfigIdentificationModule } from './ncTypeSetupUiConfigIdentification/ncTypeSetupUiConfigIdentification.module';
@@ -27,10 +31,8 @@ import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/n
     NcTypeSetupUiConfigCauseCorrectiveActionModule,
     NcTypeSetupUiConfigDispositionModule,
     NcTypeSetupUiConfigClosureModule
-  ],
-  declarations: [ NcTypeSetupUiConfig ],
-  
-})
+    ],
+  declarations: [ NcTypeSetupUiConfig ],})
 class NcTypeSetupUiConfigModule { }
 
 export { NcTypeSetupUiConfigModule };

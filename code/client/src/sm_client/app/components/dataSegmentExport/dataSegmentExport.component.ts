@@ -26,3 +26,4 @@ export class DataSegmentExportComponent extends DataSegmentExportCommonControlle
         super.onDestroy();
     }
 }
+export class DataSegmentExportListModule {}

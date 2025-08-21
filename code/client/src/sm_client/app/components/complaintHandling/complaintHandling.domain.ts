@@ -6,7 +6,7 @@ import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
@@ -25,6 +25,7 @@ import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecuti
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { UserData } from "../../common/user/user";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -48,11 +49,9 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "UI_CONFIG_LANGUAGE_CHANGED"
     | "RECORD_REFRESHED";
 
-
 export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
 }
-
 
 export type WarningMessageType = { 
     fieldName: string; 
@@ -252,33 +251,33 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     getMemoText(keyString: string | number): string {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
         let retval: string = null;
         if (this.memoMap.has(keyString)) {
-            $log.info("getMemoText: ", this.memoMap);
+            // TODO: Fix hlog usage - $log.info("getMemoText: ", this.memoMap);
             retval = this.memoMap.get(keyString);
         }
-        $log.info("getMemoText retval: ", retval);
+        // TODO: Fix hlog usage - $log.info("getMemoText retval: ", retval);
         return retval;
     }
 
     setMemoText ( keyString: string | number, keyValue: string ): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
-        $log.info("setMemoText: ", keyString, keyValue);
+        // TODO: Fix hlog usage - $log.info("setMemoText: ", keyString, keyValue);
         this.memoMap.set( keyString, keyValue );
-        $log.info("setMemoText: ", this.memoMap);
+        // TODO: Fix hlog usage - $log.info("setMemoText: ", this.memoMap);
     }
 
     clearMemoText (): void {
         if (!this.memoMap) {
             this.memoMap = new Map();
-            $log.info("new memoMap");
+            // TODO: Fix hlog usage - $log.info("new memoMap");
         }
-        $log.info("clearMemoText");
+        // TODO: Fix hlog usage - $log.info("clearMemoText");
         this.memoMap.clear();
     }
 

@@ -1,18 +1,22 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtTypeUiConfigState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { GtTypeUiConfigGtMasterIdentificationModule } from "./gtTypeUiConfigGtMasterIdentification/gtTypeUiConfigGtMasterIdentification.module";
 import { GtTypeUiConfigGtMasterCalibrationModule } from "./gtTypeUiConfigGtMasterCalibration/gtTypeUiConfigGtMasterCalibration.module";
 import { GtTypeUiConfigGtMasterToolStatusModule } from "./gtTypeUiConfigGtMasterMasterToolStatus/gtTypeUiConfigGtMasterMasterToolStatus.module";
-import { GtTypeUiConfigGtMasterPropertyRecordModule } from "./gtTypeUiConfigGtMasterPropertyRecord/gtTypeUiConfigGtMasterPropertyRecord.module";
+import { GtTypeUiConfigGtMasterPropertyRecordModule } from './gtTypeUiConfigGtMasterPropertyRecord/gtTypeUiConfigGtMasterPropertyRecord.module';
 
 @NgModule({
   imports: [
@@ -25,10 +29,8 @@ import { GtTypeUiConfigGtMasterPropertyRecordModule } from "./gtTypeUiConfigGtMa
         GtTypeUiConfigGtMasterCalibrationModule,GtTypeUiConfigGtMasterIdentificationModule,
     GtTypeUiConfigGtMasterToolStatusModule,
     GtTypeUiConfigGtMasterPropertyRecordModule
-  ],
-  declarations: [ GtTypeUiConfigComponent ],
-  
-})
+    ],
+  declarations: [ GtTypeUiConfigComponent ],})
 class GtTypeUiConfigModule { }
 
 export { GtTypeUiConfigModule };

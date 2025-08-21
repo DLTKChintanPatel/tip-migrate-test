@@ -1,8 +1,11 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CmTypeListModule } from "./cmTypeList/cmTypeList.module";
 import { CmTypeActivationModule } from "./cmTypeActivation/cmTypeActivation.module";
@@ -14,8 +17,9 @@ import { CmTypeNotificationsModule } from "./cmtypenotifications/cmTypeNotificat
 import { CmTypeCommentsModule } from "./cmTypeComments/cmTypeComments.module";
 import { CmTypeComponent } from "./cmType.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmTypeState } from ...;
-import { CmTypeUiConfigModule } from "./uiConfig/uiConfig.module";
+// 
+// MIGRATION: State import disabled
+import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
   imports: [
@@ -32,9 +36,14 @@ import { CmTypeUiConfigModule } from "./uiConfig/uiConfig.module";
     CmTypeUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   declarations: [ CmTypeComponent ],
   
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class CmTypeModule { }
 

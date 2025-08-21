@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FmeIdentificationComponent } from "./fmeIdentification.component";
 
 export const fmeIdentificationState: Ng2StateDeclaration = {

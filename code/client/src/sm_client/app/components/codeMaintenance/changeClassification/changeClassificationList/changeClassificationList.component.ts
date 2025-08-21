@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ChangeClassificationListService } from './changeClassificationList.service';
 import {ChangeClassificationDomain, ChangeClassificationDomainEventTypes} from '../changeClassification.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class ChangeClassificationList extends BaseComponentController implements
 
     constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeClassificationList", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationListService = changeClassificationListService;

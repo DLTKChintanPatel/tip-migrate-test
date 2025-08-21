@@ -179,4 +179,4 @@ type FindFormDataType = {
     trainingTypeCode?: string;
 }
 
-export type SkillLevelFindFormEvent = GInspSkillLevel[];
+export type SkillLevelFindFormEvent = GInspSkillLevel[];// Missing CommonModule export

@@ -59,4 +59,4 @@ export class CommonCalibrationComponent extends CommonCalibrationCommonControlle
             }
         });
     }
-}
+}// Missing CommonModule export

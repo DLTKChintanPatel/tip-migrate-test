@@ -1,4 +1,4 @@
-import { StgBase } from '../domain/stgBase.model';
+import { StgBase } from '../domain/StgBase.model';
 export interface StgNcSerial extends StgBase {
     detailSnId?: number;
     detailId?: number;

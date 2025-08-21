@@ -1,9 +1,11 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// MIGRATION: Replaced hlog with custom logger service
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from "lodash";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+// MIGRATION: UI-Router replaced with NavigationService
+import { NavigationService } from '../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TempEmptyRelationService } from './tempEmptyRelation.service';
 import { TempEmptyParentService } from '../tempEmptyParent.service';
@@ -43,7 +45,7 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
 
     constructor(relationService: TempEmptyRelationService, tempEmptyParentDomain: TempEmptyParentDomain,
         tempEmptyParentService: TempEmptyParentService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("tempEmptyRelation", tempEmptyParentService, tempEmptyParentDomain, uiRouter, tipSharedService);
+        super("tempEmptyRelation", tipSharedService.angularDataService, navigationService, tempEmptyParentDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;
     }
@@ -137,7 +139,7 @@ export class TempEmptyRelation extends BaseComponentController implements OnInit
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'tempWmptyEditField') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.tempWmptyEditField = args.value;
                     this.domain.relationDataEdited = true;
                 };

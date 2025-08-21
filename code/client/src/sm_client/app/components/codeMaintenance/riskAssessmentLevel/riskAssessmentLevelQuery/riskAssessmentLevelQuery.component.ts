@@ -1,14 +1,14 @@
 // LINT_TAG FC0CDE89133F7BBABF2928F80B51E7621404F680C86DB226F890CB5A910DD6E5
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
 import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'risk-assessment-level-query',
@@ -56,7 +56,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
         };
         this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
             .subscribe(data =>{
-                $log.info("getRiskAssessmentLevelListByQuery: ", data);
+                // TODO: Fix hlog usage - $log.info("getRiskAssessmentLevelListByQuery: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -68,7 +68,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.uiRouter.stateService.go("app.mdriskassessmentlevel.mdriskassessmentlevellist");
+                    this.navigationService.goToState("app.mdriskassessmentlevel.mdriskassessmentlevellist");
                 }
             });
     }
@@ -77,4 +77,4 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
         this.domain.active = true;
         this.domain.clearQueryData();
     }
-}
+}// Missing CommonModule export

@@ -2,10 +2,10 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterOpportunityCountService} from "./itemMasterOpportunityCount.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
@@ -57,7 +57,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     gridCanEdit: boolean;
     focusId: string;
     oppertunityCountGridSetting: any
-
 
     locationCodeParams = {
         appliesTo: [],
@@ -198,7 +197,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -211,7 +210,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'opportunityCount') {
                 this.columnValueChanged(e, "opportunityCount");
             }
@@ -232,7 +231,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.opportunityCountList.indexOf(e.data);
             if ((this.isDataModified == true && index != this.selectedRelationIndex) || this.itemMasterRecord.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
@@ -254,7 +253,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.isDataModified == false) {
                 let data = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
@@ -275,7 +274,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
             let defer = $.Deferred();
             this.deleteRow(e.data, defer, e);
         };
@@ -302,7 +301,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     columnValueChanged(e, fieldName) : void {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
+            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isModified = true;
             this.dataChanged();
@@ -352,7 +351,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         if (selectedRows) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             rowKeys.forEach((row) => {
-                $log.info('clickDelete row', row);
+                // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                 let rIndex = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rIndex);
             });
@@ -388,7 +387,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 "partNumber": this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
@@ -498,11 +497,11 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
-
-
 
 @Component({
 	selector: 'ip-common-criteria',
@@ -20,8 +20,8 @@ export class IpCommonCriteria extends IpCommonCriteriaController implements OnIn
 
     constructor(ipCommonCriteriaService: IpCommonCriteriaService, angularDataService: AngularDataService,
         ipCommonCriteriaDomain: IpCommonCriteriaDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ipCommonCriteria",angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("ipCommonCriteria",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
         
         this.ipCommonCriteriaService = ipCommonCriteriaService;
 
@@ -33,7 +33,6 @@ export class IpCommonCriteria extends IpCommonCriteriaController implements OnIn
             this.vari = this.angularDataService.returnLanguage();
         });
 
-        
     }
 
     ngOnInit(): void {

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpInspectResultComponent } from "../../../ipInspect/ipInspectResult/ipInspectResult.component";
 
 export const sfeIpInspectResultState: Ng2StateDeclaration = {

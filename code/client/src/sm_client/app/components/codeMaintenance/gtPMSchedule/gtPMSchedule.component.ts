@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtPMScheduleService} from './gtPMSchedule.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
@@ -43,7 +43,6 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     assetStatusFindForm = new LazyLoadedChildHelper<AssetStatusFindFormComponent>();
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
     assetCategoryFindForm = new LazyLoadedChildHelper<AssetCategoryFindFormComponent>();
-
 
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -88,7 +87,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     
     constructor(private gtPMScheduleService: GtPMScheduleService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtPMSchedule", angularDataService, navigationService, null, tipSharedService);
     }
 

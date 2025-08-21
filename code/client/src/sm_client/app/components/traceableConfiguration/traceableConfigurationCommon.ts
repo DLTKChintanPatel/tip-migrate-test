@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
@@ -33,13 +33,12 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     printRelAttachDisable: boolean;
     reportTypeDisable: boolean;
 
-    
     processReport: any;
     disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        
-        super( name,tipSharedService.angularDataService,tipSharedService.uiRouter,  domain, tipSharedService );
+        super( name,tipSharedService.angularDataService,tipSharedService.navigationService,  domain, tipSharedService );
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
             //TODO
@@ -412,7 +411,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } );
     }
 
-    
     triggerShelfLifeUpdateFromTcList(tcToCompleteList) {
         this.clearFieldsForShelfLifeUpdateModal();
         this.setFieldsForShelfLifeUpdateModal(tcToCompleteList);
@@ -467,7 +465,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     this.shelfLifeUpdateModalData.manufactureDate = new Date();
                     this.calculateShelfLifeExpirationDate();
                     this.findStorageLocationOnBlur();
-                   
 
                     ($(this.domain.shelfLifeUpdateModal.nativeElement) as any).modal('show');
                 }
@@ -502,7 +499,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                                                 + this.shelfLifeUpdateModalData.shelfLife);
     }
 
-    
     findStorageLocationOnBlur() {
         this.shelfLifeUpdateModalData.stockRoomLocation = null;
         if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
@@ -562,7 +558,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    
     getClockState() {
         let self = this;
         this.clockStatePromise = this.traceableConfigurationService.getSfeClockState().subscribe(data => {
@@ -576,7 +571,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         });
     }
 
-    
     shelfLifeUpdateModalClickUpdate() {
         let params = {
             "businessUnit":   this.userData.businessUnit,
@@ -695,7 +689,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         return deferred.promise;
     }
 
-    
     validateStockRoomLocation() {
         if (this.shelfLifeUpdateModalData && !this.shelfLifeUpdateModalData.toolNum) {
             return new Promise((resolve) => {
@@ -760,7 +753,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         return params;
     }
 
-
     validateReportRequestData() {
         let isValid = true;
         if (!this.userData.businessUnit) {
@@ -785,7 +777,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         }
     }
 
-    
     triggerLimitInput() {
         if (this.processReport.limitNoOfLvls) {
             this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
@@ -815,7 +806,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         this.triggerShelfLifeUpdate(snUpperLevel);
     }
 
-    
     loadGtLocationList() {
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
             let params = {
@@ -852,8 +842,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         });
     }
 
-   
-
     openReportModal() {
         this.processReport = {
             'reportType':             'configManagement',
@@ -873,13 +861,10 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         if (!objectIsEmpty(this.domain.tcSelectedRow)) {
             this.initializeUpperLvlValuesForReport();
         }
-        
 
         //($(this.domain.processReport.nativeElement) as any).modal('show');
         showModal("#processReport");
     }
-
-   
 
     initializeUpperLvlValuesForReport() {
         this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
@@ -910,7 +895,6 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     //     });
     //     return;
     // }
-
 
 }
 

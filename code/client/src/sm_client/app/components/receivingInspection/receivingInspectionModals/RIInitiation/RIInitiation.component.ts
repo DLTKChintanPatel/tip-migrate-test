@@ -1,10 +1,11 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -98,11 +99,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.projectFindForm.componentSetter(element);
     }
     
-    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
-        super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
-        
-       
-        
+    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService ) {
+        super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService, true);
+
     }
     ngOnInit(): void {
         super.onInit();
@@ -386,7 +385,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             params.businessUnit = this.userData.businessUnit;
             promise = this.riInitiationService.getRIIdent(params).subscribe(result => {
                 let data: any = result;
-                $log.info("getRIIdent results: ", data);
+                // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -448,10 +447,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         params.businessUnit = this.userData.businessUnit;
         params.use = "S";
         this.riInitiationService.getRiMaster(params).subscribe( data => {
-            $log.info("getMaster response: ", data);
+            // TODO: Fix hlog usage - $log.info("getMaster response: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                $log.error(this.warningMessage);
+                // TODO: Fix hlog usage - $log.error(this.warningMessage);
             } else {
                 this.domain.skipMaster = data.riMaster;
             }
@@ -504,7 +503,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             let milliMonth = 2628028800; //(1000 * 60 * 60 * 24 * 30.417)
             let now = new Date().getTime();
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
-            $log.info("refDate: ", refDate);
+            // TODO: Fix hlog usage - $log.info("refDate: ", refDate);
 
             params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
@@ -535,10 +534,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             params.businessUnit = this.userData.businessUnit;
             params.use = "F";
             return this.riInitiationService.getRiMaster(params).subscribe( data => {
-                $log.info("getMaster response: ", data);
+                // TODO: Fix hlog usage - $log.info("getMaster response: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    $log.error(this.warningMessage);
+                    // TODO: Fix hlog usage - $log.error(this.warningMessage);
                 } else {
                     if (!data.riMaster && this.domain.riSetup.forceFiIfFirst == 'T') {
                         if (!this.isSourceInspRecord()) {
@@ -1051,7 +1050,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         ($(this.riinitiationmodal.nativeElement) as any).modal('show');
     }
 
-  
     disableAddSubTier() {
         return this.domain.riSetup.activateSubTierSupplier == "D" || this.isSourceInspRecord();
     }
@@ -1193,7 +1191,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         return isValidatingIdentificationTab ? identificationTabValidatedFields : riInitiateModalValidatedFields;
     }
 
-    
     validateTraceability(): Promise<void> { 
         return new Promise<void>((resolve, reject) => {
             let missingParams = this.getMissingSiRequiredParams();
@@ -1304,7 +1301,4 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
     }
 }
-
- 
-
 

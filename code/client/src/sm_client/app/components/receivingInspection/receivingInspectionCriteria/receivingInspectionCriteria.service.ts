@@ -23,7 +23,7 @@ import { RIBlankCritModRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { RIDeleteCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIDeleteCriteriaRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable()
@@ -105,8 +105,6 @@ export  class ReceivingInspectionCriteriaService {
     riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
         return this.angularDataService.riAddCriteriaRow(params).pipe(map(response => response.body));
     }
-
-
 
     countRIResultRows(riResultPk: number, rows: RICriteriaRecordDTO[]): number{
         let count = 0;

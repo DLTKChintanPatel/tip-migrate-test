@@ -2,7 +2,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {FactoryToDefectRelationService} from './factoryToDefectRelation.service';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -20,8 +20,8 @@ export class FactoryToDefectRelation extends FactoryToDefectRelationCommonContro
 
     constructor(factoryToDefectRelationService: FactoryToDefectRelationService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToDefectRelation", factoryToDefectRelationService, angularDataService, messageDialogBoxService, uiRouter, factoryToDefectRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("factoryToDefectRelation", factoryToDefectRelationService, angularDataService, messageDialogBoxService, navigationService, factoryToDefectRelationDomain, tipSharedService);
 
         this.domain = factoryToDefectRelationDomain;
         this.angularDataService = angularDataService;

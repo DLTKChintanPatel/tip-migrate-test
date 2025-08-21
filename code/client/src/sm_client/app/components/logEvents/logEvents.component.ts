@@ -1,7 +1,7 @@
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {UIRouter} from "@uirouter/core";
+import { NavigationService } from '../../services/navigation.service';
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
 import {
@@ -56,7 +56,6 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     eventTypeGridHelper: GridHelper;
     eventTypeGridSetting: any;
 
-
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild("eventTypeDataGrid") eventTypeDataGrid: GridComponent;
     @ViewChild("intervalControlDataGrid") intervalControlDataGrid: GridComponent;
@@ -67,7 +66,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
         super("logEvents", logEventsDoamin, tipSharedService);
         this.logEventsService = logEventsService;
         this.domain = logEventsDoamin;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -446,5 +445,4 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
         });
     }
 }
-
 

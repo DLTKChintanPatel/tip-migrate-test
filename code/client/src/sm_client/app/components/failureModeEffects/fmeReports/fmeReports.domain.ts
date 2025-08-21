@@ -2,7 +2,7 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 @Injectable({
   providedIn: 'root',

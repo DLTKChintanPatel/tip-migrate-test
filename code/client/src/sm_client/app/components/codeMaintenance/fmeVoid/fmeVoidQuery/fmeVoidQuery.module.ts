@@ -1,16 +1,17 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { fmeVoidQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FmeVoidQuery } from './fmeVoidQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
   imports: [
@@ -22,9 +23,8 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
     TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [FmeVoidQuery]
-})
+    ],
+  declarations: [FmeVoidQuery],})
 class FmeVoidQueryModule { }
 
 export { FmeVoidQueryModule };

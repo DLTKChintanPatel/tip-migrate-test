@@ -7,7 +7,6 @@
 
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SerialAssignComponent } from "./serialAssign.component";
 
 export const serialAssignState: Ng2StateDeclaration = { 

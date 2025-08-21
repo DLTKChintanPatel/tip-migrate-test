@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
@@ -188,7 +188,6 @@ export class PersonnelIdFindFormComponent implements OnInit {
             this.allowOnlyDepartment = moduleInfo.allowOnlyDepartment;
             this.findForm.deptNumber = moduleInfo.deptNumber;
         }
- 
 
     }
 
@@ -219,4 +218,4 @@ type ModuleInfo = {
     deptNumber: string;
 }
 
-export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];
+export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];// Missing CommonModule export

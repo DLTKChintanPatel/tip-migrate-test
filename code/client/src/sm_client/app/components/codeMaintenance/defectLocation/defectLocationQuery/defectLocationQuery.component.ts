@@ -1,10 +1,10 @@
 // LINT_TAG 6606E838657D2536F04A462B8A7A899D4FF59F2C2426849B70B3AB726CC0EF66
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +26,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     navigationService: NavigationService;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 
-        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectLocationQuery", angularDataService, navigationService, defectLocationDomain, tipSharedService);
         
         this.defectLocationQueryService = defectLocationQueryService;
@@ -46,7 +46,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false
@@ -54,7 +54,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: DefectLocationListRequestDTO = {
             "rStatus":        this.domain.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
@@ -71,7 +71,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
         };
         this.defectLocationQueryService.getDefectLocationList( params )
             .subscribe(data => {
-                $log.info( 'getDefectLocationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getDefectLocationList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

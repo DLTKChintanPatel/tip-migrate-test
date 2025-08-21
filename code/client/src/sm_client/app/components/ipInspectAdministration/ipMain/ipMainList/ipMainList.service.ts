@@ -4,7 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })

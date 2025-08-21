@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {QualitativeIndicatorQuery} from './qualitativeIndicatorQuery.component';
 
 export const qualitativeIndicatorQueryState: Ng2StateDeclaration = { 

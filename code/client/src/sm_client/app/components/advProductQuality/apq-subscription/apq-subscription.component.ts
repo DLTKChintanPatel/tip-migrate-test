@@ -38,4 +38,4 @@ export class ApqSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

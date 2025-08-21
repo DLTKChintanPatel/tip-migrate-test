@@ -193,4 +193,4 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
         };
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
-}
+}// Missing CommonModule export

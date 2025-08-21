@@ -1,10 +1,9 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
 import { DxChartComponent } from 'devextreme-angular';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
@@ -15,6 +14,7 @@ import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 let standaloneController:any = null;
 
@@ -1194,7 +1194,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.uiRouter.stateService.go(
+                this.navigationService.goToState(
                     'app.ipinspect.ipinspectident', 
                     { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
@@ -1204,7 +1204,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 );
                 break;
             case "RI":
-                this.uiRouter.stateService.go(
+                this.navigationService.goToState(
                     'app.receivinginspection.receivinginspectionidentification', 
                     { 
                         "risn": spcSubgroupDTO.modLinkSn, 
@@ -1219,5 +1219,4 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         }
     }    
 }
-
 

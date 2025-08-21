@@ -134,4 +134,4 @@ export class TipNodeViewComponent{
 		return find ? find.description : null;
 	}
 }
-  
+  // Missing CommonModule export

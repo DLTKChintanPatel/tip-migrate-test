@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
 
 export const testInspectCreateState: Ng2StateDeclaration = {

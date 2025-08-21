@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { TipModelNumberInfoFormComponent } from './tipModelNumberInfoForm.component';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
   declarations: [
@@ -10,9 +10,8 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
   imports: [
     CommonModule,
     GridModule
-  ],
+    ],
   exports: [
     TipModelNumberInfoFormComponent
-  ]
-})
-export class TipModelNumberInfoFormModule { }
+  ],})
+export class TipModelNumberInfoFormModule {}

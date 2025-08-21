@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
@@ -162,13 +161,13 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.warehousePartNumberData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.currentSelectedRecord;
@@ -191,7 +190,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentWarehouseRelationGridResults = items;
                             if (!self.firstLoad) {
                                 self.domain.currentPartRelationRecordIndex = 0;

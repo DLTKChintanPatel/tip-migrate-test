@@ -1,11 +1,11 @@
 // LINT_TAG FD74F81F3995005031E6E5FAAE531A4433696397E22CC8061F081FEFCDAFE748
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -274,7 +274,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     cmnfInitialize(): Promise<void[]> {
-            $log.info("cmnfInitialize");
+            // TODO: Fix hlog usage - $log.info("cmnfInitialize");
             this.domain = this.parentScope.domain;
             let promises: Promise<void>[] = [];
             // this.typeCodeList = this.domain.typeCodeList;
@@ -286,7 +286,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 let promise1 =  new Promise<void>(resolve =>{
                     firstValueFrom(this.angularDataService.getNcTypeList(params)
                     .pipe(map(response => response.body))).then(data => {
-                        $log.info("getNcTypeList", data);
+                        // TODO: Fix hlog usage - $log.info("getNcTypeList", data);
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -307,7 +307,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 let promise2 = new Promise<void>(resolve => {
                     firstValueFrom(this.angularDataService.getSrProcessCodes()
                     .pipe(map(response => response.body))).then(data => {
-                        $log.info("getSrProcessCodes", data);
+                        // TODO: Fix hlog usage - $log.info("getSrProcessCodes", data);
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -352,7 +352,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 'height': h,
                 'overflow': 'auto'
             };
-            $log.info("pheight", this.pheight);
+            // TODO: Fix hlog usage - $log.info("pheight", this.pheight);
             return Promise.all(promises);
     }
 
@@ -458,7 +458,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.typeCode = this.newNc.ncType;
             this.angularDataService.nonconformanceDispositionCodes(params)
                 .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("nonconformanceDispositionCodes", data);
+                    // TODO: Fix hlog usage - $log.info("nonconformanceDispositionCodes", data);
                     if (data[0].message) {
                         this.warningMessage = this.getVariMessage(data[0].message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -478,7 +478,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.typeCode = this.newNc.ncType;
             this.angularDataService.getCauseCodesForNcType(params)
                 .pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getCauseCodesForNcType ", data);
+                    // TODO: Fix hlog usage - $log.info("getCauseCodesForNcType ", data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -823,7 +823,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     saveToListCheck(event, displayName, tabName) {
-        $log.info("saveToListCheck");
+        // TODO: Fix hlog usage - $log.info("saveToListCheck");
         if (!this.localValidate()) {
             return;
         }
@@ -849,7 +849,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         }
 
         this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body)).subscribe(data => {
-            $log.info("nonconformanceCreate", data);
+            // TODO: Fix hlog usage - $log.info("nonconformanceCreate", data);
             if (data.message) {
                 this.handleValidationErrors(data.message);
             } else {
@@ -861,7 +861,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     saveToList() {
-        $log.info("saveToList");
+        // TODO: Fix hlog usage - $log.info("saveToList");
         // see if already in list
         let ncsn = this.newNc.ncsn;
         let idx = this.newNcList.findIndex((e) => {
@@ -1003,7 +1003,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     getSelectedNcRecordData(): void {
-        $log.info("copyNC from main nc list");
+        // TODO: Fix hlog usage - $log.info("copyNC from main nc list");
         //get from main
         this.newNc.isCopy = true;
         let mainrow = this.domain.getSelectedListRow();
@@ -1016,7 +1016,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "shouldFetchWorkCenterDescription": true
             };
             this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info("getNonConformance", data);
+                // TODO: Fix hlog usage - $log.info("getNonConformance", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1037,7 +1037,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         if (this.newNcList.length == 0) {
             this.getSelectedNcRecordData();
         } else {
-            $log.info("copyNC from new nc list");
+            // TODO: Fix hlog usage - $log.info("copyNC from new nc list");
 
             if (!this.cmnfSelectedRow || (this.cmnfSelectedRow.ncsn == this.newNc.ncsn)) {
                 this.ncCounter++;
@@ -1225,7 +1225,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     endSession() {
-        $log.info("endSession");
+        // TODO: Fix hlog usage - $log.info("endSession");
         this.userAcceptedAllWarnings = true;
         let createArr: NonconformanceDTO[] = [];
         // build list
@@ -1242,7 +1242,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
         this.angularDataService.ncMultiCreate(params)
             .pipe(map(response => response.body)).subscribe(data => {
-            $log.info("ncMultiCreate results: ", data);
+            // TODO: Fix hlog usage - $log.info("ncMultiCreate results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1298,14 +1298,14 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     cancelSession() {
-        $log.info("cancelSession");
+        // TODO: Fix hlog usage - $log.info("cancelSession");
         hideModal(this.copyMultiNcModal.nativeElement);
         this.allDone();
     }
 
     // lookup calls
     lookupAssignedTo() {
-        $log.info("lookupAssignedTo");
+        // TODO: Fix hlog usage - $log.info("lookupAssignedTo");
         this.loginIdFindFormComponent.loadComponent().then(element => {
             element.showFindForm(null, false);
         });
@@ -1319,7 +1319,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupWorkOrder() {
-        $log.info("lookupWorkOrder");
+        // TODO: Fix hlog usage - $log.info("lookupWorkOrder");
         this.workOrderFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1352,7 +1352,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupPartNumber() {
-        $log.info("lookupPartNumber");
+        // TODO: Fix hlog usage - $log.info("lookupPartNumber");
         this.partNumberFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1369,7 +1369,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupContract() {
-        $log.info("lookupContract");
+        // TODO: Fix hlog usage - $log.info("lookupContract");
         this.contractFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1385,7 +1385,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupProject() {
-        $log.info("lookupProject");
+        // TODO: Fix hlog usage - $log.info("lookupProject");
         if (!this.typeCode) {
             this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1411,7 +1411,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupCustomer() {
-        $log.info("lookupCustomer");
+        // TODO: Fix hlog usage - $log.info("lookupCustomer");
         this.customerFindFormComponent.loadComponent().then(element => {
             element.showFindForm('NC');
         });
@@ -1429,7 +1429,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupReceiver() {
-        $log.info("lookupReceiver");
+        // TODO: Fix hlog usage - $log.info("lookupReceiver");
         this.receiverFindFormComponent.loadComponent().then(element => {
             element.showFindForm(this);
         });
@@ -1445,7 +1445,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupPO() {
-        $log.info("lookupPO");
+        // TODO: Fix hlog usage - $log.info("lookupPO");
         this.poNumberFindFormComponent.loadComponent().then(element=> {
             element.showFindForm(this);
         });
@@ -1462,7 +1462,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupLocation() {
-        $log.info("lookupLocation");
+        // TODO: Fix hlog usage - $log.info("lookupLocation");
         if (!this.typeCode) {
             this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1485,14 +1485,14 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupBinLocation() {
-        $log.info("lookupBinLocation");
+        // TODO: Fix hlog usage - $log.info("lookupBinLocation");
         this.binLocationFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
     }
     
     binLocFindFormGridClickOK(rows: BinLocationDTO[]) {
-        $log.info("binLocFindFormGridClickOK", rows);
+        // TODO: Fix hlog usage - $log.info("binLocFindFormGridClickOK", rows);
         if (this.newNc.binLocationCode != rows[0].binLocationCode) {
             this.newNc.binLocationCode = rows[0].binLocationCode;
             this.setChanged();
@@ -1501,7 +1501,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupWorkCenter() {
-        $log.info("lookupWorkCenter");
+        // TODO: Fix hlog usage - $log.info("lookupWorkCenter");
         this.workCenterFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1518,7 +1518,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupFactory() {
-        $log.info("lookupFactory");
+        // TODO: Fix hlog usage - $log.info("lookupFactory");
         this.factoryFindFormComponent.loadComponent().then(element => {
             element.showFindForm('NC', false);
         });
@@ -1533,7 +1533,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupOperation() {
-        $log.info("lookupOperation");
+        // TODO: Fix hlog usage - $log.info("lookupOperation");
         if (!this.typeCode) {
             this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1556,7 +1556,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupManufacturer() {
-        $log.info("lookupManufacturer");
+        // TODO: Fix hlog usage - $log.info("lookupManufacturer");
         this.manufacturerFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1571,7 +1571,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupSupplier() {
-        $log.info("lookupSupplier");
+        // TODO: Fix hlog usage - $log.info("lookupSupplier");
         this.supplierFindFormComponent.loadComponent().then(element => {
             element.showFindForm(this);
         });
@@ -1589,7 +1589,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupProgramCode() {
-        $log.info("lookupProgramCode");
+        // TODO: Fix hlog usage - $log.info("lookupProgramCode");
         if (!this.typeCode) {
             this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -1615,7 +1615,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     lookupProcessCode() {
-        $log.info("lookupProcessCode");
+        // TODO: Fix hlog usage - $log.info("lookupProcessCode");
         this.processFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1657,7 +1657,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.cmnfSelectedRow = e.data;
                 if (this.cmnfSelectedRow) {
@@ -1675,7 +1675,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             }
         };
         gridConfig.onExported = (e) => {
-            $log.info('exported', e);
+            // TODO: Fix hlog usage - $log.info('exported', e);
             if (this.readyToExit) {
                 this.allDone();
             }
@@ -2118,7 +2118,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         let h;
         if (this.parentScope.win) {
             h = this.parentScope.win.innerHeight;
-            $log.info("h:", h);
+            // TODO: Fix hlog usage - $log.info("h:", h);
         }
         this.wh = (h ? h : 800);
         this.cmnfInitialize().then(()=> {
@@ -2138,7 +2138,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     openTab(event, displayName, tabName) {
-        $log.info("openTan");
+        // TODO: Fix hlog usage - $log.info("openTan");
         // TODO: openTab function is in app.html
         openTabFunction(event, displayName, tabName);
     }

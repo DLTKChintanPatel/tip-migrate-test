@@ -66,4 +66,4 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
         this.domain.currentSelectedRecord.typeAdmin = rows[0].loginId;
         this.dataChanged();
     }
-}
+}// Missing CommonModule export

@@ -82,4 +82,4 @@ export class MessageDialogBox implements OnInit {
             this.bsModalRef.hide();
         };
     }
-}
+}// Missing CommonModule export

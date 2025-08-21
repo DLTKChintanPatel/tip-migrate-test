@@ -3,7 +3,7 @@
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -20,7 +20,7 @@ import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
@@ -120,7 +120,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     
     constructor(private gtAssetsCurrentlyInUseService: GtAssetsCurrentlyInUseService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtAssetsCurrentlyInUse", angularDataService, navigationService, null, tipSharedService);
     }
 
@@ -442,4 +442,4 @@ interface QueryValues{
     shipperNumber?: string;
     groupByFactoryCode?: boolean;
     showQuery?: boolean;
-}
+}// Missing CommonModule export

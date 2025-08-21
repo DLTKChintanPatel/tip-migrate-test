@@ -23,7 +23,7 @@ import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tr
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 
@@ -63,7 +63,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
 
     constructor(documentViewerListService: DocumentViewerListService, 
             documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
 
         this.documentViewerListService = documentViewerListService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -106,7 +106,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             this.validationBeforeDownload.bind(this));
 
             this.gridInfo.gridConfig['onCellPrepared'] = (e) => {
-                $log.info('onCellPrepared', e);
+                // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
                 if (e.rowType == "data" && e.column.dataField == "documentRevision") {
                     if (e.data.docSuperseded == 'T') {
                         e.cellElement.classList.add('tip-yellow-background');
@@ -279,13 +279,13 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig['onCellPrepared'] = (e) => {
-            $log.info('onCellPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "docRev") {
                 if (e.data.docSuperseded == 'T') {
                     e.cellElement.classList.add('tip-yellow-background');

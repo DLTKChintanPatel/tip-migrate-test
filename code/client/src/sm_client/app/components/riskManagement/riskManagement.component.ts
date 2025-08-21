@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RskType } from "../../common/dataservice/domain/rskType.model";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -212,7 +212,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -222,7 +222,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.rskTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -230,7 +230,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
@@ -239,7 +239,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.rskTypeSelectOKClick();
@@ -340,7 +340,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.riskmanagement.rsklist");
+                    this.navigationService.goToState("app.riskmanagement.rsklist");
                 }
             }
         });
@@ -359,7 +359,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.navigationService.goToState('app.riskmanagement.rsklist');
             }
         });
     }
@@ -557,7 +557,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     checkCurrentPage(list: string[]): boolean {
         let response: boolean = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });

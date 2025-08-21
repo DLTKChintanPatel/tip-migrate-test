@@ -1,9 +1,8 @@
 import { Injectable, Inject } from '@angular/core';
-// MIGRATION: Replacing UIRouter with Angular Router NavigationService
-// import { UIRouter } from '@uirouter/angular';
+// MIGRATION: NavigationService restored for production compatibility
 import { NavigationService } from '../services/navigation.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipHelpModalService } from 'src/sm_client/app/components/common/modalHelpDocAngular/tipHelpModal.service';
+import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { TipHelpModalService } from '../components/common/modalHelpDocAngular/tipHelpModal.service';
 import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import { AppDomain } from '../app.domain';

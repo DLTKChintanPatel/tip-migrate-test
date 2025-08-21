@@ -1,16 +1,21 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RiCommonCriteria } from "./riCommonCriteria.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riCommonCriteriaState } from ...;
+// 
+// MIGRATION: State import disabled
 import { RiCommonCriteriaUsageModule } from "./riCommonCriteriaUsage/riCommonCriteriaUsage.module";
 import { RiCommonCriteriaQueryModule } from "./riCommonCriteriaQuery/riCommonCriteriaQuery.module";
 import { RiCommonCriteriaListModule } from "./riCommonCriteriaList/riCommonCriteriaList.module";
 import { RiCommonCriteriaDetailModule } from "./riCommonCriteriaDetail/riCommonCriteriaDetail.module";
-import { RiCommonCriteriaReviewModule } from "./riCommonCriteriaReview/riCommonCriteriaReview.module";
+// import { RiCommonCriteriaReviewModule } from './riCommonCriteria.component';
 
 @NgModule({
     imports: [
@@ -20,11 +25,12 @@ import { RiCommonCriteriaReviewModule } from "./riCommonCriteriaReview/riCommonC
       RiCommonCriteriaQueryModule,
       RiCommonCriteriaListModule,
       RiCommonCriteriaDetailModule,
-      RiCommonCriteriaReviewModule,
+      // RiCommonCriteriaReviewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
     declarations: [ RiCommonCriteria ],
   })
   class RiCommonCriteriaModule { }
-  
+
+export { RiCommonCriteriaModule };

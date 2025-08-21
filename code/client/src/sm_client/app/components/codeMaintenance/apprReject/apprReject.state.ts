@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ApprReject } from './apprReject.component'
 
 export const ApprRejectState: Ng2StateDeclaration = { 

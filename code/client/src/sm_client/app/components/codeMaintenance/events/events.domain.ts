@@ -6,11 +6,13 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from '../../../interfaces/domain.interface';
 import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
 
 export type EventsDomainEventTypes = DomainEventTypes
     | 'SAVE_CONFIGURATION'
     | 'UI_CONFIG_EDITED'
+    | 'UI_CONFIG_LOADED'
     | 'SAVE_DATA';
 
 @Injectable({

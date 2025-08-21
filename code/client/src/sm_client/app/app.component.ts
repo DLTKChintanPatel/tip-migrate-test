@@ -1,7 +1,8 @@
-// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
+// TODO: Fix hlog import - import $log from "hlog";// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Migration - Replace hlog with Angular console logging
+// TODO: Fix hlog declaration removed
+import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
 import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef, ElementRef, AfterContentChecked } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
@@ -10,9 +11,7 @@ import MessageDialogBoxService from './components/messageDialogBox/messageDialog
 import { TipTreeListComponent } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// MIGRATION: Replacing UIRouter with Angular Router
-// import { UIRouter } from '@uirouter/core';
-import { Router } from '@angular/router';
+// MIGRATION: UI-Router replaced with NavigationService bridge
 import { NavigationService } from './services/navigation.service';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
@@ -291,7 +290,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             });
         });
 
-
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.disableGT = true;
             this.loadGtAllAccessItem = true;
@@ -321,7 +319,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.newBUSubmit(event.payload.toBusinessUnit, event.payload.navigateToState, event.payload.navigateWithStateParams);
         });
 
-        // MIGRATION: Temporarily commenting out UIRouter transition - will migrate properly later
+        // MIGRATION: Temporarily commenting out NavigationService transition - will migrate properly later
         // this.deregisterTransitionOnSuccess = this.uiRouter.transitionService.onSuccess({to: "**"}, (transition) => {
         //     //assign the "from" parameter to something
         //     console.log('toState ' + transition.to());
@@ -577,7 +575,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         let params = {
             "loginId": this.userData.loginId,
         };
-        $log.info("Get User Preference obj:", params);
+        // TODO: Fix hlog usage - $log.info("Get User Preference obj:", params);
         this.angularDataService.getUserPref(params).pipe(map(response => response.body)).subscribe(result => {
             if (result.message) {
                 this.warningMessage = result.message;
@@ -615,7 +613,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "loginId": this.userData.loginId,
             "lData": userPreference
         };
-        $log.info("User Preference save obj:", params);
+        // TODO: Fix hlog usage - $log.info("User Preference save obj:", params);
         this.angularDataService.saveUserPref(params).subscribe(result => {
             if (result?.message) {
                 this.warningMessage = result.message;
@@ -690,7 +688,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
                 this.navigationService.goToState("app.dashboard");
-                // this.$state.go('app.dashboard',{}, { reload: 'app.dashboard' });
+                // this.navigationService.goToState('app.dashboard',{}, { reload: 'app.dashboard' });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -809,7 +807,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     onclickAllSerialNumbersSN () {
-        $log.info('Select All Numbers Onclick');
+        // TODO: Fix hlog usage - $log.info('Select All Numbers Onclick');
         var toggle = !this.allSelected;
         this.allSelected = toggle;
         this.allowSubmit = toggle;
@@ -821,7 +819,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     clickCancelSN () {
         this.angularDataService.getUser().getUserData().selectedSerialNums = this.tempSelectedSerialNums;
         this.tempSelectedSerialNums = [];
-        $log.info('selectSerials Cancel Onclick');
+        // TODO: Fix hlog usage - $log.info('selectSerials Cancel Onclick');
         hideModal("#selectSerials");
         if (this.isAllSelectedButton == true && this.enableAutoSelected == true) {
             this.isAllSelectedButton = false;
@@ -829,7 +827,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     clickSubmitSN () {
-        $log.info('selectSerials Submit Onclick');
+        // TODO: Fix hlog usage - $log.info('selectSerials Submit Onclick');
         if (this.allowSubmit) { //mob 4/1/16 #32255: Create NC only if SN selected
             if (this.isAllSelectedButton == true && this.enableAutoSelected == true) {
                 this.isAllSelectedButton = false;
@@ -861,7 +859,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     logout (deleteFiles = true)  {
-        $log.info("app.controller logout");
+        // TODO: Fix hlog usage - $log.info("app.controller logout");
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "logout";
             this.checkForSfeClockOnPrevention();
@@ -882,7 +880,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     goHome () { //Called from session timeout logout modal dialog.
-        $log.info('Redirect to home.html.');
+        // TODO: Fix hlog usage - $log.info('Redirect to home.html.');
         this.cleanup(); //Remove listeners.
         let link = window.location.href;
         if (link.includes("/sfe/")) {
@@ -930,8 +928,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                     // self.getUserFavorites();
                     this.updateAssetTypeStockRoom();
                     let isSamlUser =  this.userData.samlUser;
-                    $log.info("isSAMLAuthentication :", isSamlUser);
-                    $log.info("UserData Values1", this.userData);
+                    // TODO: Fix hlog usage - $log.info("isSAMLAuthentication :", isSamlUser);
+                    // TODO: Fix hlog usage - $log.info("UserData Values1", this.userData);
                     this.angularDataService.updateLoggedInUsers("ServiceCall", true);
 
                     this.userData.gtData = {
@@ -1014,7 +1012,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     activate() {
-        $log.info("Activate");
+        // TODO: Fix hlog usage - $log.info("Activate");
     }
 
     initiateChangeBU()  {
@@ -1041,7 +1039,6 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     changeBU() {
         this.updateBU(this.userData.businessUnit);
-            
 
         this.angularDataService.getBUList({ "loginId": this.angularDataService.getUser().getUserData().loginId }).subscribe(result => {
             let resultData = [];
@@ -1349,7 +1346,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         gridConfig.showRowLines = true;
         gridConfig.autoExpandAll = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
 
         gridConfig.onCellPrepared = (e) => {
@@ -1363,10 +1360,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         return gridConfig;
@@ -1665,7 +1662,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             console.log("app.controller logout invoked");
         }
     };
-
 
     openOperationFind() {
         let findFormParams: any = {};
@@ -2010,7 +2006,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             }
             case 'Favorites': {
                 this.waitForUserData();
-                $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
+                // TODO: Fix hlog usage - $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
                 this.isMegaMenu = false;
                 this.isFavorite = true;
                 break;
@@ -3056,7 +3052,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         return megaMenu;
     }
 
-    
     getShopFloorExecution(lang) {
         let megaMenu = {
             "megaMenu": {
@@ -3690,7 +3685,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         return megaMenu;
     }
 
-    
     getTemperatureControlledMaterial(lang) {
         const megaMenu = (this.userData.restrictSupplier) ?
             {
@@ -6370,6 +6364,21 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.navigationService.goToState(stateUri, { "accessType": accessType });
     }
 
+    navigateToMenuItem(menuItem) {
+        if (menuItem && menuItem.url) {
+            const params = {
+                "accessType": menuItem.accessType,
+                "module": menuItem.module
+            };
+            this.navigationService.goToState(menuItem.url, params);
+        }
+    }
+
+    getCurrentStateName(): string {
+        const currentState = this.navigationService.getCurrentState();
+        return currentState ? currentState.name || '' : '';
+    }
+
     updateOpenItems(clickedItem, accessType) {
         console.log('Clicked on ' + clickedItem.url);
         this.domain.currentScreenName = clickedItem.name;
@@ -6448,7 +6457,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         params.gtype = this.userData.gtData.gtype;
         params.stockRoom = this.userData.gtData.stockRoom;
         return this.angularDataService.getGtPwadmin(params).subscribe(data => {
-            $log.info("updatePwAdminForGt: ", data);
+            // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
                 this.navigationService.goToState('error', { "data": data.message });
             } else {
@@ -6711,7 +6720,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "transactType": "I"
         };
         return this.angularDataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).pipe(map(response => response.body)).subscribe(data => {
-            $log.info('getClockState: ', data);
+            // TODO: Fix hlog usage - $log.info('getClockState: ', data);
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("warningMess");
@@ -6782,8 +6791,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         setHtmlConfigToComponent(this.buHomeScreenEditorComponent, editorConfig);
     }
-
-
 
     linkMenuClicked(eleId) {
         $("*").removeClass("bold-main-menu");

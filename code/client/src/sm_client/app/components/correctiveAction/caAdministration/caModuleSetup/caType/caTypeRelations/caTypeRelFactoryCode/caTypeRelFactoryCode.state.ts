@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaTypeRelFactoryCode } from "./caTypeRelFactoryCode.component";
 
 export const caTypeRelFactoryCodeState: Ng2StateDeclaration = { 

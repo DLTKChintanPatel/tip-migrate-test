@@ -2,14 +2,13 @@
 import { Component,  OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CommodityCodeLoginIdRelationService } from './commodityCodeLoginIdRelation.service';
 import { CommodityCodeDomain } from '../commodityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CommCodeLoginIdRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationListRequestDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -20,6 +19,7 @@ import { CommCodeLoginIdRelationDTO } from 'src/sm_client/app/common/dataservice
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'commodity-code-login-id-relation',
@@ -119,7 +119,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = e.component.getSelectedRowsData();
@@ -131,7 +131,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
        
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.commodityCodeLoginIdRelationListData.indexOf(e.data);
             console.log(`relationDataEdit: ${JSON.stringify(this.relationDataEdit)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey)}`);
             if ((this.relationDataEdit && e.key != this.selectedRelationKey) || (this.selectedRelationKey.businessUnit != this.userData.businessUnit)) {
@@ -147,7 +147,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
 
             if (this.screenIsViewOnly) {
@@ -158,7 +158,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (!this.relationDataEdit) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
@@ -168,7 +168,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         return gridConfig;
     }
 
-   
     loadCommodityCodeLoginIdRelationList () {
 
         this.setScreenViewOnly();
@@ -373,11 +372,11 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

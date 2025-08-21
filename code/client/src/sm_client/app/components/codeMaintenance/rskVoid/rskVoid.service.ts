@@ -14,5 +14,4 @@ export class RskVoidService {
     this.angularDataService = angularDataService;
   }
 
-
 }

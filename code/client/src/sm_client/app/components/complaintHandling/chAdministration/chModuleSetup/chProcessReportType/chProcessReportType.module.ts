@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { ChProcessReportTypeIntroductionModule } from './chProcessReportTypeIntroduction/chProcessReportTypeIntroduction.module';
@@ -9,9 +12,11 @@ import { ChProcessReportTypeListModule } from './chProcessReportTypeList/chProce
 import { ChProcessReportTypeGeneralModule } from './chProcessReportTypeGeneral/chProcessReportTypeGeneral.module';
 import { ChProcessReportType }  from './chProcessReportType.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chProcessReportTypeState } from ...;
+// 
+// MIGRATION: State import disabled
 import {ChProcessReportTypeBodyAndClosingModule} from "./chProcessReportTypeBodyAndClosing/chProcessReportTypeBodyAndClosing.module";
-import {FormsModule} from "@angular/forms";
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -22,9 +27,14 @@ import {FormsModule} from "@angular/forms";
     ChProcessReportTypeListModule,
     ChProcessReportTypeGeneralModule,
     ChProcessReportTypeBodyAndClosingModule
-  ],
+    ],
   declarations: [ ChProcessReportType ],
   
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class ChProcessReportTypeModule { }
 

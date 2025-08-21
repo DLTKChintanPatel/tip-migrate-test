@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmCommonCriteriaListService } from './amCommonCriteriaList.service';
 import {AmCommonCriteriaDomain, AmCommonCriteriaDomainEventTypes} from '../amCommonCriteria.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
 
     constructor(amCommonCriteriaListService: AmCommonCriteriaListService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amCommonCriteriaList", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService);
 
         this.amCommonCriteriaListService = amCommonCriteriaListService;

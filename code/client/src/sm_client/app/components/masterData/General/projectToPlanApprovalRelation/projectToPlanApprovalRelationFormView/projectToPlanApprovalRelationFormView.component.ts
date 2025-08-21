@@ -1,10 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
 import { ProjectToPlanApprovalRelationDomain } from '../projectToPlanApprovalRelation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
@@ -15,12 +15,11 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GdProjectToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginDTO.model';
 import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',
@@ -50,7 +49,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    
 
     constructor(projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -141,7 +139,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdApprovalGridData.length > 0) {
                 let dataGrid = this.dataGrid.getGridInstance();
@@ -172,7 +170,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationDataEdited == false && e.data) {
                 this.selectedRelation = e.data;
             }
@@ -188,7 +186,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let dataGrid = this.dataGrid.getGridInstance();
                 dataGrid.selectRows([this.selectedRelation], false);
@@ -196,7 +194,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
@@ -395,11 +393,11 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

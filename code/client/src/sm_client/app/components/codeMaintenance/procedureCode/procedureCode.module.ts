@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { ProcedureCodeQueryModule } from './procedureCodeQuery/procedureCodeQuery.module';
@@ -10,14 +13,16 @@ import { ProcedureCodeListModule } from './procedureCodeList/procedureCodeList.m
 import { ProcedureCodeFormViewModule } from './procedureCodeFormView/procedureCodeFormView.module';
 import { ProcedureCode }  from './procedureCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { procedureCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
 
         ProcedureCodeQueryModule,ProcedureCodeListModule,
@@ -25,10 +30,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ProcedureCode ],
-  
-})
+    ],
+  declarations: [ ProcedureCode ],})
 class ProcedureCodeModule { }
 
 export { ProcedureCodeModule };

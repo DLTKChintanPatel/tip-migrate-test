@@ -1,9 +1,9 @@
 // LINT_TAG 242375204B9C8BC10E8BAAD25CCE79B43A56726F7978B9014CF8A21A16AE9230
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -42,7 +42,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     ipTypeParamsListGridConfig: TipGridConfig<IpType>;
     firstLoad: boolean;
 
-
     constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, 
         ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
         super("ipTypeParamsList", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
@@ -50,7 +49,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipTypeParamsDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -146,7 +145,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -163,7 +162,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         };
         gridConfig.stateStoring = this.ipTypeParamsGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.dataChanged) {
                     this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
@@ -193,7 +192,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     navigateToActivationPage() {
-        this.uiRouter.stateService.go( 'app.iptypeparams.iptypeparamsactivation' );
+        this.navigationService.goToState( 'app.iptypeparams.iptypeparamsactivation' );
     }
     
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

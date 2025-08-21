@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiPriorityByPoLineNumberQuery} from './riPriorityByPoLineNumberQuery.component';
 
 export const riPriorityByPoLineNumberQueryState: Ng2StateDeclaration = { 

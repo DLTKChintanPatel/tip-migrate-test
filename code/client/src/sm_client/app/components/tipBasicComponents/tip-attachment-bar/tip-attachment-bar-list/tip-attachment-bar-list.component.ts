@@ -77,7 +77,6 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
         "value": attachment.documentIdentifier
       }];
 
-
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.dmInfo, {
       class: "modal-md",

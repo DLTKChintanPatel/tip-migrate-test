@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCauseCodeService } from './ChTypeRelCauseCode.service';
@@ -153,13 +153,13 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if(e.parentType != 'filterRow') {
                 if (e.dataField == 'causeCode') {
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.maxLength = 8;
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         e.row.data["causeCode"] = args.value;
                         e.row.data.isEdited = "T";
                         this.domain.relationDataEdited = true;
@@ -240,7 +240,7 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
     }
 
     onCauseCodeValueChanged(e: ValueChangedEvent): void {
-        $log.info('onCauseCodeValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onCauseCodeValueChanged: ', e);
         this.selectedRelation.causeCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

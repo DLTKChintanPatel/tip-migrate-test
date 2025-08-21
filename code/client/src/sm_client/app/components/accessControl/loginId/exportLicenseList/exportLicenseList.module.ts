@@ -1,17 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { ExportLicenseListComponent } from "./exportLicenseList.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { exportLicenseListState } from ...;
-
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     declarations: [
@@ -24,7 +25,7 @@ import { ExportLicenseListComponent } from "./exportLicenseList.component";
         GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
-})
+    ],})
 class ExportLicenseListModule {};
 
 export { ExportLicenseListModule };

@@ -5,7 +5,6 @@ import { ApprGrSuppRelAddDeleteRequestDTO } from "src/sm_client/app/common/datas
 import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })

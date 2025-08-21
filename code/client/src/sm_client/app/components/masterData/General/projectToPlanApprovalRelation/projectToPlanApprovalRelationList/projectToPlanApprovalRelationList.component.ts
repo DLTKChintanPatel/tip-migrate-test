@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToPlanApprovalRelationListService } from './projectToPlanApprovalRelationList.service';
 import {ProjectToPlanApprovalRelationDomain, ProjectToPlanApprovalRelationDomainEventTypes} from '../projectToPlanApprovalRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {GenericCodeMaintenanceListComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../baseComponent.controller";
 import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
@@ -27,7 +27,7 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
 
     constructor(projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("projectToPlanApprovalRelationList", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationListService = projectToPlanApprovalRelationListService;

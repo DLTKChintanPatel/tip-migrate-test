@@ -1,5 +1,7 @@
-import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -12,8 +14,8 @@ export class ChReportsCommonController extends BaseComponentController {
     domain: ChReportsDomain;
     chReportsService: ChReportsService;
 
-    constructor(name: string, angularDataService: AngularDataService, chReportsService: ChReportsService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, chReportsDomain, tipSharedService);  
+    constructor(name: string, angularDataService: AngularDataService, chReportsService: ChReportsService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, chReportsDomain, tipSharedService);  
         
         this.chReportsService = chReportsService;
         this.domain = chReportsDomain;
@@ -54,6 +56,5 @@ export class ChReportsCommonController extends BaseComponentController {
     addMRUEntry(params: string, value: string) {
         return this.chReportsService.addMRUEntry(params,value)
     }
-
 
 }

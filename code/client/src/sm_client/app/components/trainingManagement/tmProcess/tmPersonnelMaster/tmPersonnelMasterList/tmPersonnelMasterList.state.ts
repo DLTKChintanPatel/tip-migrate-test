@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TmPersonnelMasterListComponent } from "./tmPersonnelMasterList.component";
 
 export const tmPersonnelMasterListState: Ng2StateDeclaration = { 

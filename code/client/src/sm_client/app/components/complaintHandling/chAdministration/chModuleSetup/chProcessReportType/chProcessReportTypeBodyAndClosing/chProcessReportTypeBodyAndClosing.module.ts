@@ -1,14 +1,20 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
-import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";import {ChProcessReportTypeBodyAndClosing} from "./chProcessReportTypeBodyAndClosing.component";
+// 
+import { RouterModule } from "@angular/router";
+import {ChProcessReportTypeBodyAndClosing} from "./chProcessReportTypeBodyAndClosing.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {chProcessReportTypeBodyAndClosingState} from "./chProcessReportTypeBodyAndClosing.state";
+// 
+// MIGRATION: State import disabled
+// import {chProcessReportTypeBodyAndClosingState} from [state file];
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
     imports: [
@@ -18,10 +24,12 @@ import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZo
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,
-        TipZoomMemoFormModule,
-    ],
-    declarations: [ChProcessReportTypeBodyAndClosing]
-})
+        TipZoomMemoFormModule],
+    declarations: [ChProcessReportTypeBodyAndClosing],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class ChProcessReportTypeBodyAndClosingModule { }
 
 export { ChProcessReportTypeBodyAndClosingModule };

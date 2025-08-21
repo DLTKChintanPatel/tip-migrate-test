@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { AmTypeIntegrationComponent } from "./amTypeIntegration.component";
 
 export const amTypeIntegrationState: Ng2StateDeclaration = {

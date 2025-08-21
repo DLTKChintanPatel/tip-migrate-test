@@ -9,6 +9,7 @@ import {
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {SpcSetupDTO} from "../../../../../common/dataservice/dto/spcSetupDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ImSetupDomainEventTypes = 'SPC_PARAMETERS_RECORD_CHANGED';
 

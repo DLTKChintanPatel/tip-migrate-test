@@ -1,7 +1,7 @@
 // LINT_TAG B98A208AAC3DD8DBB56CA4822911B4DABCDC3C44FF3D778D3D2602B29FBDA712
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -145,13 +145,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.partGroupFindForm.componentSetter(element);
     }
 
-
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
         this.warehouseFindForm.componentSetter(element);
     }
 
-    
     alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     @ViewChild(AlternatePartFindFormComponent) set alternatePartFindFormInit(element: AlternatePartFindFormComponent) {
         this.alternatePartFindForm.componentSetter(element);
@@ -172,7 +170,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     stateParams:any;
 
-
     constructor(riMaintenanceIdentificationService: ReceivingInspectionIdentificationService, riMaintenanceDomain:RiMaintenanceDomain, riMaintenanceService: ReceivingMaintenanceService, riParametersDomain: RiParametersDomain, tipSharedService:TipSharedService) {
         super("riMaintenanceIdentification", riMaintenanceService, riMaintenanceDomain,tipSharedService);
        
@@ -186,7 +183,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     ngOnInit(): void {
         super.onInit();
         this.isFromRiUIConfig = false;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -209,7 +206,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.initializeUILayout();
             this.loadRiComment();
         });
-       
 
         this.subscribeToEventQueueService(this.domain, "RI_SETUP_LOADED", (event) => {
             this.initializeUILayout();
@@ -478,12 +474,12 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 let uiLayoutObj = JSON.parse(result.layoutObject);
                 this.domain.uiLayout = result;
                 if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
+                    // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                     this.processUILayoutString(uiLayoutObj);
                 }
             } else {
                 if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                    // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
         });
@@ -2703,7 +2699,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     alternatePartGridClickOK(selectedRow) {
 
-     
         $( '#productTabId' ).trigger( 'click' );
         if (selectedRow) {
             if (this.focusId == 'supplierPartNumber' && selectedRow[0].supplierPartNumber) {
@@ -2856,7 +2851,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         });
     }
 
-
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.recordNew) {
             let params: RiAuditTrailModalParams = {
@@ -2919,5 +2913,4 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }
     }
 }
-
 

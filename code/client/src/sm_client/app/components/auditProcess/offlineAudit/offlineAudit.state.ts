@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { OfflineAuditComponent } from "./offlineAudit.component";
 
 export const offlineAuditState: Ng2StateDeclaration = {

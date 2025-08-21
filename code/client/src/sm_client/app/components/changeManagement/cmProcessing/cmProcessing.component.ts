@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import $log from 'hlog';
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import moment from "moment";
 import { CmEngChngReqRelDTO } from "src/sm_client/app/common/dataservice/domain/cmEngChngReqRelDTO.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
@@ -163,7 +164,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.cmProcessingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_PROCESSING_GRID_GENERIC_NAME;
         this.clearGridData();
 
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -397,12 +398,12 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -444,7 +445,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -633,7 +634,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data?.message;
             if (message) {
                 if (data?.validationFailed) {
@@ -1110,7 +1111,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.changemanagement.cmtaskplan');
+        this.navigationService.goToState('app.changemanagement.cmtaskplan');
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1370,7 +1371,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn: number = getSnFromNumber(this.cmRecord.caNum);
-            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.uiRouter.globals.current.name });
+            this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState().name });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
         }
@@ -1429,7 +1430,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let uiLayoutUtilsOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             uiLayoutUtilsOnContentReady(e);
             if (this.cmProcessingGridData.length > 0) {
                 let selectedKeys: CmEngChngReqRelDTO[] = e.component.getSelectedRowKeys();
@@ -1488,7 +1489,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index: number = this.cmProcessingGridData.indexOf(e.data);
             if (this.domain.processingGridDataEdited == true && index != this.currentProcessingGridRecordIndex) {
                 e.cancel = true;
@@ -1732,7 +1733,6 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     addCustomElementColumnsToCmProcessingGrid(): void {
         let dataGrid = this.cmProcessingGrid.getGridInstance();
         let columns: TipGridColumn[] = this.cmProcessingService.getCmProcessingGridColumns(this, this.vari[0]);
-
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {

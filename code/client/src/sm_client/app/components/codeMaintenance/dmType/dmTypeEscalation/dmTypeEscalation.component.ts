@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeEscalationService } from './dmTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
@@ -77,11 +77,11 @@ export class DmTypeEscalation extends DmTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

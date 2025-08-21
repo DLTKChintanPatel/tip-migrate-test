@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
@@ -8,7 +8,7 @@ import { OperationFindFormComponent } from "./operationFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { MfgPlanFindFormModule  } from "../mfgPlanFindForm/mfgPlanFindForm.module";
-import { FindFormSaveQueryModule } from "../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.module";
+import { FindFormSaveQueryModule } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.module';
 
 @NgModule({
     imports: [
@@ -27,8 +27,7 @@ import { FindFormSaveQueryModule } from "../../../tipBasicComponents/findFormSav
     ],
     exports: [
         OperationFindFormComponent
-    ]
-})
+    ],})
 class OperationFindFormModule { }
 
 export { OperationFindFormModule };

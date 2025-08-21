@@ -1,16 +1,18 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationDomain } from './titleOccupation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class TitleOccupationCommonController extends BaseComponentController {
     domain: TitleOccupationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
         this.domain = titleOccupationDomain;
     }
@@ -32,15 +34,15 @@ export class TitleOccupationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationlist');
+        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationlist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationquery');
+        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationquery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.titleoccupation.titleoccupationdetails');
+        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationdetails');
     }
 
     setAccess() {

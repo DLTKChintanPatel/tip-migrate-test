@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskEscalationQueryService } from './rskEscalationQuery.service';
 import {RskEscalationDomain} from '../rskEscalation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,6 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     
@@ -36,7 +36,7 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     allOpenStatusSelected?: boolean = true;
     toggleBtn?: string;
     constructor(rskEscalationQueryService: RskEscalationQueryService, angularDataService: AngularDataService, 
-        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskEscalationQuery", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
         
         this.rskEscalationQueryService = rskEscalationQueryService;

@@ -1,15 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtCertificationLetter }  from './gtCertificationLetter.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtCertificationLetterState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -20,10 +21,8 @@ import { GtCertificationLetter }  from './gtCertificationLetter.component';
     TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [ GtCertificationLetter ],
-  
-})
+    ],
+  declarations: [ GtCertificationLetter ],})
 class GtCertificationLetterModule { }
 
 export { GtCertificationLetterModule };

@@ -1,11 +1,11 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
 import { TmSetupCommonController } from "./tmSetupCommon.controller";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -321,7 +321,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
             } else {
                 this.dataChanged();
             }
-            if (this.uiRouter.globals.current.name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
+            if (this.navigationService.getCurrentState().name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
                 this.navToValidationTab();
             }
         } else {
@@ -332,7 +332,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
             this.tmSetupService.getTmParametersList( params )
                 .subscribe( data => {
-                    $log.info( 'getTmParametersList: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.setupList == null || data.setupList.length == 0 ) {
@@ -394,12 +394,12 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

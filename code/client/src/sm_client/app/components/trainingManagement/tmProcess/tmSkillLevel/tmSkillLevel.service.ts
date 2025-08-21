@@ -203,5 +203,4 @@ export class TmSkillLevelService {
     return columns;
 }
 
-
 }

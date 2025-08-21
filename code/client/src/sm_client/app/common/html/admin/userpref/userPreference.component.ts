@@ -9,4 +9,4 @@ export class UserPreferenceComponent {
     @Input() scope: any;
 
     constructor() {}
-}
+}// Missing CommonModule export

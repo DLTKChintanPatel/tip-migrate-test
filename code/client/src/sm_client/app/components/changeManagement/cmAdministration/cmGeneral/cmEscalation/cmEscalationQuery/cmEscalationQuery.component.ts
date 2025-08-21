@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmEscalationQueryService } from './cmEscalationQuery.service';
 import {CmEscalationDomain} from '../cmEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,7 +12,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CmType } from './../../../../../../common/dataservice/domain/cmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
@@ -27,7 +28,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, 
-        cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("cmEscalationQuery", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -57,9 +58,9 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             };
             this.cmEscalationQueryService.getCmTypeListforCurrentBu(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigationService.goToState('error', { "data": data.message });
                     } else {
                         this.domain.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     }
@@ -73,7 +74,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "selectedCMType":      this.domain.queryData.cmType ? this.domain.queryData.cmType : null,
             "cmNumber":            this.domain.queryData.cmNumber ? this.domain.queryData.cmNumber : null,
@@ -84,7 +85,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
         };
         this.cmEscalationQueryService.getCmListForEscCm(params)
             .subscribe( data => {
-                $log.info( 'cmEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'cmEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

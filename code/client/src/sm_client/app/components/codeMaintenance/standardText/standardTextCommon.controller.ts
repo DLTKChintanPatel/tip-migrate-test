@@ -1,14 +1,15 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { StandardTextDomain } from "./standardText.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 
 export class StandardTextCommonController extends BaseComponentController {
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, standardTextDomain: StandardTextDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, standardTextDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, standardTextDomain: StandardTextDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, standardTextDomain, tipSharedService);
     }
 
     convertDataForUI(item) {

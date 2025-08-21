@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TraceableConfiguration } from "../../traceableConfiguration/traceableConfiguration.component";
 
 export const sfeTraceableConfigurationState: Ng2StateDeclaration = {

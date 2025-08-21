@@ -9,7 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMain
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ClauseToCommonCritDomainEventTypes = DomainEventTypes;
 

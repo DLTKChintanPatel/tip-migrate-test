@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RskProcessingComponent } from "src/sm_client/app/components/riskManagement/rskProcessing/rskProcessing.component";
 
 export const rskTypeUiConfigRskProcessingState: Ng2StateDeclaration = { 

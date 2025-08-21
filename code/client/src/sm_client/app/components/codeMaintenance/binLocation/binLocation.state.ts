@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { BinLocation } from './binLocation.component'
 
 export const binLocationState: Ng2StateDeclaration = { 

@@ -4,10 +4,11 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 export type SerialNumAssignmentsDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' | 'DELETE_RECORD';
 

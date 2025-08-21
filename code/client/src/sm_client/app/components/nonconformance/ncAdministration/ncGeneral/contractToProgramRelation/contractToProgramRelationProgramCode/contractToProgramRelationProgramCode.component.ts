@@ -1,17 +1,17 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ContractToProgramRelationProgramCodeService } from './contractToProgramRelationProgramCode.service';
 import { ContractToProgramRelationDomain } from '../contractToProgramRelation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -20,7 +20,6 @@ import { ContractProgramRelSaveRequestDTO } from 'src/sm_client/app/common/datas
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
-
 
 interface ProgramCodeToSave extends GProgramCode {
     gcontractProgramRelPk?: number
@@ -58,12 +57,11 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
-    
 
     constructor(contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationProgramCode", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        super("contractToProgramRelationProgramCode", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
 
         this.contractToProgramRelationProgramCodeService = contractToProgramRelationProgramCodeService;
         this.domain = contractToProgramRelationDomain;
@@ -92,7 +90,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         super.onDestroy();
     }
 
-
     loadGridConfigAndData() {
         this.contractToProgramRelGridConfig = this.getListGridConfigs();
         this.loadContractToProgramData();
@@ -117,7 +114,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -141,7 +138,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -175,7 +172,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -207,7 +204,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             }
         });
     }
-
 
     addProgramCodeRelation() {
         this.relationDataEdited = true;
@@ -265,7 +261,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         }
     }
 
-
     saveContractToProgramRel(recordsToSave: ProgramCodeToSave[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: ContractProgramRelSaveRequestDTO = requestParams.params;
@@ -295,7 +290,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         }
     }
 
-    
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
         for (let j = 0; j < this.contractToProgramRelationGridData.length; j++) {
@@ -393,7 +387,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         this.programFindFormComponent.showFindForm(findFormParams, false);
     }
 
-
     findFormOkClicked(data: ProgramFindFormEvent) {
         if (this.multiSelectProgramFindForm) {
             this.saveContractToProgramRel(data);
@@ -436,11 +429,11 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -454,6 +447,5 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         }
         return true;
     }
-
 
 }

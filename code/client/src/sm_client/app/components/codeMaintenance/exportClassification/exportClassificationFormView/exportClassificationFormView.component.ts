@@ -1,15 +1,15 @@
 // LINT_TAG 9DAD8EF721530CAEA842C1E3D5E95C38CFEE5C0E97EDB3A62A183A11A6B5CBC4
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationFormViewService} from "./exportClassificationFormView.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'export-classification-form-view',
@@ -24,7 +24,7 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     navigationService: NavigationService;
     vari: any[];
     record: any;
-    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("exportClassificationFormView", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
@@ -83,11 +83,11 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,16 +1,17 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { EndUsePartModelLoginIdRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { EndUsePartModelLoginIdRelation } from './endUsePartModelLoginIdRelation.component';
 import { DxTextBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
   imports: [
@@ -22,9 +23,8 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
     LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [EndUsePartModelLoginIdRelation]
-})
+    ],
+  declarations: [EndUsePartModelLoginIdRelation],})
 class EndUsePartModelLoginIdRelationModule { }
 
 export { EndUsePartModelLoginIdRelationModule };

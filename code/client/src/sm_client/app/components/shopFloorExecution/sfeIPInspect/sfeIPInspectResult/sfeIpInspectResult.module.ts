@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import { RouterModule } from "@angular/router";
+import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
@@ -15,8 +19,8 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipUidFormModule } from "../../../common/uidForm/tipUidForm.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeIpInspectResultState } from ...;
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [

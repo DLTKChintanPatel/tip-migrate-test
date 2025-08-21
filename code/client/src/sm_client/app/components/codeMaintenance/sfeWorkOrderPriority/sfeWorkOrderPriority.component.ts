@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SfeWorkOrderPriorityDomain} from './sfeWorkOrderPriority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -27,7 +28,7 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
 
     constructor(sfeWorkOrderPriorityService: SfeWorkOrderPriorityService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sfeWorkOrderPriority", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.domain = sfeWorkOrderPriorityDomain;
@@ -66,7 +67,6 @@ export class SfeWorkOrderPriority extends BaseComponentController implements OnI
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

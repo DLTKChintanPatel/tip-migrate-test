@@ -1,16 +1,20 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { CommodityCodeLoginIdRelation } from './commodityCodeLoginIdRelation.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { commodityCodeLoginIdRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceFormViewModule } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
@@ -25,9 +29,8 @@ import { DxTextBoxModule } from 'devextreme-angular';
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [CommodityCodeLoginIdRelation]
-})
+    ],
+  declarations: [CommodityCodeLoginIdRelation],})
 class CommodityCodeLoginIdRelationModule { }
 
 export { CommodityCodeLoginIdRelationModule };

@@ -1,6 +1,6 @@
 // LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeFormViewService } from './taskCodeFormView.service';
@@ -9,8 +9,9 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash"
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash'
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -37,10 +38,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-  
-    
 
-    constructor(taskCodeFormViewService: TaskCodeFormViewService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(taskCodeFormViewService: TaskCodeFormViewService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('taskCodeFormView', angularDataService, navigationService, taskCodeDomain, tipSharedService);
 
         this.taskCodeFormViewService = taskCodeFormViewService;
@@ -57,10 +56,8 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.setMemoAndAttachment()
         }
 
-         
     }
 
-    
     ngAfterViewInit(): void {
         if(this.domain.newRecord) {
 			this.createRecord();
@@ -72,7 +69,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
          this.setEditorConfig();
     }
 
-  
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -105,8 +101,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.createRecord();
             this.setMemoAndAttachment();
         });
-
-       
 
         this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
 			this.recordChange();
@@ -150,7 +144,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             };
             this.taskCodeFormViewService.getMemo( params )
                 .subscribe( data => {
-                    $log.info( 'getMemoText: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'getMemoText: ', data );
                     if ( data.message ) {
 						this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                     } else {
@@ -197,8 +191,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         this.commentEdited = true;
         this.domain.recordIsEdited();
     }
-
-    
 
 	dateToFrmtDateDetailedWithoutAmPm(date) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
@@ -269,7 +261,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
             this.taskCodeFormViewService.saveUpdateTaskCode( params )
                 .subscribe( data => {
-                    $log.info( 'saveUpdateTaskCode: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.message ) {
                         if ( data.message.includes('DUPLICATE') ) {
                             let message = data.message;
@@ -319,13 +311,12 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         });
     }
 
-  
 	cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

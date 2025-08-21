@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { InventoryMasterComponent } from "./inventoryMaster.component";
 
 export const inventoryMasterState: Ng2StateDeclaration = {

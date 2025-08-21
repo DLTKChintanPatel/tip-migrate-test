@@ -2,17 +2,17 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { FailureModeFormViewService } from './failureModeFormView.service';
 import { FailureModeDomain } from '../failureMode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailureMode.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'failure-mode-form-view',
@@ -80,7 +80,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     
             this.failureModeFormViewService.saveUpdateFailureMode( params )
                 .subscribe( data => {
-                    $log.info( 'failureMode: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'failureMode: ', data );
                     if ( data?.message ) {
                         if ( data.message.includes("DUPLICATE") ) {
                             let warningMessage = this.getVariMessage(data.message);
@@ -113,11 +113,11 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.controller";
@@ -39,13 +38,13 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access View Monthly Results";
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmViewMonthly3.accessType == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        $log.info("SRfrmViewMonthly3: " + this.userData.menuAccessMap.SRfrmViewMonthly3.accessType);
+        // TODO: Fix hlog usage - $log.info("SRfrmViewMonthly3: " + this.userData.menuAccessMap.SRfrmViewMonthly3.accessType);
 
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;

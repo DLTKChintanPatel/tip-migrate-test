@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -15,12 +15,12 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/domain/ncTypeTaskPlanTemplate.model";
@@ -87,7 +87,6 @@ import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/ti
 import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
-
 interface NcSerialDiscrepancy extends NcSerialMaster {
     ncLetter?: string;
     serialNumber?: string;
@@ -152,7 +151,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     stateName: string;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 	screenPermNew: boolean;
 	screenPermSpr: boolean;
 	screenPermWpd: boolean;
@@ -336,7 +336,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.isFromNcUIConfig = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.domain.getSiStateData()) {
             this.siState = this.domain.getSiStateData();
@@ -389,7 +389,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
@@ -402,7 +402,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -430,7 +430,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 	}
 
@@ -1252,8 +1252,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-
-
     loadDefectCodeBasedOnNcType(): Promise<void> {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType && ncType.useDefToTypRel == "T") {
@@ -1607,7 +1605,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         }
     }
-
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
@@ -2322,7 +2319,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     createChildNc(selectedRows: NcTypeRecResponseDTO[]): void {
-        $log.info('Submit NC type');
+        // TODO: Fix hlog usage - $log.info('Submit NC type');
         let pass = true;
 
         if (!listNullOrEmpty(selectedRows)) {
@@ -2345,7 +2342,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
         }
     }
 
@@ -3761,7 +3758,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
                 }, 100);
             });
         }
@@ -3889,7 +3886,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn = getSnFromNumber(this.ncLineItem.canumber);
-            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.tipSharedService.navigationService.goToState('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
         } else {
             this.tipSharedService.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -5178,7 +5175,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "parentncsn": this.ncRecord.ncsn });
+            this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "parentncsn": this.ncRecord.ncsn });
         }
     }
 
@@ -5362,7 +5359,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return firstValueFrom(this.ncDiscrepancyService.getTaskPlanTemplate(request))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.tipSharedService.navigationService.goToState('error', { "data": data.message });
                 } else {
                     //check greater then 1, if one it auto assigns.
                     if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
@@ -5619,7 +5616,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
-                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    // TODO: Fix hlog usage - $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -5637,7 +5634,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 case 'b':
                     return true;
                 default:
-                    $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
+                    // TODO: Fix hlog usage - $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
                     return false;
             }
         } else {

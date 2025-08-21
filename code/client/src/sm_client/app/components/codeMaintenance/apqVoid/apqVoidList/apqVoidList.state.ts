@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApqVoidList} from './apqVoidList.component';
 
 export const apqVoidListState: Ng2StateDeclaration = { 

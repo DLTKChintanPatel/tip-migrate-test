@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -14,7 +17,8 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { ApqProcessingComponent } from "./apqProcessing.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { apqProcessingState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -35,6 +39,5 @@ import { ApqProcessingComponent } from "./apqProcessing.component";
     ],
     exports: [
         ApqProcessingComponent
-    ]
-})
+    ],})
 export class ApqProcessingModule {}

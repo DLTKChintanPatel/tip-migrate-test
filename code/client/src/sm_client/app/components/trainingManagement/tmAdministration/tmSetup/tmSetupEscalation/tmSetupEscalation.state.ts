@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmSetupEscalation } from "./tmSetupEscalation.component";
 
 export const tmSetupEscalation : Ng2StateDeclaration = {

@@ -6,10 +6,11 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ExportLicenseDomainEventTypes = DomainEventTypes;
 

@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CapabilityCodeQueryService } from './capabilityCodeQuery.service';
 import {CapabilityCodeDomain} from '../capabilityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class CapabilityCodeQuery extends BaseComponentController implements OnIn
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(capabilityCodeQueryService: CapabilityCodeQueryService, angularDataService: AngularDataService, 
-        capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("capabilityCodeQuery", angularDataService, navigationService, capabilityCodeDomain, tipSharedService);
         
         this.capabilityCodeQueryService = capabilityCodeQueryService;

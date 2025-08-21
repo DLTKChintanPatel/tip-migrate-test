@@ -2,12 +2,13 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {CmProcessReportTypeCommonController} from "./cmProcessReportTypeCommon.controller";
 import {CmProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
 import {CmProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
@@ -29,8 +30,8 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.domain = cmProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -157,7 +158,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
         this.cmProcessReportTypeService.deleteCmProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

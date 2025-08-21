@@ -4,7 +4,6 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-
 @Injectable({
     providedIn: 'root',
 })

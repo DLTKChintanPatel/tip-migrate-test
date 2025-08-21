@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AuditObjectiveComments} from './auditObjectiveComments.component';
 
 export const auditObjectiveCommentsState: Ng2StateDeclaration = { 

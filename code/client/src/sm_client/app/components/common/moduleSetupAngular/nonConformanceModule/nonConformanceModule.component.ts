@@ -2,8 +2,8 @@
 'use strict';
 
 import { Component, Input } from '@angular/core';
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -341,6 +341,4 @@ export class NonConformanceModuleComponent {
         this.initializeData();
     }
 }
-
-
 

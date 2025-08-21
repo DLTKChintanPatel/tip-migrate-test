@@ -12,7 +12,6 @@ import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservic
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 
-
 @Injectable({
     providedIn: "root"
 })

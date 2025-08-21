@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RepairOrderQueryService } from './repairOrderQuery.service';
 import {RepairOrderDomain} from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -13,7 +14,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../c
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { RepairOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'repair-order-query',
@@ -36,7 +37,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -54,7 +55,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         if ( this.domain.queryData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
         }
@@ -89,7 +90,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         };
         this.repairOrderQueryService.getRepairOrderList(params)
             .subscribe( data => {
-                $log.info( 'getRepairOrderList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getRepairOrderList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -105,7 +106,6 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
                 }
             } );
     }
-
 
     openCustomerFindForm() {
         this.customerFindFormComponent.showFindForm();

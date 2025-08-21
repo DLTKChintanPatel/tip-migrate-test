@@ -16,6 +16,7 @@ import {
 } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnLogEventDTO} from "../../common/dataservice/dto/snLogEventDTO.model";
 import {SnLogEventSummaryDTO} from "../../common/dataservice/domain/snLogEventSummaryDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LogEventsDomainEventTypes = DomainEventTypes
     | "SAVE_CONFIGURATION"
@@ -263,7 +264,6 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return this.uiConfig;
     }
 
-
     getOriginalLogEventGridData(): SnLogEventDTO[] {
         return this.originalLogEventGridData;
     }
@@ -296,6 +296,4 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.currentLogEventIndex = value;
     }
 }
-
-
 

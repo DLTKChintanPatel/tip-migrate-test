@@ -1,10 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationToDefectRelationDefectCodeService } from './defectLocationToDefectRelationDefectCode.service';
 import { DefectLocationToDefectRelationDomain } from '../defectLocationToDefectRelation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -13,7 +13,7 @@ import { DefectLocationToDefectRelationService } from '../defectLocationToDefect
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { DefectLocationDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDTO.model';
 import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
@@ -60,7 +60,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
         super("defectLocationToDefectRelationDefectCode", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+            navigationService, defectLocationToDefectRelationDomain, tipSharedService);
 
         this.defectLocationToDefectRelationDefectCodeService = defectLocationToDefectRelationDefectCodeService;
         this.domain = defectLocationToDefectRelationDomain;
@@ -119,7 +119,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -143,7 +143,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -171,7 +171,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -429,11 +429,11 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

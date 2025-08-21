@@ -1,13 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { CharManagementQueryModule } from './charManagementQuery/charManagementQuery.module';
 import { CharManagementListModule } from './charManagementList/charManagementList.module';
 import { CharManagementFormViewModule } from './charManagementFormView/charManagementFormView.module';
 import { CharManagement }  from './charManagement.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { charManagementState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -18,14 +23,15 @@ import { CustomerFindFormModule } from "../common/findFormAngular/customerFindFo
 import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm/processFindForm.module";
 import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { ManufacturerFindFormModule } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    OperationFindFormModule,
+        RouterModule,
+    OperationFindFormModule,
     PartNumberFindFormModule,
     CustomerFindFormModule,
     ProcessFindFormModule,
@@ -37,12 +43,8 @@ import { ManufacturerFindFormModule } from "../common/findFormAngular/manufactur
     CharManagementFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    
-  ],
-  declarations: [ CharManagement ],
-  
-})
+    GenericCodeMaintenanceTabsModule],
+  declarations: [ CharManagement ],})
 class CharManagementModule { }
 
 export { CharManagementModule };

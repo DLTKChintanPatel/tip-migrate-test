@@ -11,4 +11,4 @@ export class TcmHostInventory extends TcmHostInventoryCommonController {
     constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService) {
         super('tcmHostInventory', domain, tipSharedService);
     }
-}
+}// Missing CommonModule export

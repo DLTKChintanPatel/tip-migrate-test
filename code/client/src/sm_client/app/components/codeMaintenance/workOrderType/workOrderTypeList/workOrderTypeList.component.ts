@@ -1,9 +1,8 @@
 // LINT_TAG EB92D218902E33D2D37CC0D0C258D5D68ABD6B33C6D343A2C4AE58CA5FCB695F
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -14,6 +13,7 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'work-order-type-list',
@@ -34,7 +34,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
-    constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("workOrderTypeList", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
 
@@ -108,7 +108,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.workOrderTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -122,14 +122,14 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
             this.workOrderTypeGridDataSource.storeState(e.component, this.domain.setWorkOrderTypeGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

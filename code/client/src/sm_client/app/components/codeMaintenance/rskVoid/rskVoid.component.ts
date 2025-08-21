@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RskVoidService} from './rskVoid.service';
 import {RskVoidDomain} from './rskVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class RskVoid extends BaseComponentController implements OnInit, OnDestro
 
     constructor(rskVoidService: RskVoidService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskVoid", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 
         this.domain = rskVoidDomain;

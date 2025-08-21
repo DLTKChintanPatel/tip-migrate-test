@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.component';
 
 export const chTypeRelApprovalGroupState: Ng2StateDeclaration = {

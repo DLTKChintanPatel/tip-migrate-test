@@ -13,7 +13,6 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
-
 @Component({
     selector: 'ri-label-modal',
     templateUrl: './riLabel.html'
@@ -306,6 +305,4 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         return isNaN(value);
     }
 }
-
-
 

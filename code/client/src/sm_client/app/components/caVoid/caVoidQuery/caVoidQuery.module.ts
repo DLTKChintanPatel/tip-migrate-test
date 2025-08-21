@@ -1,11 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caVoidQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaVoidQuery } from './caVoidQuery.component';
-import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
@@ -35,9 +39,8 @@ import { ReassigneeFindFormModule } from '../../common/findFormAngular/reassigne
     GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [CaVoidQuery]
-})
+    ],
+  declarations: [CaVoidQuery],})
 class CaVoidQueryModule { }
 
 export { CaVoidQueryModule };

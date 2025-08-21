@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";

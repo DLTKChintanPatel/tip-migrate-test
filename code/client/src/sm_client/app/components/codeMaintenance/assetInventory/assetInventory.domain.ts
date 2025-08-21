@@ -3,6 +3,7 @@
 import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { Injectable } from '@angular/core';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AssetInventoryEventType = "TOOL_ENTERED" | "CREATE_DATA"
     | "DELETE_DATA"

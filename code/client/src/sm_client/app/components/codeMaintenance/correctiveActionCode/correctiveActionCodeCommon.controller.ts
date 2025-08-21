@@ -1,21 +1,22 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
- import {UIRouter} from '@uirouter/angular';
-import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
+ import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
- 
- 
+
 export class CorrectiveActionCodeCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodelist');
+        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodelist');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodeformview');
+        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodeformview');
     }
 }

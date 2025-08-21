@@ -3,14 +3,14 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { FindingCodeFormViewService } from './findingCodeFormView.service';
 import { FindingCodeDomain } from '../findingCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'finding-code-form-view',
 	templateUrl: './findingCodeFormView.html'
@@ -30,7 +30,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("findingCodeFormView",findingCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
+        super("findingCodeFormView",findingCodeFormViewService, angularDataService, messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService);
 
         this.angularDataService = angularDataService;
         this.domain = findingCodeDomain;
@@ -152,11 +152,11 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

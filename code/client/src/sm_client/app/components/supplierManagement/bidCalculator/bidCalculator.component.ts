@@ -1,11 +1,10 @@
 'use strict';
 
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "../../baseComponent.controller";
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
@@ -66,11 +65,11 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         bidCalculatorDomain: BidCalculatorDomain,
         tipSharedService: TipSharedService,
     ) {
-        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.uiRouter, bidCalculatorDomain, tipSharedService);
+        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.navigationService, bidCalculatorDomain, tipSharedService);
 
         this.domain = bidCalculatorDomain;
         this.bidCalculatorService = bidCalculatorService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
@@ -174,14 +173,14 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
             e.component.refresh();
         };
 
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data && e.dataField == "bidPrice") {
                 e.editorOptions.onValueChanged = (args: any)=>{
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.bidPrice = args.value;
                     //*calculate relative cost
                     e.row.data.relativeCost = Number((e.row.data.costFactor * args.value).toFixed(2));
@@ -209,7 +208,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
             }
             if (e.row && e.row.data && e.dataField == "siteCode") {
                 e.editorOptions.onValueChanged = (args: any)=>{
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.siteCode = args.value;
                     let foundSite: boolean = false;
                     lodash.forEach(e.row.data.siteRatingList, (value)=>{
@@ -230,7 +229,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             e.data.supplierId = '';
             e.data.siteCode = '';
             e.data.costFactor = 0;
@@ -239,7 +238,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (e && e.data && e.data.businessUnit) {
                 //* does nothing
             } else {
@@ -250,7 +249,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
@@ -270,19 +269,19 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         let params = this.getParamBase();
         params['supplierList'] = suppliers; //! this property does not exist on BidCalculatorRequestDTO
         this.bidCalculatorService.getSupplierData(params).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             }
             this.supplierBidsAndData = data['amTypes']; //! amTypes does not exist on BidCalculatorResponseDTO
-            $log.info('RESULTS: ', this.supplierBidsAndData);
+            // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierBidsAndData);
         });
     }
 
     findPart() {
         if (this.partNumber) {
             this.bidCalculatorService.getPartInfo(this.partNumber).then(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (!data.message) {
                     this.bidCalculatorService.angularDataService.addMRUEntry('partNumberMRU', this.partNumber);
                     this.partNumberDescription = data.partNumberDescription;

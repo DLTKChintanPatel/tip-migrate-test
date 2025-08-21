@@ -2,12 +2,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectToFactoryRelationFactoryCodeService } from './defectToFactoryRelationFactoryCode.service';
 import { DefectToFactoryRelationDomain } from '../defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../../../../app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../../../../app/components/common/enums-angular';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -15,7 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DefectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectListRequestDTO.model';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectDataDTO.model';
@@ -56,7 +56,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     constructor(defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationFactoryCode",defectToFactoryRelationFactoryCodeService, angularDataService, messageDialogBoxService,uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super("defectToFactoryRelationFactoryCode",defectToFactoryRelationFactoryCodeService, angularDataService, messageDialogBoxService,navigationService, defectToFactoryRelationDomain, tipSharedService);
 
         this.defectToFactoryRelationFactoryCodeService = defectToFactoryRelationFactoryCodeService;
         this.domain = defectToFactoryRelationDomain;
@@ -107,11 +107,11 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -132,8 +132,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         this.loadDefectToFactoryData();
     }
 
-
-
     loadDefectToFactoryData() {
         let params :DefectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -142,7 +140,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         };
         this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params)
             .subscribe(data => {
-                $log.info('defectFactoryData: ', data);
+                // TODO: Fix hlog usage - $log.info('defectFactoryData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -258,7 +256,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.defectToFactoryRelationGridData || this.defectToFactoryRelationGridData.length == 0) {
@@ -281,7 +279,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.recordEdited == false) {
                 this.selectedRelationIndex = this.defectToFactoryRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.defectToFactoryRelationGridData[this.selectedRelationIndex];
@@ -295,7 +293,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -313,7 +311,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.defectToFactoryRelationGridData.indexOf(e.data);
             if (this.domain.recordEdited == true) {
                 if(index != this.selectedRelationIndex){

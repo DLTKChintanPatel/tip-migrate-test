@@ -1,11 +1,12 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { NavigationService } from '../../services/navigation.service';
 import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { DataCaptureLevel, FailedValidation, GroupManagementCompletionStatus, OpCritRequiredToolsExtended, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, TcLowerLevel, SfeTimeLapseOperationDataRowDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, TimeLapseGridFetchInfo, TransactMaterialGridData, ValidateToolNumberPromiseType } from "./shopFloorExecution.types";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "../../utils/objectUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AttachmentResponseDTO } from "../../common/dataservice/dto/attachmentResponseDTO.model";
 import { AttachmentRequestDTO } from "../../common/dataservice/dto/attachmentRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
@@ -295,8 +296,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        public shopFloorExecutionService: ShopFloorExecutionService, public navigationService: NavigationService) {
+        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService);
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
             this.angularDataService = tipSharedService.angularDataService;
     }
@@ -480,7 +481,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         if (newPath) {
-            this.uiRouter.stateService.go(newPath);
+            this.navigationService.goToState(newPath);
         }
 
         return Promise.resolve();
@@ -557,8 +558,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.domain.workOrderHasBatch.set(workOrderBatch.workOrder, showBatchPrompt); // use doesWorkOrderHaveBatch to check, do not use this map directly
         });
     }
-
-    
 
     //Set the header information
     setHeaderInfo(rowData: ShopFloorWorkOrderItem): void {
@@ -645,7 +644,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.sfHeaderText = '';
         }
     }
-
 
     prepareReqParamsForAttachmentFile(atSn, atRev, attachGrp, moduleType, rStatus): AttachmentRequestDTO {
         let params: AttachmentRequestDTO = {
@@ -763,7 +761,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
             this.setCurrentOperation(rowToBeSelected);
         } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.shopfloorexecution.sfetraceableconfiguration')) {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfelist');
+            this.navigationService.goToState('app.shopfloorexecution.sfelist');
         }
     }
     
@@ -1968,7 +1966,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
     }
-
 
     loadCustomElementsAndUiLayout(groupManagementInfo?: OperationStepBatchDTO, fromShopDataModal: boolean = false): Promise<void> {
         return this.loadSfeUILayout(groupManagementInfo, fromShopDataModal).then(uiLayoutResult => {
@@ -3978,7 +3975,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (element.machineDataDeviceId ? element.machineDataDeviceId : "");
             this.testName = selectedRow.testName ? selectedRow.testName : (element.machineDataTestName ? element.machineDataTestName : "");
 
-            
             this.machineDataRetrievalMethod = MachineRetrievalMethods[selectedRow.retrievalMethod] ?? "";
             this.machineVariableActual = null;
         }
@@ -6012,7 +6008,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     !currentName.includes('sfeorderstatus') &&
                     !currentName.includes('sfetransactions')) {
                     //38416: As per JMW take user to instruction screen
-                   this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
+                   this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
                 }
             }
             return hasSkill;
@@ -7058,7 +7054,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             }
 
-            
             this.removeDeleteButtonFromSpecInst(this.memoText);
             this.domain.specInstDispalyComponentForGroup.clearViewContaienrRef();
             if (!reloadElements) {
@@ -7410,7 +7405,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 })
             }
 
-
             //this.domain.customElementsUpdated = false;
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
 
@@ -7684,7 +7678,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
     }
 
-
     validateLessSerialNumerOnWorkOrder(numberOfAssignedSerials = lodash.size(this.domain.workOrderSerialNumbers),
     workOrderQty = lodash.get(this, "domain.selectedWorkOrderData.orderQty", 0)): boolean {
         if (this.domain.selectedWoHasLessSerialThanOrderQty) {
@@ -7749,7 +7742,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
         if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.uiRouter.stateService.go(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
+            this.navigationService.goToState(this.domain.stateChangeGoingState, this.domain.stateChangeParam);
         } else if (this.domain.clockMode == "multiOn") {
             if (fromMutliOpClocModal) {
                 this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
@@ -7836,7 +7829,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    
     noRoutingModal(): void {
         this.showWarningMessageOk('NO_ROUTING_EXISTS_FOR_WORK_ORDER');
     }
@@ -7945,7 +7937,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
     }
-
 
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
         if(this.shouldPreventCurrentOperationToComplete()) {
@@ -8375,7 +8366,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    
     storeTempSNsForPartialCompleteModal(): void {
         this.domain.tempSerialNumbers = lodash.cloneDeep(this.domain.serialNumbers);
         this.domain.tempAssignedSerialNumbers = lodash.cloneDeep(this.domain.assignedSerialNumbers);
@@ -8498,12 +8488,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else if (dataGrid) {
                     dataGrid.selectRowsByIndexes([0]);
                 }
-                
-            
+
             }
         })
 
-     
     }
 
     hideSideBar(): void {
@@ -8520,7 +8508,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.firstPaneVisible = true;
     }
 
-    
     takeConfirmationToCloseWO(woOperationStepRecord: ShopFloorWorkOrderStep): void {
         let message = this.getVariMessage("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE");
         this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -8760,18 +8747,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     machineFunction(element: SfeTipQaUiElement, url: string, params: any, index: number, customElementUpdateFunction?: Function): void {
         this.shopFloorExecutionService.getInspectMachineFuncResponse(url, params).then(data=>{
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            if ((data as any).message) {
+                this.messageDialogBoxService.show((data as any).message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.value || (params.testName && data[params.testName])) {
+                if ((data as any).value || (params.testName && (data as any)[params.testName])) {
                     if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
                         if (element.elementType === 'input' || element.elementType === 'number') {
-                            this.customElementData[element.id] = data.value || data[params.testName];
+                            this.customElementData[element.id] = (data as any).value || (data as any)[params.testName];
                             if (!element.isInPollingMode && customElementUpdateFunction)  {
                                 customElementUpdateFunction();
                             }
                         } else if (element.elementType === 'spcDataEntry') {
-                            element.spcDataEntryList[index].variable = data.value || data[params.testName];
+                            element.spcDataEntryList[index].variable = (data as any).value || (data as any)[params.testName];
                             if (!element.isInPollingMode)  {
                                 this.setEditInfoInSpcDataGrid(element, index);
                                 element.dataGrid.getGridInstance().saveEditData();
@@ -8780,7 +8767,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 }
                             }
                         } else {
-                            this.machineVariableActual = data.value ? data.value : data[params.testName];
+                            this.machineVariableActual = (data as any).value ? (data as any).value : (data as any)[params.testName];
                         }
                     }
                     if (element.isInPollingMode) {
@@ -8901,7 +8888,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    
     doBatchValidation(groupManagementInfo?: OperationStepBatchDTO): boolean {
         let orderQuantity = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepQty : groupManagementInfo.workOrderQty;
         if (isNullOrEmpty(this.domain.currentSelectedBatch.quantity)) {
@@ -8940,7 +8926,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.numOfCustomRows.set(customCalcElement.id as number, this.customDataCalcGridData.get(customCalcElement.id as number).length);
         this.currentCustomGrid.set(customCalcElement.id as number, lodash.cloneDeep(this.customDataCalcGridData.get(customCalcElement.id as number)));
     }
-
 
     validateAllRecordAssetNumberElementData(allElements: SfeTipQaUiElement[]): Promise<void> {
         return new Promise<void>((resolve, reject) => {
@@ -9080,7 +9065,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfelist");
+        this.tipSharedService.navigationService.goToState("app.shopfloorexecution.sfelist");
     }
 
     // TODO Migration: need to find out how to apply this html string

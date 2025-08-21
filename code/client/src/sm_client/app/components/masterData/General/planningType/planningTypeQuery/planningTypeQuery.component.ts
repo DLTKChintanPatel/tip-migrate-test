@@ -7,12 +7,12 @@ import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 @Component({
 	selector: 'planning-type-query',
 	templateUrl: './planningTypeQuery.html'
@@ -26,8 +26,8 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(planningTypeQueryService: PlanningTypeQueryService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
         this.planningTypeQueryService = planningTypeQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
@@ -44,7 +44,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.query = {
             "active":        true,
             "usingChildren": false

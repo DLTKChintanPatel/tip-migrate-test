@@ -5,10 +5,11 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RepairOrderDomainEventTypes = DomainEventTypes;
 

@@ -1,13 +1,11 @@
 import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-label',
   templateUrl: './tip-qa-ui-label.html'
 })
-
-
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
@@ -26,7 +24,6 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     displayLabelId: string;
     watchValue: string;
 
-    
     constructor() {
         this.name = 'tipQaUiLabel';
         this.editable = false;

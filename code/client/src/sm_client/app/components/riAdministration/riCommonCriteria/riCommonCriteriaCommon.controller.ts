@@ -7,11 +7,11 @@ import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCr
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
 import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/stringUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
@@ -28,7 +28,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     constructor(public name: string, public domain: RiCommonCriteriaDomain, 
         public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
 		
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
@@ -207,7 +207,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     
     saveDataToDb(isDeleting?: boolean) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            $log.info("saveDataToDb");
+            // TODO: Fix hlog usage - $log.info("saveDataToDb");
             let params: SaveDeleteRiCommonCritRequestDTO = {
                 "critRecord":        this.domain.selectedListRow,
                 "requiredToolsList": this.domain.requiredToolsList,
@@ -219,7 +219,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                 "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data => {
-                $log.info( "saveDataToDb result: ", data );
+                // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
 					let warningMessage = this.getVariMessage(data.message);
 					this.showOkWarningMessage(warningMessage);
@@ -251,7 +251,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                         if (this.domain.criteriaGridData.length == 0) {
                             this.domain.selectedListRow = null;
                             this.domain.originalRecord = null;
-                            this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriaquery");
+                            this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriaquery");
                         }
 
                         this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
@@ -355,6 +355,6 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     navigateToListTab(): void {
-        this.uiRouter.stateService.go( 'app.ricommoncriteria.ricommoncriterialist' );
+        this.navigationService.goToState( 'app.ricommoncriteria.ricommoncriterialist' );
     }
 }

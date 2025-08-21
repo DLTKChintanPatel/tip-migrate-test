@@ -1,14 +1,18 @@
 import { NgModule } from "@angular/core";
+import { RouterModule } from '@angular/router';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { integrationState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { Integration } from './integration.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";
+// Removed duplicate RouterModule import
 
 @NgModule({
   imports: [
@@ -19,7 +23,7 @@ import { RouterModule } from "@angular/router";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [Integration]
+  declarations: [Integration],
 })
 class IntegrationModule { }
 

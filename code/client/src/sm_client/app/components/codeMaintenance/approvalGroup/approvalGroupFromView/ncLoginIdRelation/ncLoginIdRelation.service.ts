@@ -39,7 +39,6 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-    
     getListGridColumns ( lang ) {
 
         let columns: TipGridColumn[] = [
@@ -149,6 +148,5 @@ export class NcLoginIdRelationService implements RelationTabServiceInterface {
         ];
         return columns;
     }
-
 
 }

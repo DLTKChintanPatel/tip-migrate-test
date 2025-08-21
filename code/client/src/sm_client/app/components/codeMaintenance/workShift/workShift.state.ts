@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {WorkShift} from "./workShift.component";
 
 export const WorkShiftState: Ng2StateDeclaration = {

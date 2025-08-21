@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { IpType } from './../../common/dataservice/domain/ipType.model';
 import { FaiDTO } from './../../common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
@@ -7,6 +7,7 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import DataSource from 'devextreme/data/data_source';
 import { IpPwadmin } from '../../common/dataservice/domain/ipPwadmin.model';
 import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FaiDomainEventType = "FAI_RECORD_CHANGED" | "FAI_SAVE_RECORD" | "FAI_NEW_RECORD";
 type modifiedType = "reviewDate" | "firstDate" | "dateModified" | "dateCompleted" | "configEffectiveDate";
@@ -113,7 +114,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     }
 
     setCurrentModified () {
-        $log.info( "setCurrentModified" );
+        // TODO: Fix hlog usage - $log.info( "setCurrentModified" );
         this.currentModified = true;
     }
 

@@ -1,5 +1,5 @@
 'use strict';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
 import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";

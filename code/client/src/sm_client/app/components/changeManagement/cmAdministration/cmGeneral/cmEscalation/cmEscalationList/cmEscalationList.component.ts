@@ -2,7 +2,8 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CmEscalationListService } from './cmEscalationList.service';
 import {CmEscalationDomain, CmEscalationDomainEventTypes} from '../cmEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,7 +27,7 @@ export class CmEscalationList extends BaseComponentController implements OnInit,
 
     constructor(cmEscalationListService: CmEscalationListService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
 
         this.cmEscalationListService = cmEscalationListService;

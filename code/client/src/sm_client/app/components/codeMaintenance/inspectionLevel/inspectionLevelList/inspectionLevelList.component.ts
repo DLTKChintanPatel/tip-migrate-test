@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { InspectionLevelListService } from './inspectionLevelList.service';
 import {InspectionLevelDomain, InspectionLevelDomainEventTypes} from '../inspectionLevel.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -31,7 +32,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
 
     constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("inspectionLevelList", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
 
         this.inspectionLevelListService = inspectionLevelListService;

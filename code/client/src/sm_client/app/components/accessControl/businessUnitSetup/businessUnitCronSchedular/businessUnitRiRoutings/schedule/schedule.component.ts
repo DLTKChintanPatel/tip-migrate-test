@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -85,7 +85,6 @@ export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController im
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -269,4 +268,4 @@ export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController im
             });
     }
 
-}
+}// Missing CommonModule export

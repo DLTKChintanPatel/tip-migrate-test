@@ -32,4 +32,4 @@ export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonContr
 		this.domain.currentSelectedRecord.forceReassignComment = false;
 		this.dataModified();
 	}
-}
+}// Missing CommonModule export

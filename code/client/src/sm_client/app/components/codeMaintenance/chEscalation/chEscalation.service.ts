@@ -14,5 +14,4 @@ export class ChEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

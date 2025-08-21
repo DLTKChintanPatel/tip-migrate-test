@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { snParamsHistListState } from ...;
-import { SnParamsHistList } from "./snParamsHistList.component";
+// 
+// MIGRATION: State import disabled
+import { SnParamsHistList } from './snParamsHistList.component';
 
 @NgModule({
     imports: [
@@ -16,7 +21,12 @@ import { SnParamsHistList } from "./snParamsHistList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ SnParamsHistList ],
-  })
-  class SnParamsHistListModule { }
-  
+    declarations: [ SnParamsHistList ],})
+  @NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
+})
+class SnParamsHistListModule { }
+
+export { SnParamsHistListModule };

@@ -1,24 +1,30 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { SerialNumAssignmentsQueryModule } from './serialNumAssignmentsQuery/serialNumAssignmentsQuery.module';
 import { SerialNumAssignmentsListModule } from './serialNumAssignmentsList/serialNumAssignmentsList.module';
 import { SerialNumAssignmentsFormViewModule } from './serialNumAssignmentsFormView/serialNumAssignmentsFormView.module';
 import { SerialNumAssignmentsTransactionsModule } from './serialNumAssignmentsTransactions/serialNumAssignmentsTransactions.module';
 import { SerialNumAssignments }  from './serialNumAssignments.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { SerialNumAssignmentsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
   imports: [TipTrimSpaceModule, CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    SerialNumAssignmentsQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    SerialNumAssignmentsQueryModule,
     SerialNumAssignmentsListModule,
     SerialNumAssignmentsFormViewModule,
     SerialNumAssignmentsTransactionsModule,
@@ -26,10 +32,8 @@ import { DxHtmlEditorModule } from "devextreme-angular";
     WorkOrderFindFormModule,
     PartNumberFindFormModule,
     DxHtmlEditorModule
-  ],
-  declarations: [ SerialNumAssignments ],
-  
-})
+    ],
+  declarations: [ SerialNumAssignments ],})
 class SerialNumAssignmentsModule { }
 
 export { SerialNumAssignmentsModule };

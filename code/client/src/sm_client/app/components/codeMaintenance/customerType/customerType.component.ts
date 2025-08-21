@@ -1,9 +1,7 @@
 // LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +10,7 @@ import { CustomerTypeService } from './customerType.service';
 import { CustomerTypeDomain } from './customerType.domain';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'customer-type',
@@ -39,7 +38,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {
-                this.uiRouter.stateService.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+                this.navigationService.goToState( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
                 return;
             }
 
@@ -181,7 +180,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypeformview');
+        this.navigationService.goToState('app.codemaintenance.customertype.customertypeformview');
     }
 
     cancelChanges() {

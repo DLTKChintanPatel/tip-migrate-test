@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiClauseIdList} from './riClauseIdList.component';
 
 export const riClauseIdListState: Ng2StateDeclaration = { 

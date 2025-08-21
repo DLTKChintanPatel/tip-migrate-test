@@ -1,8 +1,9 @@
 // LINT_TAG 15C8645F86F4333C76F9DB457D23284AF9C25D735EF3F846A4F40C7B536ABDF7
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -14,7 +15,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -35,7 +36,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     updatedOpSteps: any;
     findFormParams: any;
 
-    
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(element);
@@ -55,13 +55,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
         this.routeCodeFindForm.componentSetter(element);
     }
-    
 
     constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
         private elementRef: ElementRef) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService);
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -91,7 +89,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     navToSpecificInstructions() {
-        this.tipSharedService.uiRouter.stateService.go(this.detailsState);
+        this.tipSharedService.navigationService.goToState(this.detailsState);
     }
 
     //navigation
@@ -176,7 +174,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
         });
     }
 
@@ -271,9 +269,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "businessUnit": this.userData.businessUnit
             };
             if (params.requestDTOs && params.requestDTOs.length > 0) {
-                $log.info("params: ", params);
+                // TODO: Fix hlog usage - $log.info("params: ", params);
                 this.angularDataService.getAllCustomElementsInBatch(params).pipe(map(response => response.body)).subscribe(data => {
-                    $log.info("getAllCustomElements: ", data);
+                    // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -417,7 +415,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
             this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body))
                 .subscribe(data => {
-                    $log.info('workInstructionSave: ', data);
+                    // TODO: Fix hlog usage - $log.info('workInstructionSave: ', data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#generalWorkSpecInstructionWarningModal');
@@ -456,9 +454,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     updateHtml5ToSave() {
         let saveHtml: any = "";
         let editorElement = getFirstTinyMCEEditorHtmlElement();//getSummernoteEditorHtmlElement(this.elementRef); 
-        
 
-        
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
             saveHtml = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsHeaderText);
@@ -522,7 +518,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         };
         this.angularDataService.deletespecificinstructiondata(params).pipe(map(response => response.body))
             .subscribe(data => {
-                $log.info('workInstructiondelete: ', data);
+                // TODO: Fix hlog usage - $log.info('workInstructiondelete: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');
@@ -583,7 +579,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     initializeStateVariables() {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
             this.listState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist";
             this.detailsState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionsdata";
         } else {

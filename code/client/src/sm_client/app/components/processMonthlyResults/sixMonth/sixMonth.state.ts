@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SixMonth} from "./sixMonth.component";
 
 export const SixMonthState: Ng2StateDeclaration = {

@@ -1,13 +1,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ChangeDispositionDomain} from './changeDisposition.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { ChangeDispositionService } from './changeDisposition.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
@@ -23,7 +24,7 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
 
     constructor(private changeDispositionService: ChangeDispositionService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeDisposition", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
         this.domain = changeDispositionDomain;
         this.angularDataService = angularDataService;

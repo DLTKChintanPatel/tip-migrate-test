@@ -19,7 +19,7 @@ export class TipCritRecMeasurementPopUpComponent extends baseComponentController
     imageUrl:any;
     @ViewChild('critRecMeasurementPopUp', { static: false }) critRecMeasurementPopUp: ElementRef;
     constructor(public tipSharedService:TipSharedService, public sanitizer: DomSanitizer) {
-        super( 'CritRecMeasurementPopUp', tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super( 'CritRecMeasurementPopUp', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -102,5 +102,4 @@ interface charDimDataType{
     "dimXMax":number,
     "dimYMax":number
 }
-
 

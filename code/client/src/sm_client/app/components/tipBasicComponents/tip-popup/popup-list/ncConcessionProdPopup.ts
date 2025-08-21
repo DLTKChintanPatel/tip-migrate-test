@@ -1,7 +1,7 @@
 import { TIP_POPUP_IDS } from "../../../common/enums-angular";
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 export const ncConcProdPermitPopup: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_CONC_PROD_PERMIT_POPUP,

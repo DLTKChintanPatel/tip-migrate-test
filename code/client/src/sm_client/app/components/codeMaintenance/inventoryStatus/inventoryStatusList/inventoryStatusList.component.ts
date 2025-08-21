@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { InventoryStatusListService } from './inventoryStatusList.service';
 import {InventoryStatusDomain, InventoryStatusDomainEventTypes} from '../inventoryStatus.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -33,7 +34,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
 
     constructor(inventoryStatusListService: InventoryStatusListService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("inventoryStatusList", angularDataService, navigationService, inventoryStatusDomain, tipSharedService);
 
         this.inventoryStatusListService = inventoryStatusListService;
@@ -68,7 +69,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
 
     queryData(){
         return new Promise<void>((resolve) => {
-            $log.info( 'queryData' );
+            // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
                 "rStatus":      "A",
@@ -76,7 +77,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
             };
             this.inventoryStatusListService.getAllInventoryStatusData(params)
                 .subscribe( response => {
-                    $log.info( 'actionList: ', response );
+                    // TODO: Fix hlog usage - $log.info( 'actionList: ', response );
                     if (response.message) {
                         let warningMessage = this.vari[0][response.message] ? this.vari[0][response.message] : response.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

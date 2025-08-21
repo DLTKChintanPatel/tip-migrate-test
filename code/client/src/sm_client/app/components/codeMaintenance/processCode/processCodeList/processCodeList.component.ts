@@ -1,9 +1,7 @@
 // LINT_TAG EBC1ACC2A7933655A106BA78713CFB679DF60A947FAA86DE45036F3DF704339E
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -15,6 +13,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'process-code-list',
@@ -129,7 +128,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -164,14 +163,14 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
         gridConfig.toolbar = this.processCodeGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -207,4 +206,4 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
         }
         this.updateGridRow();
     }
-}
+}// Missing CommonModule export

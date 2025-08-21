@@ -4,9 +4,9 @@ import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {OperationToCommonRelationService} from "./operationToCommonRelation.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
+import { NavigationService } from '../../services/navigation.service';
 
 @Component({
     selector: 'operation-to-common-relation',
@@ -22,7 +22,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     tipSharedService: TipSharedService;
 
     constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService ) {
-        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationToCommonRelationDomain, tipSharedService);
+        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationToCommonRelationDomain, tipSharedService);
         this.domain = operationToCommonRelationDomain;
         this.operationToCommmonRelationService = operationToCommonRelationService;
         super.activate();
@@ -91,8 +91,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     }
 
     navToRelTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.operationtocommonrelation.operationtocommoncriteria', {});
+        this.navigationService.goToState('app.operationtocommonrelation.operationtocommoncriteria', {});
     }
-
 
 }

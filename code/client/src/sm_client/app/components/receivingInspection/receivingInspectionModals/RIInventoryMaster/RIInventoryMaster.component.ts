@@ -3,6 +3,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -11,7 +12,6 @@ import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservi
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { map } from 'rxjs/operators';
-
 
 @Component({
     selector: 'ri-inventory-master',
@@ -26,11 +26,9 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
-    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService) {
-        super("RIInventoryMaster", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-    
-       
-     
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService) {
+        super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService);
+
     }
     ngOnInit(): void {
         this.riInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INVENTORY_LIST_GRID_CONTAINER;
@@ -101,7 +99,4 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
         ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
     }
 }
-
-
-
 

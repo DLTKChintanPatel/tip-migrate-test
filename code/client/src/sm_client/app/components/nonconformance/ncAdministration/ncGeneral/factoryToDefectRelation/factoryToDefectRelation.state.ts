@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {FactoryToDefectRelation} from './factoryToDefectRelation.component';
 
 export const factoryToDefectRelationState: Ng2StateDeclaration = { 

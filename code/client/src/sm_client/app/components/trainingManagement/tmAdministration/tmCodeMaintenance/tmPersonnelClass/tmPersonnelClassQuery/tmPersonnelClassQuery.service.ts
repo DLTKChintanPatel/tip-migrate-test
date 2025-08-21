@@ -5,11 +5,9 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PersonnelClassListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelClassListRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class TmPersonnelClassQueryService {
     angularDataService: AngularDataService;
@@ -17,7 +15,6 @@ export class TmPersonnelClassQueryService {
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-  
 
     getTmPersonnelClassList(params: PersonnelClassListRequestDTO) {
         return this.angularDataService.getTmPersonnelClassList(params).pipe(
@@ -26,7 +23,4 @@ export class TmPersonnelClassQueryService {
     }
 
 }
-
-
-
 

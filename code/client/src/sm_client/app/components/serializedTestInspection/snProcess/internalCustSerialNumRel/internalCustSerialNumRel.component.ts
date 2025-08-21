@@ -1,11 +1,11 @@
 // LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {Component,OnDestroy, OnInit} from "@angular/core";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -45,7 +45,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                 "businessUnit": this.userData.businessUnit
             };
             this.internalcustserialnumrelservice.getSnPwAdmin( params ).subscribe( data => {
-                    $log.info( 'getSnPwAdmin: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'getSnPwAdmin: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -57,7 +57,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
     saveDataToDb () {
         TipAttachmentBarComponent.saveAttachmentBars([this.domain.internalCustRelAttachmentBarComponent]).then(() => {
-            $log.info( "saveDataToDb" );
+            // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
             if (this.domain.selectedListRow) {
                 if (this.domain.selectedListRow.customerNumber) {
                     this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
@@ -72,7 +72,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                     "fromScreen":          "INTERNAL_CUST_SN_REL"
                 };
                 this.internalcustserialnumrelservice.updateInternalCustSerialNumRel( params ).subscribe( data =>{
-                    $log.info( "saveDataToDb result: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                     if ( data.message ) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -123,7 +123,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     // Navigation
 
     prevRecord () {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentInternalCustSerialNumRelRecordIndex > 0 ) {
                 this.domain.currentInternalCustSerialNumRelRecordIndex--;
@@ -133,7 +133,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentInternalCustSerialNumRelRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentInternalCustSerialNumRelRecordIndex++;
@@ -143,7 +143,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentInternalCustSerialNumRelRecordIndex = 0;
@@ -153,7 +153,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentInternalCustSerialNumRelRecordIndex = this.domain.currentGridResults.length - 1;

@@ -6,7 +6,6 @@
 // 'use strict';
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { WorkInstructionSpecificInstructionsListComponent } from "./workInstructionSpecificInstructionsList.component";
 
 export const WorkInstructionSpecificInstructionsListState: Ng2StateDeclaration = { 

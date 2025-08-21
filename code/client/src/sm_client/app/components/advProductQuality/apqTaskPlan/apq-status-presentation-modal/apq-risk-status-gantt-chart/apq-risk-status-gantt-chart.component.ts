@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
@@ -140,8 +140,7 @@ export class ApqRiskStatusGanttChartComponent {
                 this.getColor(task.scheduleStatus),
                 task.dateActionDue,
                 Boolean(task.dateCompleted));
-            
-           
+
             if (taskToBeAdded) {
                 taskToBeAdded.schedule = this.getScheduleValue(task),
                 taskToBeAdded.scheduleStatus = task.scheduleStatus;
@@ -324,7 +323,7 @@ export class ApqRiskStatusGanttChartComponent {
         ];
 
         ganttChartConfig.onContentReady = e =>{
-            $log.info("onContentReady: ", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady: ", e);
             this.addSpikeToHeaderTaskPlans();
         };
 

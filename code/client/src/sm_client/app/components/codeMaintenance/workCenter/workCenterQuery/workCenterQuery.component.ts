@@ -1,7 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -36,7 +36,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
  
@@ -45,7 +45,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             workCenter: null,
@@ -55,7 +55,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
@@ -68,7 +68,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         };
         this.workCenterQueryService.findWorkCenterList( params ).toPromise()
             .then( data => {
-                $log.info( 'getWorkCenterList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getWorkCenterList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -80,4 +80,4 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
                 }
             } );
     }
-}
+}// Missing CommonModule export

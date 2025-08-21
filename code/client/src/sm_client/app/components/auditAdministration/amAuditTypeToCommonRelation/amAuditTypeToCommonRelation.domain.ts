@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMain
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 

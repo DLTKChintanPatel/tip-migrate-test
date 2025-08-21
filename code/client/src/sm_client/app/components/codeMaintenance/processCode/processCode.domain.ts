@@ -1,10 +1,11 @@
 // LINT_TAG F2A367EFFBC0B4F8F3F7A0592A017B6B5E4A44521467D18D73EBE74473488FED
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GProcessCode } from '../../../common/dataservice/domain/gProcessCode.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 

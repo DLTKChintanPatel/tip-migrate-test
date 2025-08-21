@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -79,7 +80,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
 
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
@@ -258,12 +259,12 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -304,7 +305,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -408,7 +409,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message: string = data?.message;
             if (message) {
                 if (data?.validationFailed) {
@@ -664,7 +665,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.riskmanagement.rsktaskplan');
+        this.navigationService.goToState('app.riskmanagement.rsktaskplan');
     }
 
     disableTaskPlanButton(): boolean {
@@ -695,4 +696,4 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

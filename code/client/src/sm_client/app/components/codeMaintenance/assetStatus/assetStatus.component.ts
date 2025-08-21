@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetStatusService} from './assetStatus.service';
 import {AssetStatusDomain} from './assetStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,13 +23,12 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetStatusService: AssetStatusService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetStatus", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 
         this.domain = assetStatusDomain;
@@ -37,7 +37,6 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetStatusService = assetStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -69,7 +68,6 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
             this.deleteOrReactivateSelectedRecord(false);
         }
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

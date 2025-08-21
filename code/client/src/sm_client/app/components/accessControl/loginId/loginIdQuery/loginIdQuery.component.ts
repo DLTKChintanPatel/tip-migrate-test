@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import moment from "moment";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -15,7 +16,6 @@ import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdQueryService } from "./loginIdQuery.service";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
-
 
 @Component({
     selector: 'login-id-query',
@@ -56,14 +56,12 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.projectFindForm.componentSetter(element);
     }
 
-
     constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
         super("loginIdQuery", loginIdService, domain, tipSharedService);
 
         super.activate();
     }
 
-    
     ngOnInit(): void {
         super.onInit();
 
@@ -139,13 +137,11 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         if (this.domain.gridRefreshClicked) {
-            this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
+            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
         } else {
-            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
+            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist');
         }
     }
-
-   
 
     dateChanged(dateField: string) {
         if (this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
@@ -234,6 +230,4 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
     }
 
-    
-
-}
+}// Missing CommonModule export

@@ -1,10 +1,12 @@
 // LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
 'use strict';
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationDomain} from "./exportClassification.domain";
 import {ExportClassificationService} from "./exportClassification.service";
@@ -21,7 +23,7 @@ export class ExportClassification extends ExportClassificationCommonController i
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
         super('exportClassification', angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationService = exportClassificationService;

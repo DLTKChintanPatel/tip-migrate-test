@@ -1,6 +1,6 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -32,7 +32,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     partNumberInfoList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

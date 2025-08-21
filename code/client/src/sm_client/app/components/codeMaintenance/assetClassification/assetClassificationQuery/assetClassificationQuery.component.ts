@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetClassificationQueryService } from './assetClassificationQuery.service';
 import {AssetClassificationDomain} from '../assetClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +24,7 @@ export class AssetClassificationQuery extends BaseComponentController implements
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetClassificationQueryService: AssetClassificationQueryService, angularDataService: AngularDataService, 
-        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetClassificationQuery", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -41,7 +42,7 @@ export class AssetClassificationQuery extends BaseComponentController implements
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "toolClass":     this.domain.queryData.toolClass,
             "toolClassDesc": this.domain.queryData.toolClassDesc,
@@ -51,7 +52,7 @@ export class AssetClassificationQuery extends BaseComponentController implements
         };
         this.assetClassificationQueryService.listAssetClassification(params)
             .subscribe( data => {
-                $log.info( 'assetClassificationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'assetClassificationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

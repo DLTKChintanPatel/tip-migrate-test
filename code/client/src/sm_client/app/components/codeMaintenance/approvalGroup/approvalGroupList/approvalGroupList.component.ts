@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
@@ -8,13 +9,11 @@ import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupListService } from "./approvalGroupList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
-
-
 
 @Component({
     selector: 'approval-group-list',
@@ -91,13 +90,13 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.gridComponent.getGridInstance();
 
             if (this.domain.approvalGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
@@ -122,7 +121,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.originalGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentRecordIndex = 0;
@@ -136,13 +135,13 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go("app.approvalgroup.approvalgroupformview.amloginidrelation");
+                    this.navigationService.goToState('app.approvalgroup.approvalgroupformview.amloginidrelation');
                 }
             }
         };
@@ -150,7 +149,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         gridConfig.toolbar = this.approvalGroupGridHelper.getToolBarConfig(gridConfig.columns);
        
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }

@@ -1,20 +1,21 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
 
 export class EndUsePartModelCommonController extends BaseComponentController {
     domain: EndUsePartModelDomain;
     recordChanging: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, endUsePartModelDomain: EndUsePartModelDomain, 
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, endUsePartModelDomain: EndUsePartModelDomain, 
             tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super(name, angularDataService, uiRouter, endUsePartModelDomain, tipSharedService);
+        super(name, angularDataService, navigationService, endUsePartModelDomain, tipSharedService);
 
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -22,7 +23,7 @@ export class EndUsePartModelCommonController extends BaseComponentController {
 
     createNewEndUsePartModel() {
         this.domain.newRecord = true;
-        this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodelformview');
+        this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodelformview');
         this.domain.dispatchEvent('CREATE_END_USE_PART_MODEL_RECORD');
     }
 

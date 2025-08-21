@@ -1,6 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { FindFormButtonRowComponent } from "./findFormButtonRow.component";
+import { FindFormButtonRowComponent  } from './findFormButtonRow.component';
 
 @NgModule({
     imports: [
@@ -9,7 +9,7 @@ import { FindFormButtonRowComponent } from "./findFormButtonRow.component";
     declarations: [FindFormButtonRowComponent],
     exports: [
         FindFormButtonRowComponent
-    ]
+    ],
 })
 class FindFormButtonRowModule { }
 

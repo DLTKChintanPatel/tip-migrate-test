@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -15,7 +15,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { CriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -24,7 +24,7 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { RiCommCritHist } from 'src/sm_client/app/common/dataservice/domain/riCommCritHist.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -53,7 +53,6 @@ type GeneratedElementType = {
     label?: string,
     value?: string,
 }
-
 
 type AqlType = {
     order?: number,
@@ -176,7 +175,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 		this.userData = this.angularDataService.getUser().getUserData();
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
-
         this.searchOnAssetType = "assetNumber";
 
         this.requiredToolsEdit = false;
@@ -203,14 +201,11 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.loadDataOnScreen();
         } );
 
-    
         if (!this.domain.recordCreationInProcess) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
 
-
-		
         this.riCommonCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.riCommonCriteriaHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riCommonCriteriaHistoryList = [];
@@ -510,7 +505,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     resetMethod(): void {
-        $log.info( "resetMethod: ", this.oldMethod );
+        // TODO: Fix hlog usage - $log.info( "resetMethod: ", this.oldMethod );
         this.domain.selectedListRow.planCode = this.oldMethod;
         this.getAqlSampleListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {
@@ -520,7 +515,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     inspectLevelChanged(): void {
-        $log.info( "inspectLevelChanged" );
+        // TODO: Fix hlog usage - $log.info( "inspectLevelChanged" );
         this.dataChanged();
     }
 
@@ -745,7 +740,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
@@ -1021,7 +1016,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.riCommonCritHistGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -1340,7 +1335,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach( (row) => {
-                            $log.info('clickDelete row', row);
+                            // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                             let index = this.customDataCalcGridData.indexOf(row);
                             if (index == this.customDataCalcGridData.length - 1 && this.customDataCalcGridData.length > 1) {
                                 this.customDataCalcGridData[this.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -1575,7 +1570,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
     }
 
-
     changeExpand(): void {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
@@ -1595,8 +1589,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 "operationCode": ""
             };
             this.riCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
-                if (data.message) {
-                    this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED + "\n " + data.message);
+                if ((data as any).message) {
+                    this.showOkWarningMessage(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message);
                 } else {
                     this.showOkWarningMessage(this.vari[0].CONNECTION_SUCCESS);
                 }
@@ -1683,11 +1677,11 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 	
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.isDataModified || this.requiredToolChanged) {
                     this.showOkWarningMessage("SAVE_DATA_WARNING");
                     return false;

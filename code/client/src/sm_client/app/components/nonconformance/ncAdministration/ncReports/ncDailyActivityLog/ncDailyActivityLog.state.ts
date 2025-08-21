@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {NcDailyActivityLog} from './ncDailyActivityLog.component';
 
 export const ncDailyActivityLogState: Ng2StateDeclaration = { 

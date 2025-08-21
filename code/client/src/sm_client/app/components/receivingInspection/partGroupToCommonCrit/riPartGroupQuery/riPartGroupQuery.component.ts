@@ -4,6 +4,7 @@ import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import { RiPartGroupQueryRequestDTO } from '../../../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
@@ -24,7 +25,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     constructor(riPartGroupQueryService: RiPartGroupQueryService,
                 ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
         super("riPartGroupQuery",tipSharedService.tipHelpModalService.angularDataService,
-            tipSharedService.uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
+            tipSharedService.navigationService, ripartgrouptocommonrelationdomain, tipSharedService);
         this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupQueryService = riPartGroupQueryService;
         this.domain = ripartgrouptocommonrelationdomain;
@@ -53,7 +54,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.tipSharedService.uiRouter.stateService.go('app.ripartgrouptocommonrelation.ripartgrouplist', {});
+                this.navigationService.goToState('app.ripartgrouptocommonrelation.ripartgrouplist', {});
             }
         });
     }

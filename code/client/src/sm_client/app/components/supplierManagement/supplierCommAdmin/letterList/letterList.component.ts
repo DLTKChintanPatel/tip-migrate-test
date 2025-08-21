@@ -13,8 +13,8 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import {SrVendorLetter} from "../../../../common/dataservice/domain/srVendorLetter.model";
 
 @Component({
@@ -83,7 +83,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {

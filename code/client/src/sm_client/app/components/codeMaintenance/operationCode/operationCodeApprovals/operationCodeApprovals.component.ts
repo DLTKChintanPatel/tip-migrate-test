@@ -1,10 +1,9 @@
 // LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {StateParams, UIRouter} from '@uirouter/angular';
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -18,6 +17,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'operation-code-approvals',
@@ -28,7 +28,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     domain: OperationCodeDomain;
     angularDataService: AngularDataService;
     screenIsViewOnly: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     moduleName: String;
 
     constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
@@ -54,7 +55,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.viewOnlyCheck();
@@ -62,7 +63,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.moduleName = this.stateParams ? this.stateParams.moduleName : null;
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
             this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
@@ -75,13 +76,13 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
     viewOnlyCheck() {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if (!this.domain.accessType) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go('error', {
+                this.navigationService.goToState('error', {
                     "data": this.warningMessage
                 });
             } else if (this.domain.accessType == "V") {
@@ -109,11 +110,11 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
@@ -132,5 +133,4 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         return true;
     }
 }
-
 

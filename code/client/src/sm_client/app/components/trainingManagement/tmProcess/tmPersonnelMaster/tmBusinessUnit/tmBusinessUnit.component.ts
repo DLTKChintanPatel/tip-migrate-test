@@ -1,7 +1,7 @@
 // LINT_TAG 11FA582F7611855F6E051EA4B37056FC4D2CE445E349285DBD9B2D63823FFBE0
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
@@ -641,11 +641,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

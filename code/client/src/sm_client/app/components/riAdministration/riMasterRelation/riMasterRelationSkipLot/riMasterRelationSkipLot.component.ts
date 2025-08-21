@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
@@ -14,6 +13,7 @@ import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSkipLotHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-master-relation-skip-lot',
@@ -32,7 +32,6 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
     auditRiMasterRelationListGridHelper: GridHelper;
     skipLotHistoryListGridConfig: TipGridConfig<RiSkipLotHist>;
     skipLotHistoryList: RiSkipLotHist[];
-    
 
     constructor(private riMasterRelationSkipLotService: RiMasterRelationSkipLotService, riMasterRelationDomain: RiMasterRelationDomain, 
         tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {

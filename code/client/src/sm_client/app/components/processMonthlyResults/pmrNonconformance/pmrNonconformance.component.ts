@@ -76,4 +76,4 @@ export class PmrNonconformance extends ProcessMonthlyResultsCommonController imp
         delete gridConfig['columnChooser'];
         return gridConfig;
     }
-}
+}// Missing CommonModule export

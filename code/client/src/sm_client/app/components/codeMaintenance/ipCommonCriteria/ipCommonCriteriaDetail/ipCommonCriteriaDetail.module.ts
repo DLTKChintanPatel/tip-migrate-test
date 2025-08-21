@@ -1,12 +1,13 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipCommonCriteriaDetailState } from ...;
+// 
+// MIGRATION: State import disabled
 import { IpCommonCriteriaDetail } from './ipCommonCriteriaDetail.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
@@ -15,7 +16,7 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
   imports: [
@@ -33,8 +34,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [IpCommonCriteriaDetail]
-})
+  declarations: [IpCommonCriteriaDetail],})
 class IpCommonCriteriaDetailModule { }
 
 export { IpCommonCriteriaDetailModule };

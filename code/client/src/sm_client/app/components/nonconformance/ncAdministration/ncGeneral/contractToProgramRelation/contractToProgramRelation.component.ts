@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, resolveForwardRef, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ContractToProgramRelationService} from './contractToProgramRelation.service';
 import {ContractToProgramRelationDomain} from './contractToProgramRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -10,7 +10,6 @@ import { AngularDataService } from "../../../../../common/dataservice/angularDat
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DOMAIN_EVENT_TYPES } from "../../../../common/enums-angular";
 import { ContractToProgramRelationCommonController } from './contractToProgramRelationCommon.controller';
-
 
 @Component({
 	selector: 'contract-to-program-relation',
@@ -27,8 +26,8 @@ export class ContractToProgramRelation extends ContractToProgramRelationCommonCo
 
     constructor(contractToProgramRelationService: ContractToProgramRelationService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToProgramRelation", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("contractToProgramRelation", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
 
         this.domain = contractToProgramRelationDomain;
         this.angularDataService = angularDataService;

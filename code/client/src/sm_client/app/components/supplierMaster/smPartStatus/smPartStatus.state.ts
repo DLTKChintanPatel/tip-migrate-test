@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmPartStatusComponent } from './smPartStatus.component';
 
 export const smPartStatusState: Ng2StateDeclaration = {

@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SnProcessReportTypeService} from './snProcessReportType.service';
 import {SnProcessReportTypeDomain} from './snProcessReportType.domain';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
@@ -24,8 +25,8 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.domain = snProcessReportTypeDomain;
         this.angularDataService = angularDataService;

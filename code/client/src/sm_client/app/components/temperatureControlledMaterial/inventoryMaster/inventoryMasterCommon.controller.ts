@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import QRCode from 'qrcode';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -33,7 +33,6 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     storageLifeExpirationDate?: string | Date;
 };
 
-
 export class InventoryMasterCommonController extends BaseComponentController {
     gtLocationList: GtLocationResponseDTO[];
     record: TcmInventoryRecordType;
@@ -44,7 +43,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         public inventoryMasterService: InventoryMasterService,
         public domain: InventoryMasterDomain,
         public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     onAfterViewInit(): void {
@@ -143,7 +142,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
+        this.tipSharedService.navigationService.goToState('app.inventorymaster.inventory');
         if (this.qrImage) {
             this.qrImage.src = "";
         }

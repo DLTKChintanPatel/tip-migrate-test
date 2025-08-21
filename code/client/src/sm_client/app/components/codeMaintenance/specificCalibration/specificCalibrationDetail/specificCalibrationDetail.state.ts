@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.component";
 
 export const specificCalibrationDetailState: Ng2StateDeclaration = {

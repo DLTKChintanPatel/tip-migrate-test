@@ -1,8 +1,8 @@
 // LINT_TAG D36ED82013D3DFDE1243D39CB61109C3FACA072D1FA5BDDE81AA766C7B0B989E
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { DesignAuthorityListService } from './designAuthorityList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -90,7 +90,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.gridListConfig = this.getListGridConfigs();
     }
 
-
     activate() {
         if (!this.domain.originalGridData) {
             this.domain.originalGridData = [];
@@ -122,7 +121,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.designAuthorityGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -137,14 +136,14 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             this.designAuthorityGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -182,4 +181,4 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         }
         this.changeSelectedRow();
     }
-}
+}// Missing CommonModule export

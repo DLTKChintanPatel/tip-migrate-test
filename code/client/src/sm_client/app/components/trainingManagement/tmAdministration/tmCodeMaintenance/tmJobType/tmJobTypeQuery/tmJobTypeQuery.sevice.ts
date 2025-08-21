@@ -5,11 +5,9 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/jobTypeListRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class TmJobTypeQueryService {
     angularDataService: AngularDataService;
@@ -17,7 +15,6 @@ export class TmJobTypeQueryService {
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-  
 
     getTmJobTypeList(params: JobTypeListRequestDTO) {
         return this.angularDataService.getTmJobTypeList(params).pipe(
@@ -26,7 +23,4 @@ export class TmJobTypeQueryService {
     }
 
 }
-
-
-
 

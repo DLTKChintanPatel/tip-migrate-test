@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { SpecificCriteriaReviewService } from './specificCriteriaReview.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +11,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'specific-criteria-review',

@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../services/navigation.service';
 import {CommodityToCommonRelationService} from './commodityToCommonRelation.service';
 import {IpCommodityToCommonRelationDomain} from './commodityToCommonRelation.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -25,8 +25,8 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
 
     constructor(commodityToCommonRelationService: CommodityToCommonRelationService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonRelation", commodityToCommonRelationService, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("commodityToCommonRelation", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService);
 
         this.domain = commodityToCommonRelationDomain;
         this.angularDataService = angularDataService;

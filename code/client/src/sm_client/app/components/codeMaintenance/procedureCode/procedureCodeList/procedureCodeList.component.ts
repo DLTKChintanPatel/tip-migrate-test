@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProcedureCodeListService } from './procedureCodeList.service';
 import {ProcedureCodeDomain, ProcedureCodeDomainEventTypes} from '../procedureCode.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -14,7 +15,6 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
-
 
 @Component({
 	selector: 'procedure-code-list',
@@ -30,7 +30,7 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
 
     constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 
         this.procedureCodeListService = procedureCodeListService;

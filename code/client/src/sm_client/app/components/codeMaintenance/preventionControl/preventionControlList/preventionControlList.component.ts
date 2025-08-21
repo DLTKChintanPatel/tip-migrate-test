@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PreventionControlListService } from './preventionControlList.service';
 import {PreventionControlDomain, PreventionControlDomainEventTypes} from '../preventionControl.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class PreventionControlList extends BaseComponentController implements On
 
     constructor(preventionControlListService: PreventionControlListService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("preventionControlList", angularDataService, navigationService, preventionControlDomain, tipSharedService);
 
         this.preventionControlListService = preventionControlListService;

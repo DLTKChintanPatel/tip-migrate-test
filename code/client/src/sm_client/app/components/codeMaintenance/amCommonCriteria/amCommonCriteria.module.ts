@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { AmCommonCriteriaQueryModule } from './amCommonCriteriaQuery/amCommonCriteriaQuery.module';
@@ -10,11 +13,13 @@ import { AmCommonCriteriaListModule } from './amCommonCriteriaList/amCommonCrite
 import { AmCommonCriteriaFormViewModule } from './amCommonCriteriaFormView/amCommonCriteriaFormView.module';
 import { AmCommonCriteria }  from './amCommonCriteria.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { amCommonCriteriaState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -27,10 +32,8 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ AmCommonCriteria ],
-  
-})
+    ],
+  declarations: [ AmCommonCriteria ],})
 class AmCommonCriteriaModule { }
 
 export { AmCommonCriteriaModule };

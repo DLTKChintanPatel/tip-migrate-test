@@ -1,6 +1,6 @@
 // LINT_TAG 2256FB04A5B9FCB7FFD43786E2A206D94B850277021C8AB9FF458C5D16DF2191
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TmPersonnelTypeFormViewService } from './tmPersonnelTypeFormView.service';
@@ -8,11 +8,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from '../../../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash"
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
 
 @Component({
 	selector: 'tm-personnel-type-form-view',
@@ -26,14 +26,13 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelTypeFormView', uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super('tmPersonnelTypeFormView', navigationService, tmPersonnelTypeDomain, tipSharedService);
       
         this.tmPersonnelTypeFormViewService = tmPersonnelTypeFormViewService;
         this.domain = tmPersonnelTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
@@ -115,7 +114,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
 
         this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmPersonnelType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].PERSONNEL_TYPE);
@@ -137,11 +136,11 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -155,7 +154,6 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
         }
         return true;
     }
-
 
 }
 

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProgramToProjectRelationQueryService } from './programToProjectRelationQuery.service';
 import {ProgramToProjectRelationDomain} from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -13,8 +13,8 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'program-to-project-relation-query',
@@ -32,7 +32,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(programToProjectRelationQueryService: ProgramToProjectRelationQueryService, angularDataService: AngularDataService, 
-        programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToProjectRelationQuery", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
         
         this.programToProjectRelationQueryService = programToProjectRelationQueryService;
@@ -66,7 +66,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
         };
         this.programToProjectRelationQueryService.getNCProgramList(params)
             .subscribe(data => {
-                $log.info('ProgramList: ', data);
+                // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

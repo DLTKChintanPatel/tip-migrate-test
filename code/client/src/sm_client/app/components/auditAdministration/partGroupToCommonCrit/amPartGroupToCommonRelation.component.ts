@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { PartGroupToCommonCritDomain } from './amPartGroupToCommonRelation.domain';
@@ -23,7 +24,7 @@ export class PartGroupToCommonCrit extends BaseComponentController implements On
 
     constructor(partGroupToCommonCritService: PartGroupToCommonCritService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("partGroupToCommonCrit", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 
         this.domain = partGroupToCommonCritDomain;

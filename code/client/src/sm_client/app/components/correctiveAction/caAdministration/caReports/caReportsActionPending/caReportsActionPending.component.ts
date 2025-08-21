@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaReportsActionPendingService} from './caReportsActionPending.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
@@ -13,7 +14,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import moment from 'moment';
 import { dateToFrmtDate } from "../../../../../utils/dateUtils";
 import { CaReportsActionPendingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportsActionPendingRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { fillUpFromToDatesIfNull } from '../../../../../utils/tipElementUtils';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -29,7 +30,6 @@ import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_cli
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-
 
 @Component({
 	selector: 'ca-reports-action-pending',
@@ -159,11 +159,10 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-
     constructor(caReportsActionPendingService: CaReportsActionPendingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
-        super("caReportsActionPending", caReportsSrvice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
+        super("caReportsActionPending", caReportsSrvice, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.angularDataService = angularDataService;

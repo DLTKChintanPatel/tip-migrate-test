@@ -5,11 +5,11 @@ import DataSource from 'devextreme/data/data_source';
 import { GPlanningType } from '../../../../common/dataservice/domain/gPlanningType.model';
 import {EventQueueService} from '../../../../appEvent/event.queue.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 export type PlanningTypeDomainEventTypes = 'CREATE_RECORD' |
     'PLANNING_TYPE_RECORD_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_PLANNING_TYPE_CHANGES';
-
 
 @Injectable({
     providedIn: 'root',

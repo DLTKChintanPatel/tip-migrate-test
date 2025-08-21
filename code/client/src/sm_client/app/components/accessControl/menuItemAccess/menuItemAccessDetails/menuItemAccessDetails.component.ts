@@ -1,6 +1,6 @@
 // LINT_TAG CCB968C33B33148A562875900F64460F895D20530248FC551443C13E56D10C8A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import lodash, { isEmpty } from 'lodash';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
@@ -14,7 +14,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuItemDTO.model';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -50,7 +50,6 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;
     viewonlyAccessType: string;
-    navigationService: NavigationService;
     menuItemAccessListGridCanEdit: boolean;
     menuItemAccessListGridContainer: string;
     menuItemAccessListGenericName: string;
@@ -168,20 +167,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.shopFloorExecutionModule.componentSetter(element);
     }
 
-
-
-
-
-
-
-
-
     //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
 
     constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain,
         public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
         super("menuItemAccessDetails", domain, tipSharedService);
-        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
@@ -198,7 +188,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+            this.navigationService.goToState('app.accesscontrol.menuitemaccess.securitygrouplist');
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
@@ -506,7 +496,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -523,7 +513,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedMenuItemAccessRecord = e.data;
                 this.currentRecordIndex = this.currentGridResults.indexOf(e.data);
@@ -922,7 +912,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     setGridSetting(gridSetting: any) {
         this.gridSettings = gridSetting;
     }
-
 
 }
 

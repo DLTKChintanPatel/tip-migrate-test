@@ -1,14 +1,18 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { repairOrderFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { RepairOrderFormView } from './repairOrderFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
@@ -16,7 +20,7 @@ import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/g
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
 import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
   imports: [
@@ -35,8 +39,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [RepairOrderFormView]
-})
+  declarations: [RepairOrderFormView],})
 class RepairOrderFormViewModule { }
 
 export { RepairOrderFormViewModule };

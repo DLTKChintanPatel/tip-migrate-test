@@ -1,14 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caTypeCommentsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaTypeComments } from "./caTypeComments.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
   imports: [
@@ -19,9 +23,11 @@ import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-at
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ CaTypeComments ],
-  
-})
+  declarations: [ CaTypeComments ],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class CaTypeCommentsModule { }
 
 export { CaTypeCommentsModule };

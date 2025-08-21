@@ -1,20 +1,20 @@
 // LINT_TAG 62203D173E72729D89CC25AF2A1BAB56CB6D5901A19CFE5074252ADC67FE5512
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationDetailsService } from './titleOccupationDetails.service';
 import { TitleOccupationService } from '../titleOccupation.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -211,11 +211,11 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -230,4 +230,4 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
         return true;
     }
 
-}
+}// Missing CommonModule export

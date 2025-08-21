@@ -2,16 +2,16 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CapabilityCodeFormViewService } from './capabilityCodeFormView.service';
 import { CapabilityCodeDomain } from '../capabilityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { CodeUpdateRequestDTO } from "../../../../common/dataservice/dto/codeUpdateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'capability-code-form-view',
@@ -79,7 +79,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
         this.capabilityCodeFormViewService.createCapability( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatecapabilityCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
@@ -103,7 +103,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
         this.capabilityCodeFormViewService.updateCapability( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatecapabilityCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
@@ -117,7 +117,6 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             } );
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -128,13 +127,12 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
         return item.statusCode == record.statusCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

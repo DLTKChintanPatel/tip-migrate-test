@@ -3,12 +3,9 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { IpCriteria } from "src/sm_client/app/common/dataservice/domain/ipCriteria.model";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-
-
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type IpDefaultCriteriaDomainEventType = "";
-
 
 export interface IpCriteriaMod extends IpCriteria {
     isInstAttachmentRevised?: string,
@@ -16,12 +13,10 @@ export interface IpCriteriaMod extends IpCriteria {
 
 }
 
-
 @Injectable({
     providedIn: 'root'
 })
 export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteriaDomainEventType,any> implements DomainInterface {
-
 
     modifiedCritRecord: IpCriteriaMod;
     ipSetup: IpSetup;
@@ -30,7 +25,6 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
     businessUnit: string;
     buIndependent: boolean;
     recordCreationInProcess: boolean;
-
 
     constructor() {
 
@@ -46,7 +40,6 @@ export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteria
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    
     isBuIndependent() {
         return this.buIndependent;
     }

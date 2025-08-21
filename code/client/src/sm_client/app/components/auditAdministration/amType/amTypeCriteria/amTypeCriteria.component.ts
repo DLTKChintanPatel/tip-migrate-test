@@ -37,4 +37,4 @@ export class AmTypeCriteriaComponent extends AmTypeCommonController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

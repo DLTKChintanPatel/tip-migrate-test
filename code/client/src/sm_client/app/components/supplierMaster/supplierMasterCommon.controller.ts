@@ -1,11 +1,11 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "../../utils/objectUtils";
@@ -58,9 +58,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
@@ -96,7 +96,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let sn = this.domain.fromSn;
         let to = this.domain.doneReturn;
         this.clearDone();
-        this.uiRouter.stateService.go(to, { "sn": sn });
+        this.navigationService.goToState(to, { "sn": sn });
     }
 
     clearDone(): void {
@@ -132,15 +132,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
-            this.uiRouter.stateService.go('app.suppliermaster.smgeneral', params);
+            this.navigationService.goToState('app.suppliermaster.smgeneral', params);
         } else if (this.domain.accessMap.tsAddress7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smaddress', params);
+            this.navigationService.goToState('app.suppliermaster.smaddress', params);
         } else if (this.domain.accessMap.tsRatingHistory7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smratinghistory', params);
+            this.navigationService.goToState('app.suppliermaster.smratinghistory', params);
         } else if (this.domain.accessMap.tsSurveyResults7 ) {
-            this.uiRouter.stateService.go('app.suppliermaster.smsurveyresults', params);
+            this.navigationService.goToState('app.suppliermaster.smsurveyresults', params);
         } else {
-            this.uiRouter.stateService.go('app.suppliermaster.smqualitativeanalysis', params);
+            this.navigationService.goToState('app.suppliermaster.smqualitativeanalysis', params);
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
@@ -171,7 +171,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             if (this.domain.supplierSelected) {
                 this.domain.dispatchEvent('SR_RECORD_CANCEL');
             } else {
-                this.uiRouter.stateService.go("app.suppliermaster.supplierquery");
+                this.navigationService.goToState("app.suppliermaster.supplierquery");
             }
         });
     }
@@ -731,7 +731,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
-        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+        this.navigationService.goToState('app.suppliermaster.smaddress');
     }
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {

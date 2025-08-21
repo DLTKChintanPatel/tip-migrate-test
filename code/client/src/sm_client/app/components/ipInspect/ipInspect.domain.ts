@@ -1,6 +1,6 @@
 // LINT_TAG 6CE4C2AB25BCFDE43C02848A923B65E987F501CC7A803C42B4F6891FA3AB7557
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 import { ElementRef, Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
@@ -48,6 +48,7 @@ import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/prod
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"

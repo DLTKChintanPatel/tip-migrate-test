@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
 
 export const riCommonCriteriaListState: Ng2StateDeclaration = {

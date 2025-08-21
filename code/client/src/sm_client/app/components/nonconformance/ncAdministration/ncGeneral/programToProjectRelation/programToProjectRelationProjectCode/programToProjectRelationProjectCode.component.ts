@@ -2,19 +2,19 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
 import { ProgramToProjectRelationDomain } from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -58,7 +58,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     programToProjectRelationProjectCodeGridConfig: TipGridConfig<ProgramListRequestDTO>;
     programToProjectRelationProjectCodeGridHelper: GridHelper;
     programToProjectRelationProjectCodeGridGenericName: string;
-
 
     constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -104,13 +103,12 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         super.onDestroy();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -139,7 +137,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
         this.programToProjectRelationProjectCodeService.getProgramProjectData(params)
             .subscribe(data => {
-                $log.info('programProjectData: ', data);
+                // TODO: Fix hlog usage - $log.info('programProjectData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -255,7 +253,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.programToProjectRelationGridData || this.programToProjectRelationGridData.length == 0) {
                 this.selectedRelation = null;
@@ -275,7 +273,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.programToProjectRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.programToProjectRelationGridData[this.selectedRelationIndex];
@@ -289,7 +287,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -311,7 +309,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.programToProjectRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;

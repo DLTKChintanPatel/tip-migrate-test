@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiSkipLotGeneralListService } from './riSkipLotGeneralList.service';
 import {RiSkipLotGeneralDomain, RiSkipLotGeneralDomainEventTypes} from '../riSkipLotGeneral.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class RiSkipLotGeneralList extends BaseComponentController implements OnI
 
     constructor(riSkipLotGeneralListService: RiSkipLotGeneralListService, angularDataService: AngularDataService,
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riSkipLotGeneralList", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
 
         this.riSkipLotGeneralListService = riSkipLotGeneralListService;

@@ -3,7 +3,8 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +15,6 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../commo
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { AssetInventoryRequestDTO } from '../../../../common/dataservice/dto/assetInventoryRequestDTO.model';
 import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
-
 
 @Component({
 	selector: 'asset-inventory-query',
@@ -36,7 +36,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
     
     constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
@@ -120,7 +120,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.uiRouter.stateService.go('app.assetinventory.assetinventorylist');
+                    this.navigationService.goToState('app.assetinventory.assetinventorylist');
                 }
             } );
     }

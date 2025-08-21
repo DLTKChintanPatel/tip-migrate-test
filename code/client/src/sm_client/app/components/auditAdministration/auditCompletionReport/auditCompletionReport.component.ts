@@ -1,14 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AuditCompletionReportService } from "./auditCompletionReport.service";
 import { AuditCompletionReportDomain } from "./auditCompletionReport.domain";
 import { AuditCompletionReportCommonController } from "./auditCompletionReportCommon.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
@@ -95,7 +94,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         };
         this.auditCompletionReportService.AmTypeToCommCritAuditList( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -136,7 +135,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
             "supplier":     this.record.supplier
         };
         this.auditCompletionReportService.getSupplierName(params).subscribe(data => {
-            $log.info("getSupplierName result: ", data);
+            // TODO: Fix hlog usage - $log.info("getSupplierName result: ", data);
             this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
             if (this.siteCodeList && this.siteCodeList.length && this.siteCodeList.length == 1) {
                 this.record.siteCode = this.siteCodeList[0];
@@ -303,4 +302,4 @@ type RecordType = {
     contract?: string;
     priorityRating?: number;
     reportOption?: string;
-}
+}// Missing CommonModule export

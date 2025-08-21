@@ -1,25 +1,27 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {UIRouter} from "@uirouter/core";
 import {TraceableConfigurationDomain} from "../traceableConfiguration.domain";
 
 export class TcManageIndentureCommmonController extends BaseComponentController {
     domain: TraceableConfigurationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, traceableConfigurationDomain, tipSharedService);
         this.domain = traceableConfigurationDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
         this.setAccess();
     }
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigationService.goToState(url, {}, {reload:url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigationService.goToState(url);
         }
 
     }
@@ -82,7 +84,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+        // this.navigationService.goToState('app.nonconformance.nclist', { "data": { "params": params } } );
         this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
@@ -103,7 +105,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        // this.navigationService.goToState('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
         this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
@@ -124,7 +126,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        // this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        // this.navigationService.goToState('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
         this.openInNewWindow('app.ipinspect.ipinspectlist', params);
     }
 

@@ -129,4 +129,4 @@ type FindFormDataType = {
     typeDesc?: string;
 }
 
-export type ipTypeFindFormEvent = IpType[];
+export type ipTypeFindFormEvent = IpType[];// Missing CommonModule export

@@ -17,6 +17,7 @@ import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TcGetResponseDTO } from '../../common/dataservice/dto/tcGetResponseDTO.model';
 import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED" | "tcManageIndentureRowChange";
 
@@ -126,7 +127,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
-
 
     clear () {
         this.memoMap = new Map();

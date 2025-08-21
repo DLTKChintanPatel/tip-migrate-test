@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SnProcessReportTypeList} from './snProcessReportTypeList.component';
 
 export const snProcessReportTypeListState: Ng2StateDeclaration = {

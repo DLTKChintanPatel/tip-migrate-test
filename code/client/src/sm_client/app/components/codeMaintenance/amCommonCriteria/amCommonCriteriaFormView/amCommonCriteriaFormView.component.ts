@@ -2,17 +2,16 @@
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.service';
 import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate} from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -28,6 +27,7 @@ import { CommonCriteriaValidationInterface } from 'src/sm_client/app/interfaces/
 import { AmCommonCriteriaCommonController } from '../amCommonCriteriaCommon.controller';
 import { AmCommonCriteriaService } from '../amCommonCriteria.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'am-common-criteria-form-view',
@@ -67,7 +67,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("auditCommentsHtmlEditor") auditCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
-
 
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -145,12 +144,12 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 
@@ -172,7 +171,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
 
     saveData() {    
         TipAttachmentBarComponent.saveAttachmentBars(this.allAttachment).then(() => {
-            $log.info( "saveDataToDb" );
+            // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
             let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.record,
                 "businessUnit":        this.userData.businessUnit,
@@ -182,7 +181,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 "histReactivate":      this.domain.histReactivate
             };
             this.amCommonCriteriaFormViewService.saveAmCommonCriteria( params ).subscribe( data =>{
-                $log.info( "saveDataToDb result: ", data );
+                // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                         let warningMessage = this.vari[0][data.message];
@@ -280,7 +279,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
-            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            // TODO: Fix hlog usage - $log.info( "showNextWarn-save: ", this.domain.ipDto );
             this.saveData();
             return true;
         }
@@ -289,7 +288,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     filterBy(record: ExtendedAmCommCrit, item: ExtendedAmCommCrit) {
         return item.critSn == record.critSn;
     }
-
 
     loadDescriptionListsData () {
         this.skillLevelElementArrayList = [];
@@ -401,7 +399,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
                .subscribe( data => {
-                   $log.info("getMemoText results: ", data);
+                   // TODO: Fix hlog usage - $log.info("getMemoText results: ", data);
                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                        this.setCommentsElement(data.memoHtml);
                    } else {
@@ -457,7 +455,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
 
     populateDescriptionField ( listOfObjects: GInspSkillLevel[] ) {
         let val = lodash.find(listOfObjects, {skillLevel: this.record.skillLevel});
-        $log.info( "populateDescriptionField: ", val );
+        // TODO: Fix hlog usage - $log.info( "populateDescriptionField: ", val );
 
         this.skillLevelDesc = val ?  val.skillDesc : "";
     }
@@ -472,7 +470,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
@@ -546,11 +544,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
 	}
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -586,7 +584,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
 
-    
     updateDmWhereUsedList(): void {
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
             this.record.critCode, "Criteria Instructions", null);
@@ -635,4 +632,4 @@ interface GridInfo<TRowData>  {
     gridConfig?: TipGridConfig<TRowData>;
     gridContainer?: string;
     gridData?: TRowData[];
-}
+}// Missing CommonModule export

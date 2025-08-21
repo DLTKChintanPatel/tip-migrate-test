@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -12,7 +16,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { NcSubscriptionModule } from "../../nonconformance/nc-subscription/nc-subscription.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { SfeNcActionHistoryModule } from "./sfeNcActionHistory/sfeNcActionHistory.module";
 import { SfeNcApprovalsModule } from "./sfeNcApprovals/sfeNcApprovals.module";
@@ -24,7 +28,8 @@ import { SfeNcIdentificationModule } from "./sfeNcIdentification/sfeNcIdentifica
 import { SfeNcListModule } from "./sfeNcList/sfeNcList.module";
 import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeNonConformanceState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -50,7 +55,9 @@ import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
         NcSubscriptionModule,
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ]
 })
+export class SfeNonconformanceModule {}

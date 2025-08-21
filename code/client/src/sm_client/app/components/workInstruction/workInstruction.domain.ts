@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { IpSetup } from "../../common/dataservice/domain/ipSetup.model";
@@ -7,11 +7,11 @@ import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.mode
 import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SnSpecInstructions } from '../../common/dataservice/domain/snSpecInstructions.model';
 import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
 import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
-
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'UPDATE_LANG'|
@@ -220,11 +220,11 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     setTiCreateObj ( dto ) {
         this.addData( { "tiCreateObj": null } );
         this.addData( { "tiCreateObj": dto } );
-        $log.info( 'ticDomain::tiCreateObj', dto );
+        // TODO: Fix hlog usage - $log.info( 'ticDomain::tiCreateObj', dto );
     }
 
     dumpToLog () {
-        $log.info( 'testInspectCreate', TIC.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'testInspectCreate', TIC.get( this ) );
     }
 
     // clearDomain () {
@@ -345,7 +345,6 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     }
 }
 
-
 export type QueryType = {
     businessUnit?: string
     routeCode?: string
@@ -423,7 +422,6 @@ export type DataObject = {
     routingReleased?: boolean
     fromHost?: boolean
 }
-
 
 type dateField = "adddate" | "jobdate" | "schCompleteDate" 
            | "configEffDate" | "dateModifiedRouting" | "hostLastImportDate";

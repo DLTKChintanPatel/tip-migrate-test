@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RepairService} from './repair.service';
 import {RepairDomain} from './repair.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(repairService: RepairService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("repair", angularDataService, navigationService, repairDomain, tipSharedService);
 
         this.domain = repairDomain;
@@ -64,7 +65,6 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

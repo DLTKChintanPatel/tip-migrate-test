@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { WONCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wONCRecordsDTO.model";
 import { WOStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/wOStatusResponseDTO.model";
 import { WOTCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOTCRecordsDTO.model";
@@ -10,7 +11,7 @@ import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeOrderStatusService } from "./sfeOrderStatus.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { WOIPRecordsExtendedDTO, WOTIRecordsExtendedDTO } from "../shopFloorExecution.types";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 
@@ -63,10 +64,9 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     
     constructor(public sfeOrderStatusService: SfeOrderStatusService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeOrderStatus", domain, tipSharedService, shopFloorExecutionService);
+        super("sfeOrderStatus", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
 
     }
-
 
     ngOnInit(): void {
         this.angularDataService = this.tipSharedService.angularDataService;
@@ -102,7 +102,6 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
         this.initializeGridHelpers();
         this.activate();
     }
-
 
     initializeGridHelpers(): void {
         this.traceableConfigurationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceableConfigurationGridContainer, 
@@ -278,7 +277,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickIPInspectRecordDetail(row: WOIPRecordsExtendedDTO): void {
-        this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } });
+        this.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } });
     }
 
     clickTestInspectRecordDetail(row: WOTIRecordsExtendedDTO): void {
@@ -287,11 +286,11 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickNonconformance(row: WONCRecordsDTO): void {
-        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfenonconformance.sfencidentification", { "ncsn": row.ncsn });
+        this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": row.ncsn });
     }
 
     clickTraceableConfiguration(row: WOTCRecordsDTO) {
-        this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { "ulsn": row.ulsn } );
+        this.navigationService.goToState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { "ulsn": row.ulsn } );
     }
 
 }

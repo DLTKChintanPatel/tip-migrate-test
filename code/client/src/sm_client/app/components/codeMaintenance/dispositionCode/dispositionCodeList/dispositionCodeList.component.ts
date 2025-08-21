@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DispositionCodeListService } from './dispositionCodeList.service';
 import {DispositionCodeDomain, DispositionCodeDomainEventTypes} from '../dispositionCode.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -26,7 +26,7 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
 
     constructor(dispositionCodeListService: DispositionCodeListService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
 
         this.dispositionCodeListService = dispositionCodeListService;

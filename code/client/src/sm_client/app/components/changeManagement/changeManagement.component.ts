@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { CmType } from "../../common/dataservice/domain/cmType.model";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -8,7 +8,7 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { ChangeManagementDomain, ExtendedCmRecord } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { ChangemanagementCommonController } from "./changeManagementCommon.controller";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { CmRecord } from "../../common/dataservice/domain/cmRecord.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "../../utils/objectUtils";
@@ -258,7 +258,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -269,7 +269,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.cmTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -282,7 +282,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             }
         };
         gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
+            // TODO: Fix hlog usage - $log.info( 'onKeyDown', e.event.key );
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.cmTypeSelectOKClick();
@@ -432,7 +432,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.changemanagement.cmlist");
+                    this.navigationService.goToState("app.changemanagement.cmlist");
                 }
             }
         });
@@ -468,7 +468,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 "cmsn":         this.domain.cmData.cmRecord.cmsn
             };
             this.angularDataService.getCmTaskPlanList(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -592,7 +592,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = this.loginIdDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -607,13 +607,13 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             "pageSize": 10
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick getLoginIdGridConfig', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData( e.data );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.export = {
             "enabled": false
@@ -717,7 +717,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.uiRouter.stateService.go('app.changemanagement.cmlist');
+                this.navigationService.goToState('app.changemanagement.cmlist');
             }
         });
     }
@@ -1032,7 +1032,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     checkCurrentPage(list: string[]): boolean {
         let response: boolean = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });

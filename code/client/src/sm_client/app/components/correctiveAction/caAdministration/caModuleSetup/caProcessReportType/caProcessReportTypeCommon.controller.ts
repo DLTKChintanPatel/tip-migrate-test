@@ -1,12 +1,14 @@
 import BaseComponentController from "../../../../baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CaProcessReportTypeDomain} from "./caProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-import $log from "hlog";
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 export class CaProcessReportTypeCommonController extends BaseComponentController {
@@ -14,15 +16,15 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     vari: any[];
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, caProcessReportTypeDomain: CaProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, caProcessReportTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, caProcessReportTypeDomain, tipSharedService);
 
         this.domain = caProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -45,19 +47,19 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.caprocessreporttype.caprocessreporttypelist');
+        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypelist');
     }
 
     navToGeneralTab() {
-        this.uiRouter.stateService.go('app.caprocessreporttype.caprocessreporttypegeneral');
+        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypegeneral');
     }
 
     navToIntroductionTab() {
-        this.uiRouter.stateService.go('app.caprocessreporttype.caprocessreporttypeintroduction');
+        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypeintroduction');
     }
 
     navToBodyAndClosingTab() {
-        this.uiRouter.stateService.go('app.caprocessreporttype.caprocessreporttypebodyandclosing');
+        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypebodyandclosing');
     }
 
     loadCaProcessReportTypeMemoText(memoType, mtsn) {
@@ -110,11 +112,11 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);

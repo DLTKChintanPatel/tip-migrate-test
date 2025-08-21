@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ModelTypes } from "../types/tipBasicTypes";
 import { getElementToObjectMapping } from "../utils/elementMappingUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 export type FlowOverParams = {
     source: any,

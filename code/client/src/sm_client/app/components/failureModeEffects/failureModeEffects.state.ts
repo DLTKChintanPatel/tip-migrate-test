@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 
 export const failureModeEffectsState: Ng2StateDeclaration = {

@@ -4,6 +4,7 @@ import { LocalizationService } from '../../../common/localizationService/localiz
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_CHANGED_CHILD" | "SAVE_CONFIGURATION" | "AM_SHOW_HISTORY_CHANGED" | "UI_CONFIG_LANGUAGE_CHANGED";
 

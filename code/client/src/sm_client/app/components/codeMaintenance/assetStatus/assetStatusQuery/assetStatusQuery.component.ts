@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetStatusQueryService } from './assetStatusQuery.service';
 import {AssetStatusDomain} from '../assetStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,20 +25,17 @@ export class AssetStatusQuery extends BaseComponentController implements OnInit,
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 
-        assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetStatusQuery", angularDataService, navigationService, assetStatusDomain, tipSharedService);
         
         this.assetStatusQueryService = assetStatusQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

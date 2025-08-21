@@ -1,9 +1,9 @@
 import BaseComponentController from "../../../../baseComponent.controller";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {
     TipAttachmentBarComponent
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -14,16 +14,16 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, globalProductParametersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, globalProductParametersDomain, tipSharedService);
         this.domain = globalProductParametersDomain;
         this.setAccess();
     }
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, params, {reload:url});
+            this.navigationService.goToState(url, params, {reload:url});
         } else {
-            this.uiRouter.stateService.go(url, params);
+            this.navigationService.goToState(url, params);
         }
 
     }
@@ -65,11 +65,11 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

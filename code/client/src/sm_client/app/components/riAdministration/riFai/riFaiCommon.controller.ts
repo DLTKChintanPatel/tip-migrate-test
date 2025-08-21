@@ -6,10 +6,9 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
-
 
 export class RiFaiCommonController extends BaseComponentController {
     domain: RiFaiDomain;
@@ -18,7 +17,7 @@ export class RiFaiCommonController extends BaseComponentController {
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riFaiDomain, tipSharedService);
         this.domain = riFaiDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -42,7 +41,7 @@ export class RiFaiCommonController extends BaseComponentController {
             "businessUnit":     this.domain.currentRecord.businessUnit
         };
         this.riFaiService.getRiFaiTransact(params).subscribe( data => {
-            $log.info( "getRiFaiTransact: ", data );
+            // TODO: Fix hlog usage - $log.info( "getRiFaiTransact: ", data );
             if ( data.message ) {
                 this.showOkWarningMessage(data.message);
             } else {

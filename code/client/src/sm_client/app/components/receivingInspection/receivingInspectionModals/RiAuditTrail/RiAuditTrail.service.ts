@@ -570,8 +570,6 @@ export class RiAuditTrailService {
         },
         ];
 
-        
-
         if (riSetup) {
           columns = columns.concat([
             {
@@ -597,5 +595,4 @@ export class RiAuditTrailService {
         return columns;
     }
 }
-
 

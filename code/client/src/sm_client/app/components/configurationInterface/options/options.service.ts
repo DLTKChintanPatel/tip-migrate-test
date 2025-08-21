@@ -6,7 +6,6 @@ import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/datas
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -121,7 +120,6 @@ export class OptionsService {
             map(response => response.body)
         );
     }
-
 
     getAgentServers() {
         return this.angularDataService.getAgentServers().pipe(

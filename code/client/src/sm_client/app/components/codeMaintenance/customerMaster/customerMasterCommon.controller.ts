@@ -12,7 +12,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
     domain: CustomerMasterDomain;
 
     constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, customerMasterDomain, tipSharedService);
         this.domain = customerMasterDomain;
         this.setAccess();
     }
@@ -20,7 +20,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
     navToTab(tabName: string): void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigationService.goToState(tab.url);
         }
     }
 

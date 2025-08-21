@@ -1,26 +1,27 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {FracasDomain} from './fracas.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {FracasService} from "./fracas.service";
 
-
 export class FracasCommonController extends BaseComponentController {
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     fracasService: FracasService;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, fracasDomain: FracasDomain,
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, fracasDomain: FracasDomain,
                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super('fracas', angularDataService, uiRouter, fracasDomain, tipSharedService);
+        super('fracas', angularDataService, navigationService, fracasDomain, tipSharedService);
 
         this.domain = fracasDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -29,14 +30,14 @@ export class FracasCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.fracas.fracaslist');
+        this.navigationService.goToState('app.codemaintenance.fracas.fracaslist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.fracas.fracasquery');
+        this.navigationService.goToState('app.codemaintenance.fracas.fracasquery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.fracas.fracasformview');
+        this.navigationService.goToState('app.codemaintenance.fracas.fracasformview');
     }
 }

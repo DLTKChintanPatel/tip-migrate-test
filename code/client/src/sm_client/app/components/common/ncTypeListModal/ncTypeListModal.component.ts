@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
@@ -75,7 +75,7 @@ export class NcTypeListModal implements AfterViewInit {
             "typeSrClass":  ncTypeListParams.typeSrClass
         };
         return firstValueFrom(this.angularDataService.getNcTypeList(request).pipe(map(response => response.body))).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve(false);
@@ -106,7 +106,7 @@ export class NcTypeListModal implements AfterViewInit {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -128,7 +128,7 @@ export class NcTypeListModal implements AfterViewInit {
         };
 
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 hideModal("#NcTypeList");

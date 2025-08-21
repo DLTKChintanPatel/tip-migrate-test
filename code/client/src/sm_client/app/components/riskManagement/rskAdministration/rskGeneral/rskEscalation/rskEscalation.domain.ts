@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCo
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

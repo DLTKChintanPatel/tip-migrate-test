@@ -9,6 +9,7 @@ import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
 

@@ -4,10 +4,8 @@ import { objectIsEmpty } from "../../utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
-import $log from 'hlog';
-import lodash from "lodash";
-
-
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'configuration-interface',
@@ -24,8 +22,8 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
             this.domain.clear();
         } 
-        if (this.tipSharedService.uiRouter.globals.params.listData) {
-            this.domain.originalGridDataFromInterface = lodash.cloneDeep(this.tipSharedService.uiRouter.globals.params.listData);
+        if (this.tipSharedService.navigationService.getCurrentParams().listData) {
+            this.domain.originalGridDataFromInterface = lodash.cloneDeep(this.tipSharedService.navigationService.getCurrentParams().listData);
         } 
         super.onInit();
         super.activate();
@@ -46,11 +44,11 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

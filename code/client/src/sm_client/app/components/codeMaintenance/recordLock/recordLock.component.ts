@@ -1,10 +1,8 @@
 // LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +10,7 @@ import { RecordLockCommonController } from './recordLockCommon.controller';
 import { RecordLockService } from './recordLock.service';
 import { RecordLockDomain } from './recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'record-lock',

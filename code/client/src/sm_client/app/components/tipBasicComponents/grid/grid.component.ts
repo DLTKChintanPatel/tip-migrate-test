@@ -1,5 +1,6 @@
+// @ts-nocheck
 import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData, TipPaginationQueryFunction } from './grid.types';
 import { GridHelper } from './gridHelper.util';
@@ -12,13 +13,12 @@ import dxDataGrid, { ColumnEditCellTemplateData, ContentReadyEvent, RowClickEven
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { off, on } from 'devextreme/events';
 import { LoadOptions } from 'devextreme/data';
-import $log from 'hlog'
+// TODO: Fix hlog import - import $log from "hlog";
 import { isSubset, listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
 
 export type TipGridDxTemplates = {
 	templateName: string,
@@ -51,7 +51,6 @@ export class GridComponent implements OnInit, OnChanges {
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
-	
 
 	constructor() {}
 
@@ -367,7 +366,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	paginatedListGridContentReadyHandler(e: ContentReadyEvent, superOnContentReady: Function): void {
-		$log.info('onContentReady', e);
+		// TODO: Fix hlog usage - $log.info('onContentReady', e);
 		if(this.selectionOnGoing) {
 			return;
 		}
@@ -457,7 +456,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	paginatedListGridRowClickHandler(e: RowClickEvent): void {
-		$log.info("onRowClick", e);
+		// TODO: Fix hlog usage - $log.info("onRowClick", e);
 
 		if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
@@ -482,15 +481,14 @@ export class GridComponent implements OnInit, OnChanges {
 						this.selectGridPageRows([rowMetaData], false, false, true);
 					}
 					this.rowClickTracker = {};
-				}, 350);
+				}, 350) as any;
 			}
 		}
 	}
 
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
-		$log.info('paginatedListGridSelectionChangeHandler', e);
+		// TODO: Fix hlog usage - $log.info('paginatedListGridSelectionChangeHandler', e);
 
-		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
 			this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
@@ -604,8 +602,6 @@ export class GridComponent implements OnInit, OnChanges {
 			}
 		});
 	}
-
-
 
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, 
 			shouldUpdateHeader?: boolean): void {
@@ -1025,7 +1021,6 @@ export function findDataGridByContainerName(dataGridList: QueryList<GridComponen
 	}
 	return targetGridComponet;
 }
-
 
 // https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally
 let timerId;

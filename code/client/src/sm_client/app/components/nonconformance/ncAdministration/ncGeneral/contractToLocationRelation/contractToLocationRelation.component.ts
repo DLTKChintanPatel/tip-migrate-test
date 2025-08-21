@@ -3,13 +3,13 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ContractToLocationRelationService} from './contractToLocationRelation.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { ContractToLocationRelationCommonController } from './contractToLocationRelationCommon.controller';
 import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'contract-to-location-relation',
@@ -25,8 +25,8 @@ export class ContractToLocationRelation extends ContractToLocationRelationCommon
 
     constructor(contractToLocationRelationService: ContractToLocationRelationService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelation", contractToLocationRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("contractToLocationRelation", contractToLocationRelationService, angularDataService, messageDialogBoxService, navigationService, contractToLocationRelationDomain, tipSharedService);
 
         this.domain = contractToLocationRelationDomain;
         this.angularDataService = angularDataService;

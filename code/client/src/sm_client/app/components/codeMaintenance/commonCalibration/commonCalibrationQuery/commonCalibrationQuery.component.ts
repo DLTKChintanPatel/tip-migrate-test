@@ -43,7 +43,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
                 this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
-                this.uiRouter.stateService.go("app.commoncalibration.commoncalibrationlist");
+                this.navigationService.goToState("app.commoncalibration.commoncalibrationlist");
             }
         });
     }

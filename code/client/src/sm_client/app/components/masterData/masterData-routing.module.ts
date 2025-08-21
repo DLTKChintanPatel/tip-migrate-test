@@ -54,13 +54,13 @@ const routes: Routes = [
         path: 'routing',
         loadChildren: () => import('./mdRouting/mdRouting.module').then(m => m.MdRoutingModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class MasterDataRoutingModule {
   

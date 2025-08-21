@@ -24,7 +24,6 @@ export class overwriteSettingsService {
         )
     }
 
-
     getGridAgentOverwriteSettingsColumns(lang) {
         let columns: TipGridColumn[] = [
             {
@@ -63,5 +62,4 @@ export class overwriteSettingsService {
         return columns;
     }
 
-  
 }

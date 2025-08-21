@@ -1,8 +1,8 @@
 // LINT_TAG 1E1E8157CBC08689FB6C0366F10DADA8E512C723D3317364B4685A4DB4F302F
 'use strict';
 
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -47,7 +47,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
         public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, domain, notificationService);
 
     }
 
@@ -165,7 +165,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig.stateStoring = self.auditListGridHelper.initGridStateStoring();
@@ -205,7 +205,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentCalibRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentCalibRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": /* this.$state.current.name */ this.tipSharedService.uiRouter.globals.current.name });
+                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": /* this.$state.current.name */ this.tipSharedService.navigationService.getCurrentState().name });
                 }
             }
         } else {
@@ -219,7 +219,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentPrevMaintRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentPrevMaintRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.uiRouter.globals.current.name });
+                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
                 }
             }
         } else {
@@ -259,7 +259,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
                 "businessUnit": bu
             };
             this.gtResultsService.getGtCalResultList(params).subscribe(data => {
-                $log.info("getGtCalResultList result: ", data);
+                // TODO: Fix hlog usage - $log.info("getGtCalResultList result: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal('#gtPrevMaintResultsWarningModal');
@@ -285,7 +285,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             "mtsn":         calResult.calResultMtsn
         };
         return firstValueFrom(this.gtResultsService.getMemoText(params)).then( data => {
-            $log.info("getMemoText result: ", data);
+            // TODO: Fix hlog usage - $log.info("getMemoText result: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#gtPrevMaintResultsWarningModal')

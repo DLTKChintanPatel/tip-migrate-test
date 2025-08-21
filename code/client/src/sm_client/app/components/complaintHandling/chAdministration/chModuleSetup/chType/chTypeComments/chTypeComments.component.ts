@@ -15,7 +15,6 @@ import { ChTypeService } from "../chType.service";
 import { ChTypeCommonController } from "../chTypeCommon.controller";
 import { ChTypeCommentsService } from "./chTypeComments.service";
 
-
 @Component({
     selector: 'ch-type-comments',
     templateUrl: './chTypeComments.html'

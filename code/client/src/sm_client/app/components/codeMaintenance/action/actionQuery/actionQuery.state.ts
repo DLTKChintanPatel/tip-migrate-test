@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ActionQuery} from './actionQuery.component';
 
 export const actionQueryState: Ng2StateDeclaration = { 

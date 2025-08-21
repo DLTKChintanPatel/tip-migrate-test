@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCode
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CmVoidDTO } from 'src/sm_client/app/common/dataservice/dto/cmVoidDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CmVoidDomainEventTypes = DomainEventTypes;
 

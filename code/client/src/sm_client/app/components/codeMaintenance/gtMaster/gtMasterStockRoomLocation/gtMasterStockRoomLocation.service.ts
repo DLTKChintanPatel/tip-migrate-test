@@ -28,7 +28,6 @@ export class GtMasterStockRoomLocationService {
         return this.angularDataService.listStockRoomLocation(params);
     }
 
-
     getStockRoomLocationListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

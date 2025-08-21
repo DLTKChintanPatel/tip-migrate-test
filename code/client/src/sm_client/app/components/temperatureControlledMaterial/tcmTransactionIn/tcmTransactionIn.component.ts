@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionInService } from "./tcmTransactionIn.service";
@@ -129,11 +129,10 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-
     constructor(private tcmTransactionInService: TcmTransactionInService,
         public domain: TcmTransactionInDomain,
         public tipSharedService: TipSharedService) {
-        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -366,7 +365,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (this.transactionGridData.length > 0) {
                 if (this.firstLoad) {
                     this.firstLoad = false;
@@ -399,7 +398,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
                     if (this.filter || this.sortOptions) {
                         this.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.visibleItems = items;
                             this.setRecordAfterSortOrFilterChanged();
                         });
@@ -413,7 +412,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.currentSelectedRecord = e.selectedRowsData[0];
                 this.currentRecordIndex = this.visibleItems.indexOf(e.selectedRowsData[0]);
@@ -423,7 +422,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedRecord = e.data;
                 this.currentRecordIndex = this.visibleItems.indexOf(e.data);
@@ -1161,4 +1160,4 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         }
         this.appendGridData(this.validInventoryListAppend);
     }
-}
+}// Missing CommonModule export

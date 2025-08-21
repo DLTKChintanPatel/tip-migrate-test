@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
@@ -13,7 +13,6 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTypeHist } from 'src/sm_client/app/common/dataservice/domain/dmTypeHist.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DmTypeService } from '../dmType.service';
-
 
 @Component({
 	selector: 'dm-type-history',
@@ -30,7 +29,6 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 	@ViewChild("dmTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("dmTypeHistoryAttachment") dmTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService) {
@@ -122,7 +120,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.dmTypeHistoryList.length > 0) {
@@ -135,7 +133,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadHistoryData(e.data);
             }
@@ -184,4 +182,4 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         };
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

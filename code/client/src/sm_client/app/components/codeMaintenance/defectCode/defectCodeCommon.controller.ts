@@ -1,22 +1,23 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {DefectCodeDomain} from './defectCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import { showModal } from '../../../utils/htmlComponentUtils';
 
-
 export class DefectCodeCommonController extends BaseComponentController {
     domain: DefectCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, defectCodeDomain: DefectCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectCodeDomain: DefectCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, defectCodeDomain, tipSharedService);
 
         this.domain = defectCodeDomain;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     recordIsEdited() {
@@ -36,15 +37,15 @@ export class DefectCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodelist');
+        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodequery');
+        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectcode.defectcodeformview');
+        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodeformview');
     }
 
     setAccess() {

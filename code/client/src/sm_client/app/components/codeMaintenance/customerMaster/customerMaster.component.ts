@@ -2,7 +2,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CustomerMasterDomain} from './customerMaster.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -54,7 +55,6 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
     deleteSelectedRecord() : void {
         this.deleteOrReactivateSelectedRecord(false);
     }
-
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let params : CustomerMasterInactivateCustomerRequestDTO = {

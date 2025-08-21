@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AllocationStatusService} from './allocationStatus.service';
 import {AllocationStatusDomain} from './allocationStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -29,7 +30,7 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
 
     constructor(allocationStatusService: AllocationStatusService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("allocationStatus", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
 
         this.domain = allocationStatusDomain;
@@ -64,7 +65,6 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: TCMAllocationStatus= {

@@ -1,8 +1,8 @@
 // LINT_TAG B8FFB527291AB1290721D5BCB3A434AFDBC16DC391BE2EC23C75C367A375D767
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';

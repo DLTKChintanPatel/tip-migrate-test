@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SourceCodeService} from './sourceCode.service';
 import {SourceCodeDomain} from './sourceCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(sourceCodeService: SourceCodeService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sourceCode", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
 
         this.domain = sourceCodeDomain;
@@ -64,7 +64,6 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : SourceCodeUpdateRequestDTO = {

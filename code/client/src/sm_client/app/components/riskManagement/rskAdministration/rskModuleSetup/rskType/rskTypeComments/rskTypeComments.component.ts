@@ -109,4 +109,4 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
         };
         setHtmlConfigToComponent(this.rskTypeCommentsEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

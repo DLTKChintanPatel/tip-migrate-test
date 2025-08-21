@@ -18,7 +18,7 @@ import {FindFormIpCommonCriteriaRequestDTO} from "../../../common/dataservice/dt
 import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
 import {SaveIpNumCustDataCalcHistRequestDTO} from "../../../common/dataservice/dto/saveIpNumCustDataCalcHistRequestDTO.model";
 import {IpBlankCritRequestDTO} from "../../../common/dataservice/dto/ipBlankCritRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -27,15 +27,11 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
 
-
-
     getIpFaiDetailList(params: IpFaiDetaillistRequestDTO) {
         return this.angularDataService.getIpFaiDetailList(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     getIpMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoText(params).pipe(
@@ -43,15 +39,11 @@ export  class IpInspectInspectService {
         );
     }
 
-
-
     getAttachment(params: AttachmentRequestDTO) {
         return this.angularDataService.getAttachment(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     getMemoHistText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoHistText(params).pipe(
@@ -59,16 +51,11 @@ export  class IpInspectInspectService {
         );
     }
 
-
-
     ipDeleteCriteria(params: DeleteInspectionRowRequestDTO) {
         return this.angularDataService.ipDeleteCriteria(params).pipe(
             map(response => response.body)
         );
     }
-
-
-
 
     listActionCodes(params: ActionCodeListRequestDTO) {
         return this.angularDataService.listActionCodes(params).pipe(
@@ -76,14 +63,11 @@ export  class IpInspectInspectService {
         );
     }
 
-
     listFindingCodes(params: FindingCodeListRequestDTO) {
         return this.angularDataService.getFindingCodeList(params).pipe(
             map(response => response.body)
         );
     }
-
-
 
     validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate, lang) {
         let validation: any = {};
@@ -146,7 +130,6 @@ export  class IpInspectInspectService {
             map(response => response.body)
         );
     }
-
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
@@ -923,7 +906,6 @@ export  class IpInspectInspectService {
 
         return columns;
     }
-
 
     ipInspectionSave(request: SaveInspectionRowRequestDTO) {
         return this.angularDataService.ipInspectionSave(request).pipe(

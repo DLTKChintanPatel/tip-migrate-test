@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ProgramToProjectRelationList} from './programToProjectRelationList.component';
 
 export const programToProjectRelationListState: Ng2StateDeclaration = { 

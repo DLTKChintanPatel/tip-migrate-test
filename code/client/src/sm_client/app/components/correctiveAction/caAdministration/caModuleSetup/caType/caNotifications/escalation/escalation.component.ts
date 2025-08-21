@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NotificationTemplateFindFormComponent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CaTypeDomain } from '../../caType.domain';
@@ -24,8 +25,8 @@ export class CaEscalation extends CaTypeCommonController implements OnInit, OnDe
     templateFindFormDataField: string;
 
     constructor(caEscalationService: CaEscalationService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("caEscalation", caTypeService, caTypeDomain, navigationService, tipSharedService);
         this.caEscalationService = caEscalationService;
         this.domain = caTypeDomain;
     }

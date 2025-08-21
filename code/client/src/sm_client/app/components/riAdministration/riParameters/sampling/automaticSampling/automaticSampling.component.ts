@@ -1,17 +1,15 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AutomaticSamplingService } from './automaticSampling.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiParametersService } from '../../riParameters.service';
-
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
@@ -71,8 +69,6 @@ export class AutomaticSampling extends RiParametersCommonController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     loadOptions() {
         this.riInitAutoLevelOptions = [];

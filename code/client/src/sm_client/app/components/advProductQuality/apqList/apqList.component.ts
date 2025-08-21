@@ -1,13 +1,12 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AdvProductQualityDomain } from '../advProductQuality.domain';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -19,7 +18,8 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -52,8 +52,6 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         public advProductQualityService: AdvProductQualityService) {
         super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
 
-    
-
         this.apqListService = apqListService;
         this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
         this.apqListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
@@ -67,7 +65,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
-        $log.info("autoload: ", this.autoload);
+        // TODO: Fix hlog usage - $log.info("autoload: ", this.autoload);
 
         this.addCol = {
             "showTaskPlanningDetail": {
@@ -102,13 +100,12 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.refreshData();
         }
         
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
             this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
 
         }
-
 
         if (this.passedQuery) {
             this.loadApqList(this.passedQuery);
@@ -164,7 +161,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let dataGrid = e.component;
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
@@ -194,7 +191,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                         if (newFilter || newSortOptions) {
                             this.apqMapSource.load()
                                 .then((items) => {
-                                    $log.info('My filtered datasource', items);
+                                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedApqListRow) {
                                         this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
@@ -214,21 +211,21 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     this.getDataAndGo(e.data);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
                     this.clickTimer = setTimeout( () => {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
                             if (this.userData.restrictSupplier) {
@@ -258,7 +255,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     getDataAndGo(source) {
         super.getApqData( source ).then( data => {
-            $log.info( 'Received Selected Row Data: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
@@ -281,11 +278,11 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.tipSharedService.angularDataService.queryApqList( params )
             .subscribe( data => {
-                $log.info( 'loadApqList Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'loadApqList Received: ', data );
                 if ( data.body.message && !this.isMessageTypeInfo(data.body.message, data.body.messageType)) {
                     this.showWarningMessage(data.body.message);
                 } else {
-                    $log.info( "loadApqList.messageType: " + data.body.messageType );
+                    // TODO: Fix hlog usage - $log.info( "loadApqList.messageType: " + data.body.messageType );
                     this.apqListGridData = data.body.apqResultDTOList ? data.body.apqResultDTOList : [];
                     this.buildAdditionalGridColumns();
                     this.firstLoad = true;

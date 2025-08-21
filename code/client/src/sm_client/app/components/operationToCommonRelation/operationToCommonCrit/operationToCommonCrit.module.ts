@@ -1,17 +1,21 @@
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";import {CommonModule} from "@angular/common";
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import {OperationToCommonCrit} from "./operationToCommonCrit.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {OperationToCommonCritState} from "./operationToCommonCrit.state";
+// 
+// MIGRATION: State import disabled
+// import {OperationToCommonCritState} from [state file];
 import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import {DxTextBoxModule} from "devextreme-angular";
 import {WarehouseFindFormModule} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
@@ -23,10 +27,8 @@ import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectiv
         WarehouseFindFormModule,
         DxTextBoxModule,
         GridModule
-
     ],
-    declarations: [OperationToCommonCrit]
-})
+    declarations: [OperationToCommonCrit],})
 class OperationToCommonCritModule { }
 
 export { OperationToCommonCritModule };

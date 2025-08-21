@@ -11,6 +11,7 @@ import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMa
 import { QueryBuilderConfig, QueryBuilderQueryType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { TcmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tcmPwadmin.model';
 import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED' | 'PRINT_LABEL';
 

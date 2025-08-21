@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ChPersonOrApprovalGroup} from './chPersonOrApprovalGroup.component';
 
 export const chPersonOrApprovalGroupState: Ng2StateDeclaration = { 

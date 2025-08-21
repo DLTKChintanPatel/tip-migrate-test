@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmSkillClassificationListService } from './tmSkillClassificationList.service';
 import {TmSkillClassificationDomain, TmSkillClassificationDomainEventTypes} from '../tmSkillClassification.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class TmSkillClassificationList extends BaseComponentController implement
 
     constructor(tmSkillClassificationListService: TmSkillClassificationListService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmSkillClassificationList", angularDataService, navigationService, tmSkillClassificationDomain, tipSharedService);
 
         this.tmSkillClassificationListService = tmSkillClassificationListService;

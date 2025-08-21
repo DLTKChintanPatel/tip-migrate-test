@@ -26,7 +26,7 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
 
     constructor(partGroupListService: PartGroupListService, 
             partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupList", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupList", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService);
 
         this.partGroupListService = partGroupListService;
 

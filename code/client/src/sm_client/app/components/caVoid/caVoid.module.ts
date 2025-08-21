@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { CaVoidQueryModule } from './caVoidQuery/caVoidQuery.module';
@@ -9,14 +12,16 @@ import { CaVoidListModule } from './caVoidList/caVoidList.module';
 import { CaVoidFormViewModule } from './caVoidFormView/caVoidFormView.module';
 import { CaVoid }  from './caVoid.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caVoidState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CaVoidQueryModule,
     CaVoidListModule,
@@ -24,9 +29,8 @@ import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCode
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CaVoid ],
-  
+    ],
+  declarations: [ CaVoid ]
 })
 class CaVoidModule { }
 

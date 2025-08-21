@@ -2,9 +2,9 @@ import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Inp
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
@@ -32,7 +32,7 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
 
     constructor(public tipSharedService: TipSharedService, private changeDetectorRef: ChangeDetectorRef) {
-        super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
         this.angularDataService = this.tipSharedService.angularDataService;
         this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;
         this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
@@ -86,4 +86,4 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
         return true;
     }
 
-}
+}// Missing CommonModule export

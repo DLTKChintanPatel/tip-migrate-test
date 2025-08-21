@@ -5,6 +5,7 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ApprRejectDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
@@ -78,7 +79,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
         ];
     }
 
-
     createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
@@ -141,7 +141,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
 
 }
 
-
 interface Query {
     active?: boolean; 
     usingChildren?: boolean;
@@ -152,5 +151,4 @@ interface Query {
     appliesToDm?: string;
     appliesToNc?: string;
 }
-
 

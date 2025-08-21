@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AssetFamilyFormView} from './assetFamilyFormView.component';
 
 export const assetFamilyFormViewState: Ng2StateDeclaration = { 

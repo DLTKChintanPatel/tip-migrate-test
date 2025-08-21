@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ProjectToNcrApprovalRelationService} from './projectToNcrApprovalRelation.service';
 import {ProjectToNcrApprovalRelationDomain} from './projectToNcrApprovalRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -25,7 +25,7 @@ export class ProjectToNcrApprovalRelation extends BaseComponentController implem
 
     constructor(projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService,
         projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelation", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelation", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService);
 
         this.domain = projectToNcrApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -33,7 +33,7 @@ export class ProjectToNcrApprovalRelation extends BaseComponentController implem
         this.userData = this.angularDataService.getUser().getUserData();
         this.projectToNcrApprovalRelationService = projectToNcrApprovalRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {

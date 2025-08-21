@@ -1,17 +1,19 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { AgentLogModule } from "./agentLog/agentLog.module";
 import { BusinessUnitSrMonthlyResultComponent } from "./businessUnitSrMonthlyResult.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { businessUnitSrMonthlyResultState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CalculateSrModule } from "./calculateSr/calculateSr.module";
-import { ScheduleModule } from "./schedule/schedule.module";
-
-
+import { ScheduleModule } from './schedule/schedule.module';
 
 @NgModule({
     imports: [
@@ -23,6 +25,6 @@ import { ScheduleModule } from "./schedule/schedule.module";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ BusinessUnitSrMonthlyResultComponent ]
+    declarations: [ BusinessUnitSrMonthlyResultComponent ],
 })
 export class BusinessUnitSrMonthlyResultModule {};

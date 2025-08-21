@@ -8,9 +8,9 @@ import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { ApplyPriorManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
@@ -58,8 +58,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
-       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
+       super("mdmanufacturingplan", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
         this.angularDataService = angularDataService;
@@ -242,7 +242,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             return false;
         }
     }
-
 
     addNewRecord() {
         this.domain.recordEdited = true;
@@ -723,7 +722,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             }
         ];
         mfgPlanReportGridConfig['height'] = 400;
-        
 
         mfgPlanReportGridConfig['onSelectionChanged'] = (e) => {
             if (this.isWasReport) {

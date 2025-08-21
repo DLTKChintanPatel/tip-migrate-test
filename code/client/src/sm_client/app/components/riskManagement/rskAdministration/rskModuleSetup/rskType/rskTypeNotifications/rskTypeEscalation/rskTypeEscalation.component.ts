@@ -44,4 +44,4 @@ export class RskTypeEscalationComponent extends RskTypeCommonController implemen
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

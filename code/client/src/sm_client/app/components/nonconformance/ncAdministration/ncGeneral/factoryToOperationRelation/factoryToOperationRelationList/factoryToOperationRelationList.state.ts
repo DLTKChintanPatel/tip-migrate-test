@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {FactoryToOperationRelationList} from './factoryToOperationRelationList.component';
 
 export const factoryToOperationRelationListState: Ng2StateDeclaration = { 

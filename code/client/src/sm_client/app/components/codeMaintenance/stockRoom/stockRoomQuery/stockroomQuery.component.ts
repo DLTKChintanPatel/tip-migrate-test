@@ -1,11 +1,12 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { StockroomQueryService } from './stockroomQuery.service';
 import {StockroomDomain} from '../stockroom.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,12 +26,11 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 
-        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockroomQuery", angularDataService, navigationService, stockroomDomain, tipSharedService);
         
         this.stockroomQueryService = stockroomQueryService;
@@ -50,7 +50,7 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : GtStockRoomRequestDTO = {
             stockRoom:     this.domain.queryData.stockRoom,
             stockRoomDesc: this.domain.queryData.stockRoomDesc,
@@ -60,7 +60,7 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
         };
         this.stockroomQueryService.listStockRoomCM( params )
             .subscribe( data => {
-                $log.info( 'listStockRoom: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listStockRoom: ', data );
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

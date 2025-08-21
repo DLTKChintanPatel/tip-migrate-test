@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCo
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chVoidComplaintResponseDTO.model';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChVoidComplaintDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

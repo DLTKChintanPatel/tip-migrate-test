@@ -5,7 +5,6 @@ import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoReq
 import { ChangeAgentStatusRequestDTO } from "../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { SecurityGroupSaveRequestDTO } from "../../common/dataservice/dto/securityGroupSaveRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

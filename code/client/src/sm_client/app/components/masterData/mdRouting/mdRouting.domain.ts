@@ -5,6 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { MODULE_NAME } from '../../common/enums-angular';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type MdRoutingDomainEventType = "ROUTING_CHANGED" | 
     "ROUTING_CHANGED_AND_GRID_UPDATED" | 
     "ROUTING_CREATE" |
@@ -96,7 +97,6 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
     //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
-
 
     setScreenReadOnly(): void {
         this.dispatchEvent('SET_SCREEN_VIEW_ONLY');

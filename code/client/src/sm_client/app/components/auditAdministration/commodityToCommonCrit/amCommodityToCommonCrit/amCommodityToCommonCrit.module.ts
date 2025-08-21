@@ -1,14 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxTextBoxModule } from "devextreme-angular";
 import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { commoditytocommoncritState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -20,7 +25,7 @@ import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ AmCommodityToCommonCrit ]
-})
+    declarations: [ AmCommodityToCommonCrit ],})
 class AmCommodityToCommonCritModule { }
 
+export { AmCommodityToCommonCritModule };

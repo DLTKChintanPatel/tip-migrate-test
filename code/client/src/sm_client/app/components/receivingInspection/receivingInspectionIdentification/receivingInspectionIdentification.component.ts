@@ -1,8 +1,7 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { StateParams } from "@uirouter/core";
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -136,7 +135,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.riTraceabilityModal.componentSetter(element);
     }
 
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
@@ -146,12 +146,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
     ngOnInit(): void {
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
         if (this.stateParams.risn != null) {
@@ -169,7 +169,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
        // this.updateFieldReadOnlyStatus();
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
-        
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.initializeRiIdentificationFields();
@@ -242,7 +241,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         });
 
         this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
-            $log.info('SI record added');
+            // TODO: Fix hlog usage - $log.info('SI record added');
             this.domain.currentSelectedRI = arg.payload ?? {};
             this.initializeRiIdentificationFields();
         });
@@ -279,7 +278,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         GridHelper.updateGridColumns(this.deliveryDateDetailGrid, 
             this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]));
     }
-    
 
     initializeRiIdentificationFields() {
         this.setIsFieldReadOnly();
@@ -287,7 +285,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
         return firstValueFrom(this.receivingInspectionIdentificationService.getRIIdent(params)).then(data => {
-            $log.info("getRIIdent results: ", data);
+            // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -522,12 +520,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     resolve([]);
@@ -578,7 +576,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmSchedulingComponent } from "./tmScheduling.component";
 
 export const tmSchedulingState: Ng2StateDeclaration = { 

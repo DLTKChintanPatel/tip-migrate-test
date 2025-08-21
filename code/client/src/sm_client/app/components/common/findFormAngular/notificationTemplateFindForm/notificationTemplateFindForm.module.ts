@@ -25,7 +25,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     ],
     exports: [
         NotificationTemplateFindFormComponent
-    ]
+    ],
 })
 class NotificationTemplateFindFormModule { }
 

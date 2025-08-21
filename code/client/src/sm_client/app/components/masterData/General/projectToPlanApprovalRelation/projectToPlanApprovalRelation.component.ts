@@ -2,14 +2,13 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ProjectToPlanApprovalRelationService} from './projectToPlanApprovalRelation.service';
 import {ProjectToPlanApprovalRelationDomain} from './projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-
 
 @Component({
 	selector: 'project-to-plan-approval-relation',
@@ -25,7 +24,7 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
 
     constructor(projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("projectToPlanApprovalRelation", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = projectToPlanApprovalRelationDomain;

@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMLowerRelService } from "./traceableBOMLowerRel.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -19,7 +19,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../comm
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-
 
 @Component({
     selector: 'traceableBOM-lower-rel',
@@ -48,16 +47,13 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     @ViewChild("lltemplateAttachment") lowerRelAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild("llCommentsMemoContainer") llHistoryMemoEditorComponent: DxHtmlEditorComponent;
 
-
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
 
-
     constructor(traceableBOMLowerRelService: TraceableBOMLowerRelService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
         super("traceableBOMLowerRel", traceableBOMService, domain, tipSharedService);
-
 
         this.traceableBOMLowerRelService = traceableBOMLowerRelService;
         this.domain = domain;
@@ -98,7 +94,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         this.getEditorConfig();
         this.initAttachmentBars();
     }
-
 
     loadMapSource() {
         this.domain.currentSelectedLowerRecord = {};
@@ -168,12 +163,11 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             "pageSize": 6
         };
         gridConfig.height = 500;
-       
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
 
             if (this.firstLoad) {
@@ -217,7 +211,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
                 if (this.filter || this.sortOptions) {
                     this.mapSource.load().then((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this.domain.traceableBOMLowerGridResults = items;
                         this.setRecordAfterSortOrFilterChanged();
                     });
@@ -229,7 +223,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.lowerRelSaveDeleteEnabled && e.selectedRowsData[0]) {
                 e.component.selectRowsByIndexes([this.domain.currentRecordLowerIndex]);
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
@@ -341,7 +335,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     }
 
-
     partNumberFindFormGridClickOK([ row ]) {
         if (row) {
                 if (this.partFindDataField === 'llPartNumber') {
@@ -354,7 +347,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         }
     }
 
-   
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes( [this.domain.currentRecordLowerIndex] );
@@ -402,7 +394,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         this.domain.lowerAttachmentBarComponents = [ this.lowerRelAttachmentBarComponent ];
         this.domain.lowerRelAttachmentBarComponent = this.lowerRelAttachmentBarComponent;
     }
-
 
     newRecord() {
         if (this.domain && this.domain.traceableBOMLowerRelGridData && this.isUpperLevelPartNumberActive()) {
@@ -612,7 +603,6 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
         setHtmlConfigToComponent(this.llHistoryMemoEditorComponent, editorConfig);
 
-       
     }
 
     populatePartNumberFields (target: SnBomLower, row: any) {
@@ -644,11 +634,11 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) || !this.domain.lowerRelSaveDeleteEnabled) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -674,6 +664,5 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             this.commentsAttachSettings.attachmentGrp = 0;
         }
     }
-    
 
-}
+}// Missing CommonModule export

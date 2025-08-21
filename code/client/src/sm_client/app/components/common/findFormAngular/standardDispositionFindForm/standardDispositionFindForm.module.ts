@@ -6,7 +6,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { StandardDispositionFindFormComponent } from "./standardDispositionFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.module';
 
 @NgModule({
     imports: [
@@ -23,7 +23,7 @@ import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAtt
     ],
     exports: [
         StandardDispositionFindFormComponent
-    ]
+    ],
 })
 class StandardDispositionFindFormModule { }
 

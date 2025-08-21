@@ -5,7 +5,7 @@ import { GtTypeDomain } from "../gtType.domain";
 import { GtTypeActivationService } from "./gtTypeActivation.service";
 import { frequencyTypeList } from "../../../common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
@@ -89,11 +89,11 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -103,4 +103,4 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
         }
         return true;
     }
-}
+}// Missing CommonModule export

@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -77,7 +77,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
             }
         });
     }
-
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.skillLevelModalComponent.nativeElement);
@@ -324,11 +323,11 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -436,4 +435,4 @@ type SkillLevelValidationResponse = {
     overrideComments?: string,
     attachmentGrp?: number,
     whoApproved?: string
-}
+}// Missing CommonModule export

@@ -2,23 +2,23 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AllocationStatusFormViewService } from './allocationStatusFormView.service';
 import { AllocationStatusDomain } from '../allocationStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AllocationStatusReasonCodeListDTO } from '../../../../common/dataservice/dto/allocationStatusReasonCodeListDTO.model';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'allocation-status-form-view',
@@ -174,7 +174,6 @@ export class AllocationStatusFormView extends BaseComponentController implements
         });
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -185,13 +184,12 @@ export class AllocationStatusFormView extends BaseComponentController implements
          return item.allocStatus == record.allocStatus;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -399,7 +397,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid = this.reasonCodeGrid.getGridInstance();
             let selectedRows: TCMAllocationStatusReasonCode[] = dataGrid.getSelectedRowsData();
@@ -419,7 +417,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
         };
 
         gridConfig.onCellClick = (e) =>{
-            $log.info('onCellClick ', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
 			if ( (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 e.component.columnOption("reasonCode", "allowEditing", false);
 			} else {

@@ -15,7 +15,6 @@ export class CustomerTypeService {
         this.angularDataService = angularDataService;
     }
 
-
     updateSaveCustomerType(params: CustomerTypeUpdateRequestDTO) {
         return this.angularDataService.updateSaveCustomerType(params).pipe(
             map(response => response.body)

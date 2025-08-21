@@ -1,11 +1,12 @@
 // LINT_TAG 44FB335680F38CDE1DDFD2B6D1503FE5D1F52CB61009051C2130D895ACD92F0A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
 import {SnPwadmin} from "../../../../common/dataservice/domain/snPwadmin.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {InternalCustSerialNumRelQueryResponseObj} from "../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
@@ -81,8 +82,6 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
         this.manufacturerDisabled = false;
     }
 
-
-
     getOriginalGridData(){
         return this.internalCustSerialNumRelGridData;
     }
@@ -115,7 +114,7 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
     }
 
     dumpToLog () {
-        $log.info( 'internalCustSerialNumRelDomain ', SC.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'internalCustSerialNumRelDomain ', SC.get( this ) );
     }
 
     onBusinessUnitUpdated(userData: any): any {
@@ -125,5 +124,4 @@ export class InternalCustSerialNumRelDomain extends EventQueueService<InternalCu
         return false;
     }
 }
-
 

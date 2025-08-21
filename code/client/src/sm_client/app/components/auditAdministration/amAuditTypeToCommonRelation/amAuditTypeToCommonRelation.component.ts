@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AmAuditTypeToCommonRelationService} from './amAuditTypeToCommonRelation.service';
 import {AmAuditTypeToCommonRelationDomain} from './amAuditTypeToCommonRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +23,7 @@ export class AmAuditTypeToCommonRelation extends BaseComponentController impleme
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, angularDataService: AngularDataService,
-        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amAuditTypeToCommonRelation", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.domain = amAuditTypeToCommonRelationDomain;

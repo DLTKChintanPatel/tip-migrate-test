@@ -4,13 +4,14 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SampleAdjustService} from './sampleAdjust.service';
 import {SampleAdjustDomain} from './sampleAdjust.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'sample-adjust',
@@ -27,7 +28,7 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
 
     constructor(sampleAdjustService: SampleAdjustService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sampleAdjust", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.domain = sampleAdjustDomain;
@@ -49,14 +50,14 @@ export class SampleAdjust extends BaseComponentController implements OnInit, OnD
     }
 
     deleteSelectedRecord() {
-        $log.info("deleteRecord");
+        // TODO: Fix hlog usage - $log.info("deleteRecord");
         let params = {
             "gAutoLevelPk": this.domain.currentSelectedRecord.gAutoLevelPk,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         let self = this;
         this.sampleAdjustService.deleteAdjustmentLevel(params).subscribe( result => {
-            $log.info("deleteSampleAdjustDetail: ", result);
+            // TODO: Fix hlog usage - $log.info("deleteSampleAdjustDetail: ", result);
             if (result.message) {
                 self.messageDialogBoxService.show(result.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

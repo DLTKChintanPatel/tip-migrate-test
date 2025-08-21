@@ -1,20 +1,25 @@
 import {CommonModule} from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {LetterListModule} from './letterList/letterList.module';
 import {HeaderModule} from './header/header.module';
 import {SupplierCommAdmin} from './supplierCommAdmin.component';
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {supplierCommAdminState} from './supplierCommAdmin.state';
+// 
+// MIGRATION: State import disabled
+// import {supplierCommAdminState} from [state file];
 import {IntroductionModule} from "./introduction/introduction.module";
 import {ClosingModule} from "./closing/closing.module";
 import {ChartModule} from "./chart/chart.module";
 import {BodytextModule} from "./bodytext/bodytext.module";
 import {GenericCodeMaintenanceTabsModule} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import {FormsModule} from "@angular/forms";
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -29,11 +34,8 @@ import {FormsModule} from "@angular/forms";
         ClosingModule,
         ChartModule,
         BodytextModule,
-        GenericCodeMaintenanceTabsModule,
-    ],
-    declarations: [SupplierCommAdmin],
-    
-})
+        GenericCodeMaintenanceTabsModule],
+    declarations: [SupplierCommAdmin],})
 class SupplierCommAdminModule {
 }
 

@@ -3,15 +3,15 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationToDefectRelationQueryService } from './defectLocationToDefectRelationQuery.service';
 import {DefectLocationToDefectRelationDomain} from '../defectLocationToDefectRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
@@ -27,16 +27,15 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
 
     constructor(defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService, angularDataService: AngularDataService, 
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
         super("defectLocationToDefectRelationQuery", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+            navigationService, defectLocationToDefectRelationDomain, tipSharedService);
         this.defectLocationToDefectRelationQueryService = defectLocationToDefectRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = defectLocationToDefectRelationDomain;
@@ -62,7 +61,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
         };
         this.defectLocationToDefectRelationQueryService.getDefectLocationList(params)
             .subscribe(data => {
-                $log.info('DefectLocationList: ', data);
+                // TODO: Fix hlog usage - $log.info('DefectLocationList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
 import {RiMaintainLocByInspectionDomain} from '../riMaintainLocByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -53,7 +54,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
     constructor(riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService, angularDataService: AngularDataService, 
-        riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riMaintainLocByInspectionQuery", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
         
         this.riMaintainLocByInspectionQueryService = riMaintainLocByInspectionQueryService;

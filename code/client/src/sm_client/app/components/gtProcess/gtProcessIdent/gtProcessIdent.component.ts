@@ -2,8 +2,9 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -12,7 +13,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -20,7 +21,6 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-
 
 @Component({
 	selector: 'gt-process-list',
@@ -41,7 +41,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
     constructor(gtProcessIdentService: GtProcessIdentService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
-        super("gtProcessIdent", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcessIdent", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
 
         this.gtProcessIdentService = gtProcessIdentService;
 
@@ -65,7 +65,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            self.tipSharedService.uiRouter.stateService.go("app.gtprocess.gtprocessident",{},{"reload": "app.gtprocess.gtprocessident"});
+            this.navigationService.goToState('app.gtprocess.gtprocessident',{},{"reload": "app.gtprocess.gtprocessident"});
         } );
 
         this.sro = true;
@@ -100,14 +100,12 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         }
 
-
     }
 
     ngAfterViewInit(): void {
         this.defaultUiFields();
         this.updateViews(this);
     }
-    
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -507,7 +505,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     updateViews(self) {
-        $log.info('updateViews');
+        // TODO: Fix hlog usage - $log.info('updateViews');
         self.dataLoading = true;
         this.domain.recordEdited = false;
         self.formatDate(self);
@@ -563,13 +561,13 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 // let goingToState = transitionInfo.goingToState;
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
                     this.domain.wasRecordLockbyOther = this.domain.lockedByOther;

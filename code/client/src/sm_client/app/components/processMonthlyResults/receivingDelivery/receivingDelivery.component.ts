@@ -46,7 +46,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         this.gridContainerEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_DELIVERY_EARLY_LATE_GRID_CONTAINER;
         this.gridGenericNameEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME;
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-        this.stateParams = this.uiRouter.globals.params;
+        this.stateParams = this.navigationService.getCurrentParams();
         if(this.fromState == "app.suppliermaster.smratinghistory" && this.stateParams){
             this.domain.ratingMonth = parseInt(this.stateParams.ratingMonth);
             this.domain.ratingYear = parseInt(this.stateParams.ratingYear);
@@ -87,4 +87,4 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         delete gridConfig['columnChooser'];
         return gridConfig;
     }
-}
+}// Missing CommonModule export

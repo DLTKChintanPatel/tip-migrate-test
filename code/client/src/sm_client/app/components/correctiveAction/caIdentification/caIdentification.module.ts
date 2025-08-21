@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { CaIdentificationComponent } from "./caIdentification.component";
@@ -38,7 +41,8 @@ import { ChangeManagementFindFormModule } from "../../common/findFormAngular/cha
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -83,6 +87,5 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
   ],
   exports: [
     CaIdentificationComponent
-  ]
-})
+  ],})
 export class CaIdentificationModule { }

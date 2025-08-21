@@ -4,6 +4,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
 import { GSampleLettersDTO } from "src/sm_client/app/common/dataservice/dto/gSampleLettersDTO.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type InspectionLevelToLotQtyDomainEventTypes = 'INSPECTION_LEVEL_RECORD_CHANGED' | 'UPDATED_INSPECTION_LEVEL_LIST';
 
 const AP = new WeakMap();

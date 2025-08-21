@@ -1,4 +1,7 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.module";
 import { LoggedInUsersModule } from "./acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
@@ -8,17 +11,10 @@ import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
 import { LoginIdModule } from "./loginId/loginId.module";
 import { MenuItemAccessModule } from "./menuItemAccess/menuItemAccess.module";
-import {
-    GlobalProductParametersModule
-} from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
-import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
-// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { accessControlState } from ...;
+import { GlobalProductParametersModule } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
+import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
 import { AccessControlComponent } from "./accessControl.component";
-
 @NgModule({
     imports:[
         CommonModule,

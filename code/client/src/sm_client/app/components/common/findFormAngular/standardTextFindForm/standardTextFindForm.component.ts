@@ -173,8 +173,6 @@ export class StandardTextFindFormComponent implements OnInit {
         this.findFormComponent.hideFindForm();
     }
 
-   
-
     clickCancel() {
         this.findFormComponent.hideFindForm();
     }
@@ -206,4 +204,4 @@ export type StandardTextFindFormOkClickEvent = {
     memoText: string;
     attachmentGrp: number;
     attachmentGrpUpdated: boolean;
-}
+}// Missing CommonModule export

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -78,7 +78,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     }
 
     selectDmDocumentFind(rows: DMDocumentDTO[]) {
-        $log.info('selectDmDocumentFind', rows);
+        // TODO: Fix hlog usage - $log.info('selectDmDocumentFind', rows);
         const row = rows[0];
         if (row) {
             this.currentSelectedDm = row;
@@ -119,7 +119,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     applyDm(params: ApplyDMTemplateRequestDTO) {
         this.closePageInput();
-        $log.info('applyDm', params);
+        // TODO: Fix hlog usage - $log.info('applyDm', params);
         this.attachmentService.applyDmTemplate(params).subscribe(data => {
             if (data.attachmentGrp != null && data.attachmentGrp > 0) {
                 let extendedAttachment: ExtendedTipAttachment = {

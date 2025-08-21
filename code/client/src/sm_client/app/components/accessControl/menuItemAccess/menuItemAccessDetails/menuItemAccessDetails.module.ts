@@ -1,12 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { MenuItemAccessDetails }  from './menuItemAccessDetails.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { menuItemAccessDetailsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/accessControlModule/accessControlModule.module";
@@ -27,7 +31,7 @@ import { InProcessInspectionModuleModule } from "../../../common/moduleSetupAngu
 import { NonConformanceModuleModule } from "../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.module";
 import { SerialNumberModuleModule } from "../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.module";
 import { ReceivingInspectionModuleModule } from "../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.module";
-import { ShopFloorExecutionModuleModule } from "../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module";
+import { ShopFloorExecutionModuleModule } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module';
 
 @NgModule({
   imports: [
@@ -56,10 +60,8 @@ import { ShopFloorExecutionModuleModule } from "../../../common/moduleSetupAngul
     ShopFloorExecutionModuleModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [ MenuItemAccessDetails ],
-  
-})
+    ],
+  declarations: [ MenuItemAccessDetails ],})
 class MenuItemAccessDetailsModule { }
 
 export { MenuItemAccessDetailsModule };

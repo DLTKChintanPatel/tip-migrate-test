@@ -5,8 +5,8 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
-
 
 @Injectable({
     providedIn: 'root'
@@ -107,7 +107,6 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     public setCurrentRecordIndex(currentRecordIndex: number): void {
         this.currentRecordIndex = currentRecordIndex;
     }
-
 
     clear () {
         this.active = true;

@@ -126,4 +126,4 @@ type FindFormDataType = {
     commDesc?: string;
 }
 
-export type ProcedureCodeFindFormEvent = GtCommCodeReponseDTO[];
+export type ProcedureCodeFindFormEvent = GtCommCodeReponseDTO[];// Missing CommonModule export

@@ -1,15 +1,15 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-security-view',
@@ -66,7 +66,6 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
         super.onInit();
     }
 
-
     createRecord() {
         this.domain.currentSelectedRecord = {};
         this.domain.currentSelectedRecord = {
@@ -112,7 +111,7 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

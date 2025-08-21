@@ -4,14 +4,15 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmRoomSetupService} from './tmRoomSetup.service';
 import {TmRoomSetupDomain} from './tmRoomSetup.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-room-setup',
@@ -28,7 +29,7 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
 
     constructor(tmRoomSetupService: TmRoomSetupService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmRoomSetup", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 
         this.domain = tmRoomSetupDomain;
@@ -67,7 +68,6 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         

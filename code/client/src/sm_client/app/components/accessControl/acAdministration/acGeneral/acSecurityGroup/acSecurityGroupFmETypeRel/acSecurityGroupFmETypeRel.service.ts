@@ -139,5 +139,4 @@ export class AcSecurityGroupFmeTypeRelService {
         return columns;
     }
 
-    
 }

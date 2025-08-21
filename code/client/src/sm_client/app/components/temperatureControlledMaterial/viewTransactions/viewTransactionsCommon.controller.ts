@@ -1,5 +1,7 @@
-import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ViewTransactionsDomain } from "./viewTransactions.domain";
@@ -7,10 +9,10 @@ import { ViewTransactionsService } from "./viewTransactions.service";
 import { ViewTransactionDTO } from "src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model";
 
 export class ViewTransactionsCommonController extends BaseComponentController {
-    constructor(public name: string, public uiRouter: UIRouter,
+    constructor(public name: string, public navigationService: NavigationService,
         public domain: ViewTransactionsDomain, public tipSharedService: TipSharedService,
         public viewTransactionsService: ViewTransactionsService) {
-        super(name, tipSharedService.angularDataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService);
     }
 
     prevRecord() {

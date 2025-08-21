@@ -12,7 +12,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
@@ -29,7 +29,6 @@ interface ReassigneeFindFormSettings  {
     selector: 'ch-activation',
     templateUrl: './chActivation.html'
 })
-
 
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 

@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, Component, Input, ViewChild } from '@angular/core';
 import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,7 +32,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     ngOnInit(): void {
         this.multipleOperationClockOnWarningGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER;
         this.multipleOperationClockOnWarningGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME;
-        $log.info("SfeMultiOpClockController: ", this.parentScope);
+        // TODO: Fix hlog usage - $log.info("SfeMultiOpClockController: ", this.parentScope);
     }
 
     getMultipeOperationClockOnWarningGridConfig(): TipGridConfig<SfeClockSubDTO> {
@@ -139,7 +139,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     }
 
     openMultiOpClockWarningModal(gridData): void {
-        $log.info("SOFT-UM-003 modal");
+        // TODO: Fix hlog usage - $log.info("SOFT-UM-003 modal");
         this.multipleOperationClockOnWarningGridData = gridData ? gridData : [];
         this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
         showModal('#multipleOperationClockOnWarning');

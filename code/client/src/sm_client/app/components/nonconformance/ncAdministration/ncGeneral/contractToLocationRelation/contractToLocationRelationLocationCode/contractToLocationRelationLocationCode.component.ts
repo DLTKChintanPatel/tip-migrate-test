@@ -2,18 +2,18 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
 import { ContractToLocationRelationDomain } from '../contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
@@ -52,18 +52,16 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     disableDeleteButton: boolean;
     selectedRelationIndex: number;
     locationGridkey: ContractLocationRelDTO;
-    
-    
+
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
     @ViewChild("contractToLocCodeGrid") dataGrid: GridComponent;
     selectedRelationOriginalData: ContractLocationRelDTO;
-
 
     constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
         super("contractToLocationRelationLocationCode", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, contractToLocationRelationDomain, tipSharedService);
+            navigationService, contractToLocationRelationDomain, tipSharedService);
 
         this.contractToLocationRelationLocationCodeService = contractToLocationRelationLocationCodeService;
         this.domain = contractToLocationRelationDomain;
@@ -124,7 +122,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
@@ -143,7 +141,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.contractToLocationRelationGridData.indexOf(e.selectedRowsData[0]);
@@ -167,7 +165,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -198,7 +196,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -213,7 +211,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         gridConfig.toolbar = this.contractToLocCodeRelGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
 
     addLocationCodeRelation() {
         this.relationDataEdited = true;
@@ -291,7 +288,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.relationNewRecord = false;
     }
 
-
     openGridLocationFindForm(index) {
         this.locationGridkey = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
         if (this.relationDataEdited && this.locationGridkey != this.selectedRelation) {
@@ -306,7 +302,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         this.multiSelectLocationFindForm = false;
         this.locationFindFormComponent.showFindForm(findFormParams, false);
     }
-
 
     isNewLocationCodeAlreadyExists(newLocateCode: string) {
         let exists = false;
@@ -462,11 +457,11 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

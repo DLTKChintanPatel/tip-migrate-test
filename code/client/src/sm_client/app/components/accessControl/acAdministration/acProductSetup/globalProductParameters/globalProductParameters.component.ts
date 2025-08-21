@@ -7,7 +7,7 @@ import {GlobalProductParametersService} from "./globalProductParameters.service"
 import {
     TipAttachmentBarComponent
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 

@@ -1,9 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 // MIGRATION: UI-Router removed, using Angular Router
-// import { UIRouter } from '@uirouter/core';
 import { Router, NavigationEnd } from '@angular/router';
-import lodash from 'lodash';
+import { filter } from 'rxjs/operators';
+import * as lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 export type StateInfo = {
     previousState: string,
@@ -17,37 +20,47 @@ export type StateInfo = {
 
 export class StateInfoService {
     stateInfo : StateInfo;
-    deregisterTransitionOnSuccess: Function;
+    private navigationSubscription: any;
     constructor(private router: Router, private angularDataService: AngularDataService) {
         this.registerDefaultTransitionSuccess();
     }
 
-    setTransitionInfo(stateInfo: StateInfo) {
+    setTransitionInfo(stateInfo: StateInfo): void {
         this.stateInfo = stateInfo;
     }
 
-    getTransitionInfo() {
+    getTransitionInfo(): StateInfo {
         return this.stateInfo;
     }
 
-    registerDefaultTransitionSuccess() {
-        this.deregisterTransitionOnSuccess = this.navigationService.transitionService.onSuccess({to: "**"}, (transition) => {
+    registerDefaultTransitionSuccess(): void {
+        // MIGRATION: Using Angular Router NavigationEnd events instead of UI-Router transitions
+        this.navigationSubscription = this.router.events.pipe(
+            filter(event => event instanceof NavigationEnd)
+        ).subscribe((event: NavigationEnd) => {
             let stateTransitionInfoOnSuccess: StateInfo;
             stateTransitionInfoOnSuccess = {
-                currentState: transition.to().name,
-                previousState: transition.from().name,
-                currentStateParams: transition.to().params
+                currentState: event.url,
+                previousState: this.stateInfo ? this.stateInfo.currentState : '',
+                currentStateParams: {} // Angular Router params are handled differently
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
             this.angularDataService.updateLoggedInUsers();
         });
     }
 
-    getCurrentState() {
+    getCurrentState(): string | null {
         return lodash.get(this.stateInfo,"currentState", null);
     }
 
-    getPreviousState() {
+    getPreviousState(): string | null {
         return lodash.get(this.stateInfo,"previousState", null);
+    }
+
+    ngOnDestroy(): void {
+        // MIGRATION: Clean up subscription
+        if (this.navigationSubscription) {
+            this.navigationSubscription.unsubscribe();
+        }
     }
 }

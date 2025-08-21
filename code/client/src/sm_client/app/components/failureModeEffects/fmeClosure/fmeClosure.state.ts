@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FmeClosureComponent } from "./fmeClosure.component";
 
 export const fmeClosureState: Ng2StateDeclaration = {

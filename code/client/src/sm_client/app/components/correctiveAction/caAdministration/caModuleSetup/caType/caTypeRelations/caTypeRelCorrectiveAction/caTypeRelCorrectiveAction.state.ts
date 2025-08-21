@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component";
 
 export const caTypeRelCorrectiveActionState: Ng2StateDeclaration = { 

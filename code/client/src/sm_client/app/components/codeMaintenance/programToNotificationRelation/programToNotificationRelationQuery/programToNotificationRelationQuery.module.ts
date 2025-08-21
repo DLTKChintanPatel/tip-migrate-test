@@ -1,17 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { programToNotificationRelationQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { ProgramToNotificationRelationQueryComponent } from "./programToNotificationRelationQuery.component";
-import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
+import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
 
 @NgModule({
     imports: [
@@ -22,10 +26,8 @@ import { ProgramFindFormModule } from "../../../common/findFormAngular/programFi
         RouterModule,
 
         GenericCodeMaintenanceQueryModule,GenericCodeMaintenanceQueryButtonRowModule,
-        ProgramFindFormModule,
-    ],
-    declarations: [ ProgramToNotificationRelationQueryComponent ],
-})
+        ProgramFindFormModule],
+    declarations: [ ProgramToNotificationRelationQueryComponent ],})
 
 class ProgramToNotificationRelationQueryModule { }
 

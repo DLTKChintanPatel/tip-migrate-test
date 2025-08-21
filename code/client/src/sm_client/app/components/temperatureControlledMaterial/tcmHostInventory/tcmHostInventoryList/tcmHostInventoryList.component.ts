@@ -134,4 +134,4 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentSelectedIndex, this.domain.currentSelectedRecord);
     }
 
-}
+}// Missing CommonModule export

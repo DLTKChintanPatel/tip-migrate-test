@@ -36,8 +36,7 @@ export class CurrentBusinessUnitService {
             map(response => response.body)
         );
     }
-    
-    
+
     getCurrentBusinessUnitAuditTrailGridColumns(lang){
         let columns: TipGridColumn[] = [
             {            
@@ -329,7 +328,5 @@ export class CurrentBusinessUnitService {
         ];
         return columns;
     }
-
-  
 
 }

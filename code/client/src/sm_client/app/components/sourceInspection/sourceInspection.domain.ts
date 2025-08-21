@@ -1,15 +1,16 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RiPwadmin } from "../../common/dataservice/domain/riPwadmin.model";
 import { GItemMaster } from "../../common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "../../common/dataservice/domain/riPoLineShipment.model";
 import { SiIdentificationResponseDTO } from "../../common/dataservice/dto/siIdentificationResponseDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { RiPoLineItem } from "../../common/dataservice/domain/riPoLineItem.model";
 import { RiSetup } from "../../common/dataservice/domain/riSetup.model";
 import { RiRecord } from "../../common/dataservice/domain/riRecord.model";
 import { RiRecordListDTO } from "../../common/dataservice/dto/riRecordListDTO.model";
+import { DomainInterface } from "../../interfaces/domain.interface";
 const AP = new WeakMap();
 
 type eventType = "SI_RECORD_CHANGED" | "CANCEL_CHANGES" | "SAVE_SI_RECORD" | "PREP_QUERYBUILDER"
@@ -52,8 +53,6 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
     headerData: any;
     businessUnit: string;
 
-
-
     constructor() {
         super();
         AP.set(this, {});
@@ -84,11 +83,8 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
         this.deleteFlag = false;
         this.saveFlag = false;
         this.cancelFlag = false;
-       
 
     }
-
-
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
@@ -97,14 +93,12 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
          return (userData && this.businessUnit && userData.businessUnit != this.businessUnit);
     }
 
-
-
      /* MUST BE JSON/OBJECT */
      addSiData(siData) {
         AP.set(this, lodash.merge(AP.get(this), siData)); 
 
         if (this.dateInspected) {
-            $log.info('dateINspected set on riDomain');
+            // TODO: Fix hlog usage - $log.info('dateINspected set on riDomain');
             //this.dateInspectedAsDate = new Date(this.dateInspected);
         }
 
@@ -281,16 +275,16 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
 
     clearSIdata() {
         AP.set(this, {});
-        $log.info('Clearing SI Domain data.');
+        // TODO: Fix hlog usage - $log.info('Clearing SI Domain data.');
     }
 
     dumpToLog() {
         /*
         angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
+            // TODO: Fix hlog usage - $log.info('ipDomain [',key,'] [',value,']');
         });
         */
-        $log.info('apDomain ', AP.get(this));
+        // TODO: Fix hlog usage - $log.info('apDomain ', AP.get(this));
     }
     setSIAuth(riPwadmin:  RiPwadmin) {
         this.siAuth = riPwadmin;

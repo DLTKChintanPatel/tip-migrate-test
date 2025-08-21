@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
@@ -75,7 +75,6 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
 
         this.eventPartNumberRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER;
         this.eventPartNumberRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME;
-
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.isDataModified = false;
@@ -249,7 +248,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -268,7 +267,6 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     getEventsPartNumberRelationGridSetting() {
         return this.eventsPartNumberRelationGridSetting;
     }
-
 
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
@@ -319,11 +317,11 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

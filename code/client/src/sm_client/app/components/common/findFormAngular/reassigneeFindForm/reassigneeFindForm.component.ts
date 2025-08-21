@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
@@ -11,7 +11,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CommodityFindFormComponent } from '../commodityFindForm/commodityFindForm.component';
 import { ModelNumberFindFormComponent } from '../modelNumberFindForm/modelNumberFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroups.model';
@@ -419,7 +419,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
 
-
     showPersonApprovalFindForm(multiSelect?: boolean, supplierRestObj?: SupplierRestrictOptions, isApproval?: boolean): void {
         this.PersonApprovalFindFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -448,7 +447,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             this.funcModule = this.fromModuleScreen.substring(3, this.fromModuleScreen.length);
         }
         this.initializeValues();
-        $log.info("openreassigneeModal: ", this.fromModuleScreen, this.approvalOnly, multiSelect);
+        // TODO: Fix hlog usage - $log.info("openreassigneeModal: ", this.fromModuleScreen, this.approvalOnly, multiSelect);
         this.PersonApprovalFindFormComponent.showFindForm();
     }
 
@@ -641,7 +640,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
         // switch (this.fromModuleScreen) {
 
-            
         //     case "NC":
         //     case "NC_APPROVALS":
         //     case "NC_APPROVALS_NO_DEFAULT":
@@ -1145,7 +1143,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
     }
 }
-
 
 type PersonApprGrpFindFormDataType = {
     departmentNumber?: string,

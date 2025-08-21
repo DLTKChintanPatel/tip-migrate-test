@@ -4,16 +4,16 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmTrainingTypeService} from './tmTrainingType.service';
 import {TmTrainingTypeDomain} from './tmTrainingType.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
-import lodash from 'lodash';
-
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-training-type',
@@ -30,7 +30,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
 
     constructor(tmTrainingTypeService: TmTrainingTypeService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingType", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
 
         this.domain = tmTrainingTypeDomain;
@@ -69,7 +69,6 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -82,7 +81,7 @@ export class TmTrainingType extends BaseComponentController implements OnInit, O
 
         this.tmTrainingTypeService.deleteOrReactivateSelectedRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmTrainingType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
@@ -33,9 +36,9 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { RiMaintenanceIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
-
 
 @NgModule({
   imports: [
@@ -70,10 +73,8 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
     TipValidationTypeInfoModule,
     TipUiSortableModule,
     TipQaUiModule,
-    RiAuditTrailModule,
-  ],
-  declarations: [ RiMaintenanceIdentification ]
-})
+    RiAuditTrailModule],
+  declarations: [ RiMaintenanceIdentification ],})
 class RiMaintenanceIdentModule { }
 
 export { RiMaintenanceIdentModule };

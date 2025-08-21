@@ -120,4 +120,4 @@ type AssetStatusFindFormDataType = {
     statusDesc?: string;
 }
 
-export type AssetStatusFindFormEvent = AssetStatusResponseDTO[];
+export type AssetStatusFindFormEvent = AssetStatusResponseDTO[];// Missing CommonModule export

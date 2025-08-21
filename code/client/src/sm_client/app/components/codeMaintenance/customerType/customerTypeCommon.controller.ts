@@ -1,14 +1,16 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import { UIRouter } from '@uirouter/angular';
 import { CustomerTypeDomain } from './customerType.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class CustomerTypeCommonController extends BaseComponentController {
     domain: CustomerTypeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, customerTypeDomain: CustomerTypeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, customerTypeDomain: CustomerTypeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, customerTypeDomain, tipSharedService);
         this.domain = customerTypeDomain;
 
         if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E') {

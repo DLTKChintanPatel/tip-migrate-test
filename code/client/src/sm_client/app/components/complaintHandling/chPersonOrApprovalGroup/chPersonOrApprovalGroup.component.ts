@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ChPersonOrApprovalGroupService} from './chPersonOrApprovalGroup.service';
 import {ChPersonOrApprovalGroupDomain} from './chPersonOrApprovalGroup.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -21,7 +22,7 @@ export class ChPersonOrApprovalGroup extends BaseComponentController implements 
     domain: ChPersonOrApprovalGroupDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chPersonOrApprovalGroup", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
 
         this.domain = chPersonOrApprovalGroupDomain;

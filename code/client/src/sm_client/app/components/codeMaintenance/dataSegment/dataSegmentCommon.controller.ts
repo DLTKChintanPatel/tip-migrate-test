@@ -1,27 +1,29 @@
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import BaseComponentController from '../../baseComponent.controller';
 import { DataSegmentDomain } from './dataSegment.domain';
 
 export class DataSegmentCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(
         name: string,
         tipSharedService: TipSharedService,
         domain: DataSegmentDomain
     ) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.uiRouter = tipSharedService.uiRouter;
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     navToQuery(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentquery");
+        this.navigationService.goToState("app.datasegment.datasegmentquery");
     }
     navToList(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentlist");
+        this.navigationService.goToState("app.datasegment.datasegmentlist");
     }
     navToDetail(){
-        this.uiRouter.stateService.go("app.datasegment.datasegmentdetail");
+        this.navigationService.goToState("app.datasegment.datasegmentdetail");
     }
 }

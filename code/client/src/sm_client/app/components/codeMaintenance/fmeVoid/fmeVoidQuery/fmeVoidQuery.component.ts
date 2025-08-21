@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeVoidQueryService } from './fmeVoidQuery.service';
 import {FmeVoidDomain} from '../fmeVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'fme-void-query',
@@ -25,7 +26,6 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     query: any;
@@ -33,7 +33,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     criticalView: TipQaUiElement[];
 
     constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
-        fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeVoidQuery", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
@@ -166,7 +166,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         
         this.fmeVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -198,9 +198,9 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigationService.goToState(pagePath, params);
         }
     }
 

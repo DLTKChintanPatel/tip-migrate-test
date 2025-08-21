@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type FindingCodeDomainEventTypes = 'CREATE_RECORD' |
     'FINDING_CODE_RECORD_CHANGED' |
     'CANCEL_DATA' |

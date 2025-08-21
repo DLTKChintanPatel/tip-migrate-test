@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCESS_CODE_CHANGED";
 

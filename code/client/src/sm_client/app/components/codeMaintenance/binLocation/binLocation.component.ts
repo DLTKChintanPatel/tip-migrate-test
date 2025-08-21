@@ -1,15 +1,16 @@
 // LINT_TAG 401B4B1937EE32E4273E6F7A50E75BFA84C6534C1927C4F1557FD05AB3BF8812
 'use strict'
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from './binLocationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { BinLocationService} from './binLocation.service'
 import  { BinLocationDomain } from './binLocation.domain'
-import lodash from "lodash"
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'bin-location',
@@ -43,7 +44,6 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
             this.vari = this.angularDataService.returnLanguage();
         });
 
-      
     }
 
     ngOnInit(): void {
@@ -55,12 +55,9 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
         super.onDestroy();
     }
 
-
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
-
-
 
     cancelData() {
         if (this.domain.newRecord) {
@@ -107,7 +104,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
         this.binLocationService.deleteOrReactivateBinLocation( params )
             .subscribe( data => {
-                $log.info( 'binLocation: ', data );
+                // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
@@ -149,7 +146,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
                     this.binLocationService.deleteOrReactivateBinLocation( params )
                         .subscribe( data => {
-                            $log.info( 'binLocation: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                             if ( data.message ) {
                                 params.binRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];
@@ -179,5 +176,4 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
 }
-
 

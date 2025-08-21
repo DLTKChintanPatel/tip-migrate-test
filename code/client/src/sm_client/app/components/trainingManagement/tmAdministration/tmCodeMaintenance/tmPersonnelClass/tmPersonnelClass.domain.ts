@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import {EventQueueService} from '../../../../../appEvent/event.queue.service';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'SAVE_DATA' | 'DELETE_DATA';
 

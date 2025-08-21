@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { MdTaskCodeQueryModule } from './mdTaskCodeQuery/mdTaskCodeQuery.module';
@@ -10,15 +13,17 @@ import { MdTaskCodeListModule } from './mdTaskCodeList/mdTaskCodeList.module';
 import { MdTaskCodeFormViewModule } from './mdTaskCodeFormView/mdTaskCodeFormView.module';
 import { MdTaskCode }  from './mdTaskCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { mdTaskCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
 
         MdTaskCodeQueryModule,MdTaskCodeListModule,
@@ -26,11 +31,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
-    TipAttachmentBarModule,
-  ],
-  declarations: [ MdTaskCode ],
-  
-})
+    TipAttachmentBarModule],
+  declarations: [ MdTaskCode ],})
 class MdTaskCodeModule { }
 
 export { MdTaskCodeModule };

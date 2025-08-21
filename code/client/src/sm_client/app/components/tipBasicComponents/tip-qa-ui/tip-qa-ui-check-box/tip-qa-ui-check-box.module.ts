@@ -13,7 +13,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     declarations: [TipQaUiCheckBoxComponent],
     exports: [
         TipQaUiCheckBoxComponent
-    ]
+    ],
 })
 class TipQaUiCheckBoxModule { }
 

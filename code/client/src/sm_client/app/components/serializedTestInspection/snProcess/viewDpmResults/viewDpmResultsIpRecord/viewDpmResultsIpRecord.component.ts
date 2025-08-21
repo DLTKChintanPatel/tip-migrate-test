@@ -1,14 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -54,7 +53,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         super.onInit();
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("viewDpmResultsIpRecord tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsIpRecord tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -132,7 +131,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();

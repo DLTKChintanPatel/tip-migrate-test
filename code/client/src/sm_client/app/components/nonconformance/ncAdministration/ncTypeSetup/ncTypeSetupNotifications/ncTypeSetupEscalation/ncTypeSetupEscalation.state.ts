@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NcTypeSetupEscalation } from './ncTypeSetupEscalation.component';
 
 export const ncTypeSetupEscalationState: Ng2StateDeclaration = { 

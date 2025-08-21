@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { inspectionlevellotqtyrelState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { Inspectionlevellotqtyrel } from "./inspectionlevellotqtyrel.component";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -14,6 +17,6 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ Inspectionlevellotqtyrel ]
-})
+    declarations: [ Inspectionlevellotqtyrel ],})
+export class InspectionlevellotqtyrelModule {}
 

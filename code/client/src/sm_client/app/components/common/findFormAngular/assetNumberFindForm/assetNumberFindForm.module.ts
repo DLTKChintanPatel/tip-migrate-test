@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -15,9 +15,11 @@ import { PartNumberFindFormModule } from '../partNumberFindForm/partNumberFindFo
 import { AssetFamilyFindFormModule } from '../assetFamilyFindForm/assetFamilyFindForm.module';
 import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLocFindForm.module';
 import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LocationFindFormModule } from "../locationFindForm/locationFindForm.module";
-import { DxCheckBoxModule } from "devextreme-angular";
+
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -44,8 +46,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
     ],
     exports: [
         AssetNumberFindFormComponent
-    ]
-})
+    ],})
 class AssetNumberFindFormModule { }
 
 export { AssetNumberFindFormModule };

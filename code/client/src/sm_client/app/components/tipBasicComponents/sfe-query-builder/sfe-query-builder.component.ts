@@ -1,13 +1,14 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -20,7 +21,7 @@ import { SFQuerySaveMachineRequestDTO } from 'src/sm_client/app/common/dataservi
 import { LoginIdSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model';
 import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
+import { QueryChoiceDTO } from '../../../common/dataservice/dto/queryChoiceDTO.model';
 import { QSavedQueryDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model';
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -106,7 +107,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService,
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
 
@@ -222,7 +223,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     prepareUIFields() {
-        $log.info("prepareUIFields");
+        // TODO: Fix hlog usage - $log.info("prepareUIFields");
         let blankElement: TipQaUiElement = this.getBlankElement();
 
         let column: TipQaUiElement = {
@@ -257,7 +258,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             let currentQueryConditions: QueryConditionType[] = JSON.parse(this.currentQuery.conditions).conditions;
             currentQueryConditions.forEach((item, index) => {
                 this.bindCounter++;
-                $log.info("columnValue: " + item.columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + item.columnValue);
                 let columnField = lodash.cloneDeep(column);
                 columnField.id = this.counter++;
                 columnField.bindValue = "column" + this.bindCounter;
@@ -268,7 +269,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                 let field: QueryFieldType = this.getColumnById(item.columnValue);
                 let opGroup = "op" + (field ? field.qOpGroupName : "");
-                $log.info("prepareUIFields opGroup: " + opGroup);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields opGroup: " + opGroup);
 
                 let operationField = lodash.cloneDeep(operation);
                 operationField.id = this.counter++;
@@ -280,7 +281,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 operationField.ngChangeEvent = this.operationChangeEvent.bind(this);
                 let opValue = this.getIntFromStringOrNumType(item.operationValue);
                 let op = this.getOpById(opValue) ?? {};
-                $log.info("prepareUIFields op: " + op);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields op: " + op);
 
                 let criteriaField: TipQaUiElement = lodash.cloneDeep(criteria);
                 criteriaField.id = this.counter++;
@@ -347,7 +348,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 }
                 criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
                 if (item.criteriaValue) {
-                    $log.info("criteriaField.length: " + item.criteriaValue.length);
+                    // TODO: Fix hlog usage - $log.info("criteriaField.length: " + item.criteriaValue.length);
                 }
                 this.queryView.push(columnField);
                 this.queryView.push(operationField);
@@ -369,7 +370,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
                 return false;
             } else {
                 this.setupWO = data.woSetup;
@@ -480,7 +481,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 this.defaultQueryWO = {};
                 this.defaultQueryWOId = null;
@@ -630,9 +631,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     onChangeOfSavedQueryDropdown() {
-        $log.info("onChangeOfSavedQueryDropdown");
+        // TODO: Fix hlog usage - $log.info("onChangeOfSavedQueryDropdown");
         this.clearFilters();
-        $log.info("selectQueryId: " + this.selectQueryId);
+        // TODO: Fix hlog usage - $log.info("selectQueryId: " + this.selectQueryId);
         this.currentQuery = this.getSavedQueryById(this.selectQueryId) ?? {};
         if (!this.objectIsEmpty(this.currentQuery)) {
             this.currentQueryId = this.currentQuery.id;
@@ -707,7 +708,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 conditions: JSON.stringify(q),
             };
             this.angularDataService.saveSFMachineQuery(params).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.querySaveComplete = data.success;
                 this.getUserSavedQueries(0);
             });
@@ -733,10 +734,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 additionalProperties: JSON.stringify(additionalProperties),
             };
             this.angularDataService.saveSFUserQuery(params).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.querySaveComplete = true;
                 let savedId = data.id;
-                $log.info("savedId: " + savedId);
+                // TODO: Fix hlog usage - $log.info("savedId: " + savedId);
                 this.getUserSavedQueries(savedId);
             });
         }
@@ -819,10 +820,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     onColumnChange(bindValue: Event, id: number) {
         let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id);
         let oid = columnElement.dataSource[columnElement.bindValue];
-        $log.info("onColumnChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onColumnChange.oid = " + oid);
         let field: QueryFieldType = this.getColumnById(parseInt(oid));
         let ogName = field ? field.qOpGroupName : "";
-        $log.info("ogName: " + ogName);
+        // TODO: Fix hlog usage - $log.info("ogName: " + ogName);
         this.lookUpUIElementById.get(id + 1).dropdownselection = "op" + ogName;
         let opmenu = this.lookUpUIElementById.get(id + 1);
         if (opmenu && opmenu.dataSource) {
@@ -855,7 +856,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let column = this.lookUpUIElementById.get(id-1);
         let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
-        $log.info("onOperationChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onOperationChange.oid = " + oid);
         if (oid) {
             let op = this.getOpById(parseInt(oid));
             let element = this.lookUpUIElementById.get(id + 1);
@@ -908,7 +909,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     addCondition() {
-        $log.info('addCondition:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
         let columnField: TipQaUiElement = {
             ...this.getBlankElement(),
@@ -971,7 +972,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             ];
             this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue as string));
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
-            $log.info('removeCondition: bind index: ', bindCount);
+            // TODO: Fix hlog usage - $log.info('removeCondition: bind index: ', bindCount);
         }
     }
 
@@ -999,7 +1000,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     clearFilters() {
-        $log.info("clear");
+        // TODO: Fix hlog usage - $log.info("clear");
         try {
             while (this.queryView.length) {
                 this.deleteCondition(this.queryView[2].id as number);
@@ -1012,7 +1013,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     applyQuery() {
-        $log.info("applyQuery");
+        // TODO: Fix hlog usage - $log.info("applyQuery");
         if (this.validateQueryBuilderRequiredFields()) {
             let crit: QueryConditionType[] = this.captureConditions();
             let q = {
@@ -1026,7 +1027,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 showRouteOperations: this.showRouteOperations == 'T' ? true : false,
 
             };
-            $log.info("applyQuery: " + params);
+            // TODO: Fix hlog usage - $log.info("applyQuery: " + params);
             this.loadData(params);
         }
     }
@@ -1044,7 +1045,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     loadData(params: SfeQueryEvent) {
-        $log.info("loadData called");
+        // TODO: Fix hlog usage - $log.info("loadData called");
         this.query.emit(params);
         // parentScope.loadFunction.call(parentScope, params);
     }
@@ -1054,12 +1055,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     captureConditions(): QueryConditionType[] {
-        $log.info("captureConditions");
+        // TODO: Fix hlog usage - $log.info("captureConditions");
         let conditions: QueryConditionType[] = [];
         let delim = "[" + this.angularDataService.getListDelimiters() + "]";
-        $log.info("delim: " + delim);
+        // TODO: Fix hlog usage - $log.info("delim: " + delim);
         let sreg = new RegExp(delim);
-        $log.info("sreg: " + sreg);
+        // TODO: Fix hlog usage - $log.info("sreg: " + sreg);
 
         let tempCondition: QueryConditionType = {
             operationValue: 0,
@@ -1094,10 +1095,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                                     {
                                         let result = [];
                                         let str = element.dataSource[element.bindValue];
-                                        $log.info("str: " + str);
+                                        // TODO: Fix hlog usage - $log.info("str: " + str);
                                         let temp = str.split(sreg);
                                         temp.forEach( (s: string) => {
-                                            $log.info("s: " + s);
+                                            // TODO: Fix hlog usage - $log.info("s: " + s);
                                             if (s.trim()) {
                                                 result.push(s.trim());
                                             }
@@ -1142,29 +1143,29 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }
         });
 
-        $log.info("captureConditions: " + JSON.stringify(conditions));
+        // TODO: Fix hlog usage - $log.info("captureConditions: " + JSON.stringify(conditions));
         return conditions;
     }
 
     validateQueryBuilderRequiredFields() {
-        $log.info("validateQueryBuilderRequiredFields");
+        // TODO: Fix hlog usage - $log.info("validateQueryBuilderRequiredFields");
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
-        $log.info("validate dateRegExp: " + dateRegExp);
+        // TODO: Fix hlog usage - $log.info("validate dateRegExp: " + dateRegExp);
         try {
             let queryConditions: QueryConditionType[] = this.captureConditions() as QueryConditionType[];
             let columnValue: number;
             let operationValue: number;
             let criteriaValue: string | any[];
-            $log.info("queryConditions.length: " + queryConditions.length);
+            // TODO: Fix hlog usage - $log.info("queryConditions.length: " + queryConditions.length);
             validate:
             for (let i = 0; i < queryConditions.length; i++) {
                 columnValue = queryConditions[i].columnValue;
-                $log.info("columnValue: " + columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + columnValue);
                 operationValue = queryConditions[i].operationValue as number;
-                $log.info("operationValue: " + operationValue);
+                // TODO: Fix hlog usage - $log.info("operationValue: " + operationValue);
                 criteriaValue = queryConditions[i].criteriaValue;
-                $log.info("criteriaValue: " + criteriaValue);
+                // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
 
                 if (!columnValue) {
                     isValid = false;
@@ -1257,7 +1258,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 }
             } //for each condition
         } catch (e) {
-            $log.info("catch block");
+            // TODO: Fix hlog usage - $log.info("catch block");
             isValid = false;
         }
 
@@ -1282,7 +1283,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     runDefault(doRun: TipBooleanType) {
-        $log.info("sfeQueryPopup.runDefault: " + doRun);
+        // TODO: Fix hlog usage - $log.info("sfeQueryPopup.runDefault: " + doRun);
         if (doRun === 'T') {
             this.clearFilters();
             this.currentQueryId = null;

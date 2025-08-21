@@ -1,21 +1,25 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { amSpecificCriteriaQueryState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { AmSpecificCriteriaQuery } from './amSpecificCriteriaQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { DxCheckBoxModule } from "devextreme-angular";
+import { RouterModule } from "@angular/router";
+import { DxCheckBoxModule } from "devextreme-angular";
 import { GenericCodeMaintenanceQueryModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { AuditTypeFindFormModule } from "../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ProcessFindFormModule } from "../../../common/findFormAngular/processFindForm/processFindForm.module";
+import { ProcessFindFormModule } from '../../../common/findFormAngular/processFindForm/processFindForm.module';
 
 @NgModule({
   imports: [
@@ -33,9 +37,8 @@ import { ProcessFindFormModule } from "../../../common/findFormAngular/processFi
     ProcessFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [AmSpecificCriteriaQuery]
-})
+    ],
+  declarations: [AmSpecificCriteriaQuery],})
 class AmSpecificCriteriaQueryModule { }
 
 export { AmSpecificCriteriaQueryModule };

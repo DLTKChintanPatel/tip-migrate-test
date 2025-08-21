@@ -131,4 +131,4 @@ type CriticalityCodeFindFormData = {
     businessUnit?: string;
 }
 
-export type CriticalityCodeFindFormEvent = FindFormCustomerResponseDTO[];
+export type CriticalityCodeFindFormEvent = FindFormCustomerResponseDTO[];// Missing CommonModule export

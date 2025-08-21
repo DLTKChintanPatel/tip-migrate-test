@@ -27,7 +27,7 @@ export class TraceElementStatusList extends BaseComponentController implements O
 
     constructor(traceElementStatusListService: TraceElementStatusListService, 
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusList", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusList", tipSharedService.angularDataService, tipSharedService.navigationService, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusListService = traceElementStatusListService;
 

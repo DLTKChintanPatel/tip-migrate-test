@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 

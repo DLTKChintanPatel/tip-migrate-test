@@ -1,6 +1,6 @@
 // LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  ApprRejectQueryService } from './apprRejectQuery.service';
@@ -8,7 +8,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 
 @Component({
@@ -29,9 +30,8 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         this.domain = apprRejectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         } );
     }
 
@@ -44,7 +44,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         // this.domain.queryData = {};
         // this.domain.queryData.usingChildren = false;
         this.domain.active = true;
@@ -54,7 +54,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "apprRejectQuery": {
                 "apprRejectReason": this.domain.queryData.apprRejectReason,
@@ -71,7 +71,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
         this.apprRejectQueryService.getApprRejectList( params )
             .subscribe( data => {
-                $log.info( 'apprRejectList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'apprRejectList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

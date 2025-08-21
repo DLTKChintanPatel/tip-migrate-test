@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmSetupValidation } from "./tmSetupValidation.component";
 
 export const tmSetupValidationState : Ng2StateDeclaration = {

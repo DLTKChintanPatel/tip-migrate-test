@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ChVoidComplaintListService } from './chVoidComplaintList.service';
 import {ChVoidComplaintDomain, ChVoidComplaintDomainEventTypes} from '../chVoidComplaint.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
 
     constructor(chVoidComplaintListService: ChVoidComplaintListService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chVoidComplaintList", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 
         this.chVoidComplaintListService = chVoidComplaintListService;

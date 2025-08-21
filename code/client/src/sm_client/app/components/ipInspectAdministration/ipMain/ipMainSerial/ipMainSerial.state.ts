@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpMainSerialComponent } from "./ipMainSerial.component";
 
 export const ipMainSerialState : Ng2StateDeclaration = {

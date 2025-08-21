@@ -14,5 +14,4 @@ export class DmVoidDocumentService {
     this.angularDataService = angularDataService;
   }
 
-
 }

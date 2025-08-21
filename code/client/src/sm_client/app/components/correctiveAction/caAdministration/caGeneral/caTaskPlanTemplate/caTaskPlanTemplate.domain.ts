@@ -1,14 +1,17 @@
 'use strict';
 import { Injectable } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateLowerDTO.model';
-import { UIRouter } from '@uirouter/core';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateUpper.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaTaskPlanTemplateDomainEventTypes = DomainEventTypes;
 
@@ -33,7 +36,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     viewOnly: boolean;
     caTaskPlanTemplateRelationList: CaTaskPlanTemplateLowerDTO[];
 
-    constructor (private uiRouter : UIRouter) {
+    constructor (private navigationService : NavigationService) {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CAfrmCaTaskPlanTemplates160';

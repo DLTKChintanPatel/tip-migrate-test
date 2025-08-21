@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CapabilityCodeFormView} from './capabilityCodeFormView.component';
 
 export const capabilityCodeFormViewState: Ng2StateDeclaration = { 

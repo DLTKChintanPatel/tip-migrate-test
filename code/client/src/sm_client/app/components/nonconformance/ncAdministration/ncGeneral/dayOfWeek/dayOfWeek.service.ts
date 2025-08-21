@@ -8,7 +8,6 @@ import { DayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/dayOf
 import { DeleteDayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/deleteDayOfWeekRequestDTO.model';
 import { SaveDayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/saveDayOfWeekRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
 })

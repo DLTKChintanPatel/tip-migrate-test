@@ -31,7 +31,6 @@ import {
 } from "../../../common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
-
 @Component({
     selector: 'mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html'
@@ -72,10 +71,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     upperGridGenericName: string;
     lowerGridGenericName: string;
 
-
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
     @ViewChild("lowerGrid") lowerGridComponent: GridComponent;
-
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -729,7 +726,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
-
 
     prepareAttachmentSettings() {
         this.attachmentSettings = {

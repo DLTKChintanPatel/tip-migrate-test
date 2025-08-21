@@ -1,8 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { CaEscalationFormViewService } from './caEscalationFormView.service';
 import { CaEscalationDomain } from '../caEscalation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -14,13 +13,14 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 import { CaTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ca-escalation-form-view',
@@ -53,7 +53,6 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("caEscalationFormView", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService)
 
-        
         this.taskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;
         this.taskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_LIST_GENERIC_NAME;
         this.domain = caEscalationDomain;
@@ -90,7 +89,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && this.caTaskPlanGridData && this.caTaskPlanGridData.length > 0) {
@@ -100,7 +99,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.dataField == "nextEscDate" || e.dataField == "lastEscLoginid") {
                 e.editorOptions.onValueChanged = (args) => {
                     if (e.dataField == "nextEscDate") {
@@ -113,14 +112,14 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
             }
         };
         gridConfig.onCellClick = ( e ) =>{
-            $log.info( 'onCellClick ', e );
+            // TODO: Fix hlog usage - $log.info( 'onCellClick ', e );
             if ( e.columnIndex != 0 ) {
                 e.component.selectRows( e.key, false );
                 this.setCurrentSelectedRecord(e.key);
             }
         };
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             let currentRow = e.component.getRowIndexByKey( e.key );
             if ( this.currentSelectedRecordIndex !== currentRow ) {
                 e.component.selectRows(  e.key, false );
@@ -154,7 +153,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
         };
         this.caEscalationFormViewService.getCaTaskPlans( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message && data.messageType === 'ERROR' ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -214,7 +213,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
                     };
                     this.caEscalationFormViewService.saveCaEscalationData(params)
                         .subscribe(data => {
-                            $log.info('saveUpdateCaEscalation: ', data);
+                            // TODO: Fix hlog usage - $log.info('saveUpdateCaEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 warningMessage = warningMessage.replace("%1%", this.vari[0].CA_ESCALATION);
@@ -243,11 +242,11 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -2,9 +2,10 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SnParamsDomainEventTypes = 
     'UI_CONFIG_LANGUAGE_CHANGED' |

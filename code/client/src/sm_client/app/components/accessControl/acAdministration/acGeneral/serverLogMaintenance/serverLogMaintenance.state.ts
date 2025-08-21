@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ServerLogMaintenance } from "./serverLogMaintenance.component";
 
 export const serverLogMaintenanceState : Ng2StateDeclaration = {

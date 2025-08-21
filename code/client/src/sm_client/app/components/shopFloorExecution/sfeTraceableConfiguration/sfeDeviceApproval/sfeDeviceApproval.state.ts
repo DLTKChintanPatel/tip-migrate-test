@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { DeviceApproval } from "../../../traceableConfiguration/deviceApproval/deviceApproval.component";
 
 export const sfeTcDeviceApprovalState: Ng2StateDeclaration = {

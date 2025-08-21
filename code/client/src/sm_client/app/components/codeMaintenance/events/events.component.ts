@@ -4,7 +4,8 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {EventsService} from './events.service';
 import {EventsDomain} from './events.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -38,7 +39,7 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.eventsService = eventsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {

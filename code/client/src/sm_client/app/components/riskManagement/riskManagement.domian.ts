@@ -12,6 +12,7 @@ import { RskListResultDTO } from "../../common/dataservice/dto/rskListResultDTO.
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskProcessQueryParams } from "./rskList/rskList.component";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type RskDomainEvents = "CREATE_RSK" | "SAVE_RSK" | "RSK_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY" | "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 

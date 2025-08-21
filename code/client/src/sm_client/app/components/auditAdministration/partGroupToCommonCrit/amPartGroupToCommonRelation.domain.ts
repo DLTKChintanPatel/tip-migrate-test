@@ -8,6 +8,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonCritDomainEventTypes = DomainEventTypes;
 

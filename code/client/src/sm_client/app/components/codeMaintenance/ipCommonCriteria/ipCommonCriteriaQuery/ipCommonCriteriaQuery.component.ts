@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
@@ -22,9 +21,6 @@ import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
-
-
-
 
 @Component({
 	selector: 'ip-common-criteria-query',
@@ -64,8 +60,6 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
     @ViewChild(CriteriaClassCodeFindFormComponent) set criteriaClassCodeFindFormInit(element: CriteriaClassCodeFindFormComponent) {
         this.criteriaClassCodeFindForm.componentSetter(element);
     }
-
-
 
     constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, angularDataService: AngularDataService,
         navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
@@ -108,7 +102,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.tipSharedService.uiRouter.stateService.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                this.tipSharedService.navigationService.goToState( 'app.ipcommoncriteria.ipcommoncriterialist' );
             }
         } );
     }
@@ -200,8 +194,6 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-
-
 
 }
 

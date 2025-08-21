@@ -183,5 +183,4 @@ export class LoginIdSupplierAccessService {
         return this.angularDataService.getCurrentDBTime();
     }
 
-
 }

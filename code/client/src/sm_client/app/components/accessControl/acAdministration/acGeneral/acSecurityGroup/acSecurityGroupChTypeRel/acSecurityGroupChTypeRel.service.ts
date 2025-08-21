@@ -1,7 +1,7 @@
 // LINT_TAG F36F93E43B10AC72A7B9C663DD6D73125DB210600B5D72F3A763BFEF7AA17308
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 

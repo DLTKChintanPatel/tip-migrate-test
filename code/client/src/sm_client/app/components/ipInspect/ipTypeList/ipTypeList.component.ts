@@ -1,6 +1,7 @@
 'use strict';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -47,7 +48,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         if ( !this.domain.ipTypes ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
                 if ( data.message ) {
-                    this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.tipSharedService.navigationService.goToState( 'error', { "data": data.message } );
                 } else {
                     this.domain.ipTypes = data.types;
                 }
@@ -87,5 +88,4 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         this.navigateToIdentTab();
     }
 }
-
 

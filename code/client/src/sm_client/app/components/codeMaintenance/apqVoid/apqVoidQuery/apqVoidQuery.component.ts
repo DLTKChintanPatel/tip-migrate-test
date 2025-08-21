@@ -4,14 +4,13 @@ import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'apq-void-query',
@@ -28,8 +27,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoidQuery",apqVoidQueryService, angularDataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqVoidQuery",apqVoidQueryService, angularDataService,messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService);
         this.apqVoidQueryService = apqVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
@@ -150,7 +149,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
         var self = this;
         this.apqVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -184,5 +183,4 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.query.apqStatus = [];
     }
 }
-
 

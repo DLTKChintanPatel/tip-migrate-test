@@ -13,5 +13,4 @@ export class ItemMasterIntegrationService {
         this.angularDataService = angularDataService;
     }
 
-
 }

@@ -1,8 +1,8 @@
 // // LINT_TAG 1C720744DDE8F9ADDB9710123BAB012433B6F95178402AD986CD7A1EAF12D37B
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetRouteCodeByPlanRequestDTO } from '../../../../common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';

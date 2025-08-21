@@ -5,7 +5,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { CriticalityCodeFindFormComponent } from "./criticalityCodeFindForm.component";
+import { CriticalityCodeFindFormComponent  } from './criticalityCodeFindForm.component';
 
 @NgModule({
     imports: [
@@ -21,7 +21,7 @@ import { CriticalityCodeFindFormComponent } from "./criticalityCodeFindForm.comp
     ],
     exports: [
         CriticalityCodeFindFormComponent
-    ]
+    ],
 })
 class CriticalityCodeModule { }
 

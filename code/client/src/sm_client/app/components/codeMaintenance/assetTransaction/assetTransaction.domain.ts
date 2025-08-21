@@ -2,9 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GtTransRecordDTO } from '../../../common/dataservice/dto/gtTransRecordDTO.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AssetInstructionEventTypes = 'UPDATE_LANG' | 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA'  | 'CREATE_DATA' | 'DELETE_DATA' | 'SEND_QB_PREP' | 'PREP_QUERYBUILDER';
 
@@ -64,7 +65,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     }
 
     dumpToLog () {
-        $log.info( 'AssetTransactionDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'AssetTransactionDomain ', AP.get( this ) );
     }
 
     onBusinessUnitUpdated(userData: any) {

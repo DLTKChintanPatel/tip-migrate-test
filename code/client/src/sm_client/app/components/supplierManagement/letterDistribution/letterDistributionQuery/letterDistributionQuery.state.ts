@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { LetterDistributionQueryComponent } from "./letterDistributionQuery.component";
 
 export const letterDistributionQueryState: Ng2StateDeclaration = {

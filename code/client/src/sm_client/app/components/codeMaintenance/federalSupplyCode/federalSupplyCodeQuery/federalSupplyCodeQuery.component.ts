@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FederalSupplyCodeQueryService } from './federalSupplyCodeQuery.service';
 import {FederalSupplyCodeDomain} from '../federalSupplyCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +24,7 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private federalSupplyCodeQueryService: FederalSupplyCodeQueryService, angularDataService: AngularDataService, 
-        federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("federalSupplyCodeQuery", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -41,7 +42,7 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "fedSupplyCode":     this.domain.queryData.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.queryData.fedSupplyCodeDesc,
@@ -51,7 +52,7 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
         };
         this.federalSupplyCodeQueryService.listFederalSupplyCode(params)
             .subscribe( data => {
-                $log.info( 'federalSupplyCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'federalSupplyCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

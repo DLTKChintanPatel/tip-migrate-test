@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { InterfaceAgentOptions } from "src/sm_client/app/common/dataservice/domain/interfaceAgentOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
@@ -13,7 +13,6 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { ScheduleService } from "./schedule.service";
-
 
 @Component({
     selector: 'schedule',
@@ -82,7 +81,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         this.interfaceAgentOptionsData = {};
         this.clonedInterfaceAgentOptionsData = {};
         this.getActiveRecords();
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
             if (this.queryData != null) {
@@ -433,7 +432,6 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             });
         }
     }
-
 
 }
 

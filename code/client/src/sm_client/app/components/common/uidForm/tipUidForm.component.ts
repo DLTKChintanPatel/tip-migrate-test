@@ -1,13 +1,13 @@
 // LINT_TAG 8F27197EE3792AE4AAD6678698CCDF2DE6E10C18AC4B1FBCBA90E6E7ACAD7AFB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -17,7 +17,6 @@ import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/c
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../findFormAngular/genericFindForm/findFormGrid/findFormGrid.component';
-
 
 var childScope:any = {};
 var parentScope:any = {};
@@ -502,7 +501,7 @@ export class TipUidFormComponent implements OnInit {
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -603,14 +602,13 @@ export class TipUidFormComponent implements OnInit {
         return columns;
     }
 
-
     clickUidOkFunction() {
        // angular.element('#uidForm').modal('hide');
         hideModal('#uidForm');
         try{
             parentScope.uidFormGridClickOK();
         }catch{
-            $log.info('parentScope not found');  
+            // TODO: Fix hlog usage - $log.info('parentScope not found');  
         }
     }
 
@@ -646,7 +644,6 @@ export class TipUidFormComponent implements OnInit {
        // angular.element('#supplierQuery').modal('hide');
     }
 
-
     // showFindForm(pageScope?: any, rows?: any, allowConfirm?: boolean, fromModule?: string, riSupplier?: any, riSiteCode?: any, isScreenViewOnly?: boolean, multiSelect?: boolean) {
     //   //  this.clearFields();
     //     this.findFormComponent.showFindForm();
@@ -666,6 +663,4 @@ export class TipUidFormComponent implements OnInit {
          this.initialize(rows, allowConfirm, fromModule, riSupplier, riSiteCode, isScreenViewOnly, customerNumber);
      }
 }
-
-
 

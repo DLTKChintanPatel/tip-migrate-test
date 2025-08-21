@@ -8,8 +8,6 @@ import { IPInstructionsListRequestDTO } from "src/sm_client/app/common/dataservi
 import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
 import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 
-
-
 @Injectable({
     providedIn: 'root'
 })
@@ -91,7 +89,6 @@ export class SourceNcCriteriaSelectService {
        return columns;
    }
 
-
    getNcTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
     let columns: TipGridColumn[] = [
         {
@@ -116,5 +113,4 @@ export class SourceNcCriteriaSelectService {
     return columns;
 }
 
-  
 }

@@ -1,8 +1,11 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -10,10 +13,10 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { ChActivationComponent } from "./chActivation.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chActivationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CommonModule } from '@angular/common'; 
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
@@ -27,9 +30,12 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ChActivationComponent]
-})
+    declarations: [ChActivationComponent],})
 
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class ChActivationModule {  }
 
 export { ChActivationModule };

@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 import { gridDoubleClick } from '../../tipBasicComponents/grid/grid.component'
@@ -80,7 +80,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ipInspectListGridHelper: GridHelper;
 
-
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService,
         public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
@@ -88,7 +87,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
         this.ipListService = ipInspectListService;
         this.domain.externalDomain = shopFloorExecutionDomain;
@@ -113,10 +112,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
         this.isGridContentReadyExecuted = false;
         
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
         }
-        
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
@@ -281,7 +279,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.navigationService.goToState(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
                     });
@@ -340,7 +338,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             'allowAdding':   false,
         };
 
-
         gridConfig.height = 510;
 
         const superOnIninitialized = gridConfig.onInitialized;
@@ -367,7 +364,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.toolbar = this.ipInspectListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
-        
 
         return gridConfig;
     }

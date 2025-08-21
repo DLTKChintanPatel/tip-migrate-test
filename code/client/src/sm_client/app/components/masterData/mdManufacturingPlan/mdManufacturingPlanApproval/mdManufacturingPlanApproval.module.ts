@@ -1,24 +1,27 @@
 // // LINT_TAG 431E1FB8E8017EEC9BD4190AE9B8E7CB5654B29B1E2C6E3092ED77F1715A0836
 
 'use strict';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { MdManufacturingPlanApprovalComponent } from "./mdManufacturingPlanApproval.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { mdManufacturingPlanApprovalState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
@@ -34,8 +37,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [MdManufacturingPlanApprovalComponent]
-  })
+    declarations: [MdManufacturingPlanApprovalComponent],})
 
 class MdManufacturingPlanApprovalModule { }
 

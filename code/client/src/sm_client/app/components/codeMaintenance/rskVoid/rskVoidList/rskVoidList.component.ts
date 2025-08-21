@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RskVoidListService } from './rskVoidList.service';
 import {RskVoidDomain, RskVoidDomainEventTypes} from '../rskVoid.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class RskVoidList extends BaseComponentController implements OnInit, OnDe
 
     constructor(rskVoidListService: RskVoidListService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskVoidList", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 
         this.rskVoidListService = rskVoidListService;

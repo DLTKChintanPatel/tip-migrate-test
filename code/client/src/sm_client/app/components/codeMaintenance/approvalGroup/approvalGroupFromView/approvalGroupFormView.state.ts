@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.component";
 
 export const approvalGroupFormViewState: Ng2StateDeclaration = { 

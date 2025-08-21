@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -8,7 +8,7 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { IpInspectService } from './ipInspect.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../services/navigation.service';
 import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
@@ -127,7 +127,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     warningMessForSerial: string;
     warningMessForSerialRequired: string;
 
-
     keyDataList: any[];
     currentSelectedKeyData: any;
     currentSelectedKeyDataIndex: number;
@@ -142,8 +141,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     changeStatusTo: string;
     documentEditClosedCommentModel: string;
-
-
 
     @ViewChild('historyModal') historyModal: ElementRef;
     @ViewChild('inspectionProcessCodeModal') inspectionProcessCodeModal: ElementRef;
@@ -264,15 +261,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     @ViewChild('inspectionProcessCodeGridComponent') inspectionProcessCodeGridComponent: GridComponent;
 
-
-
     constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,) {
 		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        this.navigationService = tipSharedService.navigationService;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.updateIpTabUrls();
     }
@@ -304,7 +299,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.allAttachmentBars = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
-
         this.setFlagOfIpCreationValidation(true);
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
@@ -334,8 +328,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipStatus.set("C", this.vari[0].COMPLETED);
         }
 
-        if (this.stateInfoService.getCurrentState().ipSelectRow) {
-            this.domain.ipSelectRow = this.stateInfoService.getCurrentState().ipSelectRow;
+        if ((this.stateInfoService.getCurrentState() as any).ipSelectRow) {
+            this.domain.ipSelectRow = (this.stateInfoService.getCurrentState() as any).ipSelectRow;
             this.domain.inspectDetails = {};
         }
         this.newRec = {};
@@ -428,8 +422,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-
-
     getNcPwAdmin () {
         let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -439,7 +431,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipInspectService.getNcPwAdmin(params)
             .subscribe( data => {
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigationService.goToState( 'error', { "data": data.message } );
                 } else {
                     this.domain.ncPwAdmin = data.ncPwAdmin;
                 }
@@ -449,7 +441,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     getIpSetup() {
         this.ipInspectService.getIpSetup().subscribe( data => {
             if ( data.message ) {
-                this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                this.navigationService.goToState( 'error', { "data": data.message } );
             } else {
                 this.domain.ipSetup = data.ipSetup;
             }
@@ -459,8 +451,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     activate () {
         super.activate();
     }
-
-
 
     getFlagChange () {
         return this.domain.getFlagChange();
@@ -499,7 +489,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         //create update
     }
 
-
     getAllHistory(self) {
         this.showLimitedRecord = false;
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
@@ -509,7 +498,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.showLimitedRecord = true;
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
-
 
     // Handle user selected row.
     userSelectedIpRow () {
@@ -524,13 +512,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }, 500);
     }
 
-
-
     itemMasterClickOk() {
         this.saveNewIpRecord();
     }
-
-
 
     // Leave history modal
     leaveHistoryModal () {
@@ -542,8 +526,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.navigateToTab();
         }
     }
-
-
 
     handleValidationErrors ( message, lookUpValidate?: boolean ) {
         let errors;
@@ -857,8 +839,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-
-
     async setDataForNewRecord(isInitiating?) {
         this.invalidSerialRangeMessage = "";
         this.invalidSerialRange = false;
@@ -969,8 +949,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.doFocusAndHighlight('typeCode');
     }
 
-
-
     openSerial () {
         this.setTpTrans ( "ipCreate" );
         this.getSerialNums().then(() => {
@@ -1017,8 +995,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         }
     }
-
-
 
     checkforNotCompeteSnOperations () {
         if (lodash.isEqual("T", this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) ) {
@@ -1076,8 +1052,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.selectedSerialNumberListUpdate();
         }
     }
-
-
 
     isTraceable () {
         if ( this.isSerialized() ) {
@@ -1208,8 +1182,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return gridConfig;
     }
 
-
-
     openInpspectionProcessCodeModal () {
         if ('T' != this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm) {
             this.setIpInspectMessage ( this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED );
@@ -1320,25 +1292,21 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return columns;
     }
 
-
-
     navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist', params );
+            this.navigationService.goToState( 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist', params );
         } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectlist', params );
+            this.navigationService.goToState( 'app.ipinspect.ipinspectlist', params );
         }
     }
-
-
 
     navigateToInspTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', params );
+            this.navigationService.goToState( 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', params );
         } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectinspect', params );
+            this.navigationService.goToState( 'app.ipinspect.ipinspectinspect', params );
         }
     }
 
@@ -1355,8 +1323,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
         return false;
     }
-
-
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus == 'SFE' ) {
@@ -1398,8 +1364,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.externalDomain.refreshData = true;
         }
     }
-
-
 
     // Ip Type save
 
@@ -1469,10 +1433,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                        this.navigationService.goToState( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
-                        this.uiRouter.stateService.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                        this.navigationService.goToState( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
                     }
                 }
             });
@@ -1810,8 +1774,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-
-
     /**Save custom element data in DB*/
     saveCustomElementsData (ipsn) {
         let dataToSave = this.createCustomElemenetDataDto();
@@ -1950,8 +1912,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipSelectRow = record;
     }
 
-
-
     stepOrderFindFormGridClickOK(selectedRow) {
         if (selectedRow.length > 0 && selectedRow[0].workOrder) {
             this.newRec.stepOrder = selectedRow[0].stepOrder;
@@ -1979,7 +1939,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return true;
         }
     }
-
 
     reportLayoutSet() {
         if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
@@ -2357,8 +2316,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         });
     }
 
-
-
     updateRecordLockWithNewSession(moduleCode, lockSn) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -2366,7 +2323,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-
 
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
@@ -2379,8 +2335,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         });
     }
-
-
 
     skipLotModalSkipClicked() {
         this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecordActual;
@@ -2404,8 +2358,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.findFormLoaded.ncWorkflow = false;
         }, 0);
     }
-
-
 
     startStampClickEvent(element) {
         if (element.elementType == 'datetimewithstamp') {
@@ -2524,7 +2476,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.tipSharedService.uiRouter.stateService.go(
+            this.tipSharedService.navigationService.goToState(
                 this.domain.stateToReturn, 
                 {"sessionSn": this.domain.sessionSn},
             );
@@ -2540,7 +2492,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
-                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+                this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
         }
     }

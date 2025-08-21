@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -31,7 +32,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("mdTaskCodeList", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 
         this.mdTaskCodeListService = mdTaskCodeListService;

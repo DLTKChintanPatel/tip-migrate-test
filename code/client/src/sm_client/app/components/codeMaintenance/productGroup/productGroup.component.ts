@@ -1,17 +1,16 @@
 // LINT_TAG 12425DF078C4D65C94A2BBCCFBD1A4E39BFAF31153FE0C15188048750D478BB3
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from './productGroupCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { ProductGroupService } from './productGroup.service'
 import  { ProductGroupDomain } from './productGroup.domain'
-import lodash from "lodash"
-
-
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'product-group',
@@ -43,7 +42,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
             this.vari = this.angularDataService.returnLanguage();
         });
 
-      
     }
 
     ngOnInit(): void {
@@ -55,12 +53,10 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         super.onDestroy();
     }
 
-
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
 
-  
     cancelData() {
         if (this.domain.newRecord) {
             if (this.domain.currentSelectedRecord) {
@@ -101,7 +97,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
         this.productGroupService.deleteOrReactivateProductGroup( params )
             .subscribe( data => {
-                $log.info( 'productGroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -129,7 +125,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
                     this.productGroupService.deleteOrReactivateProductGroup( params )
                         .subscribe( data => {
-                            $log.info( 'productGroup: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU

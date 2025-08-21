@@ -3,7 +3,8 @@
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ApqProcessReportTypeIntroductionService } from './apqProcessReportTypeIntroduction.service';
 import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
@@ -34,8 +35,8 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
         
         this.apqProcessReportTypeIntroductionService = apqProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

@@ -3,7 +3,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {EventsDomain} from "../events.domain";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsSegmentRelationService} from "./eventsSegmentRelation.service";
@@ -27,7 +27,6 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsSegmentRelationService: EventsSegmentRelationService;
-
 
     eventSegmentRelListGridContainer: string;
     eventSegmentRelListGenericName: string;
@@ -142,7 +141,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -185,7 +184,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
@@ -408,11 +407,11 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

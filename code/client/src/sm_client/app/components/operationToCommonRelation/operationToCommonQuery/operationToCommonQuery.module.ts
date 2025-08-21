@@ -1,14 +1,19 @@
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {operationToCommonQueryState} from "./operationToCommonQuery.state";
+// 
+// MIGRATION: State import disabled
+// import {operationToCommonQueryState} from [state file];
 import {OperationToCommonQuery} from "./operationToCommonQuery.component";
 import {DxCheckBoxModule} from "devextreme-angular";
-import {OperationFindFormModule} from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
 @NgModule({
     imports: [
@@ -18,11 +23,8 @@ import {OperationFindFormModule} from "../../common/findFormAngular/operationFin
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,
-        OperationFindFormModule,
-
-    ],
-    declarations: [OperationToCommonQuery]
-})
+        OperationFindFormModule],
+    declarations: [OperationToCommonQuery],})
 class OperationToCommonQueryModule { }
 
 export { OperationToCommonQueryModule };

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {StandardTextQuery} from './standardTextQuery.component';
 
 export const standardTextQueryState: Ng2StateDeclaration = { 

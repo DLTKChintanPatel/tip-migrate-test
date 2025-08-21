@@ -1,11 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { TipSkillLevelOverrideComponent } from "./tipSkillLevelOverride.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
@@ -13,13 +12,11 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
         BrowserModule,
         FormsModule,
         GridModule,
-        TipAttachmentBarModule,
-    ],
+        TipAttachmentBarModule],
     declarations: [TipSkillLevelOverrideComponent],
     exports: [
         TipSkillLevelOverrideComponent
-    ]
-})
+    ],})
 class TipSkillLevelOverrideModule { }
 
 export { TipSkillLevelOverrideModule };

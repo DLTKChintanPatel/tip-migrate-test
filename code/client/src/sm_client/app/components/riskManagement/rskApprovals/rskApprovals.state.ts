@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { RskApprovalsComponent } from "./rskApprovals.component";
 
 export const rskApprovalsState: Ng2StateDeclaration = {

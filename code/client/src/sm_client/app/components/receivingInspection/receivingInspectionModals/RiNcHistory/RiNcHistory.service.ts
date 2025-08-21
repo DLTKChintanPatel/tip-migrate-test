@@ -167,6 +167,5 @@ export class RiNcHistoryService {
         return columns;
     }
 
-    
 }
 

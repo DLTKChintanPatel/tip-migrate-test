@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { MenuItemAccess }  from './menuItemAccess.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { menuItemAccessState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { SecurityGroupListModule } from './securityGroupList/securityGroupList.module';
-import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDetails/menuItemAccessDetails.module";
+import { MenuItemAccessDetailsModule } from './menuItemAccessDetails/menuItemAccessDetails.module';
 
 @NgModule({
   imports: [
@@ -21,7 +25,7 @@ import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDet
     MenuItemAccessDetailsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   declarations: [ MenuItemAccess ],
   
 })

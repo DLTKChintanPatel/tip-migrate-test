@@ -86,12 +86,5 @@ export class TraceableConfigurationService {
         return this.angularDataService.listStockRoomLocation(params);
     }
 
-
-
-
-
-
-
-   
 }
 

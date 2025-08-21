@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SkipLot} from './skipLot.component';
 
 export const skipLotState: Ng2StateDeclaration = { 

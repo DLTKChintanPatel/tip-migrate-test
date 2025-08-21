@@ -1,13 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { SerialNumAssignmentsQuery }  from './serialNumAssignmentsQuery.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { SerialNumAssignmentsQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipAttributeDirectivesModule } from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -16,12 +21,13 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
 import { ModelNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
 import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
-import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
   imports: [TipTrimSpaceModule, CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    FormsModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    FormsModule,
     TipAttributeDirectivesModule,
     TipDateFieldModule,
     LoginIdFindFormModule,
@@ -32,10 +38,8 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     ModelNumberFindFormModule,
     SerialAssignFindFormModule,
     ProjectFindFormModule
-  ],
-  declarations: [ SerialNumAssignmentsQuery ],
-  
-})
+    ],
+  declarations: [ SerialNumAssignmentsQuery ],})
 class SerialNumAssignmentsQueryModule { }
 
 export { SerialNumAssignmentsQueryModule };

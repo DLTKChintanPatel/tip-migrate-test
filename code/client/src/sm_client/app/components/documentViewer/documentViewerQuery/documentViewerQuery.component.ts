@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
 import {DocumentViewerDomain} from '../documentViewer.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +12,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -20,7 +20,7 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -118,13 +118,13 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     constructor(documentViewerQueryService: DocumentViewerQueryService, 
             documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
         
         this.documentViewerQueryService = documentViewerQueryService;
         this.angularDataService = tipSharedService.angularDataService;7
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
@@ -204,7 +204,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.resultList;
-                this.uiRouter.stateService.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                this.navigationService.goToState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
             }
         });
     }
@@ -388,7 +388,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
             this.documentViewerQueryService.getDmPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -488,7 +488,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.businessUnitList = data.businessUnitList;
                     if (data.businessUnitList.length == 1) {
                         this.domain.originalGridData = data.resultList;
-                        this.uiRouter.stateService.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                        this.navigationService.goToState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
                     } else {
                         showModal('#dmViewerBusinessUnitModal');
                     }
@@ -509,7 +509,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let businessUnitGridData = e.component.getVisibleRows().map(row => row.data);
             if (businessUnitGridData.length > 0) {

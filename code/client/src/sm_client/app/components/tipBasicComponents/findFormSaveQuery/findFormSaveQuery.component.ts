@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 
@@ -96,7 +96,6 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     initializeFindFormSaveQuery () {
             this.initiateSaveQueryFields();
     }
-    
 
     savedQueryChanged() {
         if (!isNullOrEmpty(this.selectedQuery)) {
@@ -216,7 +215,6 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.closeModal(this.savePromptElement.nativeElement);
     }
 
-
     openModal(element) {
         ($(element) as any).modal('show');
     }
@@ -267,4 +265,4 @@ type FindFormDataType = {
 type SelectedQuery = {
     configName?: string,
     gUserSettingPk?: number
-}
+}// Missing CommonModule export

@@ -1,14 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmParentDocumentState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DmParentDocumentComponent } from "./dmParentDocument.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
+// BrowserModule removed - should only be used in app.module.ts
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -31,13 +35,13 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { LinkedNcCreationPromptModule } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
-import { FileFormModule } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.module"
+import { FileFormModule } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.module";
 
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
-    BrowserModule,
+    // BrowserModule removed - CommonModule is sufficient for feature modules
     TipAdminUiDrawerModule,
     TipQaUiModule,
     GridModule,
@@ -65,8 +69,5 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ DmParentDocumentComponent ]
-})
-class DmParentDocumentModule { }
-
-export { DmParentDocumentModule };
+  declarations: [ DmParentDocumentComponent ],})
+export class DmParentDocumentModule {}

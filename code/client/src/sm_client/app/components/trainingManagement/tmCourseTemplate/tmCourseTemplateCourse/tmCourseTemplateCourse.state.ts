@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmCourseTemplateCourse } from "./tmCourseTemplateCourse.component";
 
 export const tmCourseTemplateCourseState: Ng2StateDeclaration = {

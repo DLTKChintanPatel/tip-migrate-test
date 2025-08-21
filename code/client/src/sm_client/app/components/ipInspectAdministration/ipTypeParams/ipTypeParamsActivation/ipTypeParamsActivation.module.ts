@@ -1,16 +1,20 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipTypeParamsActivationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { IpTypeParamsActivation } from './iptypeParamsActivation.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
   imports: [
@@ -22,8 +26,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [IpTypeParamsActivation]
-})
+  declarations: [IpTypeParamsActivation],})
 class IpTypeParamsActivationModule { }
 
 export { IpTypeParamsActivationModule };

@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
@@ -49,7 +49,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         public domain: AuditProcessDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
             this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
         } else {
@@ -61,9 +61,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     setPwadmin() {
         if (objectIsEmpty(this.domain.amPwadmin)) {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
-                $log.info('get AMPWADMIN: ', data);
+                // TODO: Fix hlog usage - $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.tipSharedService.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.domain.setAmPwadmin(data.pwadmin);
                     this.isAmSchedulingDisabled = true;
@@ -100,7 +100,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params) {
-        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', params);
+        this.tipSharedService.navigationService.goToState('app.auditprocess.auditidentification', params);
     }
 
     setRecord(record) {
@@ -316,7 +316,6 @@ export class AuditProcessCommonController extends BaseComponentController {
             elementToView.isFlowOverIconVisible = true;
         }
 
-
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -502,7 +501,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    
     /**Save custom element data in DB*/
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDto();

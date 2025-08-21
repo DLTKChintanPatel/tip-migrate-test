@@ -16,12 +16,12 @@ import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -47,7 +47,8 @@ import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.compo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
-import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
+// MIGRATION: State import disabled - converted to Angular Router
+// import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
@@ -186,7 +187,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
         this.dmProcessService.getDmPwAdmin(params)
             .subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -226,7 +227,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -234,7 +235,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.dmTypeSelectOkClick();
@@ -305,7 +306,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let data = {
                         "params": this.domain.lastQuery
                     };
-                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmlist', { "data": data });
+                    this.navigationService.goToState('app.documentmanagement.dmprocess.dmlist', { "data": data });
                 }
             }
             this.isObsoleteFlag = false;
@@ -590,7 +591,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "businessUnit":      this.userData.businessUnit
         };
         this.dmProcessService.validateDocumentAttachment(params).subscribe(data => {
-            $log.info("validateDocumentAttachment result: ", data);
+            // TODO: Fix hlog usage - $log.info("validateDocumentAttachment result: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message).then(() => {
                     this.selectFiles();
@@ -815,7 +816,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     createDmDocument(): void {
         this.unlockDm();
-        $log.info("createDmDocument: ", this.documentNames[0]);
+        // TODO: Fix hlog usage - $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
         this.domain.saveDataDisable = false;
         if (this.createDm.type.autoSaveDoc === "T") {
@@ -840,7 +841,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 if (uploadSuccessful) {
                     params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
-                        $log.info("saveOrUpdateDmDocument response: ", data);
+                        // TODO: Fix hlog usage - $log.info("saveOrUpdateDmDocument response: ", data);
                         if (data.message && data.message != "AUTO_PROCESS") {
                             if (data.validationFailed){
                                 this.handleValidationErrors(data.message, data.validationFailed);
@@ -868,7 +869,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         } else {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                            this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                         }
                     });
                 }
@@ -878,7 +879,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
             } else {
-                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
             }
         }
     }
@@ -1194,13 +1195,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {}, { "reload": true});
+                        this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {}, { "reload": true});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                        this.navigationService.goToState('app.documentmanagement.dmprocess.dmapprovals', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
+                        this.navigationService.goToState('app.documentmanagement.dmprocess.dmrelease', {});
                     } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmreleaseddocument', {});
+                        this.navigationService.goToState('app.documentmanagement.dmprocess.dmreleaseddocument', {});
                     }
                 } else {
                     this.showWarningMessage("UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR");
@@ -1468,11 +1469,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.makeDmCopy();
 
                 if (params.toState == "WE") {
-                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                    this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                 } else if (params.toState == "WA") {
-                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                    this.navigationService.goToState('app.documentmanagement.dmprocess.dmapprovals', {});
                 } else if (params.toState == "WR") {
-                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
+                    this.navigationService.goToState('app.documentmanagement.dmprocess.dmrelease', {});
                 }
 
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
@@ -1616,7 +1617,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     } else {
                         //set new dmRecord
                         this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
-                        
 
                         //reset domain copy
                         this.domain.makeDmCopy();
@@ -1680,7 +1680,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     copyToClipboard(): void {
         const dmRecord: ExtendedDmData = this.domain.dmData;
         const params: ClipboardLinkParamsType = {
-            "state"        : dmParentDocumentState.name,
+            "state"        : "app.documentmanagement.dmprocess.dmevaluation.dmparentdocument",
             "snKey"        : "dmsn",
             "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
             "businessUnit" : dmRecord.dmRecord.businessUnit
@@ -1742,7 +1742,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return this.tipSharedService.stateInfoService.getCurrentState().includes(stateString);
     }
 
-    
     showDmSubscription() {
         this.dmSubscriptionComponent.loadComponent()
             .then(element => {

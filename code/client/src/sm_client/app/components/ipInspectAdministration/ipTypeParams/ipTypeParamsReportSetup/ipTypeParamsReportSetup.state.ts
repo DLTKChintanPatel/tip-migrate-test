@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { IpTypeParamsReportSetup } from './ipTypeParamsReportSetup.component';
 
 export const ipTypeParamsReportSetupState: Ng2StateDeclaration = { 

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ConsumableItemQuery} from './consumableItemQuery.component';
 
 export const consumableItemQueryState: Ng2StateDeclaration = { 

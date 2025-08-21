@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {MassDocReassignmentService} from './massDocReassignment.service';
 import {MassDocReassignmentDomain} from './massDocReassignment.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -33,7 +33,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     constructor(massDocReassignmentService: MassDocReassignmentService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("massDocReassignment", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
         this.domain = massDocReassignmentDomain;
@@ -68,7 +68,6 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here
@@ -108,7 +107,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     isMassDocViewOnly() {
         let isViewOnly = false;
-        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.uiRouter.globals.current.name.includes("massdocreassignmentquery") || this.isSelectedRowsBuMismatchedWithUserBu()) {
+        if (!this.isEditAccess() || !this.domain.currentSelectedRecord || this.domain.selectionValidationFail || this.navigationService.getCurrentState().name.includes("massdocreassignmentquery") || this.isSelectedRowsBuMismatchedWithUserBu()) {
             isViewOnly = true;
         }
         return isViewOnly;

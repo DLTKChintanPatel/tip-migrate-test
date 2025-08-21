@@ -2,7 +2,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -25,7 +24,7 @@ import { isNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'issued-to-update',
@@ -59,7 +58,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('issuedToUpdate', angularDataService, navigationService, null, tipSharedService);
 
         this.issuedToUpdateService = issuedToUpdateService;
@@ -126,7 +125,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
-            this.uiRouter.stateService.go('app.dashboard');
+            this.navigationService.goToState('app.dashboard');
         }
     }
 
@@ -524,4 +523,4 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

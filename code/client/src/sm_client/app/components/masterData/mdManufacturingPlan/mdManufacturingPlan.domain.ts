@@ -12,6 +12,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS, MODULE_NAME } from '
 import { TipAttachmentBarCoreComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
     'UPDATE_LANG' | 

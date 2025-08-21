@@ -21,5 +21,4 @@ export class CaReportsActionPendingService {
     return this.angularDataService.addMRUEntry(mapName, entry);
   }
 
-
 }

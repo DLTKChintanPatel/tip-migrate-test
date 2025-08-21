@@ -1,14 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { riMaintainLocByInspectionQueryState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiMaintainLocByInspectionQuery } from './riMaintainLocByInspectionQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { RouterModule } from "@angular/router";
+import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import {SupplierFindFormModule} from "../../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import {WarehouseFindFormModule} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
@@ -17,7 +21,7 @@ import {PoNumberFindFormModule} from "../../../../common/findFormAngular/poNumbe
 import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
-import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -36,10 +40,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
         PoNumberFindFormModule,
         PartNumberFindFormModule,
         LocationFindFormModule,
-        ReceiverFindFormModule,
-    ],
-  declarations: [RiMaintainLocByInspectionQuery]
-})
+        ReceiverFindFormModule],
+  declarations: [RiMaintainLocByInspectionQuery],})
 class RiMaintainLocByInspectionQueryModule { }
 
 export { RiMaintainLocByInspectionQueryModule };

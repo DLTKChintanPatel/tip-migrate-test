@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -26,11 +29,12 @@ import { SmSurveyResultsModule } from "./smSurveyResults/smSurveyResults.module"
 import { SmSupplierRecoveryModule } from "./smSupplierRecovery/smSupplierRecovery.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { supplierMasterState } from ...;
+// 
+// MIGRATION: State import disabled
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
 import { SmRatingHistoryModule } from "./smRatingHistory/smRatingHistory.module";
 import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/SupplierMasterAuditTrail.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+// TipNavigationBarModule import removed - invalid reference
 
 @NgModule({
     imports: [
@@ -59,11 +63,9 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         SmAssociatedSubtiersModule,
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
-        TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [SupplierMasterComponent],
-})
+    declarations: [SupplierMasterComponent],})
 
 export class SupplierMasterModule {};

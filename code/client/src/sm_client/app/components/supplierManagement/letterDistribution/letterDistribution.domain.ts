@@ -10,6 +10,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LetterDistributionDomainEventTypes = DomainEventTypes;
 

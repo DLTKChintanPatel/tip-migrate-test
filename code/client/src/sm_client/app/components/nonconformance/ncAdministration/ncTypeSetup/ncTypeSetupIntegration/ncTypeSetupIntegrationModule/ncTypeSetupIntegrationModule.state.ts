@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NcTypeSetupIntegrationModule } from './ncTypeSetupIntegrationModule.component';
 
 export const ncTypeSetupIntegrationModuleState: Ng2StateDeclaration = { 

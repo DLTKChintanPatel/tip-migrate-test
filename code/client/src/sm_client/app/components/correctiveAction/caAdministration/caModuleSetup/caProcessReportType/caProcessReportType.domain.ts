@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {CaProcessReportFullDTO} from "../../../../../common/dataservice/dto/CaProcessReportFullDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

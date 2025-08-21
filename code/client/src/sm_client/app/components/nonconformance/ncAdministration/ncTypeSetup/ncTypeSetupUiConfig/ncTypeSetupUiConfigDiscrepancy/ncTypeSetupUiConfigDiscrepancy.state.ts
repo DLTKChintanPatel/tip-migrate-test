@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcDiscrepancyComponent } from 'src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.component';
 
 export const ncTypeSetupUiConfigDiscrepancyState: Ng2StateDeclaration = { 

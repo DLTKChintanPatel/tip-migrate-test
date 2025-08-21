@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import lodash from "lodash";
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -272,12 +271,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 this.selectedApqTaskPlanRowIndex = this.selectedApqTaskPlanRowIndex ? this.selectedApqTaskPlanRowIndex : 0;
-                $log.info("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex >= 0)
                     e.component.selectRowsByIndexes([this.selectedApqTaskPlanRowIndex]);
                 else if (this.apqTaskPlanGridData && this.apqTaskPlanGridData.length > 0) {
@@ -299,13 +298,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
                 return;
             }
             let currentRow = e.component.getRowIndexByKey( e.key );
-            $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
+            // TODO: Fix hlog usage - $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
             if ( this.selectedApqTaskPlanRowIndex !== currentRow ) {
                 if (this.isModified && this.isTaskPlanGridCellUpdating) {
                     // if a record modified and we select an editing cell then selection event was triggering before update completed
@@ -313,7 +312,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     // so we will select the row after update is successful
                     this.indexNeedsToBeSelectedAfterUpdate = currentRow;
                 } else {
-                    $log.info("selecting from Editing Start", currentRow);
+                    // TODO: Fix hlog usage - $log.info("selecting from Editing Start", currentRow);
                     e.component.selectRowsByIndexes([currentRow]);
                 }
             }
@@ -324,7 +323,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
-                    $log.info("cancel edit ", e.data);
+                    // TODO: Fix hlog usage - $log.info("cancel edit ", e.data);
                     e.cancel = true;
                 } else if ((e.column.dataField == 'dateCompleted' && !this.isOkToCompleteTask(this.currentSelectedTask))) {
                     e.cancel = true;
@@ -335,7 +334,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
                 (row) => this.isTaskCompleted(row),
@@ -344,14 +343,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
-                $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
                     if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
                             this.triggerTaskPlanSave().then( (isSaved) => {
                                 if (isSaved) {
-                                    $log.info("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
+                                    // TODO: Fix hlog usage - $log.info("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                     e.component.selectRowsByIndexes([currentRow]);
                                     this.updateViews();
                                 }
@@ -365,14 +364,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoved', e );
             e.component.saveEditData();
             this.isModified = true;
             this.triggerTaskPlanSave();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -402,7 +401,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         gridConfig.onCellClick = (e) => {
             if (e.data) {
-                $log.info( 'onCellClick', e );
+                // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes( [e.rowIndex] );
@@ -411,13 +410,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             let rowNeedsToBeUpdate = this.apqTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
             if (rowNeedsToBeUpdate) {
                 lodash.merge(rowNeedsToBeUpdate, e.data);
             }
             if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
-                $log.info("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
                 e.component.selectRowsByIndexes([this.indexNeedsToBeSelectedAfterUpdate]);
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
@@ -431,7 +430,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             this.isTaskPlanGridCellUpdating = true;
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
@@ -1251,7 +1250,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.uiRouter.stateService.go('app.advproductquality.apqprocessing');
+            this.navigationService.goToState('app.advproductquality.apqprocessing');
         });
     }
 
@@ -1262,7 +1261,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         this.apqTaskPlanService.getApqTaskPlanList( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1653,7 +1652,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {

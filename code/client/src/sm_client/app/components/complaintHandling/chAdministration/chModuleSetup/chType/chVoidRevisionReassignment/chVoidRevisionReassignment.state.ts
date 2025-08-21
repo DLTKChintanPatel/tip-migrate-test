@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignment.component";
 
 export const chVoidRevisionReassignmentState: Ng2StateDeclaration = {

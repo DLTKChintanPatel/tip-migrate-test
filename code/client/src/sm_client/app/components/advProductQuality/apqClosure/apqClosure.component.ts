@@ -3,10 +3,9 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import lodash from 'lodash';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
@@ -31,7 +30,6 @@ import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMe
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
     closureComment?: string,
@@ -78,7 +76,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -162,17 +160,12 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.dataModified();
     }
 
-
-
-
-
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
     }
-    
 
     initializeUILayout(): void {
         this.loadUILayout().then(() => {
@@ -212,8 +205,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
-
-    
 
     initUISortingOptions(): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
@@ -282,7 +273,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         };
     }
 
-
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.initAttachmentBars();
         this.defaultUiFields();
@@ -299,12 +289,12 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -421,7 +411,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -463,7 +453,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     isApqStatusWCL() {
         return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WCL');
     }
-
 
     defaultUiFields () {
         this.adminDrawerView = [];

@@ -1,15 +1,19 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caTypeRelFactoryCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaTypeRelFactoryCode } from "./caTypeRelFactoryCode.component";
-import { FactoryFindFormModule } from "../../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { FactoryFindFormModule } from './caTypeRelFactoryCode.component';
 
 @NgModule({
   imports: [
@@ -21,9 +25,11 @@ import { FactoryFindFormModule } from "../../../../../../common/findFormAngular/
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ CaTypeRelFactoryCode ],
-  
-})
+  declarations: [ CaTypeRelFactoryCode ],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class CaTypeRelFactoryCodeModule { }
 
 export { CaTypeRelFactoryCodeModule };

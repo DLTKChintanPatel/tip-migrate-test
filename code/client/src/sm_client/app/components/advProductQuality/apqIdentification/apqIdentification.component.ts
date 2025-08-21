@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import lodash from "lodash";
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -139,7 +138,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 this.apqsn = Number.parseInt(apqsn);
             }
         } else {
-            this.apqsn = uiRouter.globals.params.apqsn;
+            this.apqsn = this.navigationService.getCurrentParams().apqsn;
         }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -147,7 +146,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -377,12 +376,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         // this.domain.uiLayout = result; // TODO:
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -562,7 +561,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -1763,4 +1762,4 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

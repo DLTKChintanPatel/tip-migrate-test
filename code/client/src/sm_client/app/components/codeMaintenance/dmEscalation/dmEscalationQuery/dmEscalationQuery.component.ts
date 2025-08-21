@@ -4,14 +4,14 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmEscalationQueryService } from './dmEscalationQuery.service';
 import {DmEscalationDomain} from '../dmEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
 import { DmTypeFindFormComponent } from '../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
@@ -33,10 +33,8 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(DmNumberFindFormComponent) dmNumberFindFormComponent: DmNumberFindFormComponent;
     @ViewChild(DmTypeFindFormComponent) dmTypeFindFormComponent: DmTypeFindFormComponent;
 
-
-
     constructor(dmEscalationQueryService: DmEscalationQueryService, angularDataService: AngularDataService, 
-        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmEscalationQuery", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
         
         this.dmEscalationQueryService = dmEscalationQueryService;

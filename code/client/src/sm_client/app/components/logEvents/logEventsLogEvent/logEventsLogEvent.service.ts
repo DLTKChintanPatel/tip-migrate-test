@@ -9,7 +9,6 @@ import {map} from "rxjs/operators";
 import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
 import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root',
 })

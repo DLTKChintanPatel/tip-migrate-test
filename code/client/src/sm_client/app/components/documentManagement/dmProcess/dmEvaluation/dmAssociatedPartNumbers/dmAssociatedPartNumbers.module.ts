@@ -1,15 +1,19 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 
 import { DmAssociatedPartNumbers } from './dmAssociatedPartNumbers.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmAssociatedPartNumbersState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
@@ -23,9 +27,5 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [DmAssociatedPartNumbers],
-  
-})
-class DmAssociatedPartNumbersModule { }
-
-export { DmAssociatedPartNumbersModule };
+  declarations: [DmAssociatedPartNumbers],})
+export class DmAssociatedPartNumbersModule {}

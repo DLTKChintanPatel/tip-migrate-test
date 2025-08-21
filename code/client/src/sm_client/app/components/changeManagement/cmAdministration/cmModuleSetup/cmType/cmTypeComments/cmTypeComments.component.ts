@@ -110,4 +110,4 @@ export class CmTypeCommentsComponent extends CmTypeCommonController implements O
         };
         setHtmlConfigToComponent(this.cmTypeCommentsEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

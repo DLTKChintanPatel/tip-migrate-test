@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {InternalCustSerialNumRelQuery} from "./internalCustSerialNumRelQuery.component";
 
 export const internalCustSerialNumRelQueryState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'

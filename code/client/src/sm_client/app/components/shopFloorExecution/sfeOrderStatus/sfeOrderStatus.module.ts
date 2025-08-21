@@ -1,14 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeOrderStatusState } from ...;
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -23,5 +26,5 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
     ],
     exports: [
         SfeOrderStatusComponent
-    ]
-})
+    ],})
+export class SfeOrderStatusModule {}

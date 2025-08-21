@@ -5,12 +5,11 @@ import { ApprovalGroupDomain } from "../../approvalGroup.domain";
 import { ApprovalGroupService } from "../../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../../approvalGroupCommon.controller";
 import { ApprGrpRelationOverviewService } from "./apprGrpRelationOverview.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ApprGroupsOverviewDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsOverviewDTO.model";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-
 
 @Component({
     selector: 'appr-grp-relation-overview',
@@ -62,9 +61,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
             this.loadApprGrpRelationOverviewGridData();
         }
 
-     
     }
-
 
     loadApprGrpRelationOverviewGridData() {
         let params: ApprGroupsRequestDTO = {
@@ -74,7 +71,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
         };
         this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params)
             .subscribe(data => {
-                $log.info('apprGrpRelationOverviewGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('apprGrpRelationOverviewGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -94,5 +91,4 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
         return gridConfig;
     }
 
-
-}
+}// Missing CommonModule export

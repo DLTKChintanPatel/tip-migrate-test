@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaNotification } from "./notification.component";
 
 export const caNotificationState: Ng2StateDeclaration = { 

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ModelNumberInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/modelNumberInfoResponseDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';

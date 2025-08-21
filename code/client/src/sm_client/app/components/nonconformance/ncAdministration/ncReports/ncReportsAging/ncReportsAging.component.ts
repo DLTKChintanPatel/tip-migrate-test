@@ -3,9 +3,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -28,7 +26,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncHistoryReportRequestDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -139,8 +137,8 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
 
     constructor(ncReportsAgingService: NcReportsAgingService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReportsAging", ncReportsAgingService,angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncReportsAging", ncReportsAgingService,angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -506,7 +504,6 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
     defectLocationFindFormGridClickOK ( selectedRow : DefectLocationFindFormEvent ) {
         this.record.lineDefectLocation = selectedRow[0].defectLocation;
     }
-
 
     trackTabBy(obj: any) {
 		return obj.value;

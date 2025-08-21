@@ -1,15 +1,19 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caTypeRelCauseCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaTypeRelCauseCode } from "./caTypeRelCauseCode.component";
-import { CauseCodeFindFormModule } from "../../../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
+import { CauseCodeFindFormModule } from './caTypeRelCauseCode.component';
 
 @NgModule({
   imports: [
@@ -21,9 +25,6 @@ import { CauseCodeFindFormModule } from "../../../../../../common/findFormAngula
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ CaTypeRelCauseCode ],
-  
+  declarations: [ CaTypeRelCauseCode ]
 })
-class CaTypeRelCauseCodeModule { }
-
-export { CaTypeRelCauseCodeModule };
+export class CaTypeRelCauseCodeModule {}

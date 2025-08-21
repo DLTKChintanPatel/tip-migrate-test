@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { cloneDeep } from "lodash";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
@@ -14,14 +15,12 @@ import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain
 import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
-
 @Component({
     selector: 'host-mapping',
     templateUrl: './hostMapping.html'
 })
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-   
     hostOrganization: string;
     inboundOptionsDataKey: string;
     outboundOptionsDataKey: string;
@@ -41,7 +40,6 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     warehouseList: WarehouseFilterItem[];
     gridAgentOrganizationConfig: TipGridConfig<any>;
     gridAgentWarehouseConfig: TipGridConfig<any>;
-
 
     constructor(private hostMappingService: HostMappingService ,public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
@@ -333,7 +331,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.agentlog');
+        this.navigationService.goToState('app.configurationinterface.agentlog');
     }
 
 }

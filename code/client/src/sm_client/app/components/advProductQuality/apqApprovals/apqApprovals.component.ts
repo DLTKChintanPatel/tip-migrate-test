@@ -1,10 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAppr } from "src/sm_client/app/common/dataservice/domain/apqAppr.model";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";

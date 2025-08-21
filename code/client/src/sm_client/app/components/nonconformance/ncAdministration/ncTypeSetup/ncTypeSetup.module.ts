@@ -1,13 +1,17 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { NcTypeSetup }  from './ncTypeSetup.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncTypeSetupState } from ...;
+// 
+// MIGRATION: State import disabled
 import { NcTypeSetupNcTypeListModule } from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList.module';
 import { NcTypeSetupActivationModule } from './ncTypeSetupActivation/ncTypeSetupActivation.module';
 import { NcTypeSetupIntegrationModule } from './ncTypeSetupIntegration/ncTypeSetupIntegration.module';
@@ -25,7 +29,7 @@ import { NcTypeSetupProcessReportTypeRelationModule } from "./ncTypeSetupProcess
 import { NcTypeSetupCauseCodeRelationModule } from "./ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation.module";
 import { NcTypeSetupDefectCodeRelationModule } from "./ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.module";
 import { NcTypeSetupDispCodeRelationModule } from "./ncTypeSetupDispCodeRelation/ncTypeSetupDispCodeRelation.module";
-import { NcTypeSetupUiConfigModule } from './ncTypeSetupUiConfig/ncTypeSetupUiConfig.module';
+import { NcTypeSetupUiConfigModule } from "./ncTypeSetupUiConfig/ncTypeSetupUiConfig.module";
 
 @NgModule({
   imports: [
@@ -50,8 +54,7 @@ import { NcTypeSetupUiConfigModule } from './ncTypeSetupUiConfig/ncTypeSetupUiCo
     NcTypeSetupCauseCodeRelationModule,
     NcTypeSetupDefectCodeRelationModule,
     NcTypeSetupDispCodeRelationModule,
-    NcTypeSetupUiConfigModule,
-  ],
+    NcTypeSetupUiConfigModule],
   declarations: [ NcTypeSetup ],
   
 })

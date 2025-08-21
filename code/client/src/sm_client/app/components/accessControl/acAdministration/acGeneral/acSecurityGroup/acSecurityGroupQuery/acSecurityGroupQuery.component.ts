@@ -1,15 +1,15 @@
 // LINT_TAG 52B85ECF10C08D896CE0FDA6D6FA1ED1F7FE8B50A1A7510AEDDA05794553019D
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupQueryService } from './acSecurityGroupQuery.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import DataSource from 'devextreme/data/data_source';
 import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-query',
@@ -84,7 +84,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
             });
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
-            this.uiRouter.stateService.go("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
+            this.navigationService.goToState("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
         });
     }
 

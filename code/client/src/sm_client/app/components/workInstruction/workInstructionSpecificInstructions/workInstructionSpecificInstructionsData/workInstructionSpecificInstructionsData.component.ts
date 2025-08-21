@@ -2,13 +2,13 @@
 'use strict';
 import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
@@ -108,7 +108,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
+    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
         private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
@@ -194,11 +194,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //this.initializeCustomVariable();
         var self = this;
 
-
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_LIST_CHANGED', () => {
             this.loadSpecificInstructionData();
         });
-
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_CHANGED', () => {
             this.loadSpecificInstructionData();
@@ -219,7 +217,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //     // transitionTo() promise will be rejected with
         //     // a 'transition prevented' error
         // });
-
 
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( " tip:logout" );
@@ -432,7 +429,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#generalRoutingOpWarningModal');
@@ -497,10 +494,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
+            // TODO: Fix hlog usage - $log.info("params: ", params);
             const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
             const data = result.body;    
-            $log.info("getAllCustomElements: ", data);
+            // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -690,7 +687,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             let temp = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -880,7 +877,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.onEditorPreparing = (e: any) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1114,7 +1111,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     updateRecordsToElementsRelation() {
         var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
-        $log.info("elements ===>", elements);
+        // TODO: Fix hlog usage - $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1238,14 +1235,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -1267,7 +1264,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.currentSpecificInstructionAuditTrailGridResults = items;
                             if (!self.auditTrailFirstLoad) {
                                 self.currentRecordIndex = 0;
@@ -1282,7 +1279,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
@@ -1780,7 +1777,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }

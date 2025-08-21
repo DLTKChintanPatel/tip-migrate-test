@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {NcNcToChRelation} from './ncNcToChRelation.component';
 
 export const ncNcToChRelationState: Ng2StateDeclaration = { 

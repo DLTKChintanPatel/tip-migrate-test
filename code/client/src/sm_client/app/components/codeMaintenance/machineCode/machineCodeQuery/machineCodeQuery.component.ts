@@ -2,7 +2,6 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
 import { SpcMachineListRequestDTO } from '../../../../common/dataservice/dto/spcMachineListRequestDTO.model';
@@ -10,9 +9,10 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'machine-code-query',
@@ -52,7 +52,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "allowQueryLbu": false,
             "active":        true,
@@ -66,7 +66,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {
             machine:      this.domain.queryData.machine,
             machineDesc:  this.domain.queryData.machineDesc,
@@ -76,7 +76,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         };
         this.machineCodeQueryService.listSpcMachines( params )
             .subscribe( data => {
-                $log.info( 'machineCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'machineCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -85,7 +85,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist');
+                    this.navigationService.goToState('app.codemaintenance.machinecode.machinecodelist');
                 }
             } );
     }

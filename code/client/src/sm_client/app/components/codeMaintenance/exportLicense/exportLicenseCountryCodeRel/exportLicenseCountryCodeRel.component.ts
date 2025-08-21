@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ExportLicenseCountryCodeRelService } from './exportLicenseCountryCodeRel.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
@@ -16,6 +15,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'export-license-country-code-rel',
@@ -132,7 +132,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
@@ -160,7 +160,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -171,7 +171,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== "") {
                 e.data.countryCode = lodash.toUpper(e.data.countryCode);

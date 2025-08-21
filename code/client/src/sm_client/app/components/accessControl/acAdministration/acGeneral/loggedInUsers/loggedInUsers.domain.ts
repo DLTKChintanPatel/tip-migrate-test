@@ -10,7 +10,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_c
 import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";
 
@@ -18,9 +18,7 @@ export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_
     providedIn : 'root',
 })
 
-
 export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, LoggedInUsersDomainEventTypes> {
-    
 
     currentRecordIndex: number;
     currentGridResults: (LoggedInUsersList) [];

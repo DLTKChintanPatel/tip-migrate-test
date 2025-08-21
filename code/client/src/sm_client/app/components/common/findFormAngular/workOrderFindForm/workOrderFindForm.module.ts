@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
@@ -10,7 +10,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
 import { ContractFindFormModule } from '../contractFindForm/contractFindForm.module';
 import { ProjectFindFormModule } from '../projectFindForm/projectFindForm.module';
 import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -31,8 +31,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     ],
     exports: [
         WorkOrderFindFormComponent
-    ]
-})
+    ],})
 class WorkOrderFindFormModule { }
 
 export { WorkOrderFindFormModule };

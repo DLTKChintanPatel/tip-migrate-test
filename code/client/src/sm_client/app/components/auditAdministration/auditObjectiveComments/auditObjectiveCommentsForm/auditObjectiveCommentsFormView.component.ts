@@ -2,21 +2,21 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsFormViewService } from './auditObjectiveCommentsFormView.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'audit-objective-comments-form-view',
@@ -140,7 +140,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                 "reactivate": false
             }
             this.auditObjectiveCommentsFormViewService.saveObjComment(params).subscribe(data => {
-                $log.info("saveObjComment result: ", data);
+                // TODO: Fix hlog usage - $log.info("saveObjComment result: ", data);
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -176,7 +176,6 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
         this.domain.setCurrentGridResults(currentGridResults);
     }
 
-
     isMemoTextReadOnly() {
         return this.domain.isViewOnly() ||
         (this.domain.newRecord == false &&
@@ -211,11 +210,11 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

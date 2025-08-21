@@ -1,7 +1,7 @@
 // LINT_TAG 421074C81303E9BA120F15FBE5C5D615FC2146D4B5342672FA57EC04E39C65CD
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
@@ -27,7 +27,7 @@ export class AcSecurityGroupSprTypeRelService {
             {
 				"id":	'acSecurityGroupSprTypeRelGrid2',
                 "alignment":    'center',
-                "dataField":    'sprTypeDesc' ? 'sprTypeDesc' : '',
+                "dataField":    'sprTypeDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -95,14 +95,14 @@ export class AcSecurityGroupSprTypeRelService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : '',
+                "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : '',
+                "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly',

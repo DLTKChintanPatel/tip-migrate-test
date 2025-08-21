@@ -63,4 +63,4 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         this.tcTabUrlMap.set("tcDetails", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" : "app.traceableconfiguration.tcdetail"); 
     }
    
-}     
+}     // Missing CommonModule export

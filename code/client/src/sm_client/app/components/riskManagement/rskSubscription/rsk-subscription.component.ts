@@ -39,4 +39,4 @@ export class RskSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

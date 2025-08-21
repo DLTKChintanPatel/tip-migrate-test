@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
@@ -141,7 +141,7 @@ export class DashboardService {
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.tipSharedService.uiRouter.stateService.go(navigateToState, { "data": { "params": params } } );
+            this.tipSharedService.navigationService.goToState(navigateToState, { "data": { "params": params } } );
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             // angular.element('#warningMess').modal('show');

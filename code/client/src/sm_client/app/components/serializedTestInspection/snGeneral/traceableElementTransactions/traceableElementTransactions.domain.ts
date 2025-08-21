@@ -18,6 +18,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
 import { ExportLicensePartNumberRel } from '../../../codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 

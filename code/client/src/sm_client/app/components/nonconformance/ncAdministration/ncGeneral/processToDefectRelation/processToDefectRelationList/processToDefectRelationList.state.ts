@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ProcessToDefectRelationList} from './processToDefectRelationList.component';
 
 export const processToDefectRelationListState: Ng2StateDeclaration = { 

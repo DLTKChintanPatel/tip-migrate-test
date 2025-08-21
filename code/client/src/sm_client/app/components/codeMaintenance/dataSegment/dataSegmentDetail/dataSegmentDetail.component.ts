@@ -1,10 +1,10 @@
 'use strict'
 
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
 import { CustomElementDTOExtendedType, DataSegmentDomain, SfeSpcDataEntryUpdateRequestDTOExtendedType } from '../dataSegment.domain';
 import { CleanUpEvents } from '../../../baseComponent.controller';
@@ -69,7 +69,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     timeLapseRowLookUp: CustomElementDTO[];
     timeLapseRowLookUpCount: number;
     toleranceValidationList: { id: string; name: any; }[]
-    navigationService: NavigationService;
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
     vari: any[];
@@ -134,7 +133,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     screenIsViewOnly: boolean;
     showRecordAssetGroupGrid: boolean;
 
-    
     currentCustomGrid: any[];
     assetNumberGroupGrid: any[];
     assetFamilyGroupGrid: any[];
@@ -157,7 +155,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     @ViewChild(InventoryItemNumberFindFormComponent) set inventoryItemNumberFindFormInit(element: InventoryItemNumberFindFormComponent) {
         this.inventoryItemNumberFindFormComponent.componentSetter(element);
     }
-    
 
     constructor(
         dataSegmentDetailService: DataSegmentDetailService,
@@ -200,7 +197,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.initializeVariables();
         this.loadData();
         this.filterSegmentTypeList();
-        if(this.uiRouter.globals.params['initNew']){
+        if(this.navigationService.getCurrentParams()['initNew']){
             this.initNew();
         }
 
@@ -265,7 +262,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        this.redirectToState = this.uiRouter.globals.params['redirectToState'];
+        this.redirectToState = this.navigationService.getCurrentParams()['redirectToState'];
         this.newRecord = false;
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
@@ -279,9 +276,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
     }
 
-
     cleanup(eventType: CleanUpEvents, event: any): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -302,7 +298,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 super.cleanup();
                 this.addCustomElement();
                 doLogout = false;
@@ -843,25 +839,25 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             params.units2 = this.segmentRecord.units2;
             params.isNew = this.newRecord;
             this.dataSegmentDetailService.updateSaveSfeSpcDataEntry(params).subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        if (data.message == 'INVALID_SFE_CRIT_CODE') {
+                if ((data as any).message) {
+                    this.messageDialogBoxService.show(this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        if ((data as any).message == 'INVALID_SFE_CRIT_CODE') {
                             setTimeout(() => {
                                 $('#label').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_MINIMUM') {
+                        } else if ((data as any).message == 'INVALID_MINIMUM') {
                             setTimeout(() => {
                                 $('#spcMinimum').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_TARGET') {
+                        } else if ((data as any).message == 'INVALID_TARGET') {
                             setTimeout(() => {
                                 $('#spcTarget').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_MAXIMUM') {
+                        } else if ((data as any).message == 'INVALID_MAXIMUM') {
                             setTimeout(() => {
                                 $('#spcMaximum').trigger('focus');
                             }, 0);
-                        } else if (data.message == 'INVALID_SAMPLE_SIZE') {
+                        } else if ((data as any).message == 'INVALID_SAMPLE_SIZE') {
                             setTimeout(() => {
                                 $('#spcSampleSize').trigger('focus');
                             }, 0);
@@ -890,7 +886,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
-                        this.uiRouter.stateService.go(this.redirectToState);
+                        this.navigationService.goToState(this.redirectToState);
                     }
                 }
             });
@@ -912,7 +908,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.isTimeLapseRowInsertEditing = false;
         var indexToRemove = this.timeLapseRowLookUp.findIndex(x => x.guiElementsPk == -1); //! previously it was find
         if (indexToRemove > -1) {
-            $log.info(this.timeLapseRowLookUp[indexToRemove]);
+            // TODO: Fix hlog usage - $log.info(this.timeLapseRowLookUp[indexToRemove]);
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
@@ -947,7 +943,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         // gridConfig.onRowClick = (e) => { };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -962,7 +958,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
         };
 
@@ -975,8 +971,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             "businessUnit":        this.userData.businessUnit
         };
         this.dataSegmentDetailService.getInventoryItemNumberRecords(params).subscribe(result => {
-            if (result.message) {
-                let msg = this.getVariMessage(result.message);
+            if ((result as any).message) {
+                let msg = this.getVariMessage((result as any).message);
                 let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.objectIsEmpty(result.inventoryRecords)) {
@@ -1183,8 +1179,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.businessUnit = this.userData.businessUnit;
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1225,7 +1221,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.uiRouter.stateService.go(this.redirectToState);
+                    this.navigationService.goToState(this.redirectToState);
                 }
             }
         });
@@ -1290,8 +1286,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.businessUnit = this.userData.businessUnit;
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1321,7 +1317,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.uiRouter.stateService.go(this.redirectToState);
+                    this.navigationService.goToState(this.redirectToState);
                 }
             }
         });
@@ -1381,8 +1377,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         this.dataSegmentHistoryData = [];
         this.dataSegmentDetailService.customElementAuditTrail(params).subscribe(data => {
-            if (data.message) {
-                let message = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                let message = this.getVariMessage((data as any).message);
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#warningModal");
             } else {
@@ -1454,7 +1450,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCM == true)
         || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
-        $log.info("datasegmentdetail - 1433 ", this.segmentRecord);
+        // TODO: Fix hlog usage - $log.info("datasegmentdetail - 1433 ", this.segmentRecord);
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             showModal('#warningModal');
@@ -1480,8 +1476,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             "RStatus":                "A"
         };
         return this.dataSegmentDetailService.findCustomElement(params).subscribe(data =>{
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
+            if ((data as any).message) {
+                this.warningMessage = this.getVariMessage((data as any).message);
                 showModal("#warningModal");
             } else {
                 if (data.customElements) {
@@ -1521,7 +1517,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = !e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1530,7 +1526,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1539,7 +1535,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1551,14 +1547,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
             onContentReadySuper(e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.selectedTimeLapseIndex = this.timeLapseEventListData.indexOf(e.selectedRowsData[0]);
             }
@@ -1624,7 +1620,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.timeLapseEventListData.length > 0) {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && !this.selectedTimeLapseIndex) {
-                $log.info("Selecting First Row");
+                // TODO: Fix hlog usage - $log.info("Selecting First Row");
                 this.selectedTimeLapseIndex = 0;
             }
             this.selectTimeLapseGridEditingIndex(dataGrid);
@@ -1632,7 +1628,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addTimeLapseEvent() {
-        $log.info("clickAddTimeLapseEvent");
+        // TODO: Fix hlog usage - $log.info("clickAddTimeLapseEvent");
         var self = this;
 
         if (!this.isTimeLapseRowInsertEditing) {
@@ -1687,7 +1683,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     deleteTimeLapseEvent() {
-        $log.info("deleteTimeLapseEvent");
+        // TODO: Fix hlog usage - $log.info("deleteTimeLapseEvent");
         let dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
         var selectRowData = dataGrid.getSelectedRowsData()[0];
         if (selectRowData.isFirstRow) {
@@ -1957,7 +1953,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     lodash.forEach(rowKeys, (row, key) => {
-                        $log.info('clickDelete row', row);
+                        // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                         let index = self.domain.customDataCalcGridData.indexOf(row);
                         if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
                             self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -2163,8 +2159,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "operationCode": ""
             };
             this.dataSegmentDetailService.getInspectMachineFuncResponse(url, params).then(data=>{ //! api call returns any, not promise
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ((data as any)?.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2253,7 +2249,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         this.domain.recordAssetGroupsGridData[idx].groupName = args.value;
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         this.updateCorrespondingRecordAssetGroupsGridRows("groupName", idx);
                     };
                 }
@@ -2359,9 +2355,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
         //TODO: If get time just all asset type or asset family in the controller first time and then validate.
         this.dataSegmentDetailService.validateAssetNumberOrFamily(params).subscribe(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if ((data as any).message) {
+                this.warningMessage = this.getVariMessage((data as any).message);
+                this.messageDialogBoxService.show(this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.recordAssetGroupsGridData[idx].assetValue = previousValue;
             } else {
                 this.domain.recordAssetGroupsGridData[idx].assetValue = assetValue.toUpperCase();

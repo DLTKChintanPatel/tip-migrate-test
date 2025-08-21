@@ -1,29 +1,31 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { firstValueFrom } from 'rxjs';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class MdManufacturingPlanCommonController extends  BaseComponentController  {
     domain: MdManufacturingPlanDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, mdManufacturingPlanDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, mdManufacturingPlanDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
-            $log.info('Record Refreshed');
+            // TODO: Fix hlog usage - $log.info('Record Refreshed');
             this.getLatestManufacturingPlan(true);
         });
     }
@@ -76,7 +78,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         const response = await firstValueFrom(this.angularDataService.getLatestManufacturingPlan(params));
         const data = response.body;
         if (data.message) {
-            $log.info('Unable to fetch manufacturing latest plan');
+            // TODO: Fix hlog usage - $log.info('Unable to fetch manufacturing latest plan');
         } else {
             if (data.manufacturingPlan) {
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);

@@ -1,6 +1,7 @@
 // LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { RIResultController } from "../RIResultController";
 import { TraceableResultService } from "./traceableResult.service";
@@ -20,7 +21,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RITraceability } from '../../receivingInspectionModals/RITraceability/RITraceability.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -155,8 +156,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
-    
-    
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -185,7 +185,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
@@ -275,13 +274,13 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.setLanguageFromUiConfiguration();
         }
         this.getRIResultAttachmentSettings();
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadGridDataLocal();
                 this.loadData();
                 this.setAccess();
             });
-        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+        } else if(this.tipSharedService.navigationService.getCurrentParams().reload) {
             this.loadGridDataLocal();
             this.loadData();
             this.setAccess();
@@ -313,9 +312,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
         this.RiResultControllerFunctionalities();
 
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
-            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
     }
@@ -323,7 +322,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     clearTraceableResultQuantities() {
         // No Action Needed as per original impelmentation
     }
-
 
     cancelChanges() {
         this.domain.currentRiTraceableResultRecord = {};
@@ -370,7 +368,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             splitAmount:    this.splitQty,
         };
         this.traceableResultService.splitRiTransact(params).subscribe(data => {
-            $log.info("splitRiTransact result: ", data);
+            // TODO: Fix hlog usage - $log.info("splitRiTransact result: ", data);
             if (data.message) {
                 let msg = this.getVariMessage(data.message);
                 msg = msg.replace("%1%", this.domain.currentRiTraceableResultRecord.qtySn + "");
@@ -421,7 +419,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             e.component.beginUpdate();
 
@@ -444,7 +442,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.updateUidEnabled();
             this.canCreateConfig = this.canCreateConfiguration(e.selectedRowsData);
         };
@@ -455,35 +453,35 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
             if (e.dataField == "heatCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.heatCode = args.value;
                     this.valueChanged();
                 };
             }
             if (e.dataField == "lotCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.lotCode = args.value;
                     this.valueChanged();
                 };
             }
             if (e.dataField == "dateCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.dateCode = args.value;
                     this.valueChanged();
                 };
             }
             if (e.dataField == "traceCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.traceCode = args.value;
                     this.valueChanged();
                 };
             }
             if (e.dataField == "shelfLifeExpire") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.shelfLifeExpire = args.value;
                     this.valueChanged();
                 };
@@ -491,7 +489,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (e.dataField == 'custom1' || e.dataField == 'custom2' || e.dataField == 'custom3') {
                 e.editorOptions.maxLength = 50;
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data[e.dataField] = args.value;
                     this.valueChanged();
                 };
@@ -521,7 +519,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }
     }
 
@@ -874,7 +872,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
         };
         gridConfig.paging = {
@@ -915,7 +913,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
         };
         gridConfig.paging = {
@@ -933,7 +931,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
         };
         gridConfig.paging = {
@@ -1035,7 +1033,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         return this.traceableResultService.getSnPwAdmin(params)
             .subscribe(data => {
-                $log.info('getSnPwAdmin: ', data);
+                // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1064,7 +1062,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         gridConfig.height = 300;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -1075,7 +1073,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
                 if (this.multipleTCBom) {
@@ -1125,7 +1123,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "snPwadmin":      this.snPwadmin,
             "accessType":     "E"
         };
-        this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
+        this.navigationService.goToState('app.traceableconfiguration.tcdetail', params);
     }
 
     clickConfiguration() {
@@ -1324,7 +1322,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     createConfig(useTraceableBomConfirmed?: boolean) {
-        $log.info("createConfig");
+        // TODO: Fix hlog usage - $log.info("createConfig");
         //Ask user to use traceable config BOM
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
@@ -1490,7 +1488,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getSnSetup() {
         return this.traceableResultService.getSnSetup().subscribe(data => {
-            $log.info('getSnSetup: ', data);
+            // TODO: Fix hlog usage - $log.info('getSnSetup: ', data);
             let message = data.message;
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1517,7 +1515,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
@@ -1539,7 +1537,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
@@ -1609,7 +1607,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
           this.traceableResultDataGrid.getGridInstance().refresh();
           this.valueChanged();
       } catch (error) {
-          $log.error('Error in uidFormGridClickOK:', error);
+          // TODO: Fix hlog usage - $log.error('Error in uidFormGridClickOK:', error);
       }
   }
 
@@ -1802,7 +1800,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             };
         }
 
-        
     }
 }
 

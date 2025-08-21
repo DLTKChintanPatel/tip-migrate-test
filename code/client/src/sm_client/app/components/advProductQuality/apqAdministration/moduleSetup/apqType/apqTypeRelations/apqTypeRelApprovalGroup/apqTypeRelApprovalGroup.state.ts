@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 
 export const apqTypeRelApprovalGroupState: Ng2StateDeclaration = {

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash, { isNull } from "lodash";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -101,7 +101,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.isFromSupplierCategoryUIConfig = false;
 
         if (this.stateName.includes('suppliercategoryuiconfig')) {
@@ -116,12 +116,12 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             this.setLanguageFromUiConfiguration();
         }
 
-        $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
+        // TODO: Fix hlog usage - $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsGeneralInfo7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -153,7 +153,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
         });
@@ -171,7 +171,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
         });
@@ -357,9 +357,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
-
     initAttachmentBars(): void {
-        $log.info("initAttachmentBars");
+        // TODO: Fix hlog usage - $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
             "isViewOnly":          this.isFromSupplierCategoryUIConfig,
             "moduleType":          "SR",
@@ -682,7 +681,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     loadSMGeneralData(): void {
-        $log.info("loadSMGeneralData");
+        // TODO: Fix hlog usage - $log.info("loadSMGeneralData");
         this.bindDataToScreen();
     }
 
@@ -831,7 +830,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.domain.setCurrentSiteCode('');
                 }
                 this.smGeneralService.saveSmGeneral(smRecordParms).subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         if (data.validationFailed) {
                             this.handleValidationErrors(data.message);
@@ -923,7 +922,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
@@ -1011,11 +1009,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
-                $log.info("loadUILayout received: ", result);
+                // TODO: Fix hlog usage - $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -1033,9 +1031,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
@@ -1166,7 +1164,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1268,17 +1266,17 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         gridConfig['columns'] = this.smGeneralService.getListGridColumns(this.vari[0]);
         let superOnContentReady: any = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig['onCellClick'] = (e) => {
-            $log.info('onCellClick ', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig['onRowUpdated'] = (e) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
         };
         return gridConfig;
     }
@@ -1346,7 +1344,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     updateViews(): void {
-        $log.info('updateViews');
+        // TODO: Fix hlog usage - $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
         this.loadMemoText();
@@ -1354,7 +1352,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     loadMemoText(): void {
-        $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
+        // TODO: Fix hlog usage - $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto: MemoRequestDTO = {
             "moduleType":   "G",
             "rStatus":      "A",
@@ -1364,7 +1362,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
                 this.smRecord.comments = data.text;
-                $log.info("memo:" + data.text);
+                // TODO: Fix hlog usage - $log.info("memo:" + data.text);
             });
         } else {
             this.smRecord.comments = '';
@@ -1433,7 +1431,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
 
     assignDataTosmRecord(data: GVendorResultDTO): void {
-        $log.info("assignDataTosmRecord");
+        // TODO: Fix hlog usage - $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.vnumber;
         this.smRecord.supplierName = data.vname;
 
@@ -1478,13 +1476,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     clickAdd(): void {
-        $log.info('clickAdd');
+        // TODO: Fix hlog usage - $log.info('clickAdd');
         this.domain.dataEdited = true;
         this.clearFields();
         this.loadUILayout();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        $log.info('clickAdd: ', this.commentsAttachSettings);
+        // TODO: Fix hlog usage - $log.info('clickAdd: ', this.commentsAttachSettings);
         $('#comments').attr('contenteditable', "true");
     }
 
@@ -1550,7 +1548,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         } else if (this.domain.currentSupplierNumber) {
             this.loadGVendor();
         } else {
-            this.uiRouter.stateService.go('app.suppliermaster.supplierquery');
+            this.navigationService.goToState('app.suppliermaster.supplierquery');
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
@@ -1587,18 +1585,18 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigationService.goToState(transitionInfo.goingToState, {});
                             });
                         }
                     });

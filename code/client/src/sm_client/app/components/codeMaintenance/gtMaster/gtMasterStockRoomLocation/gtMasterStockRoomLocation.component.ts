@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterStockRoomLocationService } from "./gtMasterStockRoomLocation.service";
@@ -114,7 +114,6 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.assetToStockRoomLocationGridConfig = this.getAssetToStockRoomLocationGridConfig();
     }
 
-    
     useAssetToStockLocRelCheckBoxClick() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.domain.recordIsEdited();
@@ -608,4 +607,4 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.tabViewOnly = true;
         this.gridCanEdit = false;
     }
- }
+ }// Missing CommonModule export

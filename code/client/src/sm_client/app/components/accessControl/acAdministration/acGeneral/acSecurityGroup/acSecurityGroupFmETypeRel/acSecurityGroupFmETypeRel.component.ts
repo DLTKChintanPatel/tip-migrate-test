@@ -1,8 +1,7 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { SecGrpToFmeTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToFmeTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -14,6 +13,7 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupFmeTypeRelService } from './acSecurityGroupFmETypeRel.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-fme-type-rel',
@@ -398,7 +398,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

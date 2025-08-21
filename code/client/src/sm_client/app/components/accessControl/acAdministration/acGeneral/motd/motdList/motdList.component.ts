@@ -1,5 +1,5 @@
 import { ExtendedGMotd } from './../motd.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MotdDomain } from '../motd.domain';
@@ -20,7 +20,6 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     motdListGridContainer: string;
     motdListGridGenericName: string;
     motdListGridData: any[];
-    
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
@@ -120,7 +119,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     }
 
     getGridConfig() {
-        $log.info("getGridConfig");
+        // TODO: Fix hlog usage - $log.info("getGridConfig");
         let gridConfig = GridComponent.getGridDefaultConfig(this.motdListGridContainer);
         gridConfig.columns = this.motdListService.getMotdListColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -148,7 +147,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if ( e.key ) {
                     this.domain.selectedRow = e.data;

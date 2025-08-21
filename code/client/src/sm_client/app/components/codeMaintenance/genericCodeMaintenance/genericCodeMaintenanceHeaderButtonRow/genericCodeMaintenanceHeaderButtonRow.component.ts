@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -33,10 +33,9 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onReactivate = new EventEmitter();
 
     angularDataService: AngularDataService;
-    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
         super("codeMaintenanceHeaderButtonRow", angularDataService, navigationService, tipSharedService);
         this.messageDialogBoxService = messageDialogBoxService;
     }

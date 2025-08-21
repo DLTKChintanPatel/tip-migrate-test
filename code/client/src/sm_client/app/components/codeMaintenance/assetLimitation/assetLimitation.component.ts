@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetLimitationService} from './assetLimitation.service';
 import {AssetLimitationDomain} from './assetLimitation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
 
     constructor(assetLimitationService: AssetLimitationService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetLimitation", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 
         this.domain = assetLimitationDomain;
@@ -62,7 +63,6 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

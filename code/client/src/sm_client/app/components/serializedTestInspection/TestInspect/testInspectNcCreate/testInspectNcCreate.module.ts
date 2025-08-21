@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { testInspectionNcCreateState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -16,4 +21,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+  
+  ],
 })
+export class TestInspectNcCreateModule {}

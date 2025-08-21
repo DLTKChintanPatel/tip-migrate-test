@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RskVoidFormView} from './rskVoidFormView.component';
 
 export const rskVoidFormViewState: Ng2StateDeclaration = { 

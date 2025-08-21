@@ -3,14 +3,14 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
 import {isNullOrEmpty} from "../../../../utils/objectUtils";
 import {CustomerMasterGeneralService} from "./customerMasterGeneral.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 
 @Component({
@@ -164,11 +164,11 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

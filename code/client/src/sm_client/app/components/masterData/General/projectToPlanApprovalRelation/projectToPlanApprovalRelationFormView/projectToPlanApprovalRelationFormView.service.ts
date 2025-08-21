@@ -8,7 +8,6 @@ import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/d
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 
-
 @Injectable({
     providedIn: 'root',
 })
@@ -37,7 +36,6 @@ export class ProjectToPlanApprovalRelationFormViewService {
           map(response => response.body)
         );
     }
-
 
     getListGridColumns(lang) {
         let columns:TipGridColumn[] = 

@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { WOQueryComponent } from "./woQuery.component";
 
 export const woQueryState: Ng2StateDeclaration = { 

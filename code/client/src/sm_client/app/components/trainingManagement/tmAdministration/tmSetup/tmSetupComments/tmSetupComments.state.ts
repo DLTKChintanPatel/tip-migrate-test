@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmSetupComments } from "./tmSetupComments.component";
 
 export const tmSetupCommentsState : Ng2StateDeclaration = {

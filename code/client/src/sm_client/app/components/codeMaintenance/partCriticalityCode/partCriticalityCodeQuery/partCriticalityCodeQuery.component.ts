@@ -2,7 +2,6 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -11,6 +10,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'part-criticality-code-query',
@@ -81,7 +81,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist');
+                    this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist');
                 }
             });
     }

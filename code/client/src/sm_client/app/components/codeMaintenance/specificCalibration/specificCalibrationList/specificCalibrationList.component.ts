@@ -1,9 +1,9 @@
 // LINT_TAG 8A736957AE828CF788B8E88CD32833E28CC41F40736D3D2A129B88CB3650D25B
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
@@ -16,7 +16,6 @@ import { SpecificCalibrationService } from "../specificCalibration.service";
 import { SpecificCalibrationCommonController } from "../specificCalibrationCommon.controller";
 import { SpecificCalibrationListService } from "./specificCalibrationList.service";
 import dxDataGrid from 'devextreme/ui/data_grid';
-
 
 @Component({
     selector: 'specific-calibration-list',
@@ -128,7 +127,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
 
             if ( lodash.size(this.domain.criteriaGridData) > 0 ) {
@@ -152,12 +151,12 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationdetail');
+                    this.navigationService.goToState('app.specificcalibration.specificcalibrationdetail');
                 } else {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
@@ -167,10 +166,10 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
             $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });

@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ManufacturerSiteListService } from './manufacturerSiteList.service';
 import {ManufacturerSiteDomain, ManufacturerSiteDomainEventTypes} from '../manufacturerSite.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
 
     constructor(manufacturerSiteListService: ManufacturerSiteListService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("manufacturerSiteList", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
 
         this.manufacturerSiteListService = manufacturerSiteListService;

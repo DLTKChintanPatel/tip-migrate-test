@@ -6,13 +6,11 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { SaveOrUpdateDmTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateDmTaskCodeReqeustDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
 
 export class TaskCodeFormViewService {
-
 
   angularDataService: AngularDataService;
 

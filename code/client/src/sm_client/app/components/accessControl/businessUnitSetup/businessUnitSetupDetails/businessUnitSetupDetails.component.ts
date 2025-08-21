@@ -1,6 +1,6 @@
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,7 +11,7 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DomSanitizer } from "@angular/platform-browser";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
@@ -81,7 +81,6 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         this.loadAllTimeZoneList();
       
     }
-
 
     initAttachmentBars (): void {
         this.homeScreenCommentsAttachSettings = {
@@ -294,11 +293,11 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -312,4 +311,4 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         }
         return true;
     }
-}
+}// Missing CommonModule export

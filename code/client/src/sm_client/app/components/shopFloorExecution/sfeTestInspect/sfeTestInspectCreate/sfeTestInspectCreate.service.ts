@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 // MIGRATION: UI-Router removed, using Angular Router
-// import { StateParams } from '@uirouter/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,13 +18,12 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
 import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model';
 import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 
 @Injectable({
     providedIn: "root"
@@ -99,7 +97,6 @@ export class SfeTestInspectCreateService {
         })
     }
 
-  
     getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
         let parms: MemoRequestDTO = {
             "rStatus":      'A',
@@ -109,7 +106,6 @@ export class SfeTestInspectCreateService {
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
     }
-    
 
     appendStandardRemarkModalValue(standardRemarkAttachSettings: TipAttachmentSettings, resultAttachSettings: TipAttachmentSettings, 
         standardTextAttachTemplate: number): void {
@@ -190,7 +186,6 @@ export class SfeTestInspectCreateService {
     checkPartNumber(params: ValidatePNReqestDTO) {
         return this.angularDataService.checkPartNumber(params).pipe(map(response => response.body));
     }
-    
 
     //******************************************************************************************************
     // misc functions from controller
@@ -216,7 +211,6 @@ export class SfeTestInspectCreateService {
         })
     }
 
-    
     // End controller init functions
     //******************************************************************************************
 

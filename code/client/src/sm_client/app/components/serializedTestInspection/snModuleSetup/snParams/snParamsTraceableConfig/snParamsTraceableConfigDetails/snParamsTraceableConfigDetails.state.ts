@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SnParamsTraceableConfigDetails } from './snParamsTraceableConfigDetails.component';
 
 export const snParamsTraceableConfigDetailsState: Ng2StateDeclaration = { 

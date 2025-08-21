@@ -2,14 +2,14 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToDefectRelationQueryService } from './factoryToDefectRelationQuery.service';
 import {FactoryToDefectRelationDomain} from '../factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../components/common/enums-angular';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
@@ -24,16 +24,15 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     vari: any[];
     domain: FactoryToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
     constructor(factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService, angularDataService: AngularDataService, 
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationQuery", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, factoryToDefectRelationDomain, tipSharedService);
+            navigationService, factoryToDefectRelationDomain, tipSharedService);
         this.factoryToDefectRelationQueryService = factoryToDefectRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = factoryToDefectRelationDomain;

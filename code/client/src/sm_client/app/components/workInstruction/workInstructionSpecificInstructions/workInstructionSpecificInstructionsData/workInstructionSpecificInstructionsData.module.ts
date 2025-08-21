@@ -1,14 +1,18 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { workInstructionSpecificInstructionDataState } from ...;
+// 
+// MIGRATION: State import disabled
 import { WorkInstructionSpecificInstructionsDataComponent } from "./workInstructionSpecificInstructionsData.component";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DataSegmentFindFormModule } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
@@ -17,7 +21,7 @@ import { AssetNumberFindFormModule } from '../../../common/findFormAngular/asset
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from "devextreme-angular";
-import { EditorModule } from '@tinymce/tinymce-angular';
+import { EditorModule } from "@tinymce/tinymce-angular";
 
 @NgModule({
     imports: [
@@ -38,8 +42,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
     ],
     declarations: [
         WorkInstructionSpecificInstructionsDataComponent
-    ],
-})
+    ],})
 class WorkInstructionSpecificInstructionDataModule {};
 
 export { WorkInstructionSpecificInstructionDataModule };

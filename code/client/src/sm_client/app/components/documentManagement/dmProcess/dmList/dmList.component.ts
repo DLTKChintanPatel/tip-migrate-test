@@ -1,11 +1,10 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmListService } from './dmList.service';
 import { DmProcessService } from '../dmProcess.service';
-import { StateParams } from '@uirouter/core';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -14,7 +13,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipGridConfigPreparationParams, TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
@@ -33,7 +32,8 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class DmList extends  DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit  {
     qyeryButton: boolean;
     loadPivotGrid: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     passedQuery: any;
     autoload: boolean;
     clickTimer: any = null;
@@ -77,11 +77,11 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_GENERIC_NAME;
         this.loadPivotGrid = true;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.domain.sName = this.tipSharedService.uiRouter.globals.current.name;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+        this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateParams.data) {
             this.passedQuery = this.stateParams.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
 
@@ -91,7 +91,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "useDefault":   true,
             "autoLoad":     this.autoload,
         };
-
 
         this.dmListGridData = this.domain.dmResults;
         this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
@@ -201,9 +200,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
@@ -220,7 +219,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         const superOnRowClick = gridConfig.onRowClick;
         gridConfig.onRowClick = (e) => {
             superOnRowClick(e);
-            $log.info(`onRowClick start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onRowClick start: ${new Date().getTime() - this.domain.startMs}`);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // standard gridDoubleClick doesn't work, as we need both single & double click.
                 // the only difference is whether or not we navigate to the new page
@@ -236,7 +235,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                 }
                 this.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
                 this.lastRowCLickedId = e.rowIndex;
-                $log.info(`onRowClick end: ${new Date().getTime() - this.domain.startMs}`);
+                // TODO: Fix hlog usage - $log.info(`onRowClick end: ${new Date().getTime() - this.domain.startMs}`);
             }
         };
 
@@ -373,7 +372,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -389,7 +388,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -397,7 +396,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess")) {
                     this.unlockDocument(false);
                 }

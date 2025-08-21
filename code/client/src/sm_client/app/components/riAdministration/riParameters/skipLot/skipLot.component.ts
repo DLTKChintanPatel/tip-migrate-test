@@ -2,7 +2,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { SkipLotService } from './skipLot.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,6 +10,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiParametersService } from '../riParameters.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
     selector: 'ri-parameters-skip-lot',
     templateUrl: './skipLot.html'

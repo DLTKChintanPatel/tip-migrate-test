@@ -5,11 +5,11 @@ import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-job-type-query',
@@ -22,8 +22,8 @@ import $log from 'hlog';
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService,
-        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
+        tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeQueryService = tmJobTypeQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
@@ -35,7 +35,7 @@ import $log from 'hlog';
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -43,7 +43,7 @@ import $log from 'hlog';
         super.onDestroy();
     }
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "jobCode": '',
             "jobCodeDesc":''
@@ -53,7 +53,7 @@ import $log from 'hlog';
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "jobCode":      this.domain.queryData.jobCode,
             "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
@@ -63,7 +63,7 @@ import $log from 'hlog';
         };
         this.tmJobTypeQueryService.getTmJobTypeList( params )
             .subscribe( data => {
-                $log.info( 'getTmJobTypeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTmJobTypeList: ', data );
                 if ( data.message ) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);

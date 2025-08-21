@@ -6,8 +6,9 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { ProjectFindFormComponent } from "./projectFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DxCheckBoxModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
@@ -18,14 +19,13 @@ import { DxCheckBoxModule } from "devextreme-angular";
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule,
-    ],
+        DxCheckBoxModule],
     declarations: [
         ProjectFindFormComponent
     ],
     exports: [
         ProjectFindFormComponent
-    ]
+    ],
 })
 class ProjectFindFormModule { }
 

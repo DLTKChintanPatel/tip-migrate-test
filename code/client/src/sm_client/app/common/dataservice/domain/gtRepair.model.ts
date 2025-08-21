@@ -1,7 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { GtRepairExt } from "./gtRepairExt.model";
 
-
 export class GtRepair implements BaseInterface {
     gtRepairPk?: number;
     toolNum?: string;

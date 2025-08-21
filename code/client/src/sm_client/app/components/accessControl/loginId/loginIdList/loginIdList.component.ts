@@ -6,12 +6,12 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../c
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdListService } from "./loginIdList.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig, TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipPivotGridConfig } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
@@ -28,7 +28,6 @@ import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import CustomStore from "devextreme/data/custom_store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-
 
 @Component({
     selector: 'login-id-list',
@@ -58,8 +57,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
-
-
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
@@ -76,7 +73,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         super("loginIdList", loginIdService, domain, tipSharedService);
         this.initiate();
     }
-   
 
     ngOnInit(): void {
         super.onInit();
@@ -96,7 +92,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.setupGrid();
 
-    
     }
     setupGrid() {
     this.domain.dataGrid = this.dataGrid;
@@ -111,7 +106,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
         return pivotGridConfig;
     }
-
 
   ngOnDestroy(): void {
     if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
@@ -129,7 +123,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME;
 
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
-
 
         this.mapSource = new DataSource({
             "store":    this.domain.loginIdGridData.slice(),
@@ -217,7 +210,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         const superOnContentReady = gridConfig.onContentReady;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');   
+            // TODO: Fix hlog usage - $log.info('onContentReady');   
             e.component.beginUpdate();
            // this.onLoadData(e);
             superOnContentReady(e);
@@ -234,8 +227,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,(() => this.openPivotGrid())));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-
-        
 
         return gridConfig;
     }
@@ -323,9 +314,9 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigationService.goToState(url, {}, {reload:url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigationService.goToState(url);
         }
 
     }
@@ -358,7 +349,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         })
     }
 
-
     openLoginIdFindFormModal() {
         this.loginIdFindForm.loadComponent().then((element) => {
             element.showFindForm();
@@ -373,7 +363,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         }
     }
 
-
     loginIdFindFormGridClickOK(logins: LoginIdFindFormEvent) {
         let login = logins[0];
         if (login) {
@@ -381,7 +370,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         }
     }
 
- 
     clearMassUpdate() {
         
         this.massUpdateSupervisor = null;
@@ -467,7 +455,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         });
     }
 
-   
     refreshList() {
         if (this.domain.savedQuery) {
             if (this.dataGrid && this.dataGrid.getGridInstance()) {
@@ -478,7 +465,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
             this.domain.gridRefreshClicked = false;
         }
     }
-
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
@@ -491,4 +477,4 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
-}
+}// Missing CommonModule export

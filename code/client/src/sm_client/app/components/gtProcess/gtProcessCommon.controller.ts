@@ -1,8 +1,10 @@
 
-import { StateParams, UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -35,7 +37,6 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from '../../utils/dateUtils';
 import { isNullOrEmpty } from '../../utils/objectUtils';
 
- 
 type PmType = {
     id?: string; name?: string; selected?: boolean;available?: boolean;alreadyStarted?: boolean
 };
@@ -65,7 +66,8 @@ export class GtProcessCommonController extends BaseComponentController {
     gtProcessYesNoMessage: string;
     ynSelect: string;
     detailedMeasurementDisable: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     recordLockIsProcessing: boolean = false;
     
     self: GtProcessCommonController;
@@ -75,8 +77,8 @@ export class GtProcessCommonController extends BaseComponentController {
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     procedureListGridComponent: GridComponent;
  
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
-        super(name, angularDataService, uiRouter, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
+        super(name, angularDataService, navigationService, null, tipSharedService);
         this.domain = gtProcessDomain;
     }
 
@@ -91,7 +93,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         this.procedureCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GENERIC_NAME;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
@@ -253,7 +255,7 @@ export class GtProcessCommonController extends BaseComponentController {
         }
         let self = this;
         this.gtProcessService.saveUpdateGtProcess(params).subscribe( data => {
-            $log.info("saveUpdateGtProcess: ", data);
+            // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: ", data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -327,7 +329,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "mode": 'multiple'
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             let selectedKeys = e.selectedRowKeys;
             let pmTypesToBeCheckedSet = new Set(selectedKeys.map(item => item.pmType));
             let pmTypesToBeChecked = [ ...pmTypesToBeCheckedSet ];
@@ -458,7 +460,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 gtProcessParams.gtCalRecord.calDueDate = dateToFrmtDate(gtProcessParams.gtCalRecord.calDueDate);
                 gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.gtProcessService.saveUpdateGtProcess(gtProcessParams).subscribe(data => {
-                    $log.info("saveUpdateGtProcess: ", data);
+                    // TODO: Fix hlog usage - $log.info("saveUpdateGtProcess: ", data);
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -480,9 +482,9 @@ export class GtProcessCommonController extends BaseComponentController {
 
     navigateToState(stateName, params?, reloadPage?) {
         if (reloadPage) {
-            this.uiRouter.stateService.go(stateName,params,{ "reload": stateName });
+            this.navigationService.goToState(stateName,params,{ "reload": stateName });
         } else {
-            this.uiRouter.stateService.go(stateName,params);
+            this.navigationService.goToState(stateName,params);
         }
     }
 
@@ -495,7 +497,7 @@ export class GtProcessCommonController extends BaseComponentController {
             this.tipSharedService.angularDataService.getNcPwAdmin(params).pipe(
                 map(response => response.body)
                 ).subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -568,7 +570,7 @@ export class GtProcessCommonController extends BaseComponentController {
         gridConfig.width = "100%";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid: dxDataGrid = e.component;
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -837,7 +839,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
-                        this.uiRouter.stateService.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
+                        this.navigationService.goToState( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
                     }
                 }
             });
@@ -854,7 +856,7 @@ export class GtProcessCommonController extends BaseComponentController {
         };
         this.gtProcessService.getgtProcessData(request)
             .subscribe(data => {
-                $log.info("changeRecord getgtProcessData: ", data);
+                // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -959,9 +961,9 @@ export class GtProcessCommonController extends BaseComponentController {
         params.gtype = this.domain.gtData.gtype;
         params.stockRoom = this.domain.gtData.stockroom;
         return firstValueFrom(this.angularDataService.getGtPwadmin(params)).then(data => {
-            $log.info("updatePwAdminForGt: ", data);
+            // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 this.domain.gtData.gtPwadmin = data.gtPwadmin;
             }
@@ -982,7 +984,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
         this.gtProcessService.getgtProcessData(request)
         .subscribe(data => {
-            $log.info("changeRecord getgtProcessData: ", data);
+            // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {

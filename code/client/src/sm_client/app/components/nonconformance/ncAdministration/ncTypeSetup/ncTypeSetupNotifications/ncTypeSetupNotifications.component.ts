@@ -28,4 +28,4 @@ export class NcTypeSetupNotifications extends NcTypeSetupCommonController implem
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

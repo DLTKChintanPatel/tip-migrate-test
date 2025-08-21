@@ -3,7 +3,8 @@
 import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CommodityToCommonCritService} from './commodityToCommonCrit.service';
 import {CommodityToCommonCritDomain} from './commodityToCommonCrit.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,11 +23,12 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    uiRouter: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(commodityToCommonCritService: CommodityToCommonCritService,
         commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
-        super("commodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super("commodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService);
 
         this.domain = commodityToCommonCritDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -34,7 +36,7 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonCritService = commodityToCommonCritService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        this.uiRouter = tipSharedService.navigationService;
     }
 
     ngOnInit(): void {
@@ -60,7 +62,6 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

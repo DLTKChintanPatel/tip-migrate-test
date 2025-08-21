@@ -26,7 +26,6 @@ export class StatisticalProcessControlModuleComponent {
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('statisticalProcessControlModule') statisticalProcessControlModule: ElementRef;
 
-
     constructor(private statisticalProcessControlModuleService: StatisticalProcessControlModuleService, private tipSharedService: TipSharedService) {
         this.name = 'statisticalProcessControlModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -98,4 +97,4 @@ export class StatisticalProcessControlModuleComponent {
 
 type CheckboxFieldsType = {
     modSpecificMotd?: boolean;
-}
+}// Missing CommonModule export

@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
 import {DmVoidDocumentDomain} from '../dmVoidDocument.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +12,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -35,7 +35,6 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     assigned: string;
     
     dmNumberMRUValues: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
@@ -45,7 +44,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     @ViewChild(DmCategoryFindFormComponent) dmCategoryFindForm: DmCategoryFindFormComponent;
 
     constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, angularDataService: AngularDataService, 
-        dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmVoidDocumentQuery", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
         
         this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
@@ -94,7 +93,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
             };
             this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params)
                 .subscribe(data => {
-                    $log.info('getDmVoidDocumentList: ', data);
+                    // TODO: Fix hlog usage - $log.info('getDmVoidDocumentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -11,6 +11,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import {GAutoLevelDTO} from "../../../common/dataservice/dto/gAutoLevelDTO.model";
 import {GSampleLevels} from "../../../common/dataservice/domain/gSampleLevels.model";
 import {GAqlSample} from "../../../common/dataservice/domain/gAqlSample.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SampleAdjustDomainEventTypes = DomainEventTypes;
 

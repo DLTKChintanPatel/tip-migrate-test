@@ -1,12 +1,16 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caTypeVoidRevisionReassignmentState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -17,6 +21,11 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
     ],
   declarations: [ CaTypeVoidRevisionReassignment ],
   
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class CaTypeVoidRevisionReassignmentModule { }
 

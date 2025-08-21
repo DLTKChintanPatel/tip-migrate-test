@@ -143,4 +143,4 @@ type FindFormDataType = {
     description?: string;
 }
 
-export type WorkCenterFindFormEvent = GWorkCenter[];
+export type WorkCenterFindFormEvent = GWorkCenter[];// Missing CommonModule export

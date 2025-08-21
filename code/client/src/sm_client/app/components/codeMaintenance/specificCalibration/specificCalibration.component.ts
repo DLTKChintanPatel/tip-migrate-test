@@ -1,12 +1,12 @@
 // LINT_TAG 6C705CFD5B3FE5C0ECB272D53A77C37B7F0546EB86DFB9E3D71E2CC5E687BB32
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
 import { SpecificCalibrationService } from './specificCalibration.service';
 import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain } from './specificCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
@@ -73,7 +73,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     isSaveDisabled (): boolean {
         let mySaveDisabled: boolean = this.domain.saveDataDisable || this.domain.requiredToolChanged;
-        $log.info('mySaveDisabled', mySaveDisabled);
+        // TODO: Fix hlog usage - $log.info('mySaveDisabled', mySaveDisabled);
         return mySaveDisabled;
     }
 
@@ -111,12 +111,12 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             return null;
         }
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 
@@ -132,7 +132,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     // Navigation
     prevRecord (): void {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentCritRecordIndex > 0 ) {
                 this.domain.currentCritRecordIndex--;
@@ -142,7 +142,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     nextRecord (): void {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentCritRecordIndex < lodash.size(this.domain.currentGridResults) - 1 ) {
                 this.domain.currentCritRecordIndex++;
@@ -152,7 +152,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     firstRecord (): void {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 ) {
                 this.domain.currentCritRecordIndex = 0;
@@ -162,7 +162,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     lastRecord (): void {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 ) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
@@ -179,7 +179,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     createNewCrit (): void {
         this.domain.doCreateNew = true;
         this.domain.dispatchEvent('CREATE_NEW_CRIT');
-        this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationdetail');
+        this.navigationService.goToState('app.specificcalibration.specificcalibrationdetail');
     }
 
     deleteRecord (): void {
@@ -224,7 +224,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
+                    this.navigationService.goToState('app.specificcalibration.specificcalibrationlist');
                 }
             } );
         }
@@ -297,7 +297,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged: GtCalCriteriaExt, objToBeMergedWith: GtCalCriteriaSpecificCalibrationRequestDTOExt ): GtCalCriteriaSpecificCalibrationRequestDTOExt {
-        $log.info( "mergeHeaderInfoToDataToBeSaved" );
+        // TODO: Fix hlog usage - $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( key => {
             if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
@@ -307,7 +307,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     saveDataToDb (useHist?: string): void {
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = lodash.cloneDeep(this.domain.modifiedCritRecord);
         if (params.critSn == 0) {
             params.isNew = true;
@@ -319,7 +319,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         }
         params.requiredToolsList = this.domain.requiredToolsList;
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).subscribe( data =>{
-            $log.info( "saveDataToDb result: ", data );
+            // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
             if ( !lodash.isEmpty(data.message) ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
@@ -480,7 +480,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             showModal('#specificCalibrationYesNoParentWarningModal');
             return false;
         } else {
-            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            // TODO: Fix hlog usage - $log.info( "showNextWarn-save: ", this.domain.ipDto );
             this.saveFunc();
             return true;
         }

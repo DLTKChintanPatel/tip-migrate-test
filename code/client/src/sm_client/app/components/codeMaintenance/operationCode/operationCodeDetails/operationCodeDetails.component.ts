@@ -1,12 +1,12 @@
 // LINT_TAG 667C4ED51A40DFA1424B5B0C413DD1B6C993A7696B3F4CFA03F9CB35053C12C4
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { NavigationService } from '../../../../services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed, using NavigationService
 import { OperationCodeDetailsService } from './operationCodeDetails.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -272,7 +272,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.viewOnlyBasedOnBuOnly = false;
 
         let viewOnlyBasedOnBu = this.operationRecord.businessUnit != this.userData.businessUnit;
-        let viewOnlyNotBasedOnBu = this.operationRecord.rstatus == "I" || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber);
+        let viewOnlyNotBasedOnBu = this.operationRecord.rstatus == "I" || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber);
 
         if (!viewOnlyNotBasedOnBu && viewOnlyBasedOnBu) {
             this.viewOnlyBasedOnBuOnly = true;
@@ -283,12 +283,12 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigationService.goToState('error', { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
         } else {
-            if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                 if (!lodash.isEqual(this.operationRecord, {})) {
                     //WR-2019-MFG-PLAN-0025.15
                     if (this.operationRecord.planApprovalStatus != "NEW") {
@@ -419,7 +419,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.allowProcessPreReleaseTcm = "F";
         this.requiredToolsList = [];
 
-        this.operationRecord.planApprovalStatus = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planApprovalStatus = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
@@ -428,17 +428,17 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.cloneAssociatedSpecInst = "T";
         this.operationRecord.allowEditPieceLevelData = "F";
 
-        this.operationRecord.planNumber = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planNumber = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
 
-        this.operationRecord.planRevision = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planRevision = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision : "";
 
-        this.operationRecord.planningApprovalType = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        this.operationRecord.planningApprovalType = this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
@@ -474,7 +474,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
                 // let keys = e.component.getSelectedRowKeys();
                 // if (keys.length == 0 &&  (!this.reToolsEditRowIndex || this.reToolsEditRowIndex < 0)) {
@@ -487,7 +487,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 if (this.requiredToolsList.length > 0) {
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (!this.requiredToolselectedIndex || this.requiredToolselectedIndex < 0)) {
-                        $log.info("Selecting First Row");
+                        // TODO: Fix hlog usage - $log.info("Selecting First Row");
                         e.component.selectRowsByIndexes([0]);
                         this.requiredToolselectedIndex = 0;
                         this.customEditField = this.requiredToolsList[this.requiredToolselectedIndex];
@@ -504,7 +504,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             let selectedRecord = key;
             this.customEditField = selectedRecord;
@@ -718,7 +718,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.createNewDisable = true;
 
         //WR-2019-MFG-PLAN-0025.07
-        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
             && !objectIsEmpty(this.mdManufacturingPlanDomain)
             && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.operationRecord.planNumber != null && !this.isNew ) {
@@ -923,13 +923,12 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.dataModified();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -956,7 +955,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     disableCommonOperation() {
         let disableCO = this.screenIsViewOnly || this.operationRecord.planNumber || this.isPlanApproved;
-        if (this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
+        if (this.navigationService.getCurrentState().name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {
             return disableCO;
@@ -964,7 +963,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     updateIsApprovalStatus() {
-        if (this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode') && this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
+        if (this.navigationService.getCurrentState().name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode') && this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
             this.isPlanApproved = true;
         } else {
             this.isPlanApproved = false;
@@ -1099,7 +1098,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         ]
     }
 
-    
     disableAllowProcessActionItemField() {
         return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
     }
@@ -1131,5 +1129,4 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
     
 }
-
 

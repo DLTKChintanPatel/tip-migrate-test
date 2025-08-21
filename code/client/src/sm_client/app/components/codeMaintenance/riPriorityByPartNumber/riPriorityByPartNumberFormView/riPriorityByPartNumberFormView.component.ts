@@ -1,20 +1,19 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByPartNumberFormViewService } from './riPriorityByPartNumberFormView.service';
 import { RiPriorityByPartNumberDomain } from '../riPriorityByPartNumber.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-priority-by-part-number-form-view',
@@ -35,7 +34,6 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
-
 
     constructor(riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -82,14 +80,9 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
         return newItem;
     }
 
-   
-
     convertDataForUI(item) {
         item.clearDateText = dateToFrmtDateYyyyMmDd(item.clearDate);
     }
-
-    
-
 
     saveData() {
         if (!this.validationCheck()) {
@@ -140,7 +133,6 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
         });
     }
 
-
     filterBy(record: RiPriorityWithNamesDTO, item: RiPriorityWithNamesDTO) {
          return item.partNumber == record.partNumber;
     }
@@ -157,14 +149,12 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
         }
     }
 
-
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

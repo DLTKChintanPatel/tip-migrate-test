@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -55,7 +55,6 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     modSpecificMotd?: boolean | string;
     stkRoomChecking?: boolean | string;
 }
-
 
 @Component({
     selector: 'gage-and-tool-module',
@@ -185,5 +184,4 @@ export class GageAndToolModuleComponent {
         this.initializeData();
     }
 }
-
 

@@ -1,5 +1,5 @@
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
@@ -9,8 +9,6 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { TcBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-
-
 
 export class TraceableBOMCommonController extends BaseComponentController {
 
@@ -27,7 +25,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
     placeholderLowerPk: number = -1;
     
     constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.traceableBOMService = traceableBomService;
         this.domain = domain;
@@ -100,7 +98,6 @@ export class TraceableBOMCommonController extends BaseComponentController {
         this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         this.loadTraceableConfiguration();
     }
-
 
     firstRecord() {
         if (this.domain.traceableBOMUpperGridResults && this.domain.traceableBOMUpperGridResults.length > 1) {
@@ -213,6 +210,5 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
         this.domain.traceableBOMUpperGridResults = lodash.cloneDeep(this.domain.traceableBOMUpperListGridData);
     }
-  
 
 }

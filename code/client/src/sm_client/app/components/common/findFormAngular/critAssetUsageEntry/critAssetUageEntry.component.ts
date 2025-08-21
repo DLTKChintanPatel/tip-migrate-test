@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,9 +17,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
   selector: 'crit-asset-usage-entry',
@@ -333,7 +333,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         }));
     }
 
-
     saveToolNumEntered(defaultAll) {
        return this.saveToolNumUsage(defaultAll).then(() => {
                 this.assetsRecordedDataGrid.getGridInstance().refresh();
@@ -493,7 +492,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0 || this.inspectionCriteriaGridFirstLoad) {
                 e.component.selectRows(this.selectedCriteriaList, false);
@@ -520,7 +519,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -528,7 +527,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedAssetRecordedIndex = -1;
                 this.selectedIndexInAssetRecorded(e.data);

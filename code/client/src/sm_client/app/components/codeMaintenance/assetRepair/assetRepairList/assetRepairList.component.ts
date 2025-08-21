@@ -5,7 +5,8 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { AssetRepairListService } from './assetRepairList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -28,7 +29,7 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     
-    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetRepairList", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         
         this.assetRepairListService = assetRepairListService;

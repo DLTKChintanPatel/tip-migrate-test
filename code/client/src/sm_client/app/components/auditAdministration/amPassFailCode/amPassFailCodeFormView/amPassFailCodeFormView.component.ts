@@ -2,18 +2,17 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
 import { AmPassFailCodeDomain } from '../amPassFailCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
 import { AmPassFailCodeSaveRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'am-pass-fail-code-form-view',
@@ -86,7 +85,7 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
                 "reactivate": false
             };
             this.amPassFailCodeFormViewService.saveAmPassFailCode(params).subscribe(data => {
-                $log.info("saveAmPassFailCode result: ", data);
+                // TODO: Fix hlog usage - $log.info("saveAmPassFailCode result: ", data);
                 if (data?.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
@@ -125,11 +124,11 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

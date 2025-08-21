@@ -1,11 +1,15 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caTypeRelationsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaTypeRelations } from "./caTypeRelations.component";
 import { CaTypeRelApprovalGroupModule } from "./caTypeRelApprovalGroup/caTypeRelApprovalGroup.module";
 import { CaTypeRelCategoryCodeModule } from "./caTypeRelCategoryCode/caTypeRelCategoryCode.module";
@@ -16,7 +20,7 @@ import { CaTypeRelFactoryCodeModule } from "./caTypeRelFactoryCode/caTypeRelFact
 import { CaTypeRelProcessCodeModule } from "./caTypeRelProcessCode/caTypeRelProcessCode.module";
 import { CaTypeRelReportTypeModule } from "./caTypeRelReportType/caTypeRelReportType.module";
 import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelStandardText.module";
-import { CaTypeRelTaskPlanTemplateModule } from "./caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate.module";
+import { CaTypeRelTaskPlanTemplateModule } from './caTypeRelations.component';
 
 @NgModule({
   imports: [
@@ -37,6 +41,11 @@ import { CaTypeRelTaskPlanTemplateModule } from "./caTypeRelTaskPlanTemplate/caT
     ],
   declarations: [ CaTypeRelations ],
   
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class CaTypeRelationsModule { }
 

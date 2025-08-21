@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DetectionControlListService } from './detectionControlList.service';
 import {DetectionControlDomain, DetectionControlDomainEventTypes} from '../detectionControl.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +29,7 @@ export class DetectionControlList extends BaseComponentController implements OnI
 
     constructor(detectionControlListService: DetectionControlListService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("detectionControlList", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 
         this.detectionControlListService = detectionControlListService;

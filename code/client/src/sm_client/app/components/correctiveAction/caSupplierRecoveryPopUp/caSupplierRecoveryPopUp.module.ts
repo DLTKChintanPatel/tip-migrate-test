@@ -1,14 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { CaSupplierRecoveryPopUpComponent } from "./caSupplierRecoveryPopUp.component";
-import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -20,15 +20,13 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        TipAttributeDirectivesModule,
-    ],
+        TipAttributeDirectivesModule],
     declarations: [
         CaSupplierRecoveryPopUpComponent
     ],
     exports: [
         CaSupplierRecoveryPopUpComponent
-    ]
-})
+    ],})
 class CaSupplierRecoveryPopUpModule { }
 
 export { CaSupplierRecoveryPopUpModule };

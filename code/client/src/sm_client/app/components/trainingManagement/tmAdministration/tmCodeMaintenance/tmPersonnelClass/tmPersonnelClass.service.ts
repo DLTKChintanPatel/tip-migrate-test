@@ -9,7 +9,6 @@ import { AngularDataService } from '../../../../../common/dataservice/angularDat
 @Injectable({
   providedIn: 'root'
 })
-  
 
 export class TmPersonnelClassService {
     angularDataService: AngularDataService;

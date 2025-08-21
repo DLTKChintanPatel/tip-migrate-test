@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { PoLine } from "./poLine.component";
 
 export const poLineState : Ng2StateDeclaration = {

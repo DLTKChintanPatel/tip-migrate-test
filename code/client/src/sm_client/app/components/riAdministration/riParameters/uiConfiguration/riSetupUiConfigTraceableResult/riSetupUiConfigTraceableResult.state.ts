@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TraceableResult } from "src/sm_client/app/components/receivingInspection/receivingInspectionResult/traceableResult/traceableResult.component";
 
 export const riSetupUiConfigTraceableResultState: Ng2StateDeclaration = { 

@@ -4,8 +4,6 @@ import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.service";
 
-
-
 @Component({
     selector: 'ip-global-params-validation',
     templateUrl: './ipGlobalParamsValidation.html'
@@ -14,7 +12,6 @@ export class IpGlobalParamsValidation extends IpGlobalParamsController implement
 
     validationTypeArray: string[];
     messageValidationArray: validationType[];
-
 
     constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
         super("ipGlobalParamsValidation", domain, tipSharedService, null);
@@ -47,10 +44,9 @@ export class IpGlobalParamsValidation extends IpGlobalParamsController implement
         } ];
     }
 
-
 }
 
 type validationType = {
     id?: string,
     name?: string
-}
+}// Missing CommonModule export

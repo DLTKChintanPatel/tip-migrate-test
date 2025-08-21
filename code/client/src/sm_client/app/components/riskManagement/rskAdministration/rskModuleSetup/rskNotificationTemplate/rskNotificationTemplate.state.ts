@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.component";
 
 export const rskNotificationTemplateState: Ng2StateDeclaration = {

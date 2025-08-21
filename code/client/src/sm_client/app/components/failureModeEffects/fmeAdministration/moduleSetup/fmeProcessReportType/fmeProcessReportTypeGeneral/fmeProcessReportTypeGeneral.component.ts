@@ -1,13 +1,13 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { FmeProcessReportTypeGeneralService } from './fmeProcessReportTypeGeneral.service';
 import { FmeProcessReportTypeDomain } from '../fmeProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'fme-process-report-type-general',
@@ -24,7 +24,7 @@ export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonContr
     constructor(fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeGeneral", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportTypeGeneral", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.fmeProcessReportTypeGeneralService = fmeProcessReportTypeGeneralService;
         this.domain = fmeProcessReportTypeDomain;

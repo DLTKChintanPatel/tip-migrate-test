@@ -13,7 +13,6 @@ export class RskListService {
 
     }
 
-    
     getSummaryPartListGridColumns (lang: Map<string, string>): TipGridColumn[] {
         return [
             {

@@ -4,17 +4,17 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CommodityCodeQueryService } from './commodityCodeQuery.service';
 import {CommodityCodeDomain} from '../commodityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-
 
 @Component({
 	selector: 'commodity-code-query',
@@ -28,14 +28,12 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     commodityCodeMRUValues: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-
     constructor(commodityCodeQueryService: CommodityCodeQueryService, angularDataService: AngularDataService, 
-        commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("commodityCodeQuery", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
         
         this.commodityCodeQueryService = commodityCodeQueryService;
@@ -56,7 +54,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         if (this.domain.queryData.commRefNum) {
             this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
         }
@@ -72,7 +70,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
         };
         this.commodityCodeQueryService.listCommodityCodes( params )
             .subscribe( data => {
-                $log.info( 'listCommodityCodes: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listCommodityCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

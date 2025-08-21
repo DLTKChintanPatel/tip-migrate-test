@@ -58,7 +58,7 @@ export class DefectToFactoryRelationFactoryCodeService {
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'factoryDesc' ? 'factoryDesc' : null,
+                "dataField":    'factoryDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -66,7 +66,7 @@ export class DefectToFactoryRelationFactoryCodeService {
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -74,7 +74,7 @@ export class DefectToFactoryRelationFactoryCodeService {
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'

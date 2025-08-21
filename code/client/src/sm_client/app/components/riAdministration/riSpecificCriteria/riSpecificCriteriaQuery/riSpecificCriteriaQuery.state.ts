@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiSpecificCriteriaQuery} from './riSpecificCriteriaQuery.component';
 
 export const riSpecificCriteriaQueryState: Ng2StateDeclaration = { 

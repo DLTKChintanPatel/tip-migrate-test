@@ -5,8 +5,9 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import {CriteriaStatusService} from './criteriaStatus.service';
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
 
     constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("criteriaStatus", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
         this.domain = criteriaStatusDomain;
@@ -51,7 +52,6 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmCriteriaStatus953", "NOT_AUTHORIZED");

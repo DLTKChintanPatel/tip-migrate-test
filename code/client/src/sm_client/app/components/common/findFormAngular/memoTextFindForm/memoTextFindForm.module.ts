@@ -6,7 +6,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
 import { MemoTextFindFormComponent } from "./memoTextFindForm.component";
-import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -15,7 +15,7 @@ import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule,
+        GridModule,
         FindFormTextAttachmentModule
     ],
     declarations: [
@@ -23,7 +23,7 @@ import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid
     ],
     exports: [
         MemoTextFindFormComponent
-    ]
+    ],
 })
 class MemoTextFindFormModule { }
 

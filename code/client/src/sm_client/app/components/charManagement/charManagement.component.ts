@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
 import {CharManagementService} from './charManagement.service';
 import {CharManagementDomain} from './charManagement.domain';
 import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -67,7 +68,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
     constructor(charManagementService: CharManagementService,
         charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagement", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagement", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -75,7 +76,7 @@ export class CharManagement extends CharManagementCommonController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -110,7 +111,6 @@ export class CharManagement extends CharManagementCommonController implements On
     deleteSelectedRecord() {
         this.deleteOrReactivateRecord(false);
     }
-            
 
     activate() {
         super.activate();

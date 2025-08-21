@@ -2,19 +2,19 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
 import { FactoryToOperationRelationDomain } from '../factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -327,7 +327,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         };
         this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params)
             .subscribe(data => {
-                $log.info('factoryOperationData: ', data);
+                // TODO: Fix hlog usage - $log.info('factoryOperationData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
@@ -353,7 +353,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.factoryToOperationRelationGridData || this.factoryToOperationRelationGridData.length == 0) {
                 this.selectedRelation = null;
@@ -373,7 +373,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.recordEdited == false) {
                 this.selectedRelationIndex = this.factoryToOperationRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.factoryToOperationRelationGridData[this.selectedRelationIndex];
@@ -408,7 +408,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.factoryToOperationRelationGridData.indexOf(e.data);
             if (this.domain.recordEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -482,11 +482,11 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

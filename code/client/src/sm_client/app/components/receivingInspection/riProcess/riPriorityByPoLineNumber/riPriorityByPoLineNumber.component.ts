@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiPriorityByPoLineNumberService} from './riPriorityByPoLineNumber.service';
 import {RiPriorityByPoLineNumberDomain} from './riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
 
     constructor(riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPoLineNumber", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
 
         this.domain = riPriorityByPoLineNumberDomain;
@@ -63,7 +64,6 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {

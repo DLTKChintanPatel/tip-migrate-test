@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { TipDateFieldComponent } from './tip-date-field.component';
 import { DxDateBoxModule } from 'devextreme-angular';
 
-
-
 @NgModule({
   declarations: [
     TipDateFieldComponent
@@ -12,7 +10,7 @@ import { DxDateBoxModule } from 'devextreme-angular';
   imports: [
     CommonModule,
     DxDateBoxModule
-  ],
+    ],
   exports: [
     TipDateFieldComponent
   ]

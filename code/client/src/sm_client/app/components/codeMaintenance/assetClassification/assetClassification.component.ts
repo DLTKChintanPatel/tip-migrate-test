@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetClassificationDomain} from './assetClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +23,7 @@ export class AssetClassification extends BaseComponentController implements OnIn
 
     constructor(private assetClassificationService: AssetClassificationService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetClassification", angularDataService, navigationService, assetClassificationDomain, tipSharedService);
         this.domain = assetClassificationDomain;
         this.angularDataService = angularDataService;
@@ -73,4 +74,4 @@ export class AssetClassification extends BaseComponentController implements OnIn
                 }
             });
     }
-}
+}// Missing CommonModule export

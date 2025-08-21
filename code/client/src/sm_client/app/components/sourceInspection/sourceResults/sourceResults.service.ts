@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SiStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/siStdLinesRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { NonconformanceListRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListRequestDTO.model";
@@ -14,7 +14,6 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
-
 
 @Injectable({
     providedIn: 'root'
@@ -51,7 +50,6 @@ export class SourceResultsService {
         )
     }
 
-  
     getInstructionMemo(qryParms: MemoRequestDTO) {
         return this.angularDataService.getSupplierHistoryComments(qryParms).pipe(
             map(response => response.body)
@@ -109,10 +107,6 @@ export class SourceResultsService {
         }
         return ok;
     }
-
- 
-
-   
 
     getResultGridColumns(lang, siCriteriaDTO, operationStatusList): TipGridColumn[] {
          return  [
@@ -338,8 +332,8 @@ export class SourceResultsService {
      */
     handleMinimumDecimalPrecision(originalValueAsNumber, minDecimalPrecision) {
         var updatedValue = originalValueAsNumber;
-        $log.info('Value of measurement is :  ', originalValueAsNumber);
-        $log.info('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
+        // TODO: Fix hlog usage - $log.info('Value of measurement is :  ', originalValueAsNumber);
+        // TODO: Fix hlog usage - $log.info('Value of minimumDecimalPrecision is :  ', minDecimalPrecision);
 
         if (originalValueAsNumber &&
             (!isNaN(originalValueAsNumber)) &&
@@ -352,10 +346,10 @@ export class SourceResultsService {
                 if (originalValueAsString.indexOf(".") !== -1) {
                     numberOfDigitsAfterDecimalPoint = (originalValueAsString.split("."))[1].length;
                 }
-                $log.info('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
+                // TODO: Fix hlog usage - $log.info('Value of numberOfDigitsAfterDecimalPoint is : ', numberOfDigitsAfterDecimalPoint);
                 if (numberOfDigitsAfterDecimalPoint < minDecimalPrecision) {
                     updatedValue = (parseFloat(originalValueAsString).toFixed(minDecimalPrecision));
-                    $log.info('Value of updatedValue is : ', updatedValue);
+                    // TODO: Fix hlog usage - $log.info('Value of updatedValue is : ', updatedValue);
                 }
             }
         }
@@ -415,7 +409,5 @@ export class SourceResultsService {
         ];
         return columns;
     }
-
-  
 
 }

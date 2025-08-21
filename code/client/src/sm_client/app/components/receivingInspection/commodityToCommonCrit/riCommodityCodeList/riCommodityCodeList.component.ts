@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiCommodityCodeListService } from './riCommodityCodeList.service';
 import {CommodityToCommonCritDomain, CommodityToCommonCritDomainEventTypes} from '../commodityToCommonCrit.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
@@ -29,7 +30,7 @@ export class RiCommodityCodeList extends BaseComponentController implements OnIn
 
     constructor(riCommodityCodeListService: RiCommodityCodeListService,
         commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riCommodityCodeList", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super("riCommodityCodeList", tipSharedService.angularDataService, tipSharedService.navigationService, commodityToCommonCritDomain, tipSharedService);
 
         this.riCommodityCodeListService = riCommodityCodeListService;
 

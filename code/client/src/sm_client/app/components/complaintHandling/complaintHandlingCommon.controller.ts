@@ -4,11 +4,11 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
 import {  ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ChIdentification } from "../../common/dataservice/domain/chIdentification.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
@@ -50,7 +50,6 @@ import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChReq
 import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LinkedNcCreationParams } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-
 
 export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaintDTO;
 
@@ -95,10 +94,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     fiveWhyPopUpTitle: string;
     recordLockIsProcessing: boolean = false;
 
-
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain) {
-            super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+            super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
             this.stateInfoService = tipSharedService.stateInfoService;
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -154,7 +152,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
 
-
     getPwadmin(): void {
         if (lodash.isEmpty(this.domain.getPwadmin())) {
             let params: pwAdminRequestDTO = {
@@ -164,7 +161,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
             this.complainthandlingservice.getChPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -181,7 +178,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getCaPwAdmin(params).subscribe(data => {
-                $log.info('get ca pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get ca pwadmin: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -199,7 +196,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             };
             this.complainthandlingservice.getNcPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -238,12 +235,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-
     getChTypeAllowEdit(): boolean {
         return (!this.domain.chData || !this.domain.chData.chRecord
                     || this.userData.allowDenyMap.CHTypesEdit.includes(this.domain.chData.chRecord.chType));
     }
-
 
     allowReverse(): boolean {
         let row: ChListDTO = this.domain.chData?.chRecord;
@@ -393,8 +388,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    
-
     emptyHeaderInfo(): void {
         this.domain.headerInfo = {};
     }
@@ -408,8 +401,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return "";
         }
     }
-
-    
 
     objectIsEmpty(obj: any): boolean {
         return (!obj || Object.keys(obj).length <= 0);
@@ -428,8 +419,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return {};
     }
 
-    
-
     getLetterFromNumber(currentNumber: number): string {
         if (currentNumber < 0) {
             return '';
@@ -445,7 +434,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return firstLetter + secondLetter;
     }
 
-    
     getNumberFromLetter(letter: string): number {
         if (letter.length > 1) {
             return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
@@ -466,7 +454,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
         return {};
     }
-    
 
     getMessageOrException(message: string): string {
         if (message) {
@@ -515,7 +502,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             };
             let self = this;
             return firstValueFrom(this.complainthandlingservice.complaintHandlingLock(params)).then( result => {
-                $log.info("lockCh result: ", result);
+                // TODO: Fix hlog usage - $log.info("lockCh result: ", result);
                 if ( result && result && result.lockStatus ) {
                     self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
                     if ( result && result && result.lockStatus && result.lockStatus.lockedBy == self.userData.loginId) {
@@ -675,7 +662,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         });
     }
 
-
     subscribeRecordLockUpdate(record: ChIdentification): void {
         if (this.notificationService) {
             if (record && record.chsn > 0) {
@@ -718,9 +704,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
         if (reloadPage) {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.tipSharedService.navigationService.goToState(pagePath, params, { "reload": pagePath });
         } else {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
+            this.tipSharedService.navigationService.goToState(pagePath, params);
         }
     }
 
@@ -746,8 +732,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
     }
-
-    
 
      //This method is currently commented because everywhere the method being called is currently commented
     // saveChType() {
@@ -801,7 +785,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return {};
     }
 
-
     canEditThisRecord(record: ChIdentification): boolean {
         let setup: ChType = this.domain.getChData().chTypeObject;
         let currentLoginId: string = this.userData.loginId;
@@ -809,7 +792,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params: any, reload?: boolean): void {
-        // this.$state.go('app.complainthandling.chidentification', params);
+        // this.navigationService.goToState('app.complainthandling.chidentification', params);
         this.navigateToPage('chidentification', params, reload);
     }
 
@@ -843,7 +826,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.openZoomMemoForm(element);
     }
 
-
     openZoomMemoForm(element: TipQaUiElement): void {
         this.zoomElement = element;
         this.zoomElement.textValue = element.dataSource[element.bindValue];
@@ -851,8 +833,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             zoomMemoForm.openZoomMemoForm(this.zoomElement);
         });
     }
-
-    
 
     //  /**Called when user click on Add Data segment from CH Type setup */
     addDataSegment(): void {
@@ -1262,8 +1242,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             }
         }
     }
-
-    
 
     createCa(currentNumber: number): void {
         let currentChEvaluation: ChEvaluationDTO = this.getChEvaluation(currentNumber);

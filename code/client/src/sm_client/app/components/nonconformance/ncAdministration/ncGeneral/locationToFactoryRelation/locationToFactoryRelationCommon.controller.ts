@@ -7,7 +7,7 @@ export class LocationToFactoryRelationCommonController extends BaseComponentCont
     
     constructor(public name: string, public domain: LocationToFactoryRelationDomain, public locationToFactoryRelationService: LocationToFactoryRelationService, 
         public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     showMessageBox(msg: string, modalMode: string): Promise<string> {

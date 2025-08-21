@@ -121,4 +121,4 @@ type AssetCategoryFindFormType = {
     assetCategoryDesc?: string;
 }
 
-export type AssetCategoryFindFormEvent = CaCategory[];
+export type AssetCategoryFindFormEvent = CaCategory[];// Missing CommonModule export

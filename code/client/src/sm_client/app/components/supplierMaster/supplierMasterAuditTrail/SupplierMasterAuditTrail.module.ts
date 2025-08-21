@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -12,9 +12,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        TipDownloadFileModule,
-    ],
+        TipDownloadFileModule],
     declarations: [SupplierMasterAuditTrailComponent],
-    exports: [SupplierMasterAuditTrailComponent],
-})
-export class SupplierMasterAuditTrailModule{};
+    exports: [SupplierMasterAuditTrailComponent],})
+export class SupplierMasterAuditTrailModule {};

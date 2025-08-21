@@ -32,7 +32,6 @@ export class DocumentViewerListService {
         );
     }
 
-
     getDmViewerListColumns(lang: Map<string, string>): TipGridColumn[] {
       return [
           {

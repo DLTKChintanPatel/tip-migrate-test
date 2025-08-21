@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy,  ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { IpMasterRelationQueryService } from './ipMasterRelationQuery.service';
 import {IpMasterRelationDomain} from '../ipMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,6 @@ import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.cont
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-
 
 @Component({
 	selector: 'ip-master-relation-query',
@@ -51,7 +50,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = ipMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -92,7 +91,6 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     clearScreen() {
         this.initializeVariables();
     }
-
 
     openLoginIdFindFormForQuery() {
         this.loginIdFindForm.loadComponent().then(component => {

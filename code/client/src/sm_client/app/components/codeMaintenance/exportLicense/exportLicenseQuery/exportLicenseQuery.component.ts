@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ExportLicenseQueryService } from './exportLicenseQuery.service';
 import {ExportLicenseDomain} from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,7 +12,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseQueryRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'export-license-query',
@@ -32,7 +33,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
     }
@@ -46,7 +47,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
@@ -69,7 +70,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
 
         this.exportLicenseQueryService.getExportLicenseQueryResult(params)
             .subscribe( data => {
-                $log.info( 'exportLicenseList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'exportLicenseList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCode
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { AmEscalationDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmEscalationDomainEventTypes = DomainEventTypes;
 
@@ -63,7 +64,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
-
 
     clear () {
         this.queryData = {};
@@ -175,7 +175,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     }
 
 }
-
 
 interface QueryType {
     auditTypeQuery?: string;

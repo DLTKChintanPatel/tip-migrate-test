@@ -1,4 +1,4 @@
-import { StgBase } from '../domain/stgBase.model';
+import { StgBase } from '../domain/StgBase.model';
 export interface StgBomLower extends StgBase {
     bomLowerId?: number;
     bomUpperId?: number;

@@ -5,8 +5,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { SamplingService } from './sampling.service';
 import { RiParametersDomain } from '../riParameters.domain';
 
-
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
 

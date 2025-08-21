@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ApqProcessReportTypeBodyAndClosingService } from './apqProcessReportTypeBodyAndClosing.service';
 import { ApqProcessReportTypeDomain } from '../apqProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -10,6 +9,7 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -35,7 +35,7 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     constructor(apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeBodyAndClosing", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("apqProcessReportTypeBodyAndClosing", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.apqProcessReportTypeBodyAndClosingService = apqProcessReportTypeBodyAndClosingService;
         this.domain = apqProcessReportTypeDomain;

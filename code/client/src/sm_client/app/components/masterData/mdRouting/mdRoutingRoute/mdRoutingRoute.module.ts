@@ -1,20 +1,23 @@
 'use strict';
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { MassUpdateWorkOrderModule } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingRouteComponent } from "./mdRoutingRoute.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { mdRoutingRouteState } from ...;
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -28,7 +31,7 @@ import { MdRoutingRouteComponent } from "./mdRoutingRoute.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [MdRoutingRouteComponent]
+    declarations: [MdRoutingRouteComponent],
   })
 
 class MdRoutingRouteModule { }

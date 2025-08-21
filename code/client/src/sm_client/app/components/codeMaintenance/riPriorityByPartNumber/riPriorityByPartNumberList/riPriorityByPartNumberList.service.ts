@@ -69,7 +69,6 @@ export class RiPriorityByPartNumberListService {
             caption: lang['REVISED_BY_NAME']
         }
 
-           
         ]
         return columns;
     }

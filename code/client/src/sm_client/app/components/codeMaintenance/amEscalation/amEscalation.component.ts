@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AmEscalationService} from './amEscalation.service';
 import {AmEscalationDomain} from './amEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,7 @@ export class AmEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(amEscalationService: AmEscalationService, angularDataService: AngularDataService,
         amEscalationDomain: AmEscalationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amEscalation", angularDataService, navigationService, amEscalationDomain, tipSharedService);
 
         this.domain = amEscalationDomain;
@@ -49,5 +50,4 @@ export class AmEscalation extends BaseComponentController implements OnInit, OnD
         super.onDestroy();
     }
 
-  
 }

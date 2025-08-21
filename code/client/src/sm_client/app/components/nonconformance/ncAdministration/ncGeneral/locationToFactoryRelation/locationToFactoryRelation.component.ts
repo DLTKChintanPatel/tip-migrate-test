@@ -22,4 +22,4 @@ export class LocationToFactoryRelationComponent extends LocationToFactoryRelatio
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

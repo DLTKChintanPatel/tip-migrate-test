@@ -8,4 +8,4 @@ import { Component } from '@angular/core';
 export class AuditAdministrationComponent {
 
     constructor() {}
-}
+}// Missing CommonModule export

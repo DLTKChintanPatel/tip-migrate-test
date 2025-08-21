@@ -1,8 +1,8 @@
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";// TODO: Fix hlog import - import $log from "hlog";
 import { Properties } from "devextreme/ui/html_editor";
-import $log from 'hlog';
-import lodash from 'lodash';
-
+// TODO: Replace with proper logging service
+// TODO: Fix hlog declaration removed
+import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
 
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
@@ -68,7 +68,7 @@ export function getDefaultHtmlEditorConfig() {
         (window as any).tipDevExtremeDialogObserverInstalled = true;
 
         // Helper: Apply image dimensions and alt text
-        function applyImageDimensions(urlValue: string, widthValue: string, heightValue: string, altValue?: string) {
+        const applyImageDimensions = (urlValue: string, widthValue: string, heightValue: string, altValue?: string) => {
             const images = document.querySelectorAll('img[src="' + urlValue + '"]');
 
             images.forEach((img: any) => {
@@ -123,7 +123,7 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Helper: Create post-dialog observer
-        function createPostDialogObserver(dialogNode: any, callback: () => void) {
+        const createPostDialogObserver = (dialogNode: any, callback: () => void) => {
             const observer = new MutationObserver((mutations) => {
                 mutations.forEach((mutation) => {
                     mutation.removedNodes.forEach((node) => {
@@ -138,7 +138,7 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Function to fix DevExtreme image dialog behavior
-        function setupImageDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
+        const setupImageDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
             // Use positional approach based on screenshot structure: URL, Width, Height, Alt Text
             const allInputs = Array.from(dialogNode.querySelectorAll('input, textarea, .dx-texteditor-input'));
 
@@ -189,7 +189,7 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Helper: Apply link fixes - simplified to work with persistent monitor
-        function applyLinkFixes(urlValue: string, textValue: string, openInNewWindow?: boolean) {
+        const applyLinkFixes = (urlValue: string, textValue: string, openInNewWindow?: boolean) => {
             const links = document.querySelectorAll('a[href="' + urlValue + '"]');
             links.forEach((link: any) => {
                 if (textValue && textValue.trim() && textValue !== urlValue) {
@@ -210,7 +210,7 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Function to fix DevExtreme link dialog behavior
-        function setupLinkDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
+        const setupLinkDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
             const textInput = dialogNode.querySelector('input[name="text"], input[placeholder*="text" i], textarea[name="text"], .dx-texteditor-input[aria-label*="text" i]');
             const targetCheckbox = dialogNode.querySelector('input[type="checkbox"], .dx-checkbox input, [role="checkbox"]');
             const okButton = dialogNode.querySelector('.dx-button, button');
@@ -299,7 +299,7 @@ export function getDefaultHtmlEditorConfig() {
         });
 
         // Add persistent link monitor that re-applies handlers when editor state changes
-        function ensureLinksAreClickable() {
+        const ensureLinksAreClickable = () => {
             const allLinks = document.querySelectorAll('.dx-htmleditor-content a');
             allLinks.forEach((link: any) => {
                 if (!link.tipLinkHandlerApplied) {
@@ -366,12 +366,12 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
 
 export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     let htmlText = memoText;
-    $log.info( 'Original text :' + htmlText );
+    // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
     let wrapped = $( "<div>" + htmlText + "</div>" );
     wrapped.find( "meta" ).remove();
     wrapped.find( "title" ).remove();
     memoText = wrapped.html();
-    $log.info( 'Modified text with Head and Body removed :' + memoText );
+    // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
     return memoText;
 }
 
@@ -392,8 +392,6 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
         return delta;
     })
 }
-
-
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
@@ -440,7 +438,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                         cb(reader.result as string, { title: file.name });
                     };
                     reader.onerror = () => {
-                        $log.error('Image uploading or loading failed');
+                        // TODO: Fix hlog usage - $log.error('Image uploading or loading failed');
                     };
                     reader.readAsDataURL(file);
                 }

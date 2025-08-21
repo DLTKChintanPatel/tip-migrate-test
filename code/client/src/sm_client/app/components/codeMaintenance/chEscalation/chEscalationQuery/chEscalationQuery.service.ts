@@ -38,5 +38,4 @@ addMRUEntry(name: string, chNumber: string, angularDataService: AngularDataServi
 
 }
 
-
 }

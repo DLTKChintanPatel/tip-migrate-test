@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtEscalationDomain} from './gtEscalation.domain';
 import { GtEscalationService } from './gtEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,7 +20,7 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor( angularDataService: AngularDataService, gtEscalationDomain: GtEscalationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalation", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
         this.domain = gtEscalationDomain;
         this.angularDataService = angularDataService;
@@ -36,4 +36,4 @@ export class GtEscalation extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -5,6 +5,7 @@ import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import {ChProductSubgroup} from "../../../common/dataservice/domain/chProductSubgroup.model";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProductSubgroupDomainEventTypes =
     'RECORD_CHANGED' |
@@ -13,7 +14,6 @@ export type ProductSubgroupDomainEventTypes =
     'CANCEL_DATA' |
     'VALIDATE_SAVE_DATA' |
     'SAVE_DATA';
-
 
 @Injectable({
     providedIn: 'root',
@@ -41,7 +41,6 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         super();
         this.clear();
     }
-
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit

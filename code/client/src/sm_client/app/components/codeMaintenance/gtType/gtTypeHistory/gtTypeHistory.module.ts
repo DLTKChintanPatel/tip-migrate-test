@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GtTypeHistory } from "./gtTypeHistory.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtTypeHistoryState } from ...;
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     declarations: [GtTypeHistory],
@@ -22,8 +26,8 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
 
-        GridModule,]
-})
+        GridModule
+    ],})
   class GtTypeHistoryModule { }
   
   export { GtTypeHistoryModule };

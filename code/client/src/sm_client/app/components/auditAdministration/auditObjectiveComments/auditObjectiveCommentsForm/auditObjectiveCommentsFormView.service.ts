@@ -6,7 +6,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
 })

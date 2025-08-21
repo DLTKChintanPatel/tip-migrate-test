@@ -6,7 +6,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
 })

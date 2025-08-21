@@ -1,11 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmTrackingReportState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CmTrackingReport } from "./cmTrackingReport.component";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -23,8 +27,7 @@ import {TipDownloadFileModule} from "../../../tipBasicComponents/tip-download-fi
 import {FormsModule} from "@angular/forms";
 import {BrowserModule} from "@angular/platform-browser";
 import {TipDateFieldModule} from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
-import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
     imports: [
@@ -49,7 +52,6 @@ import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFind
         TipDownloadFileModule,
         LoginIdFindFormModule
     ],
-    declarations: [ CmTrackingReport ]
-})
+    declarations: [ CmTrackingReport ],})
 
 export class CmTrackingReportModule {};

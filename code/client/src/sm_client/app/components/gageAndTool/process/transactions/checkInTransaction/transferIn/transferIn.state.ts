@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CheckInTranssactionTransferInComponent } from "./transferIn.component";
 
 export const checkIntransactionTransferInState: Ng2StateDeclaration = {

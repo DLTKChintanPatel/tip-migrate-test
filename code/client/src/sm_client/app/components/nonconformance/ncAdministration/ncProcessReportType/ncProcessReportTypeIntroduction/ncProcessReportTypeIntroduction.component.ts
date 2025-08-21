@@ -3,7 +3,7 @@
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { NcProcessReportTypeIntroductionService } from './ncProcessReportTypeIntroduction.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
@@ -34,8 +34,8 @@ export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeIntroduction", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncProcessReportTypeIntroduction", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
         
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

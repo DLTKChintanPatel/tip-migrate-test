@@ -1,10 +1,10 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
@@ -80,7 +80,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
-        super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name,  tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         if (!this.domain.startMs) {
             this.domain.startMs = this.angularDataService.getStartMs();
@@ -133,7 +133,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-
 
     // checkAssignTraceCodesActive() {
     //     return this.$q((resolve, reject) => {
@@ -744,7 +743,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         this.receivingInspectionService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
+                    this.tipSharedService.navigationService.goToState('error', {
                         "data": result.message
                     });
                 } else {
@@ -762,9 +761,9 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
         return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
             .then(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
+                    this.tipSharedService.navigationService.goToState('error', {
                         "data": this.getVariMessage(data.message)
                     });
                 } else {
@@ -967,13 +966,13 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                $log.info("leavingState=", transitionInfo.leavingState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("leavingState=", transitionInfo.leavingState);
                 if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
                     if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
@@ -998,7 +997,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
@@ -1262,8 +1261,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return isTracebleRI;
     }
 
-
-
     includeInspectionCriteriaChanged() {
         if (this.processReport.includeInspectionCriteria == false) {
             this.processReport.includeDetailedMeasurement = false;
@@ -1272,8 +1269,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             this.detailedMeasurementDisable = false;
         }
     }
-
-
 
     validateRequestData() {
         let isValid = true;
@@ -1600,7 +1595,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
     }
 
-    
     saveChanges() {
         console.log('🔧 [DEBUG] saveChanges() called', {
             isInitiationCompleting: this.domain.isInitiationCompleting,
@@ -1957,7 +1951,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 measurementPass = true;
                 break;
             default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+                // TODO: Fix hlog usage - $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
     }
@@ -1972,5 +1966,4 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         this.domain.dispatchEvent("LOAD_CRITERIA_BEFORE_INITIATE");
     }
 }
-
 

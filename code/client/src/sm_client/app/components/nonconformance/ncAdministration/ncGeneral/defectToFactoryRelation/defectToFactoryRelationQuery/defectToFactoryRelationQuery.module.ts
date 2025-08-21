@@ -1,18 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { defectToFactoryRelationQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DefectToFactoryRelationQuery } from './defectToFactoryRelationQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import { DefectCodeFindFormModule } from "../../../../../../../app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
-
+// import { DefectCodeFindFormModule } from './defectToFactoryRelationQuery.component'; // MIGRATION: Module not exported
 
 @NgModule({
   imports: [
@@ -22,12 +25,11 @@ import { DefectCodeFindFormModule } from "../../../../../../../app/components/co
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
-    DefectCodeFindFormModule,
+    // DefectCodeFindFormModule, // MIGRATION: Module not exported
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [DefectToFactoryRelationQuery]
-})
+  declarations: [DefectToFactoryRelationQuery],})
 class DefectToFactoryRelationQueryModule { }
 
 export { DefectToFactoryRelationQueryModule };

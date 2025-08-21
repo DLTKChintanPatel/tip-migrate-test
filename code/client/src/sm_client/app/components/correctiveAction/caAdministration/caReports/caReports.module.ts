@@ -1,12 +1,16 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CaReports }  from './caReports.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caReportsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
 import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
 import { CaResponsePendingModule } from "./caReportsCaResponsePending/caResponsePending.module";
@@ -16,7 +20,7 @@ import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsTo
 import { CaReportsHistoryModule } from "./caReportsHistory/caReportsHistory.module";
 import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
 import { CaReportsListingModule } from "./caReportsListing/caReportsListing.module";
-import { CaReportsParetoModule } from "./caReportsPareto/caReportsPareto.module";
+import { CaReportsParetoModule } from './caReports.component';
 
 @NgModule({
   imports: [

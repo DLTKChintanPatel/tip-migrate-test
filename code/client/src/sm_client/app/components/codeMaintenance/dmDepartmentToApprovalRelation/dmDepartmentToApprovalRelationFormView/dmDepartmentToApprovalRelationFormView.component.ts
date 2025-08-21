@@ -3,16 +3,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmDepartmentToApprovalRelationFormViewService } from './dmDepartmentToApprovalRelationFormView.service';
 import { DmDepartmentToApprovalRelationDomain } from '../dmDepartmentToApprovalRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -122,9 +122,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     changeSelectedRow() { 
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRelation], false);
-        $log.info(this.domain.currentSelectedRelation);
+        // TODO: Fix hlog usage - $log.info(this.domain.currentSelectedRelation);
      }
-
 
     getDmDeptToLoginRelGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.relationGridInfo.gridContainer);
@@ -144,13 +143,13 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.originalRelationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRelation;
@@ -173,7 +172,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRelationGridResults = items;
                             if (!this.firstLoad) {
                                 this.changeSelectedRow();
@@ -310,7 +309,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
 
     openInsertMultiple() {
-        $log.info("openInsertMultiple");
+        // TODO: Fix hlog usage - $log.info("openInsertMultiple");
         this.insertMultiple = true;
         this.reassignFindForm
         .loadComponent()
@@ -331,10 +330,10 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
 
     openFindForm(rowIndex) {
-        $log.info("openFindForm: ", rowIndex);
+        // TODO: Fix hlog usage - $log.info("openFindForm: ", rowIndex);
         if (!this.domain.recordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {
             this.insertMultiple = false;
-            $log.info("insertMultiple: ", this.insertMultiple);
+            // TODO: Fix hlog usage - $log.info("insertMultiple: ", this.insertMultiple);
             this.reassignFindForm
             .loadComponent()
             .then(element => {

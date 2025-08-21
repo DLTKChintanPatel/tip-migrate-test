@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
@@ -20,10 +20,9 @@ import { NcCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { NcCustomData } from 'src/sm_client/app/common/dataservice/domain/ncCustomData.model';
 import { ChCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
@@ -34,6 +33,7 @@ import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/
 import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -54,7 +54,6 @@ export type LinkedCaCreationParams = {
 	flowedOverCaValues?: ExtendedCaRecord;
 	stateToReturnFromParent?: string;
 }
-
 
 // TODO Migration: add other line item types when they are migrated (RSK, FME, CA); Remove properties added here if already included in other
 export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
@@ -99,7 +98,6 @@ export type LinkedCaRecordCreateDataInfo = {
 	letterFieldName: string;
 	parentRecord: LinkedCaCreationParentRecordType;
 };
-
 
 @Component({
   selector: 'tip-linked-ca-creation-prompt',
@@ -516,7 +514,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.uiRouter.stateService.go('app.correctiveaction.caidentification', 
+		this.navigationService.goToState('app.correctiveaction.caidentification', 
 			{ 	"caType": caType, 
 				"caReturnState": this.stateInfoService.getCurrentState(), 
 				"fromModule": this.parentModule, 
@@ -622,7 +620,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		};
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			$log.info('onContentReady');
+			// TODO: Fix hlog usage - $log.info('onContentReady');
 			superOnContentReady(e);
 			var keys = e.component.getSelectedRowKeys();
 			if (keys.length == 0) {
@@ -630,10 +628,10 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			$log.info('onSelectionChanged', e);
+			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 		};
 		gridConfig.onRowClick = (e) => {
-			$log.info('onRowClick', e);
+			// TODO: Fix hlog usage - $log.info('onRowClick', e);
 			if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
 				e.component.selectRows(e.key, false);
 				if (gridDoubleClick(e)) {

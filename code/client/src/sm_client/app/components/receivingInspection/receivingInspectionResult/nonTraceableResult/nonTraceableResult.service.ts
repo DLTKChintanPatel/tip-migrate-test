@@ -65,7 +65,6 @@ export class NonTraceableResultService {
         return this.angularDataService.getTraceableBOMUpper(params).pipe(map(response => response.body));
     }
 
-    
     createTc(params: TcCreateRequestDTO) {
         return this.angularDataService.createTc(params).pipe(map(response => response.body));
     }

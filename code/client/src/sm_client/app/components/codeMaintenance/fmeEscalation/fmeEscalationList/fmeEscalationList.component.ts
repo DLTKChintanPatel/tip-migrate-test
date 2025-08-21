@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeEscalationListService } from './fmeEscalationList.service';
 import {FmeEscalationDomain, FmeEscalationDomainEventTypes} from '../fmeEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class FmeEscalationList extends BaseComponentController implements OnInit
 
     constructor(fmeEscalationListService: FmeEscalationListService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeEscalationList", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 
         this.fmeEscalationListService = fmeEscalationListService;

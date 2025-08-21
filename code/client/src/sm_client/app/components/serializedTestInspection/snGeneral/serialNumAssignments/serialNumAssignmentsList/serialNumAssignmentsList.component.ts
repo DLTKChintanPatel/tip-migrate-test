@@ -1,5 +1,6 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsListService } from "./serialNumAssignmentsList.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -10,7 +11,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { SerialNumberAssignmentsQueryResultObj } from 'src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 
@@ -102,7 +103,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
 
             if (this.domain.serialNumAssignmentsGridData.length > 0) {
@@ -166,11 +167,11 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.uiRouter.stateService.go('app.serialnumassignments.serialnumassignmentsformview');
+        this.navigationService.goToState('app.serialnumassignments.serialnumassignmentsformview');
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -190,7 +191,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }

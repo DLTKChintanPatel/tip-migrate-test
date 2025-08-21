@@ -1,6 +1,5 @@
 import { BaseDTO } from "../dto/baseDTO.model";
 
-
 export interface GtStockRoomResponseDTO  extends BaseDTO {
      stockRoom?: string;
      stockRoomDesc?: string;

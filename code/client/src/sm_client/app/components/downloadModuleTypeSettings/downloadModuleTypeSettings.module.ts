@@ -1,8 +1,7 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { DownloadModuleTypeSettingsComponent } from "./downloadModuleTypeSettings.component";
 import { FormsModule } from "@angular/forms";
-import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -17,5 +16,4 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         DownloadModuleTypeSettingsComponent
     ]
 })
-
-export class DownloadModuleTypeSettingsModule { };
+export class DownloadModuleTypeSettingsModule {}import { TipDownloadFileModule } from "./downloadModuleTypeSettings.component";

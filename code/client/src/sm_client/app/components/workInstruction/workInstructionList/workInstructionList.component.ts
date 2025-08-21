@@ -10,14 +10,13 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'work-instruction-list',
@@ -171,7 +170,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
@@ -186,7 +185,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             // var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
             if (self.domain.routeListGridData.length > 0) {
                 self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
@@ -204,7 +203,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             // self.domain.workInstructions.selectedRouting = e.data;
             // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
@@ -232,7 +231,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.workOrderList.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
@@ -265,7 +264,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.woListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -279,7 +278,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
                 self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.selectedRowsData[0]);
@@ -296,7 +295,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navigateToSpecificInstructionTab();

@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { EncryptDecryptService } from '../../sharedTools/encryptdecrypt.service';
 import { environment } from '../../../../environments/environment';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrUndefined } from '../../utils/objectUtils';
 
 @Injectable()
@@ -28,7 +28,6 @@ export class InterceptorService implements HttpInterceptor {
         // All HTTP requests are going to go through this
         //All HTTP request except (sm/login and /api calls) are being intercepted for encryption
         //and responses are intercepted to be decrypted
-
 
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
@@ -83,12 +82,9 @@ export class InterceptorService implements HttpInterceptor {
         return newHeaders;
     }
 
-
     getUpdatedBodyAndHeader(request: HttpRequest<any>, headers: HttpHeaders, excludedURL : string[]){
         let body = request.body;
         let tempHeaders = headers;
-
-
 
         // if (!(excludedURL && excludedURL.length > 0)) {
         //             if (body && body.length > 0) {

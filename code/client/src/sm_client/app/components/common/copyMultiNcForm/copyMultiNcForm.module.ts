@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
@@ -23,7 +23,8 @@ import { ManufacturerFindFormModule } from "../findFormAngular/manufacturerFindF
 import { PartCriticalityFindFormModule } from "../findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PoNumberFindFormModule } from "../findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindForm/binLocationFindForm.module";
-import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -58,8 +59,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     ],
     exports: [
         CopyMultiNcFormComponent
-    ]
-})
+    ],})
 class CopyMultiNcFormModule { }
 
 export { CopyMultiNcFormModule };

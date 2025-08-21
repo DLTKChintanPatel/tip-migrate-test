@@ -1,8 +1,8 @@
 // LINT_TAG 453E5CBD2D2F366BEFA7131C773D40300ABC05608BB7B8CD5886640FE856BDCE
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AddOperationCodeToPlanRequestDTO } from '../../../common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
@@ -10,8 +10,6 @@ import { CopyOperationCodeRequestDTO } from '../../../common/dataservice/dto/cop
 import { OperationCodeAuditTrailRequestDTO } from '../../../common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
 import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-
-
 
 @Injectable({
     providedIn: 'root',
@@ -305,7 +303,5 @@ export class OperationCodeService {
         ];
         return columns;
     }
-
-
 
 }

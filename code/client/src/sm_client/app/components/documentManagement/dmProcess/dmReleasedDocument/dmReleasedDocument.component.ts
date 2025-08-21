@@ -9,7 +9,7 @@ import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLoc
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { CellClickEvent } from 'devextreme/ui/tree_list';
@@ -75,7 +75,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
         this.parentDmDocRevList = [""];
         
@@ -116,16 +116,16 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.releasedRow = e.data;
             }
         };
         gridConfig['onCellClick'] = (e) =>{
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e && e.column && e.column.dataField == "parentId") {
                 this.validationBeforeDownload(e);
             }
@@ -230,7 +230,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -245,7 +245,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -253,7 +253,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }

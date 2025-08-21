@@ -1,7 +1,10 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from '@angular/common';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -12,9 +15,8 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { ApqClosureComponent } from './apqClosure.component';
 import { TipValidationTypeInfoModule } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { apqClosureState } from ...;
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -28,12 +30,11 @@ import { TipValidationTypeInfoModule } from '../../tipBasicComponents/tip-valida
     TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   declarations: [
       ApqClosureComponent
   ],
   exports: [
       ApqClosureComponent
-  ]
-})
-export class ApqClosureModule { }
+  ],})
+export class ApqClosureModule {}

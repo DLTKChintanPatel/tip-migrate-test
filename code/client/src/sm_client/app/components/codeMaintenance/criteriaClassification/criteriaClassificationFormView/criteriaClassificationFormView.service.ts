@@ -5,12 +5,10 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ClassCodeUpdateRequestDTO } from  '../../../../common/dataservice/dto/classCodeUpdateRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
 export class CriteriaClassificationFormViewService {
-
 
       angularDataService: AngularDataService;
 

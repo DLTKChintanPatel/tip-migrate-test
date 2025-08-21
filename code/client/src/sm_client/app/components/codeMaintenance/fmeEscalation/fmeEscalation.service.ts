@@ -14,5 +14,4 @@ export class FmeEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

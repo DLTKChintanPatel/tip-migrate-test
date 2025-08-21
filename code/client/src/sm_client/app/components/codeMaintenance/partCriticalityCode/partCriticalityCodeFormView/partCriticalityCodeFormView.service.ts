@@ -1,7 +1,6 @@
 // LINT_TAG 348CEF8E118589B46FD97994EA9879725F9852748AFDEC3DE0C2A0E71350D466
 'use strict';
 
-
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";

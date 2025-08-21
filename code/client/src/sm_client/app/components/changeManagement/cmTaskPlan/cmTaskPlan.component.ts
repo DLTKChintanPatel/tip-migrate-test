@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -176,7 +176,6 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.taskPlanTemplateLower = [];
         this.gridCanEdit = !this.isScreenReadOnly() && this.cmRecord.cmStatus === "WP";
         this.isScreenViewOnly = !this.gridCanEdit;
-        
 
         if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
             if (!this.navigatingBackToProcessing && loadGridData) {
@@ -240,7 +239,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady(e);
             let keys: CmTaskPlanDTO[] = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
@@ -266,7 +265,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
                 return;
@@ -296,7 +295,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
@@ -328,14 +327,14 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoved', e );
             e.component.saveEditData();
             this.isModified = true;
             this.triggerTaskPlanSave();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -363,7 +362,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
         gridConfig.onCellClick = (e) => {
             if (e.data) {
-                $log.info( 'onCellClick', e );
+                // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes([e.rowIndex]);
@@ -372,7 +371,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             this.lockCmRecord(this.cmRecord.cmsn);
             let rowNeedsToBeUpdate: CmTaskPlanDTO = this.cmTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
             if (rowNeedsToBeUpdate) {
@@ -387,7 +386,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         };
 
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             let d = $.Deferred();
             e.cancel = d.promise();
@@ -1023,7 +1022,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
+            this.navigationService.goToState('app.changemanagement.cmprocessing');
         });
     }
 
@@ -1033,7 +1032,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "cmsn":         this.cmRecord.cmsn
         };
         this.cmTaskPlanService.getCmTaskPlanList(params).subscribe(data => {
-            $log.info( 'Received: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1157,7 +1156,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        $log.info('taskSequenceChanged', e, options);
+        // TODO: Fix hlog usage - $log.info('taskSequenceChanged', e, options);
         if(this.validateTaskSequence(e, options)) {
             options.setValue(e.value);
             this.isModified = true;
@@ -1288,11 +1287,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 //add validation here
                 let failedRowData = null;
                 

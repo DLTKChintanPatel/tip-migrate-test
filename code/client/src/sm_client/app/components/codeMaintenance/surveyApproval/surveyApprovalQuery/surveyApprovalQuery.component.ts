@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SurveyApprovalQueryService } from './surveyApprovalQuery.service';
 import {SurveyApprovalDomain} from '../surveyApproval.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class SurveyApprovalQuery extends BaseComponentController implements OnIn
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(surveyApprovalQueryService: SurveyApprovalQueryService, angularDataService: AngularDataService, 
-        surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("surveyApprovalQuery", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
         
         this.surveyApprovalQueryService = surveyApprovalQueryService;

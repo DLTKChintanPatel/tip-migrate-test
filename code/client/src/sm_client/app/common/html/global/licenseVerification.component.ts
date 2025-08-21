@@ -11,4 +11,4 @@ export class LicenseVerificationComponent {
     constructor() {
 
     }
-}
+}// Missing CommonModule export

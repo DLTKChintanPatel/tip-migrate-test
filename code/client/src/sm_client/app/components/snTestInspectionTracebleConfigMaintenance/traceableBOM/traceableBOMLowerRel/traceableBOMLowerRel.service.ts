@@ -3,14 +3,12 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })
 export class TraceableBOMLowerRelService {
 
     constructor(private angularDataService: AngularDataService) {}
-
 
     getTraceableBOMLowerRelGridColumns(lang) {
         let columns: TipGridColumn[] = [
@@ -306,6 +304,5 @@ export class TraceableBOMLowerRelService {
         map(response => response.body)
     );
    }
-
 
 }

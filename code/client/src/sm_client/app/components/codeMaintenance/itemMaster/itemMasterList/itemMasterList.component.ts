@@ -10,7 +10,7 @@ import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData} from "../../../tipBasicComponents/grid/grid.types";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import {TipPivotGridHelper} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
@@ -44,7 +44,7 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {listNullOrEmpty} from "../../../../utils/listUtils";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
 import { isNullOrUndefined } from "../../../../utils/objectUtils";
@@ -213,7 +213,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         const superOnContentReady = gridConfig.onContentReady;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');   
+            // TODO: Fix hlog usage - $log.info('onContentReady');   
             e.component.beginUpdate();
            // this.onLoadData(e);
             superOnContentReady(e);
@@ -567,7 +567,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             grid.option('sorting', state.sorting);
         }
 
-        
         const currentPageItems = dataSource.items();
         const firstUpdatedRecordOnPage = currentPageItems.find(
             item => updatedRecords.some(updated => updated.partNumber === item.partNumber)
@@ -711,7 +710,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     }
 
-    
     scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
         if (rowIndex >= 0) {
             let pgSize = dataGrid.pageSize();

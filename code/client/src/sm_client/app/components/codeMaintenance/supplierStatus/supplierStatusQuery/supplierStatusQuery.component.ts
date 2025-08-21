@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SupplierStatusQueryService } from './supplierStatusQuery.service';
 import {SupplierStatusDomain} from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -30,7 +31,7 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(supplierStatusQueryService: SupplierStatusQueryService, angularDataService: AngularDataService, 
-        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("supplierStatusQuery", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
         
         this.supplierStatusQueryService = supplierStatusQueryService;

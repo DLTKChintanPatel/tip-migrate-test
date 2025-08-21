@@ -126,4 +126,4 @@ type KeyWordFindFormDataType = {
     keyword?: string;
 }
 
-export type KeywordFindFormEvent = GKeyword[];
+export type KeywordFindFormEvent = GKeyword[];// Missing CommonModule export

@@ -12,7 +12,7 @@ export class SfeTestInspectComponent extends ShopFloorExecutionCommonController 
         constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
             tipSharedService: TipSharedService ) {
 
-        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService);
+        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
 
     ngOnInit(): void {
@@ -22,4 +22,4 @@ export class SfeTestInspectComponent extends ShopFloorExecutionCommonController 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

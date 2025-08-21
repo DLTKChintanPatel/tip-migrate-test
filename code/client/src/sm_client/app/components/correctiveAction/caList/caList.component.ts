@@ -1,14 +1,13 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { NotificationService } from '../../../common/notification/notification.service';
-import { UIRouter } from '@uirouter/core';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -34,7 +33,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -85,15 +84,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         public correctiveActionService: CorrectiveActionService) {
         super('caList', domain, tipSharedService, notificationService, correctiveActionService);
 
-        if (uiRouter.globals.current.params && uiRouter.globals.current.params.data) {
-            this.passedQuery = uiRouter.globals.current.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        let currentParams = this.navigationService.getCurrentParams();
+        if (currentParams && currentParams.data) {
+            this.passedQuery = currentParams.data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
             this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
-        } else if (uiRouter.globals.params) {
-            let stateParams = uiRouter.globals.params;
-            if (stateParams.data) {
-                this.passedQuery = stateParams.data.params;
-                $log.info("passedQuery: ", this.passedQuery);
+        } else if (currentParams) {
+            if (currentParams.data) {
+                this.passedQuery = currentParams.data.params;
+                // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
                 this.domain.showDetailed = this.passedQuery.taskPlanQuery ? true : false;
             }
         }
@@ -109,15 +108,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.sortOptions = null;
         this.domain.setProcessEnabled(false);
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        $log.info("internalUser: ", this.internalUser, this.userData.suppliers.length);
-        this.domain.sName = this.uiRouter.globals.current.name;
+        // TODO: Fix hlog usage - $log.info("internalUser: ", this.internalUser, this.userData.suppliers.length);
+        this.domain.sName = this.navigationService.getCurrentState().name;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.domain.setIsStateFromCaUIConfig(false);
         this.applyMenuItemAccess ();
-        $log.info("autoload: ", this.autoload);
+        // TODO: Fix hlog usage - $log.info("autoload: ", this.autoload);
 
         this.addCol = {};
         this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
@@ -215,7 +214,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         } else {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         }
     }
 
@@ -223,7 +222,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         const params = { "queryType": "CA", "conditions": "{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":53,\"operationValue\":\"6\"}]}", "showLine": false, "supplierSiteCodeMap": {} };
         this.loadCAList(params);
     }
-
 
     getListGridConfig(vari) {
         let self = this;
@@ -274,16 +272,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
             superOnContentReady(e);
 
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var dataGrid = e.component;
             if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0 && self.firstLoad && dataGrid.pageSize() != 0) {
                 self.firstLoad = false;
                 self.filter = dataGrid.getCombinedFilter();
-                $log.info('filter', self.filter);
+                // TODO: Fix hlog usage - $log.info('filter', self.filter);
                 self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 dataGrid.option("paging.pageIndex", 0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
@@ -318,7 +316,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     if (self.filter || self.sortOptions) {
                         self_.mapSource.load()
                             .then(function (items) {
-                                $log.info('My filtered datasource', items);
+                                // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                 self_.domain.setCurrentGridResults(items);
                                 if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
                                     self_.domain.currentCaRecordIndex = 0;
@@ -332,7 +330,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
             if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
                 let newFilter = dataGrid.getCombinedFilter();
-                $log.info('filter', newFilter);
+                // TODO: Fix hlog usage - $log.info('filter', newFilter);
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
@@ -347,7 +345,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         if (newFilter || newSortOptions) {
                             self_.mapSource.load()
                                 .then(function (items) {
-                                    $log.info('My filtered datasource', items);
+                                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     self.domain.setCurrentGridResults(items);
                                     // if ( !self_.firstLoad ) {
                                     //     self_.domain.currentCaRecordIndex = 0;
@@ -363,10 +361,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
             e.component.endUpdate();
             storeState(e.component, this.domain.setGridSetting.bind(this.domain));
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             //Unlock ca record unselected row
             if (e.currentDeselectedRowKeys.length > 0) {
                 //Unlock ca record unselected row
@@ -377,21 +375,21 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                $log.info('onRowClick', e);
+                // TODO: Fix hlog usage - $log.info('onRowClick', e);
                 // standard gridDoubleClick doesn't work, as we need both single & double click.
                 // the only difference is whether or not we navigate to the new page
                 if ((self.clickTimer && self.lastRowCLickedId === e.rowIndex)) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(self.clickTimer);
                     self.clickTimer = null;
                     self.lastRowCLickedId = e.rowIndex;
                     self.getDataAndGo(e.data);
                 } else {
                     self.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
                     self.clickTimer = setTimeout(function () {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             self.domain.setSelectedListRow(e.data);
                             self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
@@ -414,7 +412,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         };
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 self.formatRows(e);
             }
@@ -447,11 +445,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         this.tipSharedService.angularDataService.queryCAList(params)
             .subscribe(data => {
-                $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
-                $log.info('loadCAList Received: ', data);
+                // TODO: Fix hlog usage - $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
+                // TODO: Fix hlog usage - $log.info('loadCAList Received: ', data);
                 if (data.body.message && data.body.messageType != "INFO") {
                     this.showWarningMessage(data.body.message);
                 } else {
@@ -461,7 +459,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     this.domain.showDetailed = params.showLine;
                     this.pivotGridConfig = {};
                     this.loadPivotGrid = false;
-                    $log.info("loadCAList.messageType: " + data.body.messageType);
+                    // TODO: Fix hlog usage - $log.info("loadCAList.messageType: " + data.body.messageType);
                     this.caListGridData = data.body.caresponseDTO ? data.body.caresponseDTO : [];
                     this.updateDateGridColumnsToMapSource();
                     this.updatePivotDataSource();
@@ -513,9 +511,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     getDataAndGo(source) {
         this.getCA(source).then(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data?.message && data.messageType === 'ERROR') {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 if (data) {
                     this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(source);

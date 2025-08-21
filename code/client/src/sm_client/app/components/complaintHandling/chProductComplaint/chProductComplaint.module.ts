@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
@@ -27,8 +29,11 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { ChProductComplaintComponent } from "./chProductComplaint.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chProductComplaintState } from ...;
-import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
+// 
+// MIGRATION: State import disabled
+// MIGRATION: Import from correct location
+import { Popup5WhyModule } from '../../5WhyPopup/5WhyPopup.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -63,6 +68,5 @@ import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
     ],
     exports: [
         ChProductComplaintComponent
-    ]
-})
+    ],})
 export class ChProductComplaintModule{}

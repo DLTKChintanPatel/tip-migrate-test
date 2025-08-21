@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiSpecificCriteriaQueryService } from './riSpecificCriteriaQuery.service';
 import {RiSpecificCriteriaDomain} from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +15,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../c
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiSpecCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCritQueryRequestDTO.model';
@@ -69,7 +70,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = riSpecificCriteriaDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -120,7 +121,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         };
         this.riSpecificCriteriaQueryService.getRiSpecificCriteriaList(params)
             .subscribe( data => {
-                $log.info( 'riSpecificCriteriaList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'riSpecificCriteriaList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

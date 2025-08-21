@@ -1,7 +1,7 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NcEscalationQueryService } from './ncEscalationQuery.service';
 import {NcEscalationDomain} from '../ncEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
@@ -29,7 +29,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     ncNumberMRUValues: any[];
 
     constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, 
-        ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncEscalationQuery", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -56,9 +56,9 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             };
             this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigationService.goToState('error', { "data": data.message });
                     } else {
                         this.domain.ncTypeList = data.ncTypeList;
                     }
@@ -72,7 +72,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         if (this.domain.queryData.ncnumber) {
             this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncnumber);
         }
@@ -86,7 +86,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         };
         this.ncEscalationQueryService.getNcListForEsca(params)
             .subscribe( data => {
-                $log.info( 'ncEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

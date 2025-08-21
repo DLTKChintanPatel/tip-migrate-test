@@ -8,9 +8,9 @@ import {DefectLocationDomain} from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -37,7 +37,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
 
     constructor(defectLocationListService: DefectLocationListService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectLocationList", angularDataService, navigationService, defectLocationDomain, tipSharedService);
 
         this.defectLocationListService = defectLocationListService;
@@ -116,7 +116,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.defectLocationGridDataSource.initializeSelectionOnContentReady(e.component, {

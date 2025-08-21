@@ -4,14 +4,15 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FailureModeService} from './failureMode.service';
 import {FailureModeDomain} from './failureMode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'failure-mode',
@@ -28,7 +29,7 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
 
     constructor(failureModeService: FailureModeService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("failureMode", angularDataService, navigationService, failureModeDomain, tipSharedService);
 
         this.domain = failureModeDomain;
@@ -63,7 +64,6 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -74,7 +74,7 @@ export class FailureMode extends BaseComponentController implements OnInit, OnDe
         };
         params.failureMode.RStatus = isReactivating ? "A" : "I";
         this.failureModeService.saveUpdateFailureMode(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].FAILURE_MODE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,10 +1,10 @@
 // LINT_TAG E2F1BBFF7BF37D31CD07B2063F0BB36F05A110BF08CD1386C5223AF229691064
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentCommonController} from "../departmentCommon.controller";
@@ -34,7 +34,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
-    constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("departmentlist", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentListService = departmentListService;
@@ -106,7 +106,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             superOnContentReady(e);
@@ -121,14 +121,14 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
             this.departmentGridDataSource.storeState(e.component, this.domain.setDepartmentGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import lodash from 'lodash'
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
@@ -45,7 +45,6 @@ export class TipAttachmentBarService {
     let queryJson = JSON.stringify(queryData);
     return this.http.put<AttachmentResponseDTO>(url, queryJson, { observe: 'response' })
   }
-
 
   updateAttachmentWithMultipart(file, uploadRequestDTO: AttachmentUpdateRequestDTO) {
     return this.angularDataService.updateAttachmentWithMultipart(file, uploadRequestDTO, false).toPromise();
@@ -97,7 +96,7 @@ export class TipAttachmentBarService {
 
   applyDmTemplate(params: ApplyDMTemplateRequestDTO) {
     return this.angularDataService.applyDmTemplate(params).pipe(
-      map(response => response.body)
+      map(response => (response as any).body)
     )
   }
 
@@ -168,7 +167,6 @@ export class TipAttachmentBarService {
     this.messageDialogBoxService.show(filename, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].PATH_COPIED_TO_CLIPBOARD + ":");
   }
 
-  
   downloadFileAsLegacy(aFile: ExtendedTipAttachment, settings: TipAttachmentSettings) { // not same
     let url = this.angularDataService.getBaseApiUrl() + "downloadAttachment";
 
@@ -505,6 +503,6 @@ export class TipAttachmentBarService {
   }
 
   updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {
-      return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => response.body));
+      return this.angularDataService.updateDmWhereUsedList(params).pipe(map(response => (response as any).body));
   }
 }

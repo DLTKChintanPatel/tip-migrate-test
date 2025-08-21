@@ -2,17 +2,17 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+// MIGRATION: UI-Router removed, using NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 
 @Component({
 	selector: 'apq-void',
@@ -29,8 +29,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     readOnly: boolean;
     constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoid", apqVoidService,angularDataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("apqVoid", apqVoidService,angularDataService,messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -52,7 +52,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     allowPrev() {
         return (this.domain.originalGridData && this.domain.originalGridData.length > 0

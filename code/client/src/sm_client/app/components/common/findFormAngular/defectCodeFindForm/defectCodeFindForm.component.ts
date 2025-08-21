@@ -227,7 +227,6 @@ export class DefectCodeFindFormComponent implements OnInit {
             },
         ];
 
-
         return columns;
     }
 
@@ -345,4 +344,4 @@ type FindFormDataType = {
     businessUnit?: string;
 }
 
-export type DefectCodeFindFormEvent = GDefectCodes[];
+export type DefectCodeFindFormEvent = GDefectCodes[];// Missing CommonModule export

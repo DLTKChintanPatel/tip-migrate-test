@@ -1,6 +1,9 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -11,8 +14,9 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { factoryToDispositionRelationState } from ...;
-import { FactoryToDispositionRelation } from "./factoryToDispositionRelation.component";
+// 
+// MIGRATION: State import disabled
+import { FactoryToDispositionRelation } from './factoryToDispositionRelation.component';
 
 @NgModule({
     imports: [
@@ -25,10 +29,8 @@ import { FactoryToDispositionRelation } from "./factoryToDispositionRelation.com
         FactoryToDispositionRelationResultModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-    ],
-    declarations: [ FactoryToDispositionRelation ],
-})
+        GenericCodeMaintenanceTabsModule],
+    declarations: [ FactoryToDispositionRelation ],})
 
 class FactoryToDispositionRelationModule {}
 

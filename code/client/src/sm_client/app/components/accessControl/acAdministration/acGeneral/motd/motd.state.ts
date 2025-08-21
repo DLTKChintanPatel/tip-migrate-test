@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { Motd } from "./motd.component";
 
 export const motdState : Ng2StateDeclaration = {

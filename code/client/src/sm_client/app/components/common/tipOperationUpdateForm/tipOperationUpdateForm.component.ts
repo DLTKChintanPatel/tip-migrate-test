@@ -5,7 +5,7 @@ import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservi
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
@@ -127,14 +127,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       };
       gridConfig.height = 300;
       gridConfig.onEditingStart = ( e ) => {
-          $log.info( 'onEditingStart', e );
+          // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
           e.cancel = true;
           if ( e.data.updated == "F" || e.data.updated == false ) {
               e.cancel = false;
           }
       };
       gridConfig.onRowClick = ( e ) => {
-          $log.info( 'onRowClick', e );
+          // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
       };
       gridConfig.stateStoring = this.openWorkOrderGridHelper.initGridStateStoring();
       gridConfig.toolbar = this.openWorkOrderGridHelper.getToolBarConfig(gridConfig.columns);
@@ -295,14 +295,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
     };
     gridConfig.height = 300;
     gridConfig.onEditingStart = ( e ) => {
-        $log.info( 'onEditingStart', e );
+        // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
         e.cancel = true;
         if ( e.data.updated == "F" || e.data.updated == false ) {
             e.cancel = false;
         }
     };
     gridConfig.onRowClick = ( e ) => {
-        $log.info( 'onRowClick', e );
+        // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
     };
     gridConfig.stateStoring = this.routeCodeTemplateGridHelper.initGridStateStoring();
     gridConfig.toolbar = this.routeCodeTemplateGridHelper.getToolBarConfig(gridConfig.columns);

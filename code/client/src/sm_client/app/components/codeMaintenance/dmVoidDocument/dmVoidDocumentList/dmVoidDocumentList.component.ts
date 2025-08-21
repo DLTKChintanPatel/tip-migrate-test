@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmVoidDocumentListService } from './dmVoidDocumentList.service';
 import {DmVoidDocumentDomain, DmVoidDocumentDomainEventTypes} from '../dmVoidDocument.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +29,7 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
 
     constructor(dmVoidDocumentListService: DmVoidDocumentListService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmVoidDocumentList", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService);
 
         this.dmVoidDocumentListService = dmVoidDocumentListService;

@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -2959,6 +2959,5 @@ export class TcDetailService {
         return this.angularDataService.getLatestInventoryShelfLifeData(params).pipe(map(response => response.body));
     }
 
-   
 }
 

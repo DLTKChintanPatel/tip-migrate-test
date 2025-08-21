@@ -1,18 +1,23 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// 
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { RouterModule } from "@angular/router";
+import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riMasterRelationSkipLotState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -28,8 +33,7 @@ import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
         RouterModule,
         TipInfoDrilldownModule
     ],
-    declarations: [RiMasterRelationSkipLot],
-})
+    declarations: [RiMasterRelationSkipLot],})
 class RiMasterRelationSkipLotModule { }
 
 export { RiMasterRelationSkipLotModule };

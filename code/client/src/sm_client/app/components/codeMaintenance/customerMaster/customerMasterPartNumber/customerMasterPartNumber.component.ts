@@ -2,7 +2,7 @@ import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.service";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
@@ -210,7 +210,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     checkPartFamily() : void {
-        $log.info("curFamily: ", this.curFamily);
+        // TODO: Fix hlog usage - $log.info("curFamily: ", this.curFamily);
         if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params : ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -218,7 +218,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             };
             let promise = this.getPart(params);
             promise.subscribe( data => {
-                $log.info("checkPartFamily: ", data);
+                // TODO: Fix hlog usage - $log.info("checkPartFamily: ", data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
@@ -264,7 +264,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             "partNumberRel": this.dispData
         };
         this.customerMasterPartNumberService.saveUpdateCustomerPartRel(params).subscribe(data => {
-            $log.info("saveUpdateCustomerPartRel result: ", data);
+            // TODO: Fix hlog usage - $log.info("saveUpdateCustomerPartRel result: ", data);
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -322,7 +322,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
 	}
 
     custPartSerialClickSave(): void {
-        $log.info("custPartSerialClickSave: ", this.dispData);
+        // TODO: Fix hlog usage - $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
             let message = this.vari[0].PART_NUMBER_REQUIRED;
@@ -375,7 +375,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 // not part family, do other validations
                 if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && this.curPart.allowSnSpecialChars != 'T' ) {
                     // check against forbidden characters
-                    $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
+                    // TODO: Fix hlog usage - $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
                     let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
                     if ( regExp.test( this.dispData.patternNumber ) ) {
                         let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
@@ -537,7 +537,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let lastSelectedRow = this.selectedPartNumber;
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
@@ -547,11 +547,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.dispCustPartInfo(e.data);
@@ -630,7 +630,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     partNumberFindFormGridClickOK(rows) {
-        $log.info("partNumberFindFormGridClickOK: ", rows);
+        // TODO: Fix hlog usage - $log.info("partNumberFindFormGridClickOK: ", rows);
         this.curPart = rows[0];
         this.setCurrentPartNumber();
     }
@@ -665,11 +665,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.dataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

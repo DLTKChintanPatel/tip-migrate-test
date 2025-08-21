@@ -86,7 +86,7 @@ import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperL
 import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
-import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "../../common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model";
 import { Observable } from "rxjs";
 import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 import { TCMInventoryListDTO } from "../../common/dataservice/dto/tCMInventoryListDTO.model";
@@ -280,7 +280,6 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getSfeBatchRecords(params).pipe(map(response => response.body));
     }
 
-    
     getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
@@ -892,7 +891,6 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -1150,7 +1148,6 @@ export class ShopFloorExecutionService {
                     return cellvalue;
                 }
             }
-
 
         ];
         return columns;
@@ -1797,7 +1794,6 @@ export class ShopFloorExecutionService {
         ];
         return columns;
     }
-    
 
     getTimeLapseInfoGridColumns(lang: Map<string, string>): TipGridColumn[] {
         var columns: TipGridColumn[] = [
@@ -2117,7 +2113,6 @@ export class ShopFloorExecutionService {
             },
         ];
     }
-
 
     getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpSkipLotQuery } from './ipSkipLotQuery.component';
 
 export const ipSkipLotQueryState: Ng2StateDeclaration = {

@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AmCommonCriteriaService} from './amCommonCriteria.service';
 import {AmCommonCriteriaDomain} from './amCommonCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,9 +29,8 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
 
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amCommonCriteria", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
-        
 
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;
@@ -68,7 +68,6 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
             let params: AuditCommonCriteriaUpdateRequestDTO = {

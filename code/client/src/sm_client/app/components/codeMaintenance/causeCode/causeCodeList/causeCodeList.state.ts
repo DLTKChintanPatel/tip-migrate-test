@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CauseCodeList} from './causeCodeList.component';
 
 export const causeCodeListState: Ng2StateDeclaration = { 

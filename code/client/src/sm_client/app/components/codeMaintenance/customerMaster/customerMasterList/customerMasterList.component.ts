@@ -11,7 +11,7 @@ import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 
 @Component({
@@ -91,7 +91,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -112,7 +112,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.selectedRowsData[0].gcustomerPk);

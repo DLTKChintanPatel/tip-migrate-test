@@ -1,8 +1,8 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -48,7 +48,8 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	fromState: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	caRecord: ExtendedCaRecord;
 	canEditWithoutReverse: boolean = false;
 	canEditThisStatus: boolean = false;
@@ -178,7 +179,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.isSelectionForceChanged = false;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.isFromCaUIConfig = false;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.recordIsViewOnly = this.stateParams.screenReadOnly != null ? this.stateParams.screenReadOnly : true;//fromState Params
@@ -230,7 +231,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             });
         }
 
-		
 	}
 
 	activate() {
@@ -382,7 +382,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			$log.info('onContentReady');
+			// TODO: Fix hlog usage - $log.info('onContentReady');
 			superOnContentReady(e);
 			var keys = e.component.getSelectedRowKeys();
 			if (keys.length == 0) {
@@ -400,17 +400,16 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			if (dataGrid) {
 				let filter = dataGrid.getCombinedFilter();
-				$log.info('filter', filter);
+				// TODO: Fix hlog usage - $log.info('filter', filter);
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
-
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentGridResults = items;
 							let currentRowIndex = -1;
 							if (this.caRowData) {
@@ -429,7 +428,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 		};
 		gridConfig.onEditorPreparing = (e) => {
-			$log.info('onEditorPreparing', e);
+			// TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 			if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
 				e.editorOptions.maxLength = 8;
 			}
@@ -469,7 +468,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 		gridConfig.onCellClick = (e) => {
 			if(e.data) {
-				$log.info('onCellClick ', e);
+				// TODO: Fix hlog usage - $log.info('onCellClick ', e);
 				GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
 				if (e.columnIndex != 0 && e.column) { //Exclude multi select checkbox
 					this.caRowData = e.key;
@@ -484,7 +483,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             }
         };
 		gridConfig.onEditingStart = (e) => {
-			$log.info('onEditingStart', e);
+			// TODO: Fix hlog usage - $log.info('onEditingStart', e);
 			if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
                 return;
@@ -506,7 +505,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			$log.info('onSelectionChanged', e);
+			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 			//On grid data update this event is getting fired with null selected data
 			this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
 				e,
@@ -541,24 +540,24 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 		};
 		gridConfig.onRowRemoved = (e) => {
-			$log.info('onRowRemoved', e);
+			// TODO: Fix hlog usage - $log.info('onRowRemoved', e);
 			e.component.saveEditData();
 			this.isModified = true;
 			this.saveTaskPlans(true);
 		};
 		gridConfig.onRowPrepared = (e) => {
-			$log.info('rowPrepared', e);
+			// TODO: Fix hlog usage - $log.info('rowPrepared', e);
 			if (e.rowType != 'data') {
 				return;
 			}
 			$(e.rowElement).addClass('myRow').data('keyValue', e.key);
 		};
 		gridConfig.onRowUpdated = (e) => {
-			$log.info('onRowUpdated', e);
+			// TODO: Fix hlog usage - $log.info('onRowUpdated', e);
 			this.lockCaRecord(this.caRecord.casn);
 		};
 		gridConfig.onRowUpdating = (e) => {
-			$log.info('onRowUpdating', e);
+			// TODO: Fix hlog usage - $log.info('onRowUpdating', e);
 			this.isModified = true;
 			if ((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo) {
 				let params = {
@@ -595,7 +594,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		};
 		this.caTaskPlanService.caTaskPlanGridData(params)
 			.subscribe(data => {
-				$log.info('Received: ', data);
+				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				let message = data?.message;
 				if (message && data?.messageType === 'ERROR') {
 					if (message.indexOf("exception") >= 0) {
@@ -619,7 +618,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateViews() {
-		$log.info("updateViews");
+		// TODO: Fix hlog usage - $log.info("updateViews");
 		let row = this.getSelectedRow();
 		if (row) {
 			this.caRowData = row;
@@ -631,7 +630,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateMemoText(rowData) {
-		$log.info("updateMemoText");
+		// TODO: Fix hlog usage - $log.info("updateMemoText");
 		if (rowData) {
 			let taskPlanTextReqDto = {
 				"moduleType": "CA",
@@ -672,7 +671,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			}
 		}
 	}
-
 
 	validateTaskPlans () {
 		for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
@@ -750,7 +748,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		// let deferred = this.$q.defer();
 		// deferred.resolve([]);
 		this.validFail = false;
-		$log.info('saveTaskPlans');
+		// TODO: Fix hlog usage - $log.info('saveTaskPlans');
 		if (this.isModified) {
 			this.hideLoadPanel = hideLoadPanel;
 			this.cleanUp = cleanup;
@@ -779,7 +777,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				} else {
 					return firstValueFrom(this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel))
 						.then(data => {
-							$log.info('Received: ', data);
+							// TODO: Fix hlog usage - $log.info('Received: ', data);
 							let message = data?.message;
 							if (message) {
 								/*if ( message.indexOf( "exception" ) >= 0 ) {
@@ -906,14 +904,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	changeStateOnCloseOrCancel() {
 		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
-			this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved });
+			this.navigationService.goToState('app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved });
 		} else if (this.fromState == "app.correctiveaction.cafollowup") {
-			this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', {});
+			this.navigationService.goToState('app.correctiveaction.cafollowup', {});
 		}
 	}
 
 	validateRequiredFields() {
-		$log.info("validateRequiredFields");
+		// TODO: Fix hlog usage - $log.info("validateRequiredFields");
 		if (!this.isDataValid) {
 			if (!this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.isNullOrEmpty(this.followupText) && this.caData.caTypes.reqFollowupCommentTask != 'N') {
 				if (this.caData?.caTypes?.reqFollowupCommentTask === 'M') {
@@ -965,7 +963,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	insertTaskByCaCodes () {
-        $log.info( 'insertTask' );
+        // TODO: Fix hlog usage - $log.info( 'insertTask' );
         this.lockCaRecord(this.caRecord.casn);
 		let dataGrid = this.caCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -1031,7 +1029,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
     insertTasksUsingTemplate(): void {
-        $log.info( 'insertTask' );
+        // TODO: Fix hlog usage - $log.info( 'insertTask' );
         this.lockCaRecord(this.caRecord.casn);
 		hideModal('#TaskPlanTemplateSelect');
         let lastSequence = 0;
@@ -1137,7 +1135,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         };
         this.caTaskPlanService.getTaskPlanTemplate( request )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1151,7 +1149,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
         gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0]);
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let rows = this.taskPlanTemplateUpperGrid.getGridInstance().getSelectedRowsData();
                 this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
@@ -1174,7 +1172,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateTaskPlanText(): void {
 		this.lockCaRecord(this.caRecord.casn);
-		$log.info('updateTaskPlanText ');
+		// TODO: Fix hlog usage - $log.info('updateTaskPlanText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
 			this.taskPlanTextChanged = true;
@@ -1186,7 +1184,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateFollowupText(): void {
 		this.lockCaRecord(this.caRecord.casn);
-		$log.info('updateFollowupText ');
+		// TODO: Fix hlog usage - $log.info('updateFollowupText ');
 		let row = this.getSelectedRow();
 		if (row != null) {
 			this.followUpTextChanged = true;
@@ -1212,7 +1210,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		}
 	}
 
-	
     saveCapaAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         let row = this.getSelectedRow();
         if (this.targetRow) {
@@ -1393,7 +1390,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
 				if (this.isModified) {
@@ -1402,7 +1399,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				}
 				
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
                 if (this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );

@@ -1,10 +1,13 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { auditScheduleCalendarReportState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.component";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { FormsModule } from "@angular/forms";
@@ -17,7 +20,7 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
 
 @NgModule({
     imports: [
@@ -37,6 +40,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ AuditScheduleCalendarReport ]
-})
+    declarations: [ AuditScheduleCalendarReport ],})
+class AuditScheduleCalendarReportModule { }
 
+export { AuditScheduleCalendarReportModule };

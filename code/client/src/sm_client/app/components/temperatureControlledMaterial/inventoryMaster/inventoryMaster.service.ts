@@ -18,8 +18,6 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 export class InventoryMasterService {
     constructor(private angularDataService: AngularDataService) {}
 
-    
-
     getModuleSetupData(params: ModuleSetupRequestDTO) {
         return this.angularDataService.getModuleSetupDataForTCM(params).pipe(
             map(res => res.body)

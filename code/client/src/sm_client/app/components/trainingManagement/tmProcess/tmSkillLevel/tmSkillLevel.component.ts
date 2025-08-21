@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmSkillLevelService} from './tmSkillLevel.service';
 import {TmSkillLevelDomain} from './tmSkillLevel.domain';
 import { DeleteOrReactivateEventPayload, TmSkillLevelCommonController } from './tmSkillLevelCommonController';
@@ -16,7 +17,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
@@ -47,7 +48,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tmSkillLevelService = tmSkillLevelService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -92,7 +93,6 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     deleteSelectedRecord() {
         this.saveDataToDb(true, false);
     }
-            
 
     deleteOrReactivateSelectedRecord(): void {
         
@@ -147,14 +147,12 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = this.skillLevelHistoryGridListHelper.initGridStateStoring();
         gridConfig.toolbar = this.skillLevelHistoryGridListHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
-    
 
 }

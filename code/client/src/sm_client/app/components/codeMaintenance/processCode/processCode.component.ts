@@ -1,8 +1,8 @@
 // LINT_TAG 9BF0B7F6266207BA7C789FC0156AF396F7653C2A12B4C016A7B4E17976F6F4F8
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using NavigationService
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
@@ -11,6 +11,7 @@ import { ProcessCodeCommonController } from './processCodeCommon.controller';
 import { ProcessCodeService } from './processCode.service';
 import { ProcessCodeDomain } from './processCode.domain';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'process-code',
@@ -92,7 +93,7 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
         this.processCodeService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProcessCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -121,7 +122,7 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
                     this.processCodeService.saveUpdateProcessCode( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateProcessCode: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                             if (data?.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 this.domain.currentSelectedRecord.rstatus = "I";

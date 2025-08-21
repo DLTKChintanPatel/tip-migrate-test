@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TcmTransactionInComponent } from "./tcmTransactionIn.component";
 
 export const tcmTransactionInState: Ng2StateDeclaration = {

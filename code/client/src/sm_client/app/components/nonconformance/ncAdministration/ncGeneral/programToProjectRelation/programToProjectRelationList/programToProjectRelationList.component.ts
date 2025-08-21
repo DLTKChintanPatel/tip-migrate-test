@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ProgramToProjectRelationListService } from './programToProjectRelationList.service';
 import {ProgramToProjectRelationDomain, ProgramToProjectRelationDomainEventTypes} from '../programToProjectRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
@@ -29,7 +29,7 @@ export class ProgramToProjectRelationList extends BaseComponentController implem
 
     constructor(programToProjectRelationListService: ProgramToProjectRelationListService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToProjectRelationList", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 
         this.programToProjectRelationListService = programToProjectRelationListService;

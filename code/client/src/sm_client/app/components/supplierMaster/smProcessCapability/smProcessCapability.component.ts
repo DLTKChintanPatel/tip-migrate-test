@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -81,7 +81,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsProcessCapability7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -107,7 +107,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
             this.loadProcessCapabilities();
@@ -128,7 +128,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
             this.loadProcessCapabilities();
@@ -206,7 +206,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
        
         this.smProcessCapabilityService.loadProcessCapabilities(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -227,7 +227,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
 
         const data = await firstValueFrom(this.smProcessCapabilityService.getCapabilities(params));
-        $log.info('Received: ', data);
+        // TODO: Fix hlog usage - $log.info('Received: ', data);
         this.capabilityCodes = data.capabilityCodes;
         this.capabilityCodes.sort((a, b) => (a.statusCode > b.statusCode) ? 1 : -1);
     }
@@ -244,10 +244,10 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             "allowUpdating": this.isGridEditable.bind(this)
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "status") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.selectCapabilityDescription(e.row.data, args.value);
                     this.dataModified();
                     e.component.selectRows([e.row.data], false);
@@ -255,7 +255,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             }
         };
         gridConfig.onEditingStart = (e: EditingStartEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let currentRow: number = e.component.getRowIndexByKey(e.key);
             if (this.selectedRowIndex !== currentRow) {
                 e.component.selectRows([e.key], false);
@@ -263,7 +263,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: ProcessCapabilityDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -304,7 +304,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             }
         };
         gridConfig.onRowClick = (e: RowClickEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.stateStoring = this.smProcessCapabilityGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smProcessCapabilityGridHelper.getToolBarConfig(gridConfig.columns);
@@ -355,7 +355,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.onContentReady = (e: EventInfo<dxHtmlEditor>) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -397,7 +397,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     async saveProcessCapability(hideLoadPanel: boolean): Promise<ProcessCapabilityDTO[]> {
-        $log.info('saveTaskPlans');
+        // TODO: Fix hlog usage - $log.info('saveTaskPlans');
         this.fillMemoText();
         let request: ProcessCapabilityUpdateRequestDTO = {
             "loginId":             this.userData.loginId,
@@ -407,7 +407,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             "processCapabilities": this.smProcessCapabilityGridData
         };
         const data = await firstValueFrom(this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel));
-        $log.info('Received: ', data);
+        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             if (data.messageType == 'INFO') {
@@ -437,7 +437,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     cancelProcessCapability(): void {
-        this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
     }
 
     clickDeleteModal(): void {
@@ -463,9 +463,9 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             // Allow user to select from list
             this.processCodesSelectGridData = [];
             this.smProcessCapabilityService.getProcessCodes().subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.processCodesSelectGridData = data.processCodesList;
                 }
@@ -502,7 +502,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     insertProcessCodes(rowData?: GProcessCodes[], insertingSingle?: boolean): void {
-        $log.info('insertTask');
+        // TODO: Fix hlog usage - $log.info('insertTask');
         let selectedRows: GProcessCodes[] = null;
         if (insertingSingle) {
             selectedRows = rowData;
@@ -553,7 +553,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     saveProcessCapabilityNew(hideLoadPanel: boolean): void {
-        $log.info('saveTaskPlans');
+        // TODO: Fix hlog usage - $log.info('saveTaskPlans');
         this.fillMemoText();
         let request: ProcessCapabilityUpdateRequestDTO = {
             "loginId":             this.userData.loginId,
@@ -563,7 +563,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             "processCapabilities": this.smProcessCapabilityGridData
         };
         this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.smProcessCapabilityGridData.pop();
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -608,11 +608,11 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.dataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -620,7 +620,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelProcessCapability();
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigationService.goToState(transitionInfo.goingToState, {});
                             });
                         }
                     });

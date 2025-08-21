@@ -6,6 +6,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CmChangeDisposition } from 'src/sm_client/app/common/dataservice/domain/cmChangeDisposition.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChangeDispositionDomainEventTypes = DomainEventTypes;
 

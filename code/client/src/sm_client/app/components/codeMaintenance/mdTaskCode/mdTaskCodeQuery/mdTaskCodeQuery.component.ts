@@ -1,11 +1,12 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
 import {MdTaskCodeDomain} from '../mdTaskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,27 +26,24 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, angularDataService: AngularDataService, 
-        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("mdTaskCodeQuery", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = mdTaskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.params.module) {
-            this.domain.fromModule = this.uiRouter.globals.params.module;
+        if (this.navigationService.getCurrentParams().module) {
+            this.domain.fromModule = this.navigationService.getCurrentParams().module;
         }
         this.domain.setDefaultFieldValues();
     }
@@ -55,7 +53,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : GTaskCodeRequestDTO = {
             taskCode:                 this.domain.queryData.taskCode,
             taskDesc:                 this.domain.queryData.taskDesc,
@@ -73,7 +71,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
         };
         this.mdTaskCodeQueryService.getMDTaskCode( params )
             .subscribe( data => {
-                $log.info( 'getTaskCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

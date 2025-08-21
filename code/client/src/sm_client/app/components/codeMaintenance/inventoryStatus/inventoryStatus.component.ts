@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InventoryStatusService} from './inventoryStatus.service';
 import {InventoryStatusDomain} from './inventoryStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class InventoryStatus extends BaseComponentController implements OnInit, 
 
     constructor(inventoryStatusService: InventoryStatusService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("inventoryStatus", angularDataService, navigationService, inventoryStatusDomain, tipSharedService);
 
         this.domain = inventoryStatusDomain;
@@ -62,7 +63,6 @@ export class InventoryStatus extends BaseComponentController implements OnInit, 
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

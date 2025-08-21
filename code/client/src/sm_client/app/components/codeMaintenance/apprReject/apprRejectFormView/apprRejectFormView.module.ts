@@ -1,16 +1,20 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ApprRejectFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ApprRejectFormView } from './apprRejectFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { FormsModule } from "@angular/forms";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -22,7 +26,7 @@ import { FormsModule } from "@angular/forms";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ApprRejectFormView]
+  declarations: [ApprRejectFormView],
 })
 class ApprRejectFormViewModule { }
 

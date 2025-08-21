@@ -1,28 +1,29 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {ProjectDomain} from './Project.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
- 
- 
+// TODO: Fix hlog import - import $log from "hlog";
+
 export class ProjectCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     projectService: any;
     domain: ProjectDomain;
  
-    constructor(name: string,ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, ProjectDomain, tipSharedService);
+    constructor(name: string,ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, ProjectDomain, tipSharedService);
         this.domain = ProjectDomain;
         this.projectService = ProjectService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
     createNewProject() {
         this.domain.newRecord = true;
-        this.uiRouter.stateService.go('app.codemaintenance.project.projectformview');
+        this.navigationService.goToState('app.codemaintenance.project.projectformview');
         this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
     }
     setRecord(record) {

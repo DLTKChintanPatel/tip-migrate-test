@@ -4,7 +4,7 @@ import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ProcessMonthlyResultsDomain} from "./processMonthlyResults.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
 import {SupplierPerformanceRequestDTO} from "../../common/dataservice/dto/supplierPerformanceRequestDTO.model";
 import {SpRatingResult} from "../../common/dataservice/domain/spRatingResult.model";
@@ -28,9 +28,8 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     supplierMRUValues: string[];
     commodityCodeMRUValues: string[];
 
-
     constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, processMonthlyResultsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, processMonthlyResultsDomain, tipSharedService);
         this.domain = processMonthlyResultsDomain;
         this.setAccess();
 
@@ -49,7 +48,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
 
-
         if (this.userData.restrictSupplier && name === 'processmonthlyresults') {
             this.domain.supplier = this.userData.restrictSupplier;
             this.findSupplier(this.domain.supplier);
@@ -59,7 +57,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     navToTab(tabName: string) : void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigationService.goToState(tab.url);
         }
     }
 
@@ -264,7 +262,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         return isValid;
     }
 
-
     ratingBySupplierValidation() : boolean {
         let isValid : boolean = true;
         if (!(this.domain.supplier.length > 0) && !(this.printGroup.length > 0)) {
@@ -318,8 +315,6 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.domain.formulaMessage += "\n\n" + "* Result: " + (result ? result : "0");
         this.showWarningMessage(this.domain.formulaMessage);
     }
-
-
 
     prepareForumalaStringsForNc(formulaStrings) : void {
         this.domain.formulaMessage += this.getVariMessage("QUAL_USES_DATE_REC") + " = "

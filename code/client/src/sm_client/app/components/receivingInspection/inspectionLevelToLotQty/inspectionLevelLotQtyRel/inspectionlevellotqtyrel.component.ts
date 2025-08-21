@@ -1,15 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionlevellotqtyrelService } from "./inspectionlevellotqtyrel.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import DataSource from "devextreme/data/data_source";
@@ -132,13 +131,13 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -162,7 +161,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                     self.isFilteredOrSorted = filter || sortOptions;
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelLotQtyRelGridData = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.currentSelectedRecord);
@@ -221,11 +220,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow') {
                 if (e.dataField == "codeLetter") {
                     e.editorOptions.onValueChanged = function (args) {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         e.row.data.codeLetter = args.value;
                         self.domain.relationDataEdited = true;
                     };
@@ -233,7 +232,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 }
                 if (e.dataField == "lotSize") {
                     e.editorOptions.onValueChanged = function (args) {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if(args.value > 9999999999) {
                             return;
                         }
@@ -394,11 +393,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

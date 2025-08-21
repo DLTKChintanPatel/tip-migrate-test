@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NcTypeSetupActivationAutoAssign } from './ncTypeSetupActivationAutoAssign.component';
 
 export const ncTypeSetupActivationAutoAssignState: Ng2StateDeclaration = { 

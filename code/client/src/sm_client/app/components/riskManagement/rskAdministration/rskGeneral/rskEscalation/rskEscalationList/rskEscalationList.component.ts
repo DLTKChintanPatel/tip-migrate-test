@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { RskEscalationListService } from './rskEscalationList.service';
 import {RskEscalationDomain, RskEscalationDomainEventTypes} from '../rskEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class RskEscalationList extends BaseComponentController implements OnInit
 
     constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskEscalationList", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 
         this.rskEscalationListService = rskEscalationListService;

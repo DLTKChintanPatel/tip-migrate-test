@@ -8,7 +8,7 @@ import { DmSecondaryDocumentService } from "./dmSecondaryDocument.service";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -46,7 +46,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         super.recordLockCheck();
@@ -196,7 +196,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -211,7 +211,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -219,7 +219,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
@@ -234,4 +234,4 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
         return true;
     }
-}
+}// Missing CommonModule export

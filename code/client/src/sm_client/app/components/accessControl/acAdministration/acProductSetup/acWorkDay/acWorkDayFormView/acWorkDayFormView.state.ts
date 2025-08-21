@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AcWorkDayFormView} from './acWorkDayFormView.component';
 
 export const acWorkDayFormViewState: Ng2StateDeclaration = { 

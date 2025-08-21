@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -422,7 +422,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
@@ -438,7 +438,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.testStationNewRecord == false) {
                 this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
@@ -448,7 +448,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.currentTestStationSelectedRecord = e.data;
@@ -480,7 +480,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     this.dataModified();
@@ -637,7 +637,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
@@ -653,7 +653,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -665,7 +665,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -733,4 +733,4 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         this.LocationGridkey.gtype = data.gtype;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

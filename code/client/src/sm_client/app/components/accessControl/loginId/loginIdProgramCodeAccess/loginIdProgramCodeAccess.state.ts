@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.component";
 
 export const loginIdProgramCodeAccessState: Ng2StateDeclaration = { 

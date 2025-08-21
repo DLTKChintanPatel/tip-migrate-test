@@ -11,7 +11,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SourceCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomerTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeListRequestDTO.model';
 import { EventLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model';
 

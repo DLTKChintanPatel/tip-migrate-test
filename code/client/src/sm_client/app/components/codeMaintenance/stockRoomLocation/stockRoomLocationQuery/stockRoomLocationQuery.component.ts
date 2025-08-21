@@ -1,11 +1,12 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
 import {StockRoomLocationDomain} from '../stockRoomLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -26,13 +27,12 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
     openedFindForm: string;
     constructor(stockRoomLocationQueryService: StockRoomLocationQueryService, angularDataService: AngularDataService, 
-        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockRoomLocationQuery", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
         
         this.stockRoomLocationQueryService = stockRoomLocationQueryService;
@@ -63,7 +63,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
                 this.openedFindForm = from;
                 break;
             default:
-                $log.info('openLoginIdFindForm invalid input from: ' + from);
+                // TODO: Fix hlog usage - $log.info('openLoginIdFindForm invalid input from: ' + from);
                 break;
         }
         this.loginIdFindForm.showFindForm();
@@ -98,7 +98,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
         };
         this.stockRoomLocationQueryService.listStockRoomLocation(params)
             .subscribe(data => {
-                $log.info('listStockRoomLocation: ', data);
+                // TODO: Fix hlog usage - $log.info('listStockRoomLocation: ', data);
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

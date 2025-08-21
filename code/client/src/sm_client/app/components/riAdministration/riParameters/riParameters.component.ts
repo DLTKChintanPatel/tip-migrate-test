@@ -3,13 +3,14 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiParametersService} from './riParameters.service';
 import {RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from './riParametersCommon.controller';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -38,7 +39,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riParametersService = riParametersService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.stateController = this;
     }

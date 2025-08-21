@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmTrainingMethodListService } from './tmTrainingMethodList.service';
 import {TmTrainingMethodDomain, TmTrainingMethodDomainEventTypes} from '../tmTrainingMethod.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
 
     constructor(tmTrainingMethodListService: TmTrainingMethodListService, angularDataService: AngularDataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingMethodList", angularDataService, navigationService, tmTrainingMethodDomain, tipSharedService);
 
         this.tmTrainingMethodListService = tmTrainingMethodListService;

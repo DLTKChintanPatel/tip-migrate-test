@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash'; 
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
@@ -189,7 +189,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -208,7 +208,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.preventiveMaintenanceDataEdited == true && e.data != this.currentSelectedRecord) {
                 e.cancel = true;
             } else {
@@ -223,7 +223,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentRecordIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
             this.currentSelectedRecord = e.selectedRowKeys[0];
             if (!this.preventiveMaintenanceDataEdited) {
@@ -232,7 +232,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.preventiveMaintenanceDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -343,7 +343,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "pmType") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.pmType = args.value;
@@ -417,7 +417,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         };
         this.gtMasterPreventiveMaintenanceService.listIntervalType( params )
             .subscribe( data => {
-                $log.info( 'listIntervalType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -652,7 +652,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
@@ -666,7 +666,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -678,7 +678,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -695,4 +695,4 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         options.setValue(e.value ? e.value.toUpperCase() : null);
         this.dataModified();
     }
-}
+}// Missing CommonModule export

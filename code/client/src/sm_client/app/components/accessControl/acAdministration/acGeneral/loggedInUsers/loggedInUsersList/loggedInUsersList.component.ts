@@ -2,7 +2,7 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
 import { LoggedInUsersRequestDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model";
 import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
@@ -15,7 +15,6 @@ import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-
 
 @Component({
     selector: 'logged-in-users-list',

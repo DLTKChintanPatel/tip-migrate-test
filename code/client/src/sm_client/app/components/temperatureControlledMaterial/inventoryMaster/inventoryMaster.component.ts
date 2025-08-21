@@ -1153,4 +1153,4 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     dateToFrmtDate(date: string) {
         return dateToFrmtDate(date);
     }
-}
+}// Missing CommonModule export

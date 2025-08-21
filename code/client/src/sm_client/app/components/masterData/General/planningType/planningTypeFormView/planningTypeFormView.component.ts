@@ -3,17 +3,16 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { PlanningTypeFormViewService } from './planningTypeFormView.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils'; 
 import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
-
 
 @Component({
 	selector: 'planning-type-form-view',
@@ -34,7 +33,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     constructor(planningTypeFormViewService: PlanningTypeFormViewService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("planningTypeFormView",planningTypeFormViewService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
+        super("planningTypeFormView",planningTypeFormViewService, messageDialogBoxService,navigationService, planningTypeDomain, tipSharedService);
         this.planningTypeFormViewService = planningTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
@@ -153,11 +152,11 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

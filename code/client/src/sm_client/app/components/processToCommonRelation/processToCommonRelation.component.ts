@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
 import {ProcessToCommonRelationService} from './processToCommonRelation.service';
 import {ProcessToCommonRelationDomain} from './processToCommonRelation.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -21,17 +22,15 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
     vari: any[];
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToCommonRelationService: ProcessToCommonRelationService,
         processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelation", tipSharedService.angularDataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelation", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService);
 
         this.domain = processToCommonRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.processToCommonRelationService = processToCommonRelationService;
-        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {

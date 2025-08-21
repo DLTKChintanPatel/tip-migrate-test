@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { SnProcessReportTypeBodyAndClosingService } from './snProcessReportTypeBodyAndClosing.service';
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -10,6 +9,7 @@ import { AngularDataService } from "../../../../../common/dataservice/angularDat
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
+import { NavigationService } from '../../../../../services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -32,7 +32,7 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
     constructor(snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeBodyAndClosing", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("snProcessReportTypeBodyAndClosing", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.snProcessReportTypeBodyAndClosingService = snProcessReportTypeBodyAndClosingService;
         this.domain = snProcessReportTypeDomain;

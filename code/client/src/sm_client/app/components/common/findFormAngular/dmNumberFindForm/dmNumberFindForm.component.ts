@@ -169,4 +169,4 @@ type DMNumberFindFormDataType = {
     keyword?: string;
 }
 
-export type DmNumberFindFormEvent = FindFormDmNumberRecordDTO[];
+export type DmNumberFindFormEvent = FindFormDmNumberRecordDTO[];// Missing CommonModule export

@@ -1,8 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { SecGrpToAmTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToAmTypeRelSaveRequestDTO.model';
@@ -16,6 +15,7 @@ import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupAmTypeRelService } from './acSecurityGroupAmTypeRel.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-am-type-rel',
@@ -115,7 +115,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToAmTypeRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToAmTypeRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToAmTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -247,7 +247,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
@@ -261,7 +261,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToAmTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToAmTypeRelationGridData[self.selectedRelationIndex];
@@ -276,7 +276,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             this.secGrpToAmTypeGridComponent.getGridInstance().repaint();
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -295,7 +295,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToAmTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
                 if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView') {
@@ -311,7 +311,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             // if (!e.row) {
             //     return;
             // }
@@ -321,7 +321,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
             if ( e.dataField == "auditTypeCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.auditTypeCode = args.value;
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
@@ -340,7 +340,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "allowCreate" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowCreate = e.row.data.allowCreate;
                     if (self.selectedRelation.allowCreate == 'T') {
@@ -352,7 +352,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "allowEdit" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowEdit = e.row.data.allowEdit;
                     if (self.selectedRelation.allowCreate == 'T') {
@@ -364,7 +364,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "allowView" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowView = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowView = e.row.data.allowView;
                     self.dataModified(true, false);
@@ -492,7 +492,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         };
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
             .then( result => {
-                $log.info( 'Received: ', result );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -530,7 +530,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

@@ -1,7 +1,7 @@
 // LINT_TAG 559ED7932CDCAEBD73AD848E45E60558ECEDB7F41F9A2F707C23C59729A6F9C6
 'use strict';
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
@@ -23,7 +23,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-
 
 @Component({
 	selector: 'factory-to-disposition-relation-result',
@@ -231,7 +230,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let keys = e.component.getSelectedRowKeys();
             if (this.factoryToDispositionRelationGridData && this.factoryToDispositionRelationGridData.length > 0) {
                 if (keys.length == 0 && !this.newRec) {
@@ -247,7 +246,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.factoryToDispositionRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.factoryToDispositionRelationGridData[this.selectedRelationIndex];
@@ -269,7 +268,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -289,7 +288,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.factoryToDispositionRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -444,11 +443,11 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -462,4 +461,4 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         }
         return true;
     }
-}
+}// Missing CommonModule export

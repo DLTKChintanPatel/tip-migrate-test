@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApqTypeVoidRevisionReassignment} from './apqTypeVoidRevisionReassignment.component';
 
 export const apqTypeVoidRevisionReassignmentState: Ng2StateDeclaration = { 

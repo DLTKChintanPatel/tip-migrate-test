@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {StandardTextService} from './standardText.service';
 import {StandardTextDomain} from './standardText.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
 
     constructor(standardTextService: StandardTextService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardText", angularDataService, navigationService, standardTextDomain, tipSharedService);
 
         this.domain = standardTextDomain;
@@ -63,7 +64,6 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : StandardTextUpdateRequestDTO = {

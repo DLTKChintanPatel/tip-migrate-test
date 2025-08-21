@@ -7,11 +7,12 @@ import { ProjectCommonController } from '../projectCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from '../project.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
@@ -26,8 +27,8 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+            super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
             this.projectQueryService = projectQueryService;
             this.angularDataService = angularDataService;
             this.domain = projectDomain;
@@ -37,7 +38,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
         this.domain.queryData = {
             "contractType":  "",
@@ -54,9 +55,8 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
         super.onDestroy();
     }
 
-
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             "project":         this.domain.queryData.project,
             "projectDesc":     this.domain.queryData.projectDesc,
@@ -71,7 +71,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
         };
         this.projectQueryService.getProjectList(params)
             .subscribe(data => {
-                $log.info('projectList: ', data);
+                // TODO: Fix hlog usage - $log.info('projectList: ', data);
                 if (data.message && data.messageType != "INFO") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
@@ -93,7 +93,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.project.projectlist');
+                    this.navigationService.goToState('app.codemaintenance.project.projectlist');
                 }
             });
     }

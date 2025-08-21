@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {MenuItemAccess} from './menuItemAccess.component';
 
 export const menuItemAccessState: Ng2StateDeclaration = { 

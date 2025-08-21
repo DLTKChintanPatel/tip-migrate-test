@@ -3,10 +3,11 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GtTypeExt } from "src/sm_client/app/common/dataservice/domain/gtTypeExt.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcTypeDomainEventTypes = 
     'SELECTED_ROW_CHANGED' |

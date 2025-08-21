@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { WOListComponent } from "./woList.component";
 
 export const woListState: Ng2StateDeclaration = { 

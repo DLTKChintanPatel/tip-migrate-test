@@ -2,11 +2,11 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
 import ApqTypeCommonController from '../apqTypeCommonController';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'apq-type-ui-config',
@@ -16,7 +16,7 @@ export class ApqTypeUiConfig extends ApqTypeCommonController implements OnInit, 
     languageOptionClassName: string;
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
             navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeUiConfig", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        super("apqTypeUiConfig", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
     }
 
     ngOnInit(): void {

@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqNotificationService } from './apqNotification.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -22,8 +23,8 @@ export class ApqNotification extends ApqTypeCommonController implements OnInit, 
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
     constructor(apqNotificationService: ApqNotificationService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqNotification", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqNotification", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqNotificationService = apqNotificationService;
         this.domain = apqTypeDomain;
     }

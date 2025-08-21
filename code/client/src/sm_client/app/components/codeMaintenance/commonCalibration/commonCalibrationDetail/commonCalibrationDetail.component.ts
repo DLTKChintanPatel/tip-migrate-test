@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CommonCalibrationDetailService } from './commonCalibrationDetail.svc';
@@ -671,7 +671,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: GtCommCritHistResponseDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.commonCalibrationHistoryList && this.commonCalibrationHistoryList.length > 0) {
@@ -748,14 +748,14 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     saveDataToDb(): void {
-        $log.info("saveDataToDb");
+        // TODO: Fix hlog usage - $log.info("saveDataToDb");
         this.critRecord.instText = !isNullOrEmptyZeroAsNotNull(this.critRecord.instText) ? removeHeadAndBodyTagsFromHTML(this.critRecord.instText) : null;
         let params: GtCommCritRequestDTO = lodash.cloneDeep(this.critRecord);
         params.isNew = params.critSn == 0;
         params.isReactivating = this.domain.isReactivating;
         params.requiredToolsList = this.requiredToolsList;
         this.commonCalibrationService.saveOrUpdateCommonCalibration(params).subscribe(data =>{
-            $log.info("saveOrUpdateCommonCalibration: ", data);
+            // TODO: Fix hlog usage - $log.info("saveOrUpdateCommonCalibration: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -829,11 +829,11 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited || this.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
                     return false;

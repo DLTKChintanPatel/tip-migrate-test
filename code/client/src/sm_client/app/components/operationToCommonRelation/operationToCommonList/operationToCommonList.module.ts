@@ -1,12 +1,17 @@
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";import {CommonModule} from "@angular/common";
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {operationToCommonListState} from "./operationToCommonList.state";
+// 
+// MIGRATION: State import disabled
+// import {operationToCommonListState} from [state file];
 import {OperationToCommonList} from "./operationToCommonList.component";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {GridModule} from '../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -14,11 +19,8 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule,
-
-    ],
-    declarations: [OperationToCommonList]
-})
+        GridModule],
+    declarations: [OperationToCommonList],})
 class OperationToCommonListModule { }
 
 export { OperationToCommonListModule };

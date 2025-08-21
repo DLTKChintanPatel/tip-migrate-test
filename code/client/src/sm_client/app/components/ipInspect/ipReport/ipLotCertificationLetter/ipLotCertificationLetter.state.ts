@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {IpLotCertificationLetter} from './ipLotCertificationLetter.component';
 
 export const ipLotCertificationLetterState: Ng2StateDeclaration = {

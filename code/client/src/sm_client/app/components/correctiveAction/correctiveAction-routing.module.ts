@@ -74,13 +74,13 @@ const routes: Routes = [
         path: 'administration',
         loadChildren: () => import('./caAdministration/caAdministration.module').then(m => m.CaAdministrationModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class CorrectiveActionRoutingModule {
   

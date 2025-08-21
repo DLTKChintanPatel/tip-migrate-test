@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -7,7 +7,7 @@ import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -21,8 +21,6 @@ import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
-
-
 
 @Component({
     selector: 'ip-main-serial',
@@ -52,7 +50,6 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     @ViewChild(GridComponent) traceBySerialGridComponent: GridComponent;
     @ViewChild(TipTwoPaneFormComponent) twoPanForm: TipTwoPaneFormComponent;
 
-
     constructor(private ipMainSerialService: IpMainSerialService,public domain: IpMainDomain, tipSharedService: TipSharedService
         , ipMainService: IpMainService) {
 
@@ -67,7 +64,6 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
           this.serialGridComponent.getGridInstance() )
         this.ipMaintenanceSerialGridConfig = this.getSerialGridConfig();
 
-        
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -111,7 +107,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             var dataGrid = this.serialGridComponent.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
@@ -125,10 +121,10 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.key) {
                 //self.domain.ipSelectRow = e.key;
             }
@@ -243,7 +239,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -436,11 +432,11 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -455,6 +451,6 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         return true;
     }
 
-
-
 }
+
+export { IpMainSerialComponent as IpMainSerial };

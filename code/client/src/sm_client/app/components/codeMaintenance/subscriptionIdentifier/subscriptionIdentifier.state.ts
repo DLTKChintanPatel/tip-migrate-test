@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SubscriptionIdentifier} from './subscriptionIdentifier.component';
  
 export const subscriptionIdentifierState: Ng2StateDeclaration = {

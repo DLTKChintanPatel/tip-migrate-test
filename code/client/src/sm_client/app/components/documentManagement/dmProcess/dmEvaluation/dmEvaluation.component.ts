@@ -6,7 +6,6 @@ import { DmProcessCommonController } from "../dmProcessCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 
-
 @Component({
     selector: 'dmEvaluation',
     templateUrl: './dmEvaluation.html'
@@ -37,4 +36,4 @@ export class DmEvaluationComponent extends DmProcessCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

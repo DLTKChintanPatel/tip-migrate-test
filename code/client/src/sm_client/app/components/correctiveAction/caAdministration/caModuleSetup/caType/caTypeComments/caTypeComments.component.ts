@@ -2,7 +2,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
@@ -10,7 +9,7 @@ import { CaTypeCommentsService } from './caTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'ca-type-comments',
@@ -31,7 +30,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("catypecomments", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		super("catypecomments", caTypeService, caTypeDomain, navigationService, tipSharedService);
 		this.caTypeCommentsService = caTypeCommentsService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
@@ -132,6 +131,5 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.caTypeCommentsEditorComponent, editorConfig);
     }
-
 
 }

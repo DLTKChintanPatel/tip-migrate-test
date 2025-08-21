@@ -1,6 +1,5 @@
 import { BaseRequestDTO } from './baseRequestDTO.model';
 
-
 export interface ApqVoidDTO extends BaseRequestDTO {
     apqsn?: number;
     apqnumber?: string;

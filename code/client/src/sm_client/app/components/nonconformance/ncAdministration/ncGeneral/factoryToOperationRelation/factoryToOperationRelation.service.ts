@@ -14,5 +14,4 @@ export class FactoryToOperationRelationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

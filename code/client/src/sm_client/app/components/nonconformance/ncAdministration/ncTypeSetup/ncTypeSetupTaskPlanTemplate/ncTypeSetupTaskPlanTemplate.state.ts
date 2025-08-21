@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.component';
 
 export const ncTypeSetupTaskPlanTemplateState: Ng2StateDeclaration = {

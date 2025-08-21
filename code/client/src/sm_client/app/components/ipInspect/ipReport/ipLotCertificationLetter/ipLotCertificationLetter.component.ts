@@ -1,9 +1,9 @@
 // LINT_TAG 287FFC83B7D337C0718534905971D0961A21D0A9A5A4CFE57AA282CAD9E03BEA
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -25,7 +25,7 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
 
     constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, angularDataService: AngularDataService, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("iplotcertificationletter", angularDataService, navigationService, null, tipSharedService);
           
         this.angularDataService = angularDataService;
@@ -83,4 +83,4 @@ export class IpLotCertificationLetter extends BaseComponentController implements
               fields: params
             });
     }
-}
+}// Missing CommonModule export

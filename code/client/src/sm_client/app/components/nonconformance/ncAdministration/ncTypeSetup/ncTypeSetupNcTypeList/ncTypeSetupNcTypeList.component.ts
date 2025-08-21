@@ -1,11 +1,10 @@
 // LINT_TAG 39C5CD2D7AA13F29546DB594F4B9380AC8C85295C412A0BD6398C8C5B9D7ECA1
 'use strict';
 
-
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -53,7 +52,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -93,12 +92,12 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
     getNcTypeList ( refresh? ) {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.uiRouter.globals.current.name.includes("app.nctypesetup") || refresh) {
+        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("app.nctypesetup") || refresh) {
             this.ncTypeSetupNcTypeListService.getNcTypeList()
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                        this.navigationService.goToState( 'error', { "data": data.message } );
                     } else {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.ncTypeListGridData = this.ncTypeListGridData;
@@ -140,7 +139,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -170,13 +169,13 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         });
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.setNcType( e.data );
                 this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
-                        this.uiRouter.stateService.go("app.nctypesetup.nctypesetupactivation.general");
+                        this.navigationService.goToState("app.nctypesetup.nctypesetupactivation.general");
                     });
                 } else {
                     setTimeout(() => {

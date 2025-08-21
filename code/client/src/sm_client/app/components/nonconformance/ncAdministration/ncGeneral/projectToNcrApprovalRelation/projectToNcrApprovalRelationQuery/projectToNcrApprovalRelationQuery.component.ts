@@ -1,8 +1,8 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
+// TODO: Fix hlog import - import $log from "hlog";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToNcrApprovalRelationQueryService } from './projectToNcrApprovalRelationQuery.service';
 import {ProjectToNcrApprovalRelationDomain} from '../projectToNcrApprovalRelation.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
@@ -11,12 +11,11 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-
 
 @Component({
 	selector: 'project-to-ncr-approval-relation-query',
@@ -38,13 +37,13 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
 
     constructor(projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService, 
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService);
         
         this.projectToNcrApprovalRelationQueryService = projectToNcrApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToNcrApprovalRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -65,7 +64,7 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
         };
         this.projectToNcrApprovalRelationQueryService.getNCProjectList(params)
             .subscribe(data => {
-                $log.info('ProjectList: ', data);
+                // TODO: Fix hlog usage - $log.info('ProjectList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

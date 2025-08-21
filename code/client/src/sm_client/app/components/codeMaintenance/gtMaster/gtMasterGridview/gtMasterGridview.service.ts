@@ -41,7 +41,6 @@ export class GtMasterGridViewService {
         );
     }
 
-
     getListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

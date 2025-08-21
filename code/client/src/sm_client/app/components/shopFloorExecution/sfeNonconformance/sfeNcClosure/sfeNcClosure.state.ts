@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcClosureComponent } from "../../../nonconformance/ncClosure/ncClosure.component";
 
 export const sfeNcClosureState: Ng2StateDeclaration = {

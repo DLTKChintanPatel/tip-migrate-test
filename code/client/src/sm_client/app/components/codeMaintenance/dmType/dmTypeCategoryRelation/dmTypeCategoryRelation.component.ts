@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeCategoryRelationService } from './dmTypeCategoryRelation.service';
@@ -52,7 +52,6 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
 	@ViewChild(DmCategoryFindFormComponent) set partNumberFindFormInit(element: DmCategoryFindFormComponent) {
         this.dmCategoryFindForm.componentSetter(element);
     }
-    
 
     constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain,
         tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
@@ -169,12 +168,11 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             }
         };
 
-
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'dmCategory') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.dmCategory = args.value;
                     this.domain.relationDataEdited = true;
                     if (!isNullOrEmpty(args.value)) {
@@ -374,11 +372,11 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.relationDataEdited == true) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

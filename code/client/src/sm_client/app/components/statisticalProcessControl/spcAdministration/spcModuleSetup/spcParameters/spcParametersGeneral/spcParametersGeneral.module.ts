@@ -1,16 +1,17 @@
 import {FormsModule} from '@angular/forms';
+import {CommonModule} from '@angular/common';// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
-// import {spcParametersGeneralState} from './spcParametersGeneral.state';
+// 
+// MIGRATION: State import disabled
+// import {spcParametersGeneralState} from [state file];
 import {SpcParametersGeneral} from './spcParametersGeneral.component';
-import {
-    TipAttributeDirectivesModule
-} from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {CommonModule} from "@angular/common";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -20,7 +21,12 @@ import {CommonModule} from "@angular/common";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [SpcParametersGeneral]
+    declarations: [SpcParametersGeneral],
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class SpcParametersGeneralModule {
 }

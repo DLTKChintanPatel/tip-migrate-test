@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { WorkInstructionListComponent } from "./workInstructionList.component";
 
 export const WorkInstructionListState: Ng2StateDeclaration = { 

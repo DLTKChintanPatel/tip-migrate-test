@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FederalSupplyClassificationQueryService } from './federalSupplyClassificationQuery.service';
 import {FederalSupplyClassificationDomain} from '../federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,20 +24,16 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, angularDataService: AngularDataService, 
-        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService) {
         super("federalSupplyClassificationQuery", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
         
         this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -49,7 +46,7 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "fedSupplyClass":     this.domain.queryData.fedSupplyClass,
             "fedSupplyClassDesc": this.domain.queryData.fedSupplyClassDesc,
@@ -60,7 +57,7 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
         };
         this.federalSupplyClassificationQueryService.listFederalSupplyClassification(params)
             .subscribe( data => {
-                $log.info( 'actionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -7,7 +7,6 @@ import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service";
 
-
 @Component({
     selector: 'ip-global-params-criteria',
     templateUrl: './ipGlobalParamsCriteria.html'
@@ -31,7 +30,6 @@ export class IpGlobalParamsCriteria extends IpGlobalParamsController implements 
     this.thisContext = this;
   }
 
-
   ngOnInit(): void {
       super.onInit();
   }
@@ -53,6 +51,5 @@ export class IpGlobalParamsCriteria extends IpGlobalParamsController implements 
         this.dataChanged();
     }
 }
-
 
 }

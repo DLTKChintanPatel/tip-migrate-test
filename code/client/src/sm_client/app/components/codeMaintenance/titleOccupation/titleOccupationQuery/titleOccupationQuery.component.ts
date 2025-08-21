@@ -3,12 +3,12 @@
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
@@ -24,7 +24,7 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
         this.titleOccupationQueryService = titleOccupationQueryService;

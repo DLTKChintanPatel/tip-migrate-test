@@ -6,8 +6,8 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // import { tempEmptyCodeMaintenanceFormViewState } from ...;
 import { TempEmptyCodeMaintenanceFormView } from './tempEmptyCodeMaintenanceFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 
 @NgModule({
   imports: [
@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
   ],
   declarations: [TempEmptyCodeMaintenanceFormView]
 })

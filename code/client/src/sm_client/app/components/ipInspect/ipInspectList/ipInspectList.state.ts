@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { IpInspectListComponent } from "./ipInspectList.component";
 
 export const ipInspectListState: Ng2StateDeclaration = {

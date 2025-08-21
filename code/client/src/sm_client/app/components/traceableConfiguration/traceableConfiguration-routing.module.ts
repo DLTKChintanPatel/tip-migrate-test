@@ -54,13 +54,13 @@ const routes: Routes = [
         path: 'device-approval',
         loadChildren: () => import('./deviceApproval/deviceApproval.module').then(m => m.DeviceApprovalModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class TraceableConfigurationRoutingModule {
   

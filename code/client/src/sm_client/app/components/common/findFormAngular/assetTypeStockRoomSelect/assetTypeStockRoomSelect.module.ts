@@ -3,7 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { AssetTypeStockRoomSelectComponent } from "./assetTypeStockRoomSelect.component";
+import { AssetTypeStockRoomSelectComponent  } from './assetTypeStockRoomSelect.component';
 
 @NgModule({
     imports: [
@@ -17,7 +17,7 @@ import { AssetTypeStockRoomSelectComponent } from "./assetTypeStockRoomSelect.co
     ],
     exports: [
         AssetTypeStockRoomSelectComponent
-    ]
+    ],
 })
 class AssetTypeStockRoomSelectModule { }
 

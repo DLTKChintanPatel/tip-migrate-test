@@ -14,7 +14,7 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
-import { TcmInventoryWorkOrderDataDTO } from "../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "../../../../common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model";
 import { Observable } from "rxjs";
 import { ExtdAddMaterialAllocationToGridResponseDTO } from "./materialAllocation.domain";
 

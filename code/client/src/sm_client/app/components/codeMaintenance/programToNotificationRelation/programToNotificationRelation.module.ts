@@ -1,7 +1,10 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -9,11 +12,12 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { programToNotificationRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ProgramToNotificationRelationComponent } from "./programToNotificationRelation.component";
 import { ProgramToNotificationRelationQueryModule } from "./programToNotificationRelationQuery/programToNotificationRelationQuery.module";
 import { ProgramToNotificationRelationListModule } from "./programToNotificationRelationList/programToNotificationRelationList.module";
-import { ProgramToNotificationRelationFormViewModule } from "./programToNotificationRelationFormView/programToNotificationRelationFormView.module";
+import { ProgramToNotificationRelationFormViewModule } from './programToNotificationRelationFormView/programToNotificationRelationFormView.module';
 
 @NgModule({
     imports: [
@@ -26,10 +30,8 @@ import { ProgramToNotificationRelationFormViewModule } from "./programToNotifica
         GenericCodeMaintenanceTabsModule,
         ProgramToNotificationRelationQueryModule,
         ProgramToNotificationRelationListModule,
-        ProgramToNotificationRelationFormViewModule,
-    ],
-    declarations: [ ProgramToNotificationRelationComponent],
-})
+        ProgramToNotificationRelationFormViewModule],
+    declarations: [ ProgramToNotificationRelationComponent],})
 
 class ProgramToNotificationRelationModule { }
 

@@ -1,6 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -34,6 +34,7 @@ import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types'
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -507,5 +508,4 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         return super.getAllSelectedListRows();
     }
 }
-
 

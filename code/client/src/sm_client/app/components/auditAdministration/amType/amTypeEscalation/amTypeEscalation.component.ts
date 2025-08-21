@@ -47,4 +47,4 @@ export class AmTypeEscalationComponent extends AmTypeCommonController implements
             this.dataChanged();
         }
     }
-}
+}// Missing CommonModule export

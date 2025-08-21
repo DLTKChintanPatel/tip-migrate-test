@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMainten
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 import { NcVoidDTO } from '../../common/dataservice/dto/ncVoidDTO.model';
 import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

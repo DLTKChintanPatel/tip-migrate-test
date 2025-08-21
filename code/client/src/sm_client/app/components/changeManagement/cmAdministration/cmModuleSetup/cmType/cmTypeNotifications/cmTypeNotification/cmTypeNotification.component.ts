@@ -10,7 +10,6 @@ import { CmTypeService } from "../../cmType.svc";
 import { CmTypeCommonController } from "../../cmTypeCommon.controller";
 import { CmTypeNotificationService } from "./cmTypeNotification.svc";
 
-
 @Component({
     selector: 'cm-type-notifications-notification',
 	templateUrl: './cmTypeNotification.html'
@@ -45,4 +44,4 @@ export class CmTypeNotificationComponent extends CmTypeCommonController implemen
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

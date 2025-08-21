@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {FactoryToOperationRelationService} from './factoryToOperationRelation.service';
 import {FactoryToOperationRelationDomain} from './factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +27,7 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
 
     constructor(factoryToOperationRelationService: FactoryToOperationRelationService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("factoryToOperationRelation", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
 
         this.domain = factoryToOperationRelationDomain;
@@ -62,7 +62,6 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

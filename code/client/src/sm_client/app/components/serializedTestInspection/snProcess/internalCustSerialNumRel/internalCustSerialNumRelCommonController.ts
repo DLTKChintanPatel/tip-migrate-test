@@ -1,16 +1,18 @@
 // LINT_TAG 9319F60C7293653641B38A71D16A4437A51F8AA1A675675C9F007438E671D0B6
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {UIRouter} from "@uirouter/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 
 export class InternalCustSerialNumRelCommonController extends BaseComponentController {
     constructor(name:string, public domain: InternalCustSerialNumRelDomain, public tipSharedService:TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.activate();
     }
 
@@ -46,12 +48,12 @@ export class InternalCustSerialNumRelCommonController extends BaseComponentContr
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

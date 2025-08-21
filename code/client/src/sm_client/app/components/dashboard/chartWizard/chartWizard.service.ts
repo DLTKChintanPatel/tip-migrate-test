@@ -7,7 +7,6 @@ import { Observable } from "rxjs";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

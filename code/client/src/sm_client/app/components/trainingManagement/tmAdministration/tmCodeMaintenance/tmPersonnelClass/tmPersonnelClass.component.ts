@@ -2,16 +2,16 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
 import {TmPersonnelClassService} from './tmPersonnelClass.service';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import { TmPersonnelClassCommonController } from './tmPersonnelClassCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'tm-personnel-class',
@@ -26,8 +26,8 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     readOnly: boolean;
     constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -47,7 +47,6 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
@@ -95,7 +94,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
         params.personnelClassRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
         .subscribe( data => {
-            $log.info( 'saveUpdateTmPersonnelClass: ', data );
+            // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
             if ( data.message ) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);

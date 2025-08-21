@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaReportsAgingService} from './caReportsAging.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,9 +27,8 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { CaAgingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caAgingReportRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-
 
 @Component({
 	selector: 'ca-reports-aging',
@@ -159,11 +159,10 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-	
     constructor(caReportsAgingService: CaReportsAgingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caReportsAging", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
+        super("caReportsAging", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.caReportsAgingService = caReportsAgingService;

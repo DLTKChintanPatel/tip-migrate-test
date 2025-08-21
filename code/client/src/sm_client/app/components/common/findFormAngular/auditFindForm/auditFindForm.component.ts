@@ -4,7 +4,7 @@ import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
@@ -351,4 +351,4 @@ type FindFormDataType = {
     partNumberMRUValues?: string[];
 }
 
-export type AuditFindFormEvent = AuditFindFormDTO[];
+export type AuditFindFormEvent = AuditFindFormDTO[];// Missing CommonModule export

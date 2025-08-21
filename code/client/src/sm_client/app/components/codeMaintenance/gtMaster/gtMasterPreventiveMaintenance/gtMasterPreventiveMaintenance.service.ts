@@ -12,7 +12,6 @@ import { GtIntervalResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 export class GtMasterPreventiveMaintenanceService {
     constructor(private angularDataService: AngularDataService) {}
 
-    
     getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.angularDataService.getgtMasterPreventiveMaintenance(params).pipe(
             map(res => res.body)

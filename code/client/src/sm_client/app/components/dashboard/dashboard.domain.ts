@@ -2,6 +2,7 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type DashboardtDomainEventType = "RECORD_CHANGED" 
     | "LANGUAGE_READY" 

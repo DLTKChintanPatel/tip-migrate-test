@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TipValidationTypeInfoComponent } from './tip-validation-type-info.component';
-
-
+import { TipValidationTypeInfoComponent  } from './tip-validation-type-info.component';
 
 @NgModule({
   declarations: [
@@ -10,7 +8,7 @@ import { TipValidationTypeInfoComponent } from './tip-validation-type-info.compo
   ],
   imports: [
     CommonModule
-  ],
+    ],
   exports: [
     TipValidationTypeInfoComponent
   ]

@@ -1,20 +1,24 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { BidCalculatorComponent } from "./bidCalculator.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { bidCalculatorState } from ...;
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+// 
+// MIGRATION: State import disabled
+import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -30,7 +34,6 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [BidCalculatorComponent]
-})
+    declarations: [BidCalculatorComponent],})
 class BidCalculatorModule { }
 export { BidCalculatorModule };

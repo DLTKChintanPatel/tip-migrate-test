@@ -21,7 +21,6 @@ export class RiLabelService {
         return this.angularDataService.saveLabelData(params).pipe(map(response => response.body));
     }
 
-
     getSeiralListColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {

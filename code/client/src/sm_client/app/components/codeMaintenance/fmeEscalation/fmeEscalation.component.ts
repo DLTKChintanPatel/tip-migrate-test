@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FmeEscalationService} from './fmeEscalation.service';
 import {FmeEscalationDomain} from './fmeEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,12 +23,11 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
     vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(fmeEscalationService: FmeEscalationService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeEscalation", angularDataService, navigationService, fmeEscalationDomain, tipSharedService);
 
         this.domain = fmeEscalationDomain;
@@ -36,7 +36,6 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeEscalationService = fmeEscalationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -52,5 +51,4 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
         super.onDestroy();
     }
 
-   
 }

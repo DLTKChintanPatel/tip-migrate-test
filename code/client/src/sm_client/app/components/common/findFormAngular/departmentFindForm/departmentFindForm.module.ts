@@ -6,8 +6,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { DepartmentFindFormComponent } from "./departmentFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -16,14 +15,13 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule,
-    ],
+        TipAttributeDirectivesModule],
     declarations: [
         DepartmentFindFormComponent
     ],
     exports: [
         DepartmentFindFormComponent
-    ]
+    ],
 })
 class DepartmentFindFormModule { }
 

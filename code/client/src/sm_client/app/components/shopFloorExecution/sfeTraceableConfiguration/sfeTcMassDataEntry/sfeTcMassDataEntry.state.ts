@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TcMassDataEntry } from "../../../traceableConfiguration/tcMassDataEntry/tcMassDataEntry.component";
 
 export const sfeTcMassDataEntryState: Ng2StateDeclaration = {

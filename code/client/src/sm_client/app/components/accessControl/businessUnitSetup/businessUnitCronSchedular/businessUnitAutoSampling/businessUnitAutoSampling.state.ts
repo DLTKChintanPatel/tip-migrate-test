@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.component";
 
 export const businessUnitAutoSamplingState : Ng2StateDeclaration = {

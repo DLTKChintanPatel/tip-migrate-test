@@ -1,18 +1,22 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
 import { AmLoginIdRelationComponent } from './amLoginIdRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { amLoginIdRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
   imports: [
@@ -26,9 +30,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [AmLoginIdRelationComponent],
-  
-})
+  declarations: [AmLoginIdRelationComponent],})
 class AmLoginIdRelationModule { }
 
 export { AmLoginIdRelationModule };

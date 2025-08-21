@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NonconformanceComponent } from "./nonconformance.component";
 
 export const nonconformanceState: Ng2StateDeclaration = {

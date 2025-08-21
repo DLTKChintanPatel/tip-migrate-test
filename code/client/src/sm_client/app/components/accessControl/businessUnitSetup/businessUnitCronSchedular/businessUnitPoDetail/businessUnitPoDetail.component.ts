@@ -5,8 +5,6 @@ import { BusinessUnitPoDetailDomain } from "./businessUnitPoDetail.domain";
 import { BusinessUnitPoDetailService } from "./businessUnitPoDetail.service";
 import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailCommon.controller";
 
-
-
 @Component({
     selector: 'business-unit-po-detail',
     templateUrl: './businessUnitPoDetail.html',
@@ -45,4 +43,4 @@ export class BusinessUnitPoDetailComponent extends BusinessUnitPoDetailCommonCon
         }      
         this.initializeComponent();
     }
-}
+}// Missing CommonModule export

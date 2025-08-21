@@ -4,8 +4,9 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import $log from 'hlog';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { StandardTextQueryService } from './standardTextQuery.service';
 import {StandardTextDomain} from '../standardText.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -26,12 +27,11 @@ export class StandardTextQuery extends StandardTextCommonController implements O
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(standardTextQueryService: StandardTextQueryService, angularDataService: AngularDataService, 
-        standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardTextQuery", angularDataService, navigationService, standardTextDomain, tipSharedService);
         
         this.standardTextQueryService = standardTextQueryService;
@@ -55,7 +55,7 @@ export class StandardTextQuery extends StandardTextCommonController implements O
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         this.convertDataForQuery(this.domain.queryData);
         let params : StandardTextListRequestDTO = {
             standardText: this.domain.queryData,
@@ -65,7 +65,7 @@ export class StandardTextQuery extends StandardTextCommonController implements O
         };
         this.standardTextQueryService.getStandardTextList( params )
             .subscribe( data => {
-                $log.info( 'standardTextList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'standardTextList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

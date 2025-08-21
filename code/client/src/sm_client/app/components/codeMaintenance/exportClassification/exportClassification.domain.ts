@@ -5,6 +5,7 @@ import {Injectable} from "@angular/core";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import {AcExportClassification} from "../../../common/dataservice/domain/acExportClassification.model";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ExportClassificationDomainEventTypes =
     'RECORD_CHANGED' |

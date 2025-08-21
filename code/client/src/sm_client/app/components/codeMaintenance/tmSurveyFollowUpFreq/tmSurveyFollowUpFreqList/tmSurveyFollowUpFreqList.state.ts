@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmSurveyFollowUpFreqList} from './tmSurveyFollowUpFreqList.component';
 
 export const tmSurveyFollowUpFreqListState: Ng2StateDeclaration = { 

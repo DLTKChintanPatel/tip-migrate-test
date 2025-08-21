@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { RouterModule } from "@angular/router";
+import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { BrowserModule } from "@angular/platform-browser";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -21,7 +25,8 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { unauthorizedDocumentViewerQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -46,6 +51,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ]
 })
 class UnauthorizedDocumentViewerQueryModule { }
 

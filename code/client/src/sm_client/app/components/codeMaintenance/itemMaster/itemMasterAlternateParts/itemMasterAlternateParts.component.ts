@@ -3,13 +3,13 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterAlternatePartsService} from "./itemMasterAlternateParts.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {GetAlternatePartListRequestDTO} from "../../../../common/dataservice/dto/getAlternatePartListRequestDTO.model";
 import {GAltItem} from "../../../../common/dataservice/domain/gAltItem.model";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
@@ -23,7 +23,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 export class ItemMasterAlternateParts extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
     itemMasterAlternatePartsService: ItemMasterAlternatePartsService;
-
 
     alternatePartsListGridContainer: string;
     alternatePartsListGenericName: string;
@@ -119,7 +118,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.alternatePartsDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -160,11 +159,11 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

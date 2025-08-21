@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FmeTypeCommentsComponent } from "./fmeTypeComments.component";
 
 export const fmeTypeCommentsState: Ng2StateDeclaration = {

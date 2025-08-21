@@ -33,7 +33,5 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
         return columns;
     }
 
-   
 }
-
 

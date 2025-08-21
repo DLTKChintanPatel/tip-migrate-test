@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild} from '@angular/core';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,7 +11,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import config from 'devextreme/core/config';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -73,7 +73,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 	ngOnInit(): void {
 		super.onInit();
         this.disObsoleteBtn(false);
-		this.stateName = this.uiRouter.globals.current.name;
+		this.stateName = this.navigationService.getCurrentState().name;
         this.dmApprovalsGridContainer = 'dmApprovalsGridContainer';
         this.todayDate = new Date();
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -89,7 +89,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
         });
 
 		config({
@@ -186,10 +186,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             "mode": 'none'
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedRowData = e.data;
                 this.selectedRowIndex = e.rowIndex;
@@ -197,7 +197,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             var dataGrid = this.dataGrid.getGridInstance();
             if (dataGrid) {
@@ -212,7 +212,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             }
         };
         gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data') {
                 return;
             }
@@ -225,7 +225,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         return gridConfig;
     }
-
 
     handleDmApprovalReorder(e: RowDraggingReorderEvent) {
         const visibleRows = e.component.getVisibleRows();
@@ -492,7 +491,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -529,7 +528,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -586,7 +585,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -699,7 +698,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -714,7 +713,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     });
                                 }
                             });
@@ -722,7 +721,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument(false);
                 }
@@ -738,7 +737,6 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
         return doLogout;
     }
-
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -770,9 +768,9 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         this.dmApprovalsService.getDMApprovalsData( param )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigationService.goToState( 'error', { "data": data.message } );
                 } else {
                     this.domain.dmData.approvals = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.domain.dmData.approvals);

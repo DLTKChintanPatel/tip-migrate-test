@@ -6,7 +6,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
-
 @Injectable({
   providedIn: 'root',
 })

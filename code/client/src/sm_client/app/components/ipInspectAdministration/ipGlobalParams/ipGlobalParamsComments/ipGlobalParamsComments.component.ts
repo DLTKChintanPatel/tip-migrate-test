@@ -8,7 +8,6 @@ import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service";
 
-
 @Component({
     selector: 'ip-global-params-comments',
     templateUrl: './ipGlobalParamsComments.html'
@@ -22,7 +21,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
 
     @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild("ipGlobalParamsCommentsHtmlEditor") ipSetupHtmlEditorComponent: DxHtmlEditorComponent;
-
 
     constructor(ipGlobalParamsCommentsService: IpGlobalParamsCommentsService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
         super("ipGlobalParamsComments", domain, tipSharedService, ipGlobalParamsService);
@@ -41,7 +39,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             this.loadIpSetupCommentsData();
         })
 
-      
     }
 
     ngAfterViewInit() {
@@ -53,7 +50,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     initAttachmentBars () {
         this.ipSetupAttachmentSettings = {
@@ -111,8 +107,6 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
         this.dataChanged();
     }
 
-  
-
     getEditorConfig() {
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -137,4 +131,4 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
         setHtmlConfigToComponent(this.ipSetupHtmlEditorComponent, editorConfig);
 
     }
-}
+}// Missing CommonModule export

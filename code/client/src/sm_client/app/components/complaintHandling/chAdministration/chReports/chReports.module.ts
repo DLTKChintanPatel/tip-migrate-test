@@ -1,18 +1,22 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { ChLetterModule } from "./chLetter/chLetter.module";
 import { ChListingModule } from "./chListing/chListing.module";
 import { ChParetoModule } from "./chPareto/chPareto.module";
 import { ChReports } from "./chReports.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chReportsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ChToCaRelationModule } from "./chToCaRelation/chToCaRelation.module";
-import { ChToNcRelationModule } from "./chToNcRelation/chToNcRelation.module";
+import { ChToNcRelationModule } from './chToNcRelation/chToNcRelation.module';
 
 @NgModule({
   imports: [
@@ -25,8 +29,8 @@ import { ChToNcRelationModule } from "./chToNcRelation/chToNcRelation.module";
     ChToCaRelationModule,
     ChToNcRelationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule  
-  ],
+        RouterModule
+    ],
   declarations: [ ChReports],
   
 })

@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {DefectLocationToDefectRelationService} from './defectLocationToDefectRelation.service';
 import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -27,9 +27,9 @@ export class DefectLocationToDefectRelation extends DefectLocationToDefectRelati
 
     constructor(defectLocationToDefectRelationService: DefectLocationToDefectRelationService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectLocationToDefectRelation", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+            navigationService, defectLocationToDefectRelationDomain, tipSharedService);
         this.domain = defectLocationToDefectRelationDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;

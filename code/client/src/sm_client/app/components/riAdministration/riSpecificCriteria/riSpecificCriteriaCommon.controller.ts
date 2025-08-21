@@ -3,11 +3,11 @@ import BaseComponentController from '../../baseComponent.controller';
 import { RiSpecificCriteriaDomain } from './riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -28,7 +28,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riSpecificCriteriaDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riSpecificCriteriaDomain, tipSharedService);
         this.domain = riSpecificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -152,7 +152,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     checkIfInspectionTypesSelected() {
-        $log.info("checkIfInspectionTypesSelected");
+        // TODO: Fix hlog usage - $log.info("checkIfInspectionTypesSelected");
         let result = false;
         if ("F" == this.domain.record.firstarticle && "F" == this.domain.record.lotByLot &&
             "F" == this.domain.record.periodicInsp && "F" == this.domain.record.engineering &&
@@ -164,17 +164,17 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged: RiCriteria, objToBeMergedWith: RiCriteria ) {
-        $log.info( "mergeHeaderInfoToDataToBeSaved" );
+        // TODO: Fix hlog usage - $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
             objToBeMergedWith[key] = objToBeMerged[key];
         } );
@@ -190,7 +190,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     checkIfHeaderValuesEmpty() {
-        $log.info("checkIfHeaderValuesEmpty");
+        // TODO: Fix hlog usage - $log.info("checkIfHeaderValuesEmpty");
         if (!this.domain.record || (isNullOrEmpty(this.domain.record.partNumber) && isNullOrEmpty(this.domain.record.poNumber)
             && isNullOrEmpty(this.domain.record.customerNumber) && isNullOrEmpty(this.domain.record.partRevision)
             && isNullOrEmpty(this.domain.record.supplier) && isNullOrEmpty(this.domain.record.manufacturer)
@@ -268,7 +268,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         if (this.domain.charDimPropertiesChanged) {
             this.prepareCharDimPropertiesForDB();
         }
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.record.riCriteriaPk == 0 && this.domain.record.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
@@ -292,7 +292,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params)
             .subscribe(data => {
-                $log.info('saveUpdateExportLicense: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                 let messages = ['RI_CRIT_EXIST', 'RI_CRIT_NOT_FOUND'];
                 if (data.message) {
                     if (messages.includes(data.message)) {

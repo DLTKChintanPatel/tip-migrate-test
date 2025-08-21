@@ -8,6 +8,7 @@ import { GProcessCode } from '../../../common/dataservice/domain/GProcessCode.mo
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import {CODE_MAINTENANCE_TABS} from "../../common/enums-angular";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes | "PROCESS_CHANGED";
 

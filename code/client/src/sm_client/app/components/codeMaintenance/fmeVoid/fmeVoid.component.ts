@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FmeVoidService} from './fmeVoid.service';
 import {FmeVoidDomain} from './fmeVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class FmeVoid extends BaseComponentController implements OnInit, OnDestro
 
     constructor(fmeVoidService: FmeVoidService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeVoid", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.domain = fmeVoidDomain;

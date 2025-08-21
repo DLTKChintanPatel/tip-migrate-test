@@ -118,4 +118,4 @@ export class ComplaintCodeFindFormComponent implements OnInit {
 type ComplaintCodeFindFormDataType = {
     complaintCode?: string;
     complaintDesc?: string;
-}
+}// Missing CommonModule export

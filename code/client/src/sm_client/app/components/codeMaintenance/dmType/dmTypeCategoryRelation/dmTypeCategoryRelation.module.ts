@@ -1,16 +1,20 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 import { DmTypeCategoryRelation } from './dmTypeCategoryRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmTypeCategoryRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DmCategoryFindFormModule } from "../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module";
+import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module';
 
 @NgModule({
   imports: [
@@ -22,9 +26,7 @@ import { DmCategoryFindFormModule } from "../../../common/findFormAngular/dmCate
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [DmTypeCategoryRelation],
-  
-})
+  declarations: [DmTypeCategoryRelation],})
 class DmTypeCategoryRelationModule { }
 
 export { DmTypeCategoryRelationModule };

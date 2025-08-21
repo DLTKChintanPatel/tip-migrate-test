@@ -6,7 +6,7 @@ import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponen
 import { dateToFrmtDate } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
-export function getVariMessage(vari, keyFori18nTranslation) {
+export function getVariMessage(vari: any, keyFori18nTranslation: string): string {
     /** Trim the key first and then
      * if it exists in property file return value  else return key
      **/
@@ -34,7 +34,7 @@ export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: stri
 }
 
 // FOR SFE
-export function buildfailedOpCode(currRec) {
+export function buildfailedOpCode(currRec: any): any {
     let rec = {
         "stepOrder":         currRec.stepOrder,
         "stepOrderDesc":     currRec.stepOrderDesc,
@@ -55,7 +55,7 @@ export function booleanToTf(value: string|boolean): string {
 }
 
 // Sort objects by letter, such that A-Z come before AA-ZZ
-export function sortByLetter (objects: any[], func: Function) {
+export function sortByLetter(objects: any[], func: Function): any[] {
     let compareLetterLines = (a: any, b: any) => {
         let letterA = letterOfLetterLine(func(a));
         let letterB = letterOfLetterLine(func(b));
@@ -94,7 +94,7 @@ export function sortByLetter (objects: any[], func: Function) {
 }
 
 // Get the letter of a letter/line
-function letterOfLetterLine (letterLine: string) {
+function letterOfLetterLine(letterLine: string): string {
     let letter = '';
     for (let i = 0; i < letterLine.length; i++) {
         if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
@@ -105,11 +105,11 @@ function letterOfLetterLine (letterLine: string) {
 }
 
 // Get the line of a letter/line
-function lineOfLetterLine (letterLine: string) {
+function lineOfLetterLine(letterLine: string): string {
     return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
 }
 
-export function getListDelimiters() {
+export function getListDelimiters(): string {
     return ",";
 }
 
@@ -142,7 +142,7 @@ export function getAllowTypeList(lang: Map<string, string>): BasicDropdownElemen
     } ];
 }
 
-export function sortSerialNum(snOpList) {
+export function sortSerialNum(snOpList: any[]): any[] {
     snOpList.sort((a, b) => {
         if (a.serialNum < b.serialNum) {
             return -1;
@@ -162,9 +162,9 @@ export function getToFixedOrIntegerValue(value: number, place: number): number {
     }
 }
 
-export function getCircularReplacer() {
+export function getCircularReplacer(): (key: any, value: any) => any {
     const seen = new WeakSet();
-    return (key, value) => {
+    return (key: any, value: any) => {
       if (typeof value === "object" && value !== null) {
         if (seen.has(value)) {
           return;
@@ -193,7 +193,6 @@ export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum
     return additionalDmWhereUsedData;
 }
 
-
 export function isTraceableElement(element: string): boolean {
     if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE
         || element == TraceableElements.LOT_CODE || element == TraceableElements.DATE_CODE) {
@@ -203,7 +202,7 @@ export function isTraceableElement(element: string): boolean {
     return false;
 }
 
-export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
+export function convertDateBeforeSavingToDb(params: any, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]): any {
     elementList.forEach(element => {
         if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
             params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
@@ -212,7 +211,7 @@ export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[
     return params;
 }
 
-export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
+export function viewMoreViewLessFeature(container: any, options: any, columnName: string, maxLength: number): void {
     // Function to update the content in the grid based on the state
     const updateContent = () => {
         let content = options.data[columnName];

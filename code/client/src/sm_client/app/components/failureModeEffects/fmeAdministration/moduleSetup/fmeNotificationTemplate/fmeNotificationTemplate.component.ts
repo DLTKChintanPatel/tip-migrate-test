@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 
-
 @Component({
     selector: 'fme-notification-template',
     templateUrl: './fmeNotificationTemplate.html'
@@ -11,7 +10,7 @@ export class FmeNotificationTemplateComponent extends BaseComponentController im
     isViewOnly: boolean;
 
     constructor(tipSharedService: TipSharedService) {
-        super('fmeNotificationTemplate', tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService );
+        super('fmeNotificationTemplate', tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService );
     }
 
     ngOnInit(): void {
@@ -22,4 +21,4 @@ export class FmeNotificationTemplateComponent extends BaseComponentController im
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { ComplaintHandlingRoutingModule } from './complaintHandling-routing.module';
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { StandardTextFindFormModule } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
@@ -23,7 +26,9 @@ import { ChPersonOrApprovalGroupModule } from "./chPersonOrApprovalGroup/chPerso
 import { ChProductComplaintModule } from "./chProductComplaint/chProductComplaint.module";
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
 // MIGRATION: State file no longer needed - replaced by routing module
-// import { complaintHandlingState } from "./complaintHandling.state";
+// 
+// MIGRATION: State import disabled
+// import { complaintHandlingState } from [state file];
 import { ChClosureModule } from "./chClosure/chClosure.module";
 import { ChEvaluationModule } from "./chEvaluation/chEvaluation.module";
 import { ChApprovalsModule } from "./chApprovals/chApprovals.module";
@@ -31,7 +36,7 @@ import { ChActionHistoryModule } from "./chActionHistory/chActionHistory.module"
 import { LinkedNcCreationPromptModule } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+// TipNavigationBarModule import removed - invalid reference
 
 @NgModule({
   imports: [
@@ -61,11 +66,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     ChActionHistoryModule,
     TipSfeClockModule,
     Popup5WhyModule,
-    TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
         ComplaintHandlingRoutingModule
-  ],
-  declarations: [ComplaintHandlingComponent],
-  
-})
-export class ComplaintHandlingModule { }
+    ],
+  declarations: [ComplaintHandlingComponent],})
+export class ComplaintHandlingModule {}

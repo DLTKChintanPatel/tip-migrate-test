@@ -2,7 +2,7 @@ import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
@@ -74,7 +74,7 @@ import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/spec
 import { TipSfeMultiOpClockComponent } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
 import { ProjectFindFormComponent } from "../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { WorkCenterFindFormComponent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
       | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION"

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { WorkInstructionSpecificInstructionsDataComponent } from '../../../workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component';
 
 export const workInstructionStepSpecificInstructionsDataState: Ng2StateDeclaration = { 

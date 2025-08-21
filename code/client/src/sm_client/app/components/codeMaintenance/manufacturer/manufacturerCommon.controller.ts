@@ -1,27 +1,29 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import { UIRouter } from '@uirouter/angular';
 import { ManufacturerDomain } from './manufacturer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class ManufacturerCommonController extends BaseComponentController {
     manufacturerDomain: ManufacturerDomain;
     issuingAgencyCodeOptions: string[];
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
         manufacturerDomain: ManufacturerDomain, tipSharedService: TipSharedService) {
-            super(name, angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+            super(name, angularDataService, navigationService, manufacturerDomain, tipSharedService);
 
             this.manufacturerDomain = manufacturerDomain;
             this.issuingAgencyCodeOptions = [ '', 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.manufacturer.manufacturerlist');
+        this.navigationService.goToState('app.codemaintenance.manufacturer.manufacturerlist');
     }
 
     navToFormView() {
-        this.uiRouter.stateService.go('app.codemaintenance.manufacturer.manufacturerformview');
+        this.navigationService.goToState('app.codemaintenance.manufacturer.manufacturerformview');
     }
 
     recordIsEdited() {

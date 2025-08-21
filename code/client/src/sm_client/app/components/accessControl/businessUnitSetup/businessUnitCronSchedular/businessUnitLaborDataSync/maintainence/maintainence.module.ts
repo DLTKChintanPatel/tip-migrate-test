@@ -1,17 +1,19 @@
 
 
-
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { MaintainenceComponent } from "./maintainence.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { maintainenceState } from ...;
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -21,7 +23,6 @@ import { MaintainenceComponent } from "./maintainence.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ MaintainenceComponent ]
-})
+    declarations: [ MaintainenceComponent ],})
 
-export class MaintainenceModule {};
+export class MaintenanceModule {};

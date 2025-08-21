@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ActionFormView} from './actionFormView.component';
 
 export const actionFormViewState: Ng2StateDeclaration = { 

@@ -1,8 +1,8 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -43,7 +43,8 @@ import { TIP_POPUP_IDS } from '../../common/enums-angular';
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false;
@@ -123,7 +124,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.isFromCaUIConfig = false;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
@@ -137,7 +138,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+				this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -145,7 +146,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+				this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
 			});
 
 			this.setLanguageFromUiConfiguration();
@@ -156,7 +157,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
 			this.activate();
 		});
 
@@ -182,7 +183,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
 			this.activate();
         });
 	}
@@ -369,7 +370,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView ]);
                         if (uiLayoutObj.followUpView) {
@@ -392,9 +393,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
 
@@ -871,7 +872,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	updateViews (): void {
-        $log.info( 'updateViews' );
+        // TODO: Fix hlog usage - $log.info( 'updateViews' );
         this.caRecordOrig = jQuery.extend( true, {}, this.caRecord );
         this.loadCustomElementsData();
         this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
@@ -1000,9 +1001,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                     if(response) {
                         if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
-                            this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            this.tipSharedService.navigationService.goToState( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                         } else {
-                            this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caclosure', {} );
+                            this.tipSharedService.navigationService.goToState( 'app.correctiveaction.caclosure', {} );
                         }
                     }
                 });
@@ -1057,7 +1058,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     isElementValid(element) {
-        $log.info("isElementValid");
+        // TODO: Fix hlog usage - $log.info("isElementValid");
         if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue])))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
@@ -1113,7 +1114,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
-				this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+				this.navigationService.goToState('error', { "data": this.warningMessage });
 			}
 		}
 	}
@@ -1145,7 +1146,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 				"businessUnit": this.caType.businessUnit,
 				"layoutObject": uiLayoutString
 			};
-			$log.info("UI Layout save obj:", params);
+			// TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
 			super.saveUILayout(params).then(result => {
 				if (result.message) {
 					this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1163,7 +1164,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             }
         }
     }
-
 
     async saveData(cleanup: boolean = false ): Promise<void>{
         this.comingfromProcess = false;
@@ -1258,7 +1258,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         });
     }
 
-
 	 showNextWarningMessage () {
         if ( this.savedDataWarningMsgs.length ) {
             let key = this.savedDataWarningMsgs[0];
@@ -1351,7 +1350,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
-        $log.info( 'getStandardTextMemo()', JSON.stringify( selectedRowData ) );
+        // TODO: Fix hlog usage - $log.info( 'getStandardTextMemo()', JSON.stringify( selectedRowData ) );
         let standardTextMemoReqDto = {
             "moduleType":   'G',
             "rStatus":      "A",
@@ -1439,7 +1438,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.lockCaRecord(this.caRecord.casn);
     }
 
-	
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
 		this.standardTextModalValue = '';
@@ -1475,7 +1473,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		gridConfig.columns = this.caFollowUpService.getStandardTextGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
 			e.component.selectRowsByIndexes([0]);
             let keys = e.component.getSelectedRowKeys();
@@ -1487,7 +1485,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
 			if ( typeof e === 'object' && e.selectedRowsData[0] ) {
                 this.getStandardTextMemo( e.selectedRowsData[0] );
             }
@@ -1559,7 +1557,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
             "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
-        this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cataskplan', params );
+        this.tipSharedService.navigationService.goToState( 'app.correctiveaction.cataskplan', params );
     }
 
 	setResetPca () {
@@ -1639,7 +1637,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1707,7 +1705,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	reassignInfoOkClick () {
-        this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cafollowup', {}, { "reload": 'app.correctiveaction.cafollowup' } );
+        this.tipSharedService.navigationService.goToState( 'app.correctiveaction.cafollowup', {}, { "reload": 'app.correctiveaction.cafollowup' } );
     }
 
 	showFlwPopUp() {
@@ -1741,7 +1739,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	 cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
                 if (transitionInfo) {
@@ -1763,7 +1761,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
@@ -1854,3 +1852,4 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         return false;
     }
 }
+export class Ca6mPopUpModule {}

@@ -1,6 +1,6 @@
 // LINT_TAG A05169020DCCBA4EC6F7F75D6ADFB0805A39E7F686FF1E37019E789F697A1335
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCodeUsageGeneralService } from './ncTypeSetupCodeUsageGeneral.service';
@@ -77,12 +77,12 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -95,7 +95,7 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -159,7 +159,7 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     }
 
     validateStandardDisposition(standDisp) {
-        $log.info( "validating standard disposition = " + standDisp );
+        // TODO: Fix hlog usage - $log.info( "validating standard disposition = " + standDisp );
         let params = {
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit,

@@ -1,11 +1,12 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {StockRoomLocationService} from './stockRoomLocation.service';
 import {StockRoomLocationDomain} from './stockRoomLocation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -29,7 +30,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
 
     constructor(stockRoomLocationService: StockRoomLocationService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockRoomLocation", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService);
 
         this.domain = stockRoomLocationDomain;
@@ -64,7 +65,6 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtLocationRequestDTO= {
@@ -85,7 +85,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
 
         this.stockRoomLocationService.deleteStockRoomLocation( params )
             .subscribe( data => {
-                $log.info( 'deleteStockRoomLocation: ', data );
+                // TODO: Fix hlog usage - $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

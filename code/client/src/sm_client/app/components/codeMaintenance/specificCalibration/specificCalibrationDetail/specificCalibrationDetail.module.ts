@@ -1,13 +1,15 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -15,8 +17,10 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { specificCalibrationDetailState } from ...;
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// 
+// MIGRATION: State import disabled
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -32,9 +36,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         RouterModule,
 
         AssetNumberFindFormModule,AssetFamilyFindFormModule,
-        PartNumberFindFormModule,
-    ],
-    declarations: [SpecificCalibrationDetailComponent]
-})
+        PartNumberFindFormModule],
+    declarations: [SpecificCalibrationDetailComponent],})
 
-export class SpecificCalibrationDetailModule {  }
+export class SpecificCalibrationDetailModule {}

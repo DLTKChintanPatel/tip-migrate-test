@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 // LINT_TAG C9A324F72739E46435DA950E9578D19F2456C8006BDBA6CADACEEA6D552EC5F
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ItemMasterUiConfigComponent } from "./itemMasterUiConfig.component";
 
 export const itemMasterUiConfigState: Ng2StateDeclaration = { 

@@ -1,8 +1,9 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// MIGRATION: UI-Router removed, using NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
@@ -64,7 +65,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.operationFindFormComponent.componentSetter(element);
     }
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
         super("MdManufacturingPlanRoutingOpStep", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;
@@ -135,7 +136,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
-            this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+            this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
         
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -145,7 +146,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
-            //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            //this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -401,7 +402,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
             this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params)
                 .subscribe(data => {
-                    $log.info('routingList: ', data);
+                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
@@ -476,7 +477,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             // if (self.updateValueMap && e.component) {
             //     this.$timeout(() => {
@@ -528,7 +529,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.newRec = self.selectedStepIndex;
@@ -539,7 +540,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
 
         gridConfig.onInitNewRow = ( e ) => {
@@ -581,7 +582,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
 
             //var keys = e.component.getSelectedRowKeys();
 
@@ -719,7 +720,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
 
             if ( e.parentType == 'dataRow' ) {
                 if (!this.allowUpdatingPlanRouting()) {
@@ -956,7 +957,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
         gridConfig.stateStoring = this.opStepListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.opStepListGridHelper.getToolBarConfig(gridConfig.columns);
-        
 
         return gridConfig;
     }
@@ -980,7 +980,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.dataEdited();
         this.domain.recordEdited = true;
     }
-
 
     canEditOpStep(data) {
         return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
@@ -1206,7 +1205,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
     }
 
     canAddToPlan(): boolean {
@@ -1232,7 +1231,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;

@@ -16,6 +16,7 @@ import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContact
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessQueryParams } from "./cmList/cmList.component";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type CmDomainEvents = "CREATE_CM" | "SAVE_CM" | "CM_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 

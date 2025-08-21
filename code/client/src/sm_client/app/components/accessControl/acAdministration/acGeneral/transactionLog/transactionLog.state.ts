@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TransactionLog} from './transactionLog.component';
 
 export const transactionLogState: Ng2StateDeclaration = { 

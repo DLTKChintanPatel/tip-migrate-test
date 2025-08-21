@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,7 +11,7 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmCurrentRatingService } from "./smCurrentRating.svc";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -57,7 +57,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService) {
 		super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService);
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
     }
 
     ngOnInit(): void {
@@ -176,7 +176,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -573,11 +573,11 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
-                $log.info("loadUILayout received: ", result);
+                // TODO: Fix hlog usage - $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.ratingSummary, uiLayoutObj.ratingGoals, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.ratingSummary, this.ratingGoals, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -595,9 +595,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
@@ -670,7 +670,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -708,7 +708,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.currentRating = {};
         this.smCurrentRatingService.getCurrentRating(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
@@ -809,7 +809,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
             this.smCurrentRatingService.saveSmGeneral(smRecordParms)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     let message = data.message;
                     if (message) {
                         if (data.validationFailed) {
@@ -870,7 +870,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "messageHandler":
@@ -892,7 +892,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
                                             this.cancelClick();
-                                            this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                            this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                         });
                                     }
                                 }
@@ -902,7 +902,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
                 break;
             case "unloadHandler": {
@@ -933,11 +933,10 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
 
         return isValid;
     }
-}
+}// Missing CommonModule export

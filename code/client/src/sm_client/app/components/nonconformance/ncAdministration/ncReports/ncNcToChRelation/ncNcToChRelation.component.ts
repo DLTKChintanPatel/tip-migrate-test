@@ -3,8 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcNcToChRelationService} from './ncNcToChRelation.service';
 
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -44,8 +43,8 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     ncNumberMRUValues: string[];
     constructor(ncNcToChRelationService: NcNcToChRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncNcToChRelation", ncNcToChRelationService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncNcToChRelation", ncNcToChRelationService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;

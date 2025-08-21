@@ -90,6 +90,5 @@ export class CommodityCodeClauseCodeRelationService {
         return columns;
     }
 
-   
 }
 

@@ -1,10 +1,9 @@
 // LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
 'use strict';
 
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,6 +18,7 @@ import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.ut
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'apq-type-list',
@@ -43,8 +43,8 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(apqTypeListService: ApqTypeListService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeList", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqTypeList", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqTypeListService = apqTypeListService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -134,7 +134,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -155,7 +155,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.apqtype.apqtypeactivation');
+                    this.navigationService.goToState('app.apqtype.apqtypeactivation');
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);

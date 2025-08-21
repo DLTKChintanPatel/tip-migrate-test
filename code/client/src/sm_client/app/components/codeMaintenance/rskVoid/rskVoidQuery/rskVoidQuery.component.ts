@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskVoidQueryService } from './rskVoidQuery.service';
 import {RskVoidDomain} from '../rskVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,6 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -37,7 +37,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     lookUpUIElementById: any;
 
     constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, 
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskVoidQuery", angularDataService, navigationService, rskVoidDomain, tipSharedService);
         
         this.rskVoidQueryService = rskVoidQueryService;
@@ -179,7 +179,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
 
         var self = this;
         this.rskVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -200,9 +200,9 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.rskvoid.' + pageName;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigationService.goToState(pagePath, params);
         }
     }
 

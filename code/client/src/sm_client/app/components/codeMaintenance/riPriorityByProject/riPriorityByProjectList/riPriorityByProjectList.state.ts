@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiPriorityByProjectList} from './riPriorityByProjectList.component';
 
 export const riPriorityByProjectListState: Ng2StateDeclaration = { 

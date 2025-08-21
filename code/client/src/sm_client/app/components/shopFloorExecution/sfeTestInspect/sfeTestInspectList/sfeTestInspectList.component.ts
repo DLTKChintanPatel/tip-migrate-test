@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -50,7 +50,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
 		tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService ) {
 
-	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService);
+	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
         this.domain = shopFloorExecutiondomain;
     }
 	ngOnInit(): void {
@@ -65,7 +65,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.results = null;
         this.disabledMessage = null;
         this.operationSetup();
-
 
 		if (!this.vari) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
@@ -132,7 +131,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
+                this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
@@ -183,7 +182,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
+            this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
             return Promise.resolve();
         }
     }
@@ -207,7 +206,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     createTestInspect(): void {
         let parms = {};
-        this.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
+        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
     }
 
     checkClockOn(): Promise<void> {

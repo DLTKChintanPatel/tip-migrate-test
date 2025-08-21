@@ -1,16 +1,20 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipTypeParamsUiConfigState } from ...;
+// 
+// MIGRATION: State import disabled
 import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { IpTypeParamsUiConfigCreateModule } from './ipTypeParamsUiConfigCreate/ipTypeParamsUiConfigCreate.module';
-import { IpTypeParamsUiConfigIdentModule } from './IpTypeParamsUiConfigIdent/IpTypeParamsUiConfigIdent.module';
+import { IpTypeParamsUiConfigIdentModule } from './ipTypeParamsUiConfigIdent/ipTypeParamsUiConfigIdent.module';
 
 @NgModule({
   imports: [
@@ -18,12 +22,11 @@ import { IpTypeParamsUiConfigIdentModule } from './IpTypeParamsUiConfigIdent/IpT
     FormsModule,
     LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    IpTypeParamsUiConfigCreateModule,
+        RouterModule,
+    IpTypeParamsUiConfigCreateModule,
     IpTypeParamsUiConfigIdentModule
-  ],
-  declarations: [ IpTypeParamsUiConfig ],
-  
-})
+    ],
+  declarations: [ IpTypeParamsUiConfig ],})
 class IpTypeParamsUiConfigModule { }
 
 export { IpTypeParamsUiConfigModule };

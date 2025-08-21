@@ -14,14 +14,12 @@ export class IpGlobalParamsDefault extends IpGlobalParamsController implements O
   ipGlobalParamsDefaultService: IpGlobalParamsDefaultService;
   domain: IpGlobalParamsDomain;
 
-
   constructor(ipGlobalParamsCriteriaService: IpGlobalParamsDefaultService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
     super("ipGlobalParamsDefault", domain, tipSharedService, ipGlobalParamsService);
 
     this.domain = domain;
     this.ipGlobalParamsDefaultService = ipGlobalParamsCriteriaService;
     }
-
 
     ngOnInit(): void {
       super.onInit();
@@ -43,5 +41,4 @@ export class IpGlobalParamsDefault extends IpGlobalParamsController implements O
 }
 
 }
-
 

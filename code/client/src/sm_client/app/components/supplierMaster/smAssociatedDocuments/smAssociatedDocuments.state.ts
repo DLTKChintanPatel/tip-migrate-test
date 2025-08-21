@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmAssociatedDocumentsComponent } from './smAssociatedDocuments.component';
 
 export const smAssociatedDocumentsState: Ng2StateDeclaration = {

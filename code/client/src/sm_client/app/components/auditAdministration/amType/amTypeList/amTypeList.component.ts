@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AmTypeService } from './../amType.service';
 import { TipSharedService } from './../../../../sharedTools/tipSharedService.service';
 import { AmTypeDomain } from './../amType.domain';
@@ -10,6 +10,7 @@ import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -100,13 +101,13 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.amTypeListGrid.getGridInstance();
 
             if (this.domain.amTypeGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -129,7 +130,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.amTypeGridResults = items;
                             let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
                             if (newCurrentRecordIndex === -1 ) {
@@ -152,7 +153,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypeactivation')
+                    this.navigationService.goToState('app.amtype.amtypeactivation')
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);

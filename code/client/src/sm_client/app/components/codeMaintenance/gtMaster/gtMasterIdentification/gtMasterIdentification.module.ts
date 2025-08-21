@@ -1,11 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtMasterIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GtMasterIdentificationComponent } from "./gtMasterIdentification.component";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -22,7 +23,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { WarehouseFindFormModule } from "../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 
 @NgModule({
     imports: [
@@ -47,7 +48,6 @@ import { WarehouseFindFormModule } from "../../../common/findFormAngular/warehou
         PoNumberFindFormModule,
         WarehouseFindFormModule
     ],
-    declarations: [GtMasterIdentificationComponent],
-})
+    declarations: [GtMasterIdentificationComponent],})
 class GtMasterIdentificationModule {};
 export { GtMasterIdentificationModule };

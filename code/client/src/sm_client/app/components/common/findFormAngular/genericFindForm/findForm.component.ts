@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
@@ -110,9 +110,8 @@ export class FindFormComponent implements AfterViewInit {
 
 			this.preserveSelection = preserveSelection;
 
-			
 		} else {
-			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
+			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
 	}
 
@@ -170,7 +169,7 @@ export class FindFormComponent implements AfterViewInit {
 				this.preserveSelection = true;
 			}
 		} else {
-			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
+			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
 	}
 
@@ -180,7 +179,7 @@ export class FindFormComponent implements AfterViewInit {
 			this.hideListTab();
 			this.showAdditionalTab();
 		} else {
-			$log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
+			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
 		}
 	}
 
@@ -193,4 +192,4 @@ export class FindFormComponent implements AfterViewInit {
 		this.showGridOnly();
 	}
 
-}
+}// Missing CommonModule export

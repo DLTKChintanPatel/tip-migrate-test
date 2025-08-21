@@ -21,7 +21,7 @@ export class ItemMasterCommonController extends BaseComponentController {
     uiConfigPromise: Promise<void>;
 
     constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, itemMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, itemMasterDomain, tipSharedService);
         this.domain = itemMasterDomain;
         this.setAccess();
     }
@@ -118,9 +118,9 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigationService.goToState(url, {}, {reload:url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigationService.goToState(url);
         }
 
     }
@@ -328,5 +328,4 @@ export class ItemMasterCommonController extends BaseComponentController {
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 
-    
 }

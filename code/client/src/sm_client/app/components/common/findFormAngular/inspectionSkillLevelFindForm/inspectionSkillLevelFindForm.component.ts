@@ -210,4 +210,4 @@ type FindFormDataType = {
     trainingType?: string;
     trainingTypeCode?: string;
     skillClass?: string;
-}
+}// Missing CommonModule export

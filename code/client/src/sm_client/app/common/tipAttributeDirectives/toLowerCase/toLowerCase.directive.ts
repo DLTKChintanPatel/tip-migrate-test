@@ -1,6 +1,6 @@
 import { Directive, ElementRef, HostListener, Input } from "@angular/core";
 import { NgControl } from "@angular/forms";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Directive({
     selector: '[toLowerCase]'

@@ -2,13 +2,12 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ApqVoidFormService } from './apqVoidForm.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -18,6 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -47,7 +47,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqVoidForm",apqVoidFormService, angularDataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
+        super("apqVoidForm",apqVoidFormService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService);
         this.apqVoidFormService = apqVoidFormService;
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
@@ -106,7 +106,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     }
 
     initialize() {
-        $log.info("initialize domain", this.domain);
+        // TODO: Fix hlog usage - $log.info("initialize domain", this.domain);
         if ( this.domain ) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -375,7 +375,6 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 
-
     // getEditorConfig() {
     //     let self = this;
     //     let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -388,4 +387,4 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     //     };
     //     return editorConfig;
     // }
-}
+}// Missing CommonModule export

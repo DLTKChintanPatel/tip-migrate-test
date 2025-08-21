@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChangeDispositionQueryService } from './changeDispositionQuery.service';
 import {ChangeDispositionDomain} from '../changeDisposition.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +24,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, angularDataService: AngularDataService, 
-        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeDispositionQuery", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -41,7 +42,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "changeDisposition":     this.domain.queryData.changeDisposition,
             "changeDispositionDesc": this.domain.queryData.changeDispositionDesc,
@@ -51,7 +52,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
         };
         this.changeDispositionQueryService.getChangeDispositionList(params)
             .subscribe( data => {
-                $log.info( 'changeDispositionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
 import {AllocationStatusDomain, AllocationStatusDomainEventTypes} from '../allocationStatus.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -17,7 +18,6 @@ import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
-
 
 @Component({
 	selector: 'allocation-status-list',
@@ -34,7 +34,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
    
     constructor(allocationStatusListService: AllocationStatusListService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("allocationStatusList", angularDataService, navigationService, allocationStatusDomain, tipSharedService);
 
         this.allocationStatusListService = allocationStatusListService;
@@ -69,7 +69,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
 
     queryData(){
         return new Promise<void>((resolve, reject) => {
-            $log.info( 'queryData' );
+            // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
                 'rStatus':      "A",
@@ -77,7 +77,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
             };
             this.allocationStatusListService.getAllocationStatusList(params)
                 .subscribe( data => {
-                    $log.info( 'actionList: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

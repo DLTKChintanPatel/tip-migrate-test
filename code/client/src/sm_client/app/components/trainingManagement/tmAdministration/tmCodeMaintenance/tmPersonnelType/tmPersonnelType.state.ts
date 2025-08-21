@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TmPersonnelType } from './tmPersonnelType.component'
 
 export const TmPersonnelTypeState: Ng2StateDeclaration = { 

@@ -1,7 +1,7 @@
 // LINT_TAG 352BB105376EADB7ABD55AFAF6098DD8345892D771219B4E74F0EAD7E07FEA37
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -69,7 +69,6 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     loadTraceableElementGrid() {
         this.riTraceableElementSelectGridConfig = this.getTraceableElementGridConfig(this.vari[0]);
@@ -161,7 +160,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            $log.debug('onContentReady', e);
+            // TODO: Fix hlog usage - $log.debug('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
             this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             this.selectionChanged(this.currentSelectedTraceableElement);
@@ -208,5 +207,4 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     }
 }
-
 

@@ -7,6 +7,7 @@ import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -41,8 +42,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     isScreenViewOnly: boolean;
   
     lowerRowData: any;
- 
-  
+
     tcLowerLevelGridConfig: TipGridConfig<any>;
     upperLevelAttachSettings: any;
     lowerLevelAttachSettings: any;
@@ -96,8 +96,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
-     
-
         if ( this.tcdomain.isShopFloorTc ) {
             this.tcdomain.externalDomain = this.shopfloorexecutiondomain;
             if ( this.tcdomain.externalDomain ) {
@@ -123,8 +121,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "paginate": false
         } );
 
-       
-
         this.filterChange();
         this.activate();
     }
@@ -145,7 +141,6 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         );
         this.getLowerLevelList();
     }
-    
 
     defaultUiFields() {
         let showTraceCodes = this.tcdomain.showTraceCodes;
@@ -475,7 +470,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     applyMenuItemAccess () {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
-            this.tipSharedService.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            this.tipSharedService.navigationService.goToState( 'error', { "data": this.warningMessage } );
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = true;
@@ -700,7 +695,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
-                        this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
+                        this.tipSharedService.navigationService.goToState( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
                     }
                 }
             } );
@@ -718,7 +713,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     toggleView ( toggleFullView ) {
         this.tcdomain.fullView = toggleFullView;
         if (this.tcdomain.isShopFloorTc) {
-            this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" );
+            this.tipSharedService.navigationService.goToState( "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" );
         }
     }
 
@@ -939,5 +934,4 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         return Promise.resolve([]);
     }
 }
-
 

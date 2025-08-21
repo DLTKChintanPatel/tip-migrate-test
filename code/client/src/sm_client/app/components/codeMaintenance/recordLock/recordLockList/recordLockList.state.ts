@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RecordLockList } from './recordLockList.component';
 
 export const recordLockListState: Ng2StateDeclaration = {

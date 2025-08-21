@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SupplierStatusListService } from './supplierStatusList.service';
 import {SupplierStatusDomain, SupplierStatusDomainEventTypes} from '../supplierStatus.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,14 +30,13 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
 
     constructor(supplierStatusListService: SupplierStatusListService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("supplierStatusList", angularDataService, navigationService, supplierStatusDomain, tipSharedService);
 
         this.supplierStatusListService = supplierStatusListService;
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_STATUS_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_STATUS_GRID_GENERIC_NAME;
-
 
         this.domain = supplierStatusDomain;
         this.angularDataService = angularDataService;

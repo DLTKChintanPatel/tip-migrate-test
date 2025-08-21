@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { GtEscalationListService } from './gtEscalationList.service';
 import {GtEscalationDomain, GtEscalationDomainEventTypes} from '../gtEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,7 +26,7 @@ export class GtEscalationList extends BaseComponentController implements OnInit,
 
     constructor(gtEscalationListService: GtEscalationListService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalationList", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
 
         this.gtEscalationListService = gtEscalationListService;

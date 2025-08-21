@@ -1,10 +1,14 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { projectToProgramRelationProgramCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ProjectToProgramRelationProgramCode } from './projectToProgramRelationProgramCode.component';
 import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
@@ -21,8 +25,7 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ProjectToProgramRelationProgramCode]
-})
+  declarations: [ProjectToProgramRelationProgramCode],})
 class ProjectToProgramRelationProgramCodeModule { }
 
 export { ProjectToProgramRelationProgramCodeModule };

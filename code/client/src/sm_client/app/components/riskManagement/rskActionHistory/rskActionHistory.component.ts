@@ -20,7 +20,7 @@ import { RskAging } from 'src/sm_client/app/common/dataservice/domain/rskAging.m
 import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListRequestDTO.model';
 import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'rsk-action-history',
@@ -181,4 +181,4 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
         };
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
-}
+}// Missing CommonModule export

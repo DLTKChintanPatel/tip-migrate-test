@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {StandardDisposition} from './standardDisposition.component';
 
 export const standardDispositionState: Ng2StateDeclaration = { 

@@ -1,15 +1,14 @@
 // LINT_TAG AB9B3C5BD6E7AAD2D8F31180C7400DE2A289F07CF6ABE5B7E79509BCD659DACF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
-import { StateParams, UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -20,6 +19,7 @@ import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query
 import { MdManufacturingPlanComponent } from '../mdManufacturingPlan.component';
 import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html'
@@ -37,13 +37,12 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     mfgPlanGridListHelper: GridHelper;
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
     mdManufacturingPlanComponent : MdManufacturingPlanComponent;
-    stateParams: StateParams;
     mapSource: DataSource;
     filter: any = null;
     sortOptions: any = null;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute) {
-        super("mdManufacturingPlanList", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
+        super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
@@ -61,7 +60,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             this.domain.displayDetail = false;
         }
 
-        this.stateParams = this.activatedRoute.snapshot.params;
+        const routeParams = this.activatedRoute.snapshot.params;
         if (this.activatedRoute.snapshot.queryParams['data']) {
             this.qeueryFromDashboard();
         }
@@ -155,10 +154,10 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = lodash.cloneDeep(params);
         this.mdManufacturingPlanListService.getManufacturingPlanQueryList(params).subscribe(data => {
-            $log.info('getManufacturingPlanQueryList: ', data);
+            // TODO: Fix hlog usage - $log.info('getManufacturingPlanQueryList: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -200,12 +199,12 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (self.domain.manufacturingPlanListGridData.length > 0) {
                 let dataGrid = this.mfgPlanListGrid.getGridInstance();
                 let newFilter = dataGrid.getCombinedFilter();
-                $log.info('filter', dataGrid);
+                // TODO: Fix hlog usage - $log.info('filter', dataGrid);
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 
                 var keys = e.component.getSelectedRowKeys();
@@ -232,7 +231,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                     this.sortOptions = newSortOptions;
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.manufacturingPlanListGridDataResult = items;
                             const newCurrentRecordIndex = this.domain.manufacturingPlanListGridDataResult.
                                                           findIndex(data => data.gManufacturingPlanPk === this.domain.currentSelectedRecord.gManufacturingPlanPk);
@@ -249,7 +248,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
-                    this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                    this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
                 } else {
                     self.domain.currentSelectedRecordOriginalData = e.data;
                     self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);
@@ -364,5 +363,4 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         return columns;
     }
 }
-
 

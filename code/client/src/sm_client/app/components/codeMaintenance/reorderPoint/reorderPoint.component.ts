@@ -3,7 +3,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ReorderPointService} from './reorderPoint.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
@@ -28,7 +29,6 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     record: Queryvalues = {};
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-
 
     toolTypeFindForm: ToolTypeFindFormComponent;
     @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormInit(element: ToolTypeFindFormComponent) {
@@ -55,7 +55,7 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     }
     
     constructor(private reorderPointService: ReorderPointService, angularDataService: AngularDataService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("reorderPoint", angularDataService, navigationService, null, tipSharedService);
     }
 

@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
@@ -195,7 +195,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid = this.gridStandardListGridComponent.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -213,13 +213,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.selectedRowsData[0]);
             this.stnCurrentSelectedRecord = this.standardToolNumListGridData[this.standardToolNumListGridData.indexOf(e.selectedRowsData[0])];
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.stnCurrentSelectedRecord = e.data;
@@ -255,18 +255,18 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "appliesToCalibration") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.appliesToCalibration = args.value;
                     this.dataModified();
                 };
             }
             if (e.dataField == "appliesToPm") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.appliesToPm = args.value;
                     this.dataModified();
                 };
@@ -383,7 +383,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
-
 
         if (!isNullOrEmpty(this.duplicateWarningMessage)||!isNullOrEmpty(this.warningForAssetStandard)) {
             let warningMessage = isNullOrEmpty(this.duplicateWarningMessage) ? this.warningForAssetStandard : this.duplicateWarningMessage;
@@ -582,7 +581,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
@@ -598,7 +597,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -610,7 +609,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -639,4 +638,4 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     isAddAndDeleteButtonDisabled(): boolean {
         return this.tabViewOnly || !this.relationDataEdited || !this.relationDataEdited;
     }
-}
+}// Missing CommonModule export

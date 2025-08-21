@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { NcEscalationListService } from './ncEscalationList.service';
 import {NcEscalationDomain, NcEscalationDomainEventTypes} from '../ncEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,7 +26,7 @@ export class NcEscalationList extends BaseComponentController implements OnInit,
 
     constructor(ncEscalationListService: NcEscalationListService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncEscalationList", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
 
         this.ncEscalationListService = ncEscalationListService;

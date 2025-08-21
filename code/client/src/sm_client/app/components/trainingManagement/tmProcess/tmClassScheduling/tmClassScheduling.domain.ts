@@ -11,6 +11,7 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 

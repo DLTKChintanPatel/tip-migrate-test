@@ -1,16 +1,15 @@
 // LINT_TAG 286A48CCDCC5FFC50BBA406D9AE50B3DEE035B79382E20430F5E2D6556231121
 'use strict';
 import { Component, Input } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
 import { SerialNumberModuleService } from './serialNumberModule.service';
-
 
 @Component({
     selector: 'serial-number-module',
@@ -71,7 +70,6 @@ export class SerialNumberModuleComponent {
             'allowLimitOpcodeConfigs',
             'allowManualSnAssign',
         ];
-
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -212,6 +210,4 @@ export interface snPwadminExtended extends Omit<SnPwadmin, snPwadminBooleanKeys>
     allowLimitOpcodeConfigs?: boolean | string;
     allowManualSnAssign?: boolean | string;
 }
-
-
 

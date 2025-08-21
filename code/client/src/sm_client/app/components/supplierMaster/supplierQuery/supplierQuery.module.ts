@@ -1,15 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { SupplierQueryComponent } from "./supplierQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { supplierQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -26,6 +30,5 @@ import { SupplierQueryComponent } from "./supplierQuery.component";
     ],
     exports: [
         SupplierQueryComponent
-    ]
-})
+    ],})
 export class SupplierQueryModule {}

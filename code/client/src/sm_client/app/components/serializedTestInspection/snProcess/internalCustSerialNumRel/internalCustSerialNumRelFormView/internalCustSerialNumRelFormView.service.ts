@@ -140,5 +140,4 @@ export class internalCustSerialNumRelFormViewService {
         return columns;
     }
 
-
 }

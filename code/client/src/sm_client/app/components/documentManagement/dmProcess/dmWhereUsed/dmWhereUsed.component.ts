@@ -33,12 +33,12 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.dmWhereUsedGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_CONTAINER;
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
         this.dmWhereUsedGridData = [];
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
         super.recordLockCheck();
     }
@@ -85,4 +85,4 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
             businessUnit: this.userData.businessUnit
         });
     }
-}
+}// Missing CommonModule export

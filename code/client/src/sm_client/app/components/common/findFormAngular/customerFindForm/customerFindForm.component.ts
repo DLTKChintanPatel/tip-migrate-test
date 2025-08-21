@@ -171,4 +171,4 @@ type CustomerFindFormData = {
 
 }
 
-export type CustomerFindFormEvent = FindFormCustomerResponseDTO[];
+export type CustomerFindFormEvent = FindFormCustomerResponseDTO[];// Missing CommonModule export

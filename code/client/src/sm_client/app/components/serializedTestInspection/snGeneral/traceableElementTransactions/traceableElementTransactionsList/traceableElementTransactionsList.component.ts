@@ -28,7 +28,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
     constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService, 
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsList", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsList", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
 

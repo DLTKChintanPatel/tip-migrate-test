@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { Inspectionlevellotqtyrel } from "./inspectionlevellotqtyrel.component";
 
 export const inspectionlevellotqtyrelState : Ng2StateDeclaration = {

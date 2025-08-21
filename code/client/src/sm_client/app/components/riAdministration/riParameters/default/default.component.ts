@@ -2,14 +2,13 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefaultService } from './default.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { RiParametersService } from '../riParameters.service';
@@ -55,8 +54,6 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     loadOptions() {
         this.inspTypeDfltOptions = [

@@ -1,17 +1,18 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {DefectLocationDomain} from './defectLocation.domain';
 import BaseComponentController from '../../baseComponent.controller';
-
 
 export class DefectLocationCommonController extends BaseComponentController {
     domain: DefectLocationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, defectLocationDomain, tipSharedService);
 
         this.domain = defectLocationDomain;
     }
@@ -33,14 +34,14 @@ export class DefectLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectlocation.defectlocationlist');
+        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationlist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectlocation.defectlocationquery');
+        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationquery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.defectlocation.defectlocationformview');
+        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationformview');
     }
 }

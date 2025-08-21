@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -9,7 +9,6 @@ import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailInteg
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";
 import { EmailIntegrationEscalationCommonController } from "../emailIntegrationEscalationCommon.controller";
 import { ScheduleService } from "./schedule.service";
-
 
 @Component({
     selector: 'schedule',
@@ -57,7 +56,6 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
         this.getAgentServerList();
         this.refreshDataFields();
     }
-
 
     valueChanged() {
         this.recordEdited = true;
@@ -182,4 +180,4 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
             }
         }
     }
-}
+}// Missing CommonModule export

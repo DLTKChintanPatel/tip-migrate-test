@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { SnReportsDomain } from '../snReports.domain';
 import { SnReportsCommonController } from '../snReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -20,7 +19,7 @@ import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../
 import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
 import { MtbfReportingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mtbfReportingRequestDTO.model';
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'mtbf-reporting',
@@ -63,17 +62,15 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         this.programFindFormComponent.componentSetter(element);
     }
 
-
     commodityFindFormComponent = new LazyLoadedChildHelper<CommodityFindFormComponent>();
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
         this.commodityFindFormComponent.componentSetter(element);
     }
 
-
     constructor(mtbfReportingService: MtbfReportingService,
         snReportsDomain: SnReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-            super("ncReports",  uiRouter, tipSharedService);
+            super("ncReports",  navigationService, tipSharedService);
 
         this.mtbfReportingService = mtbfReportingService;
         this.domain = snReportsDomain;
@@ -91,7 +88,6 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     activate() {
         this.segmentTypeList = [
@@ -237,7 +233,6 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
             this.record.modelNumber = row[0].modelNumber;
         }
     }
-
 
     openProductGroupFindForm() {
         this.productGroupFindForm.loadComponent()

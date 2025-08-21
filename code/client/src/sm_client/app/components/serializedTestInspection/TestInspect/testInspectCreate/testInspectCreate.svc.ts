@@ -426,8 +426,6 @@ export class TestInspectCreateService {
         };
     }
 
-
-
     getSerialRework(qryParams: SerialReworkRequestDTO) {
         return this.angularDataService.getSerialRework(qryParams).pipe(map(response => response.body));
     }

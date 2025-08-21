@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskLoginIdRelationService } from './rskLoginIdRelation.service';
@@ -119,12 +119,9 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.setAccess();
     }
 
-
     setAccess() {
        this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
     }
-
-
 
     loadgridData() {
 
@@ -139,7 +136,7 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
 
             this.relationService.getRelationRecordList(params)
             .subscribe(data => {
-                $log.info('gridData: ', data);
+                // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -163,12 +160,10 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.domain.relationDataEdited = edited;
     }
 
-
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
             ApprovalGroupDomain, RskLoginIdRelationService>(this, gridColumns, this.domain);
-
 
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != this.userData.businessUnit || this.domain.screenIsViewOnly) {
@@ -182,7 +177,7 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
             if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -194,12 +189,12 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             let field = e.dataField;
             if (e.parentType === "dataRow" && this.checkFieldOnEditorPreparation(field)) {
                 e.editorOptions.onValueChanged = ( args ) => {
                     if(lodash.isEqual(e.row.data, this.selectedRelation) || !this.domain.relationDataEdited) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data[field] = args.value == true ? 'T' : 'F';
                         this.relationModified(true);
                         this.selectedRelation = e.row.data;
@@ -227,7 +222,6 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         })
     }
 
-    
     initDefaultRow() {
         let params = {
             "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
@@ -304,8 +298,6 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.relationModified(true);
 
     }
-
-  
 
     loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
         if ( this.multiSelectFindForm ) {
@@ -411,9 +403,7 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
         }
     }
 
-
     saveRskLoginIdRel(data: GApprGroupsToLoginRel[]) {
-
 
         let params: ApprGroupsRelUpdateRequestDTO = {
             "relations":       [],
@@ -514,7 +504,5 @@ export class RskLoginIdRelationComponent extends ApprovalGroupCommonController i
             }
         });
     }
-
-   
 
 }

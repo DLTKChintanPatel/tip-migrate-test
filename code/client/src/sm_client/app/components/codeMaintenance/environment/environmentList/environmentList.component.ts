@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EnvironmentListService } from './environmentList.service';
 import {EnvironmentDomain, EnvironmentDomainEventTypes} from '../environment.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("environmentList", angularDataService, navigationService, environmentDomain, tipSharedService);
 
         this.environmentListService = environmentListService;

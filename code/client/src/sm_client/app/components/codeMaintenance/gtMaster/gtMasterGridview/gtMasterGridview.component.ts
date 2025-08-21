@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -96,7 +97,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.assetFamilyFindForm.componentSetter(element);
     }
 
-    
     constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
@@ -151,7 +151,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         });
 
         let shouldReloadData = this.domain.lastQuery && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.gtmaster");
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.refreshData || shouldReloadData) {
             this.domain.queryArg.autoLoad = false;
             this.loadGTMasterData(this.domain.lastQuery);
@@ -196,7 +196,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                     let stockRoomMap = {};
@@ -252,13 +252,13 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             this.domain.multipleSelectedRecords = null;
             if (this.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
-                $log.info( 'filter', filter );
+                // TODO: Fix hlog usage - $log.info( 'filter', filter );
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 let isCurrentValueNotInGrid = (!isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.originalGridData.findIndex((data)=>
                     data.businessUnit == this.domain.currentSelectedRecord.businessUnit && data.toolNum == this.domain.currentSelectedRecord.toolNum) == -1);
@@ -292,7 +292,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             storeState(e.component, this.domain.setGridSettings.bind(this.domain));
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.multipleSelectedRecords = e.selectedRowsData;
             this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
@@ -300,7 +300,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             this.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
@@ -326,7 +326,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmasteridentification');
+        this.navigationService.goToState('app.gtmaster.gtmasteridentification');
     }
 
     queryData(queryParams: QueryParamsType) {
@@ -344,7 +344,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             }
             this.domain.lastQuery = params;
             this.queryGtMaster(params).then(data => {
-                $log.info("results: ", data);
+                // TODO: Fix hlog usage - $log.info("results: ", data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     showModal('#warningMessGTMasterQuery');
@@ -392,7 +392,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         params.type = params.gtType;
         params.skippable = params.stockroom;
         this.gtMasterGridViewService.queryGtAssetTrans(params).subscribe( data => {
-            $log.info("queryGtAssetTrans result: ", data);
+            // TODO: Fix hlog usage - $log.info("queryGtAssetTrans result: ", data);
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 showModal('#warningMessGTMasterQuery');

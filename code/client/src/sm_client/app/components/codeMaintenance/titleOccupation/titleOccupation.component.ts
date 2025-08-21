@@ -1,11 +1,12 @@
 // LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TitleOccupationService} from './titleOccupation.service';
 import {TitleOccupationDomain} from './titleOccupation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,12 +23,12 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
     titleOccupationService : TitleOccupationService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
     readOnly: boolean;
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("titleOccupation", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
         this.domain = titleOccupationDomain;
         this.angularDataService = angularDataService;

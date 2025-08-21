@@ -3,7 +3,6 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {StateParams, UIRouter} from '@uirouter/angular';
 import { TraceElementStatusQueryService } from './traceElementStatusQuery.service';
 import {TraceElementStatusDomain} from '../traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -24,6 +23,7 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/ap
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'trace-element-status-query',
@@ -39,7 +39,8 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     fldType : string;
     operationFindFormParams: any;
 
@@ -97,13 +98,13 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     constructor(traceElementStatusQueryService: TraceElementStatusQueryService, 
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusQuery", tipSharedService.angularDataService, tipSharedService.navigationService, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusQueryService = traceElementStatusQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceElementStatusDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 

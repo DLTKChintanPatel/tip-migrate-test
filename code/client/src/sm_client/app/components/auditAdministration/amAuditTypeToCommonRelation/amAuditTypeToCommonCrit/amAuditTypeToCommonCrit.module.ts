@@ -1,12 +1,16 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { amAuditTypeToCommonCritState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { AmAuditTypeToCommonCrit } from './amAuditTypeToCommonCrit.component';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { RouterModule } from "@angular/router";
+import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
@@ -18,8 +22,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [AmAuditTypeToCommonCrit]
-})
+  declarations: [AmAuditTypeToCommonCrit],})
 class AmAuditTypeToCommonCritModule { }
 
 export { AmAuditTypeToCommonCritModule };

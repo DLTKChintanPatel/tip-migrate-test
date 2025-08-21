@@ -8,6 +8,7 @@ import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenance
 import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GProcessCode } from '../../common/dataservice/domain/gProcessCode.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;
 
@@ -163,7 +164,6 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
 
         };
     }
-
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, listTabTitle?: string) {
         return [

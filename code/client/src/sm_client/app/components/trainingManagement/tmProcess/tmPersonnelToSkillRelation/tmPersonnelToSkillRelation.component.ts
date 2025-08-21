@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkillRelationCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -52,7 +52,6 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     ngAfterViewInit(): void {
     }
 
-    
     loadTmPwAdmin() {
         if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
             let params: BaseRequestDTO = {
@@ -88,7 +87,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex--;
@@ -98,7 +97,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex++;
@@ -108,7 +107,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
@@ -118,7 +117,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.length - 1;
@@ -170,4 +169,4 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         }
         return false;
     }
-}
+}// Missing CommonModule export

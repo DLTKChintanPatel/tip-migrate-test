@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmTrainingTypeFormView} from './tmTrainingTypeFormView.component';
 
 export const tmTrainingTypeFormViewState: Ng2StateDeclaration = { 

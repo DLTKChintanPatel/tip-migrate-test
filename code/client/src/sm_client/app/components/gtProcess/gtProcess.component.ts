@@ -2,11 +2,11 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../services/navigation.service';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -31,7 +31,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcess", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -50,7 +50,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     }
 
     activate () {
-        $log.info( "GtProcessStateController activate" );
+        // TODO: Fix hlog usage - $log.info( "GtProcessStateController activate" );
         super.activate();
     }
 

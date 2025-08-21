@@ -13,7 +13,7 @@ import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntegr
 // MIGRATION: State import disabled
 import { EmailIntegrationEscalationModule } from "./emailIntegrationEscalation/emailIntegrationEscalation.module";
 import { EmailIntegrationEventViewerModule } from "./emailIntegrationEventViewer/emailIntegrationEventViewer.module";
-import { EmailIntegrationSmtpConfigurationModule } from './emailntegrationSmtpConfiguration/emailntegrationSmtpConfiguration.module';
+import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.module';
 
 @NgModule({
     imports: [

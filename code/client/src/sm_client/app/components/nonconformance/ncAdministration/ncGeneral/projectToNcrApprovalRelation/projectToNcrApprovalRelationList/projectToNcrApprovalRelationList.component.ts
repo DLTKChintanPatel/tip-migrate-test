@@ -27,7 +27,7 @@ export class ProjectToNcrApprovalRelationList extends BaseComponentController im
 
     constructor(projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService, 
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService);
 
         this.projectToNcrApprovalRelationListService = projectToNcrApprovalRelationListService;
 

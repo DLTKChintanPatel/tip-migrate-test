@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmRoomSetupListService } from './tmRoomSetupList.service';
 import {TmRoomSetupDomain, TmRoomSetupDomainEventTypes} from '../tmRoomSetup.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
 
     constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmRoomSetupList", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService);
 
         this.tmRoomSetupListService = tmRoomSetupListService;

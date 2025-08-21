@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ApqClosureComponent } from "./apqClosure.component";
 
 export const apqClosureState: Ng2StateDeclaration = {

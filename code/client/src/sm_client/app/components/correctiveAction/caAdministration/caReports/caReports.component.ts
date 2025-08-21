@@ -2,13 +2,13 @@
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CaReportsService} from './caReports.service';
 import {CaReportsDomain} from './caReports.domain';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CaReportsCommonController} from "./caReportsCommon.controller";
-
 
 @Component({
 	selector: 'ca-reports',
@@ -25,8 +25,8 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
 
     constructor(caReportsService: CaReportsService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caReports", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("caReports", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.angularDataService = angularDataService;
@@ -63,3 +63,4 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         }
     }
 }
+export class CaReportsParetoModule {}

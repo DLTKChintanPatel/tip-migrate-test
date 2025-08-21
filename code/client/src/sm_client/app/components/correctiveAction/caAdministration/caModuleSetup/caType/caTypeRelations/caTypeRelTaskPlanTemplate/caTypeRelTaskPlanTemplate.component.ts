@@ -1,10 +1,9 @@
 // LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
@@ -18,6 +17,7 @@ import { CaTypeRelTaskPlanTemplateService } from './caTypeRelTaskPlanTemplate.se
 import { CaTaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.component';
 import { CaTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
@@ -49,7 +49,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
 
     constructor(relationService: CaTypeRelTaskPlanTemplateService, caTypeDomain: CaTypeDomain,
         caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caTypeRelTaskPlanTemplate", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("caTypeRelTaskPlanTemplate", caTypeService, caTypeDomain, navigationService, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;
     }
@@ -275,4 +275,5 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
             }
         }
     }
-}
+}// Missing CommonModule export
+export class CaTaskPlanTemplateFindFormModule {}

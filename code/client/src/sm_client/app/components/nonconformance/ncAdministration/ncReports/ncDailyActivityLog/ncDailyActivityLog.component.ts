@@ -2,9 +2,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+import { NavigationService } from '../../../../../services/navigation.service';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NCDailyActivityLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
@@ -25,7 +24,6 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-
 
 @Component({
 	selector: 'nc-daily-activity-log',
@@ -78,8 +76,8 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
 
     constructor(ncDailyActivityLogService: NcDailyActivityLogService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -165,7 +163,6 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         fromDate.setDate(fromDate.getDate() - 7);
         this.record.dateFrom = fromDate;
     }
-
 
     openLocationFindForm() {
         let findFormParams : any = {};

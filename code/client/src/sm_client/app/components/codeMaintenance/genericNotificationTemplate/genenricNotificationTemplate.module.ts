@@ -4,8 +4,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { GenericNotificationTemplate } from "./genericNotificationTemplate.component";
-
+import { GenericNotificationTemplate } from './genericNotificationTemplate.component';
 
 @NgModule({
   imports: [
@@ -14,7 +13,7 @@ import { GenericNotificationTemplate } from "./genericNotificationTemplate.compo
 		TipTrimSpaceModule,
     CommonModule,
     DxHtmlEditorModule
-  ],
+    ],
   declarations: [ GenericNotificationTemplate ],
   exports: [
     GenericNotificationTemplate

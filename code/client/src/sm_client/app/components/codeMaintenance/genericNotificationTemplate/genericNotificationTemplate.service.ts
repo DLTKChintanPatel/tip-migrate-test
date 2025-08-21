@@ -4,7 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
 
-
 @Injectable({
     providedIn: 'root',
 })

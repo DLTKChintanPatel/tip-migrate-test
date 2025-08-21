@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ViewConsumableTransactionsQuery} from './viewConsumableTransactionsQuery.component';
 
 export const viewConsumableTransactionsQueryState: Ng2StateDeclaration = { 

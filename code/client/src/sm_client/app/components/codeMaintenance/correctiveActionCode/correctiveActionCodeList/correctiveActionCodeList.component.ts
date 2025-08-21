@@ -1,7 +1,6 @@
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
@@ -13,6 +12,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeListService } from './correctiveActionCodeList.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'corrective-action-code-list',
@@ -100,7 +100,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.correctiveActionCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -117,14 +117,14 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         gridConfig.stateStoring = this.correctiveActionCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.correctiveActionCodeGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -136,4 +136,4 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         };
         return gridConfig;
     }
-}
+}// Missing CommonModule export

@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -83,7 +83,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if (this.viewTransactionListGridData.length > 0) {
@@ -99,12 +99,12 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentRecordIndex = this.viewTransactionListGridData.indexOf(e.selectedRowsData[0]);
             this.currentSelectedRecord = this.viewTransactionListGridData[this.viewTransactionListGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -120,4 +120,4 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
         return gridConfig;
     }
     
-}
+}// Missing CommonModule export

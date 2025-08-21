@@ -1,20 +1,22 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { riSpecificCriteriaUsageState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiSpecificCriteriaUsage } from './riSpecificCriteriaUsage.component';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { GenericCodeMaintenanceFormViewModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
   imports: [
     GridModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
     ],
-  declarations: [RiSpecificCriteriaUsage]
-})
+  declarations: [RiSpecificCriteriaUsage],})
 class RiSpecificCriteriaUsageModule { }
 
+export { RiSpecificCriteriaUsageModule };

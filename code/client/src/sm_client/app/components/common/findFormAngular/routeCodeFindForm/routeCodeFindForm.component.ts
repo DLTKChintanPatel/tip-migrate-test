@@ -4,7 +4,7 @@ import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -316,7 +316,6 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         }, 500);
     }
 
-
     routeCodeGridClickCancel() {
         this.findFormComponent.hideFindForm();
     }
@@ -453,7 +452,6 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     }
 }
 
-
 type FindFormDataType = {
     routeCode?: string;
     originalRouteCode?: string;
@@ -477,4 +475,4 @@ type FindFormDataType = {
     mrpRouteRev?: string;
 }
 
-export type RouteCodeFindFormEvent = RouteCodeDTO[];
+export type RouteCodeFindFormEvent = RouteCodeDTO[];// Missing CommonModule export

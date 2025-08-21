@@ -122,4 +122,4 @@ type PartGroupFindFormType = {
     description?: string;
 }
 
-export type PartGroupFindFormEvent = GPartGroup[];
+export type PartGroupFindFormEvent = GPartGroup[];// Missing CommonModule export

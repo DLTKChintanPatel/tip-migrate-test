@@ -1,6 +1,7 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
@@ -89,7 +90,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             if (this.domain.faiListData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -105,10 +106,10 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
         gridConfig.toolbar = this.faiListGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go( 'app.fai.faiinspect' );
+                    this.tipSharedService.navigationService.goToState( 'app.fai.faiinspect' );
                 } else {
                     this.domain.selectedRow = e.key;
                     this.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
@@ -121,9 +122,9 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     }
 
     changeSelectedRow () {
-        $log.info( "changeSelectedRow: ", this.domain.selectedRow );
+        // TODO: Fix hlog usage - $log.info( "changeSelectedRow: ", this.domain.selectedRow );
         let dataGrid = this.faiListGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedRow], false );
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.faiListIdx, this.domain.faiListData);
     }
-}
+}// Missing CommonModule export

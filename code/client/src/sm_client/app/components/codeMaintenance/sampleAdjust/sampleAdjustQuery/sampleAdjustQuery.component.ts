@@ -1,11 +1,12 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SampleAdjustQueryService } from './sampleAdjustQuery.service';
 import {SampleAdjustDomain} from '../sampleAdjust.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,11 +26,10 @@ export class SampleAdjustQuery extends BaseComponentController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sampleAdjustQueryService: SampleAdjustQueryService, angularDataService: AngularDataService,
-        sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sampleAdjustQuery", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustQueryService = sampleAdjustQueryService;
@@ -49,12 +49,12 @@ export class SampleAdjustQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        $log.info("queryData");
+        // TODO: Fix hlog usage - $log.info("queryData");
         this.domain.sampleType = this.domain.queryData.sampleType;
         this.domain.queryData.businessUnit = this.userData.businessUnit;
 
         this.sampleAdjustQueryService.queryAdjustmentLevel(this.domain.queryData).subscribe( data => {
-            $log.info("queryData results: ", data);
+            // TODO: Fix hlog usage - $log.info("queryData results: ", data);
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

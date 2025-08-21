@@ -1,6 +1,6 @@
 // LINT_TAG 506CEE00A15C53A0B05969909CE3E2D87F97CCC0A0113574E72855195A70BEEF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -11,7 +11,7 @@ import {OperationCodeToCommonCriteriaResponseListDTO} from "../../../common/data
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 //import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
@@ -57,7 +57,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     }
 
     constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
+        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.operationToCommonCritService = operationToCommonCritService;
@@ -155,7 +155,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
 
             this.operationToCommonCritGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -167,7 +167,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             });
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (!this.relationDataEdited) {
                 this.domain.operationToCriteriaCurrentRecord = e.data;
             }
@@ -175,7 +175,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (!e.row) {
                 return;
             }
@@ -447,7 +447,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.relationDataEdited = true;
     }
 
-
     warehouseValueChanged(e: ValueChangedEvent, options:any){
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.domain.operationToCriteriaCurrentRecord.warehouse = e.value ? e.value.toUpperCase() : '';
@@ -459,7 +458,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.domain.operationToCriteriaCurrentRecord.critCodeOrder = e.value;
         this.relationDataEdited = true;
     }
-
 
 }
 

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ProgramToPlanApprovalRelationQuery} from './programToPlanApprovalRelationQuery.component';
 
 export const programToPlanApprovalRelationQueryState: Ng2StateDeclaration = { 

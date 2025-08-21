@@ -1,13 +1,15 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FactoryToDefectRelationService } from './factoryToDefectRelation.service';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
@@ -18,8 +20,8 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
     domain: FactoryToDefectRelationDomain;
 
     constructor(name: string, factoryToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, factoryToDefectRelationDomain, tipSharedService);
+        navigationService : NavigationService, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, factoryToDefectRelationDomain, tipSharedService);
         this.domain = factoryToDefectRelationDomain;
         this.factoryToDefectRelationService = factoryToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

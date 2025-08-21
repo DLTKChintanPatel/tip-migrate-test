@@ -168,4 +168,4 @@ type FindFormDataType = {
     markNoNaAppr?: boolean;
 }
 
-export type DispositionCodeFindFormEvent = GDispCodes[];
+export type DispositionCodeFindFormEvent = GDispCodes[];// Missing CommonModule export

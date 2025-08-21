@@ -1,8 +1,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -37,7 +37,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         //         this.domain.viewOnly = true;
         //     }
         // }
-        let params = tipSharedService.uiRouter.globals.params;
+        let params = tipSharedService.navigationService.getCurrentParams();
         if(params && params['accessType']){
             this.domain.accessType = params['accessType'];
             if (this.domain.accessType != "E") {
@@ -66,11 +66,11 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         super.onDestroy();
     }
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

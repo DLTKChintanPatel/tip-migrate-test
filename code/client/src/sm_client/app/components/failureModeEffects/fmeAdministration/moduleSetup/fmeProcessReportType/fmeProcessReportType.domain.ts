@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {FmeProcessReport} from "../../../../../common/dataservice/domain/fmeProcessReport.model";
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type FmeProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

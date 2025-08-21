@@ -4,7 +4,7 @@ import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeInstructionsService } from "./sfeInstructions.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -83,10 +83,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     @ViewChild("specInstDisplayForSfeInt") specInstDisplayComponent: SpecInstComponent;
 
-
     constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService,
         public tipSharedService: TipSharedService) {
-            super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService);
+            super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
 
     ngOnInit(): void {
@@ -103,7 +102,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.allAttachmentBarSettings = [];
         this.instructionData = null;
         this.domain.fullScreenDisable = false;
-       
 
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
@@ -112,7 +110,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.dataSegmentSupOverrideGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_SUP_OVERRIDE_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
-        
 
         var self = this;
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
@@ -121,7 +118,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             self.getSpecificInstructions(doNotResetBatch);
             self.getOperationNotesData();
         })
-
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             self.getSpecificInstructions();
@@ -147,7 +143,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
             self.setFocusFromBarcode();
         })
-
 
         this.subscribeToEventQueueService(this.domain, "BATCH_LOCKED", () => {
             self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
@@ -256,7 +251,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.sfeInstructionsService.getSFEInstructionData( request )
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        // this.$state.go( 'error', { "data": data.message } );
+                        // this.navigationService.goToState( 'error', { "data": data.message } );
                     }
                     this.instructionData = data;
                     if (this.instructionData.instructionData.length > 1) {
@@ -683,8 +678,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             })
 
-            
-            
         }
     }
 
@@ -786,7 +779,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         return gridData;
     }
 
-    
     getTimeLapseInfoGridConfig(): TipGridConfig<TimeLapseOperationDataRowDTO> {
         let gridConfig: TipGridConfig<TimeLapseOperationDataRowDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.sfeInstructionsService.getTimeLapseInfoGridColumns(this.vari[0]);

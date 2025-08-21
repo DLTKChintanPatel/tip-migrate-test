@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ConsumableItemQueryService } from './consumableItemQuery.service';
 import {ConsumableItemDomain} from '../consumableItem.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +15,6 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenanc
 import { AssetCategoryFindFormComponent } from '../../../../common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { ManufacturerFindFormComponent } from '../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { GtConsumablesListRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesListRequestDTO.model';
-
 
 @Component({
 	selector: 'consumable-item-query',
@@ -27,14 +27,13 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
     @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
 
     constructor(consumableItemQueryService: ConsumableItemQueryService, angularDataService: AngularDataService, 
-        consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableItemQuery", angularDataService, navigationService, consumableItemDomain, tipSharedService);
         
         this.consumableItemQueryService = consumableItemQueryService;

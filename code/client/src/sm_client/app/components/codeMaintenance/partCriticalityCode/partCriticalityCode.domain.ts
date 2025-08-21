@@ -6,6 +6,7 @@ import $log from '../../../../scripts/hiram-logger.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import { GPartCriticality } from '../../../common/dataservice/domain/gPartCriticality.model.js';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -68,7 +69,7 @@ export class PartCriticalityCodeDomain extends EventQueueService<PartCriticality
     }
 
     dumpToLog () {
-        $log.info( 'partCriticalityCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'partCriticalityCodeDomain ', AP.get( this ) );
     }
 
     public getCurrentSelectedRecord(): any {

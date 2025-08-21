@@ -350,4 +350,4 @@ type FindFormDataType = {
     siteCode?: string;
 }
 
-export type PoNumberFindFormEvent = RiPoLineItemDTO[];
+export type PoNumberFindFormEvent = RiPoLineItemDTO[];// Missing CommonModule export

@@ -9,7 +9,7 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
-import log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
@@ -211,8 +211,8 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
                 return ( this.itemMasterHoldData.holdBeginSfeOperation == 'T' );
             default:
-                log.error("Invalid ITEM_MASTER_HOLD enum ");
+                // TODO: Fix hlog usage - log.error("Invalid ITEM_MASTER_HOLD enum ");
                 return false;
         }
     }
-}
+}// Missing CommonModule export

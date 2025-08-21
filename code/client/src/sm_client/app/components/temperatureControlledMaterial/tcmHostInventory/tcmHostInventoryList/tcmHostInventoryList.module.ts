@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { tcmHostInventoryListState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -17,7 +21,6 @@ import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ TcmHostInventoryList ]
-})
+    declarations: [ TcmHostInventoryList ],})
 
 export class TcmHostInventoryListModule {};

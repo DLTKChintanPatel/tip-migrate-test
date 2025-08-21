@@ -1,10 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToNcrApprovalRelationResultService } from './projectToNcrApprovalRelationResult.service';
 import { ProjectToNcrApprovalRelationDomain } from '../projectToNcrApprovalRelation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -16,7 +16,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { ProjectNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectNcrApprovalRelDeleteRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -63,7 +63,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     constructor(projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService,
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationResult", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationResult", tipSharedService.angularDataService, tipSharedService.navigationService, projectToNcrApprovalRelationDomain, tipSharedService);
 
         this.projectToNcrApprovalRelationResultService = projectToNcrApprovalRelationResultService;
         this.domain = projectToNcrApprovalRelationDomain;
@@ -115,13 +115,12 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         self.relationDataEdited = false;
     }
 
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -142,7 +141,6 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         this.getProjectData(record);
     }
 
-
     loadProjectToNcrApprovalData() : void {
         let params : ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
@@ -151,7 +149,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {
-                $log.info('projectNcrApprovalData: ', data);
+                // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -275,7 +273,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let keys = e.component.getSelectedRowKeys();
             if (self.projectToNcrApprovalRelationGridData && self.projectToNcrApprovalRelationGridData.length > 0) {
                 if (keys.length == 0 && !self.newRec) {
@@ -291,7 +289,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.projectToNcrApprovalRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.projectToNcrApprovalRelationGridData[self.selectedRelationIndex];
@@ -307,7 +305,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -328,7 +326,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.projectToNcrApprovalRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -338,11 +336,11 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "loginid" && e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.loginid = args.value;
                     self.relationDataEdited = true;
                 };
@@ -500,7 +498,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {
-                $log.info('projectNcrApprovalData: ', data);
+                // TODO: Fix hlog usage - $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);

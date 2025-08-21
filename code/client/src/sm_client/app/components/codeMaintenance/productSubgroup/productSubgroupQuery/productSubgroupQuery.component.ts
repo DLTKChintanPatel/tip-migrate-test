@@ -1,15 +1,15 @@
 // LINT_TAG B62C08437326090036AFA5B64AACD53BEEE0AD605C38400B60F198563D1613FB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ProductSubgroupQueryService} from "./productSubgroupQuery.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupListRequestDTO} from "../../../../common/dataservice/dto/productSubgroupListRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'product-subgroup-query',
@@ -23,7 +23,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
 
         super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
@@ -40,7 +40,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -49,7 +49,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             productSubgroup: "",
@@ -59,7 +59,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProductSubgroupListRequestDTO= {
             "productSubgroup":     this.domain.queryData.productSubgroup,
             "productSubgroupDesc": this.domain.queryData.productSubgroupDesc,
@@ -69,7 +69,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
         };
         this.productSubgroupQueryService.getProductSubgroupList( params )
             .subscribe( data => {
-                $log.info( 'productSubgroupList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'productSubgroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

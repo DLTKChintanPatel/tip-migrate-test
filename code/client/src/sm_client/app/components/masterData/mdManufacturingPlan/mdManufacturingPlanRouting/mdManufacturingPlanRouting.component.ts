@@ -1,10 +1,10 @@
 // LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -78,8 +78,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
-        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute) {
+        super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
@@ -225,7 +225,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         }
         return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params))
             .then(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal("#generalRoutingWarningModal");
@@ -346,7 +346,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         };
         this.mdManufacturingPlanRoutingService.getRoutingAuditList(params)
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal("#generalRoutingWarningModal");
@@ -368,7 +368,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 || this.selectFirstRouteHistory) {
                 this.selectFirstRouteHistory = false;
@@ -379,13 +379,13 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         dataGrid.columnOption(this.historyRouteCodeGridContainer, 'routeReleased', !this.isBUOracleERPIntegrated);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.getRouteCodeAuditData(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -397,13 +397,13 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -423,7 +423,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         };
         this.mdManufacturingPlanRoutingService.getRoutingData(params)
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal("#generalRoutingWarningModal");
@@ -729,7 +729,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         let editableDataFields = ['stepOrder', 'stepOrderDesc', 'stepOrderSub'];
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.column && !this.isNullOrEmptyString(e.column.dataField)) {
                 this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
@@ -743,7 +743,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if (editableDataFields.includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
@@ -902,7 +902,5 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         return field == null || field == "";
     }
 
-    
 }
-
 

@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,7 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../comm
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -46,7 +46,7 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
-import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
+import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model';
 
 @Component({
     selector: 'material-allocation',
@@ -122,7 +122,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
-        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -267,7 +267,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             if (this.domain.upperGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.domain.currentUpperSelectedRecord;
@@ -288,7 +288,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             if (!isNullOrEmpty(this.domain.currentUpperSelectedRecord)) {
                 this.initWorkingQty();
@@ -330,7 +330,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.lowerGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -352,7 +352,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.currentLowerSelectedRecord = isNullOrUndefined(e.component.getSelectedRowsData()[0]) ? {} 
                                                     : e.component.getSelectedRowsData()[0];
             this.domain.currentLowerSelectedRecord.snBomLower = {};
@@ -786,7 +786,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             }
 
-
             let params: SaveMaterialAllocationRequestDTO = {
                 "materialAllocationList":    newAllocList,
                 "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
@@ -907,7 +906,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             }
         })
     }
-
 
     readFromBarcode(barCodeString) {
         let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
@@ -1095,7 +1093,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     twoPaneDone(): void {
-        $log.info("twoPaneDone");
+        // TODO: Fix hlog usage - $log.info("twoPaneDone");
         this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.assigned;
         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
         this.workingQty = this.assigned.length;
@@ -1111,7 +1109,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
 

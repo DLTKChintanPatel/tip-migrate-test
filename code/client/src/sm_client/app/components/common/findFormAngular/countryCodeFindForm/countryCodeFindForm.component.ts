@@ -107,4 +107,4 @@ type CountryCodeFindFormType = {
     countryName?: string;
 }
 
-export type CountryCodeFindFormEvent = GCountryCode[];
+export type CountryCodeFindFormEvent = GCountryCode[];// Missing CommonModule export

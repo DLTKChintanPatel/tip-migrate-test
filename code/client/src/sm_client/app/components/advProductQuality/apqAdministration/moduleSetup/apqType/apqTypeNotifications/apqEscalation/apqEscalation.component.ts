@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqEscalationService } from './apqEscalation.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -23,8 +24,8 @@ export class ApqEscalation extends ApqTypeCommonController implements OnInit, On
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
     constructor(apqEscalationService: ApqEscalationService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalation", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqEscalation", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqEscalationService = apqEscalationService;
         this.domain = apqTypeDomain;
     }
@@ -49,4 +50,4 @@ export class ApqEscalation extends ApqTypeCommonController implements OnInit, On
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

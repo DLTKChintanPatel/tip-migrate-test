@@ -5,7 +5,6 @@
 /*
 'use strict';
 
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { LogEventsQuery } from "./logEventsQuery.component";
 
 export const logEventsQueryState: Ng2StateDeclaration = {

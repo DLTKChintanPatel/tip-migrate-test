@@ -15,6 +15,7 @@ import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                      "REFRESH_SECURITY_GROUP_DATA" |
@@ -32,7 +33,6 @@ type HeaderDataType = {
     providedIn: 'root'
 })
 export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent> implements DomainInterface {
-    
 
     acPwAdmin: AcPwadmin;
     savedQuery: LoginIdQueryRequestDTO;
@@ -181,7 +181,6 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
 
 }
 
-
 export interface AcIdsDTOMod extends AcIdsDTO {
         chgPwNextLoginValue?: boolean;
 		receiveAmEmailValue?: boolean;
@@ -202,7 +201,6 @@ export interface AcIdsDTOMod extends AcIdsDTO {
         dateModifiedText?: string;
         rStatus?: string;
 }
-
 
 export interface CurrentBusinessUnitDTOMod extends CurrentBusinessUnitDTO {
 
@@ -237,8 +235,6 @@ export interface CurrentBusinessUnitDTOMod extends CurrentBusinessUnitDTO {
         cmAccessValue?: boolean;
         dateRevisedText?: string;
 }
-
-
 
 export interface loginIdQueryType extends LoginIdQueryRequestDTO {
     activeRecords?: boolean;

@@ -1,22 +1,23 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {TmJobTypeDomain} from './tmJobType.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
- 
- 
+
 export class TmJobTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     tmJobTypeService: any;
     domain: TmJobTypeDomain;
  
-    constructor(name: string,tmJobTypeService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, tmJobTypeDomain, tipSharedService);
+    constructor(name: string,tmJobTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, navigationService, tmJobTypeDomain, tipSharedService);
         this.domain = tmJobTypeDomain;
         this.tmJobTypeService = tmJobTypeService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -34,15 +35,15 @@ export class TmJobTypeCommonController extends BaseComponentController {
         }
     }
     navToListTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypelist');
+        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypequery');
+        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmjobtype.tmjobtypeformview');
+        this.navigationService.goToState('app.trainingmanagement.tmjobtype.tmjobtypeformview');
     }
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
@@ -59,7 +60,7 @@ export class TmJobTypeCommonController extends BaseComponentController {
 
         this.tmJobTypeService.saveUpdateTmJobCode( params )
             .subscribe( data => {
-                $log.info( 'tmjobCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'tmjobCode: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU

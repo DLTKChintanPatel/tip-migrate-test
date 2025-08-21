@@ -4,7 +4,6 @@ import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";
 import { IpMainCommonController } from "./ipMainCommon.controller";
 
-
 @Component({
     selector: 'ip-main',
     templateUrl: './ipMain.html'
@@ -24,4 +23,4 @@ export class IpMainComponent extends IpMainCommonController implements OnInit, O
     ngOnDestroy(): void {
        super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -11,4 +11,4 @@ export class WarningMessageComponent {
     constructor() {
 
     }
-}
+}// Missing CommonModule export

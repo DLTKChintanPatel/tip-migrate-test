@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TcManageIndentureRiComponent} from "./tcManageIndentureRi.component";
 
 export const tcManageIndentureRiState: Ng2StateDeclaration = {

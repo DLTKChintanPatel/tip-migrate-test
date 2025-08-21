@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaEscalationDomain} from './caEscalation.domain';
 import { CaEscalationService } from './caEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,7 +21,7 @@ export class CaEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService);
         this.domain = caEscalationDomain;
         this.angularDataService =  tipSharedService.angularDataService;
@@ -36,4 +37,4 @@ export class CaEscalation extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -4,7 +4,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
 import {SpcParametersCommonController} from "./spcParametersCommon.controller";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';

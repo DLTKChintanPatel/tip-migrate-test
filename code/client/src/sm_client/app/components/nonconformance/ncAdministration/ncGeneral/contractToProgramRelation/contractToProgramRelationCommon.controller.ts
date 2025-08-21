@@ -1,13 +1,15 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';
 import { ContractToProgramRelationService } from './contractToProgramRelation.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -18,8 +20,8 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
     domain: ContractToProgramRelationDomain;
 
     constructor(name: string, contractToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, contractToProgramRelationDomain: ContractToProgramRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        navigationService : NavigationService, contractToProgramRelationDomain: ContractToProgramRelationDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, contractToProgramRelationDomain, tipSharedService);
         this.domain = contractToProgramRelationDomain;
         this.contractToProgramRelationService = contractToProgramRelationService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -46,7 +48,7 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
             };
             return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params))
                 .then(data => {
-                    $log.info('contractProgramData: ', data);
+                    // TODO: Fix hlog usage - $log.info('contractProgramData: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

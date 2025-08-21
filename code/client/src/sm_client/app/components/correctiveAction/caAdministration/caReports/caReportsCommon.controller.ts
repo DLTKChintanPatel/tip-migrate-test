@@ -1,9 +1,11 @@
 'use strict';
 import {ElementRef, Injectable, ViewChild} from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";
@@ -20,8 +22,8 @@ export class CaReportsCommonController extends BaseComponentController {
     domain: CaReportsDomain;
 
     constructor(name: string, caReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, caReportsDomain, tipSharedService);
+                navigationService : NavigationService, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, caReportsDomain, tipSharedService);
         this.domain = caReportsDomain;
         this.caReportsService = caReportsService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -34,7 +36,7 @@ export class CaReportsCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.caReportsService.getCaTypesForReport(params)).then(data => {
-            $log.info( 'Received: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

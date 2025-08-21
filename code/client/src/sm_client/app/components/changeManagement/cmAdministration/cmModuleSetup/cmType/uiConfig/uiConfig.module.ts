@@ -1,17 +1,20 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
 import { CmTypeUiConfig } from "./uiConfig.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmTypeUiConfigState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CmTypeUiConfigCmClosureModule } from "./uiConfigCmClosure/uiConfigCmClosure.module";
 import { CmTypeUiConfigCmIdentificationModule } from "./uiConfigCmIdentification/uiConfigCmIdentification.module";
-import { CmTypeUiConfigCmProcessingModule } from "./uiConfigCmProcessing/uiConfigCmProcessing.module";
-
+import { CmTypeUiConfigCmProcessingModule } from './uiConfigCmProcessing/uiConfigCmProcessing.module';
 
 @NgModule({
   imports: [
@@ -19,13 +22,12 @@ import { CmTypeUiConfigCmProcessingModule } from "./uiConfigCmProcessing/uiConfi
     FormsModule,
     LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    CmTypeUiConfigCmIdentificationModule,
+        RouterModule,
+    CmTypeUiConfigCmIdentificationModule,
     CmTypeUiConfigCmProcessingModule,
     CmTypeUiConfigCmClosureModule
-  ],
-  declarations: [ CmTypeUiConfig ],
-  
-})
+    ],
+  declarations: [ CmTypeUiConfig ],})
 class CmTypeUiConfigModule { }
 
 export { CmTypeUiConfigModule };

@@ -1,15 +1,15 @@
 // LINT_TAG 2A5B73BADA0F7A4206CE34AD51FC7AF4926E01CA780403D88544438125B5659B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {ComplaintCodeFormViewService} from "./complaintCodeFormView.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'complaint-code-form-view',
@@ -24,7 +24,7 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     navigationService: NavigationService;
     vari: any[];
     record: any;
-    constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,uiRouter : UIRouter,
+    constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,navigationService : NavigationService,
                 tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("complaintCodeFormView", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
@@ -81,11 +81,11 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

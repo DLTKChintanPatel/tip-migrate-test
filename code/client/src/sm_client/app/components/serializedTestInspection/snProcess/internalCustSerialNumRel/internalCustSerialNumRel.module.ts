@@ -1,16 +1,19 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// 
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {InternalCustSerialNumRel} from "./internalCustSerialNumRel.component";
-import {internalCustSerialNumRelState} from "./internalCustSerialNumRel.state";
+import { RouterModule } from "@angular/router";
+import {InternalCustSerialNumRel} from "./internalCustSerialNumRel.component";
+// MIGRATION: State import disabled
+// import {internalCustSerialNumRelState} from [state file];
 import {InternalCustSerialNumRelQueryModule} from "./internalCustSerialNumRelQuery/internalCustSerialNumRelQuery.module";
 import {InternalCustSerialNumRelListModule} from "./internalCustSerialNumRelList/internalCustSerialNumRelList.module";
-import {InternalCustSerialNumRelFormViewModule} from "./internalCustSerialNumRelFormView/internalCustSerialNumRelFormView.module";
-
-
+// import {InternalCustSerialNumRelFormViewModule} from './internalCustSerialNumRel.component';
 
 @NgModule({
     imports: [
@@ -21,9 +24,9 @@ import {InternalCustSerialNumRelFormViewModule} from "./internalCustSerialNumRel
         RouterModule,
         InternalCustSerialNumRelQueryModule,
         InternalCustSerialNumRelListModule,
-        InternalCustSerialNumRelFormViewModule
+        // InternalCustSerialNumRelFormViewModule
     ],
-    declarations: [InternalCustSerialNumRel]
+    declarations: [InternalCustSerialNumRel],
 })
 class InternalCustSerialNumRelModule { }
 

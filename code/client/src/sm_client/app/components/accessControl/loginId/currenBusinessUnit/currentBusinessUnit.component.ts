@@ -7,7 +7,7 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { CurrentBusinessUnitService } from "./currentBusinessUnit.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -19,8 +19,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIdsBumAudit.model";
 import { AcIdsBum } from "src/sm_client/app/common/dataservice/domain/acIdsBum.model";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
-
-
 
 @Component({
     selector: 'current-business-unit',
@@ -61,7 +59,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
              this.loginIdFindForm.componentSetter(element);
     }
 
-
     personnelTitleFindForm = new LazyLoadedChildHelper<PersonnelTitleFindFormComponent>();
     @ViewChild(PersonnelTitleFindFormComponent) set personnelTitleFindFormInit(element: PersonnelTitleFindFormComponent) {
              this.personnelTitleFindForm.componentSetter(element);
@@ -76,8 +73,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
              this.customerFindForm.componentSetter(element);
     }
-
-
 
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService);
@@ -183,7 +178,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             if ( this.currentBusinessUnitAuditTrailGridData.length > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -363,4 +358,4 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.currentBusinessUnitDataChanged();
         }
     }
-}
+}// Missing CommonModule export

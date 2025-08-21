@@ -3,15 +3,15 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
 import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
@@ -28,16 +28,15 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, angularDataService: AngularDataService, 
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
         super("processToDefectRelationQuery", processToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, processToDefectRelationDomain, tipSharedService);
+            navigationService, processToDefectRelationDomain, tipSharedService);
         this.processToDefectRelationQueryService = processToDefectRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = processToDefectRelationDomain;
@@ -63,7 +62,7 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
         };
         this.processToDefectRelationQueryService.getProcessList(params)
             .subscribe(data => {
-                $log.info('ProcessList: ', data);
+                // TODO: Fix hlog usage - $log.info('ProcessList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

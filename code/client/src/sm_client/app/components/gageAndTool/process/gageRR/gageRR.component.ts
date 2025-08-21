@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
 import { GageRRService } from "./gageRR.service";
@@ -22,7 +21,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../codeMai
 import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrResults.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
@@ -103,7 +102,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {
-            $log.info("GageRRController tip:logout");
+            // TODO: Fix hlog usage - $log.info("GageRRController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (isNullOrUndefined(doLogout) ) {
@@ -167,7 +166,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.uiRouter.stateService.go("app.gagerr.gagerranalysis.gagerrappraiser");
+        this.navigationService.goToState("app.gagerr.gagerranalysis.gagerrappraiser");
 
     }
 
@@ -272,7 +271,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn;
         params.businessUnit = this.domain.currentSelectedRecord.businessUnit;
         this.gageRRService.deleteGtRrRecord(params).subscribe( data => {
-            $log.info("deleteRecord result: ", data);
+            // TODO: Fix hlog usage - $log.info("deleteRecord result: ", data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -294,7 +293,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     }
 
     saveDataToDb() {
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
         }
@@ -310,7 +309,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         }
 
         this.gageRRService.saveGtRrValues(params).subscribe( data => {
-            $log.info("saveGtRrValues result: ", data);
+            // TODO: Fix hlog usage - $log.info("saveGtRrValues result: ", data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -338,7 +337,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     }
 
     lastRecord ( flag ) {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
@@ -359,4 +358,4 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     isEditHeaderDisabled() {
         return !this.domain.newRecord && this.domain.currentGridResults.length == 0;
     }   
-}
+}// Missing CommonModule export

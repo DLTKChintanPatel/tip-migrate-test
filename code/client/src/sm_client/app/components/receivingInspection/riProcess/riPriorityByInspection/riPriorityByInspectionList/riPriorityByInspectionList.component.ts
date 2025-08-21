@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiPriorityByInspectionListService } from './riPriorityByInspectionList.service';
 import {RiPriorityByInspectionDomain, RiPriorityByInspectionDomainEventTypes} from '../riPriorityByInspection.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
 
     constructor(riPriorityByInspectionListService: RiPriorityByInspectionListService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByInspectionList", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 
         this.riPriorityByInspectionListService = riPriorityByInspectionListService;

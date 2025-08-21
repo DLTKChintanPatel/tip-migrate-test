@@ -4,7 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { TipTreeListColumn } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -78,7 +77,5 @@ export class BusinessUnitListService {
             map(response => response.body)
         );
     }
-
-
 
 }

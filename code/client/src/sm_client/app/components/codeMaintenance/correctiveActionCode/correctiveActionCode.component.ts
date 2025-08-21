@@ -1,13 +1,13 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
 import { CorrectiveActionCodeService } from './correctiveActionCode.service';
 import { CorrectiveActionCodeCommonController } from './correctiveActionCodeCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'corrective-action-code',
@@ -87,7 +87,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
         this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateCorrectiveActionCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -114,7 +114,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
                     this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
                         .then( data => {
-                            $log.info( 'saveUpdateCorrectiveActionCode: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                             if ( data.message ) {
                                 params.correctiveRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];
@@ -183,6 +183,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodequery');
+        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery');
     }
-}
+}// Missing CommonModule export

@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -54,7 +54,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             "mode": "none"
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (!e.data.takeConfirmation) {
                 e.cancel = true;
             }
@@ -133,4 +133,4 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             return data;
         });
     }
-}
+}// Missing CommonModule export

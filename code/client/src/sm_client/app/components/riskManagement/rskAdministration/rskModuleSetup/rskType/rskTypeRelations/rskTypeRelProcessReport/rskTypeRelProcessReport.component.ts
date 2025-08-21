@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelProcessReportService } from './rskTypeRelProcessReport.service';
@@ -156,7 +156,7 @@ export class RskTypeRelProcessReport extends RskTypeCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow' && e.dataField == 'reportSetupType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.reportSetupType = args.value;
                     this.domain.relationDataEdited = true;
                 };

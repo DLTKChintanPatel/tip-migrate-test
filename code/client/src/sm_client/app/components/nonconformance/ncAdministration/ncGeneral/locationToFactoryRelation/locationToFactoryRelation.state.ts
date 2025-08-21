@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { LocationToFactoryRelationComponent } from "./locationToFactoryRelation.component";
 
 export const locationToFactoryRelationState: Ng2StateDeclaration = { 

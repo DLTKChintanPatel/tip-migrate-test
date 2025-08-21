@@ -1,7 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
-import $log from 'hlog';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -35,7 +37,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
   
   constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
-    uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    navigationService : NavigationService, tipSharedService: TipSharedService) {
     super("caLetter", angularDataService, navigationService, null, tipSharedService);
     this.isScreenReadOnly =  !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E');        
     this.currentSelectedRecordIndex = 0;
@@ -287,11 +289,11 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   }
 
   cleanup(eventType, transitionInfo?) {
-    $log.info("cleanup eventType =" + eventType);
+    // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
     switch (eventType) {
         case "stateChange":
             super.cleanup()
-            $log.info("goingtostate=", transitionInfo.goingToState);
+            // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

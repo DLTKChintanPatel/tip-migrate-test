@@ -20,7 +20,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
 
     constructor(public sfeOperationsService: SfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService);
+        super("sfeOperations", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
     ngOnInit(): void {
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
@@ -167,8 +167,6 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
 
     warningClickOk (): void {
     }
-
-
 
     cleanup(eventType?: CleanUpEvents,  transitionInfo?: StateTransitionInfo): boolean {
         switch (eventType) {

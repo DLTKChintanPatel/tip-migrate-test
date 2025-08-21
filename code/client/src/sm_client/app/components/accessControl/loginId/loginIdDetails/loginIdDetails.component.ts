@@ -5,12 +5,12 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdDetailsService } from "./loginIdDetails.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
@@ -22,7 +22,6 @@ import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acI
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
-
 
 @Component({
     selector: 'login-id-details',
@@ -84,8 +83,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
     selectedAssociation: AcIdAssociation;
 
-
-    
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer) {
         super("loginIdDetails", loginIdService, domain, tipSharedService);
 
@@ -108,7 +105,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         });
 
-
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
@@ -128,7 +124,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     setCountryCodeListGrid() {
         this.loginIdCountryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
@@ -165,7 +160,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.loginIdAssociationAuditTrailListGridConfig = this.getAssociationAuditTrailGridConfig();
     }
 
-
     initiate() : void {
         this.isScreenReadOnly = false;
         this.setMenuItemAccess("ACtsFormView319");
@@ -184,7 +178,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.loginIdCountryCodeGridCanEdit = false;
       
     }
-
 
     refreshDigitalSignature() {
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
@@ -227,13 +220,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.dataModified();
     }
 
-
     countryCodeDataChanged() {
         this.domain.countryCodeDataModified = true;
         this.dataModified();
     }
-
-   
 
     getCountryCodeGridConfig() {
         //Load default config from Grid Component
@@ -251,7 +241,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.loginIdCountryCodeGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -362,8 +352,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.countryCodeDataChanged();
     }
 
-
-
     commentTextUpdated() {
         this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = true;
         this.loginIdDataChenged();
@@ -411,7 +399,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdCountryCodeAuditTrailGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -439,7 +427,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdAuditTrailGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -486,13 +474,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.domain.loginIdAssociationGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedAssociation;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     this.selectedAssociation = e.component.getSelectedRowsData()[0];
                 } else {
@@ -502,7 +490,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.data) {
                 this.selectedAssociation = e.data;
             }
@@ -518,7 +506,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                                  && x.associationType == currentRow.associationType) < 0;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.associationDataChanged();
                     valueChangedSuper(args);
                 };
@@ -534,7 +522,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         }
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.stateStoring = this.loginIdAssociationListGridHelper.initGridStateStoring();
@@ -629,11 +617,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
         gridConfig.stateStoring = this.associationAuditTrailGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.associationAuditTrailGridHelper.getToolBarConfig(gridConfig.columns);
-     
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdAssociationAuditTrailGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -655,4 +642,4 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     }
 
-}
+}// Missing CommonModule export

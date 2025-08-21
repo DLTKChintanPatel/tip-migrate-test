@@ -1,7 +1,7 @@
 // LINT_TAG 5122343D708422B20A2F8334287B7421EDEA00A5413B018F81E104891900B336
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
@@ -127,8 +127,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (this.gridListDataSource) {
                 this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
@@ -139,10 +139,10 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             }
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
                 this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
@@ -151,7 +151,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -184,16 +184,16 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     queryData(params: QueryRequestDTO, qsource?: string): void {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         this.domain.lastQuery = params;
-        $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelMasterListService.listPersonnelMaster(params).subscribe(data => {
-            $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('listPersonnelMaster: ', data);
+            // TODO: Fix hlog usage - $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info('listPersonnelMaster: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

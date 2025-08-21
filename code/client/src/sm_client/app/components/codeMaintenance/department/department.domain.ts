@@ -5,6 +5,7 @@ import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import {GDepartments} from "../../../common/dataservice/domain/gDepartments.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DepartmentDomainEventTypes =
     'RECORD_CHANGED' |

@@ -1,6 +1,5 @@
 'use strict';
 
-
 import {Injectable} from "@angular/core";
 import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
 

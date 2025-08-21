@@ -1,27 +1,28 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { tmTrainingTypeFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TmTrainingTypeFormView } from './tmTrainingTypeFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// Removed incorrect import - GenericCodeMaintenanceFormViewModule should come from proper module path
 
 @NgModule({
   imports: [
     FormsModule,
 		TipTrimSpaceModule,
     TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [TmTrainingTypeFormView]
+  declarations: [TmTrainingTypeFormView],exports: [TmTrainingTypeFormView]
 })
-class TmTrainingTypeFormViewModule { }
-
-export { TmTrainingTypeFormViewModule };
+export class TmTrainingTypeFormViewModule {}

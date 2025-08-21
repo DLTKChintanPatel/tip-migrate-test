@@ -1,12 +1,13 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtMasterCalibrationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GtMasterCalibrationComponent } from "./gtMasterCalibration.component";
 import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
@@ -20,7 +21,7 @@ import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-val
 import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
-import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
     imports: [
@@ -39,13 +40,13 @@ import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMe
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
+        RouterModule.forChild([]),
+        DxCheckBoxModule,
         DxCheckBoxModule,
         AssetNumberFindFormModule,
         TipZoomMemoFormModule
     ],
-    declarations: [GtMasterCalibrationComponent],
-})
+    declarations: [GtMasterCalibrationComponent],})
 
 class GtMasterCalibrationModule {};
 export { GtMasterCalibrationModule };

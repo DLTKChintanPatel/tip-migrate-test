@@ -1,20 +1,21 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
-import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
+import { QueryChoiceDTO } from '../../../common/dataservice/dto/queryChoiceDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
@@ -62,7 +63,6 @@ import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 
-
 @Component({
   selector: 'tip-query-builder',
   templateUrl: './query-builder.html'
@@ -83,7 +83,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	@ViewChild('queryBuilderTab', { static: false }) queryBuilderTabElement: ElementRef;
 	@ViewChild('quickFindTabMenuItem', { static: false }) quickFindTabMenuElement: ElementRef;
 	@ViewChild('queryBuilderTabMenuItem', { static: false }) queryBuilderTabMenuElement: ElementRef;
-
 
     //Find form component view child - start
     @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent; 
@@ -185,10 +184,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         ["CUSTOM2", 1431],
         ["CUSTOM3", 1432]
     ]);
-    
-    
-	
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
+
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         super("queryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
         
@@ -201,9 +198,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.internalUser = this.userData.restrictSupplier == null && this.userData.restrictCustomer == null;
         
 		this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
-        $log.info("delimiters: " + this.delimiters);
+        // TODO: Fix hlog usage - $log.info("delimiters: " + this.delimiters);
         this.splitRegEx = new RegExp(this.delimiters);
-        $log.info("splitRegEx: " + this.splitRegEx);
+        // TODO: Fix hlog usage - $log.info("splitRegEx: " + this.splitRegEx);
 
         this.vari = this.angularDataService.returnLanguage();
     }
@@ -253,7 +250,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     buildRelations(): void {
-        $log.info("buildRelations", this.vari[0].ALL_MET);
+        // TODO: Fix hlog usage - $log.info("buildRelations", this.vari[0].ALL_MET);
         this.relationSrc.relations = [];
         this.relationSrc.relations.push({"id": "OR", "name": this.vari[0].ANY_MET}, {"id": "AND", "name": this.vari[0].ALL_MET});
     }
@@ -277,7 +274,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     addQuery(): void {
-        $log.info("addQuery");
+        // TODO: Fix hlog usage - $log.info("addQuery");
         this.newQuery = { 
 			"id":        0,
             "name":      "",
@@ -298,7 +295,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     editQuery(query: QueryRecord): void {
-        $log.info("editQuery: ", query);
+        // TODO: Fix hlog usage - $log.info("editQuery: ", query);
 
         this.newQuery = lodash.cloneDeep(query);
         this.prepareUIFields(this.newQuery);
@@ -321,7 +318,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     quickFind(): void {
-        $log.info("quickFind", this);
+        // TODO: Fix hlog usage - $log.info("quickFind", this);
 
         let crit: QueryDetailsType = {
             "relation":   "AND",
@@ -356,7 +353,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     clearQuickFind(): void {
-        $log.info("clearQuickFind");
+        // TODO: Fix hlog usage - $log.info("clearQuickFind");
         // This is a reset to initial state, not really a clear.
 
         this.quickFindQuery = null; 
@@ -377,14 +374,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.queryBuilderConfig.addCol["active"].val = true;
         }
         if (this.clearQuery) {
-            $log.info("clear called");
+            // TODO: Fix hlog usage - $log.info("clear called");
             //emiting clearQuery event so that domain property qfQuery and other necessary properties can be cleared.
             this.clearQuery.emit();
         }
     }
 
     cloneQuery(query): void {
-        $log.info("cloneQuery: ", query);
+        // TODO: Fix hlog usage - $log.info("cloneQuery: ", query);
         this.newQuery = lodash.cloneDeep(query);
         this.newQuery.id = 0;
         this.newQuery.name = "";
@@ -394,7 +391,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     removeQuery(query): void {
-        $log.info("removeQuery: ", query);
+        // TODO: Fix hlog usage - $log.info("removeQuery: ", query);
         this.newQuery = lodash.cloneDeep(query);
         showModal(this.deleteQueryModal.nativeElement);
     }
@@ -405,7 +402,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     addGroup(row?: QueryBuilderRowType): void {
-        $log.info("addGroup: ", row);
+        // TODO: Fix hlog usage - $log.info("addGroup: ", row);
         if (row) {
             let rowIndex: number = this.rows.findIndex( (item) => item.id === row.id);
             // add group
@@ -440,7 +437,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     addCriteria(row: QueryBuilderRowType): void {
-        $log.info("addCriteria: ", row);
+        // TODO: Fix hlog usage - $log.info("addCriteria: ", row);
 
         let rowIndex: number = this.rows.findIndex((item) => item.id === row.id);
         rowIndex++;
@@ -448,7 +445,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     removeCriteria(row: QueryBuilderRowType): void {
-        $log.info("removeCriteria: ", row);
+        // TODO: Fix hlog usage - $log.info("removeCriteria: ", row);
 
         let rowIndex: number = this.rows.findIndex((item) => item.id === row.id);
 
@@ -488,7 +485,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     setDefaultQuery(query: QueryRecord): void {
-        $log.info("setDefaultQuery ", query);
+        // TODO: Fix hlog usage - $log.info("setDefaultQuery ", query);
         this.saveQueryData(query);
 
         if (query.qDefault == 'T') {
@@ -522,7 +519,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         } else {
             this.columnSrc["column-1"] = this.firstQuick;
         }
-        $log.info("qfDetails: ", this.quickFindDetails);
+        // TODO: Fix hlog usage - $log.info("qfDetails: ", this.quickFindDetails);
     }
 
     filterSetupFields(list: QFieldDTO[]): QFieldDTO[] {
@@ -636,7 +633,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.operations = new Map();
 
         this.angularDataService.getQuerySetup(params).subscribe(data => {
-            $log.info('querySetup Received: ', data);
+            // TODO: Fix hlog usage - $log.info('querySetup Received: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -686,7 +683,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     buildFindElements(): void {
-        $log.info("buildFindElements");
+        // TODO: Fix hlog usage - $log.info("buildFindElements");
         this.quickFindView = [];
 
         let column: TipQaUiElement = {
@@ -840,7 +837,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getUserSavedQueries(eId?: number): Promise<boolean> {
-        $log.info("getUserSavedQueries:queryType: " + this.queryBuilderConfig.queryType);
+        // TODO: Fix hlog usage - $log.info("getUserSavedQueries:queryType: " + this.queryBuilderConfig.queryType);
         let params: QueryUserSavedRequestDTO = { "queryType": this.queryBuilderConfig.queryType };
 
         return new Promise<boolean>((resolve) => {
@@ -888,12 +885,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
         params.previewQuery = true;
         params.conditions = JSON.stringify(crit);
-        $log.info("applyQuery: " + params);
+        // TODO: Fix hlog usage - $log.info("applyQuery: " + params);
         return params;
     }
 
     applyQuery(): void {
-        $log.info("applyQuery");
+        // TODO: Fix hlog usage - $log.info("applyQuery");
         if (this.validateQueryBuilderRequiredFields()) {
             this.loadData(this.prepareQueryParamsForApply(), 'QB');
             this.selectQueryId = 0;
@@ -946,7 +943,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     loadData(params: QueryBuilderQueryType, querySource: QuerySourceType): void {
-        $log.info("loadData called");
+        // TODO: Fix hlog usage - $log.info("loadData called");
         this.query.emit({"params": params, "querySource": querySource});
     }
 
@@ -1041,7 +1038,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     prepareColumnField(item: QueryConditionType): TipQaUiElement {
-        $log.info("columnValue: " + item.columnValue);
+        // TODO: Fix hlog usage - $log.info("columnValue: " + item.columnValue);
         let columnField: TipQaUiElement = lodash.cloneDeep(this.column);
         columnField.id = this.counter++;
         columnField.bindValue = "column" + this.rowCounter;
@@ -1058,7 +1055,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             let field: QueryFieldType = this.getColumnById(item.columnValue);
             opGroup = "op" + field.qOpGroupName;
         }
-        $log.info("prepareUIFields opGroup: " + opGroup);
+        // TODO: Fix hlog usage - $log.info("prepareUIFields opGroup: " + opGroup);
         let operationField: TipQaUiElement = lodash.cloneDeep(this.operation);
         operationField.id = this.counter++;
         operationField.dropdownselection = opGroup;
@@ -1118,7 +1115,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (item.operationValue) {
             op = this.getOpById(item.operationValue as string);
         }
-        $log.info("prepareUIFields op: " + op);
+        // TODO: Fix hlog usage - $log.info("prepareUIFields op: " + op);
 
         let criteriaField: TipQaUiElement = lodash.cloneDeep(this.criteria);
         criteriaField.id = this.counter++;
@@ -1212,7 +1209,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     onChangeOfSavedQueryDropdown(): void {
-        $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
+        // TODO: Fix hlog usage - $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
         if (this.selectQueryId != 0) {
             let query: QueryRecord = this.getSavedQueryById(this.selectQueryId);
             this.updateCheckBoxValues(query.details);
@@ -1225,14 +1222,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     onColumnChange(bindValue: string, id: number): void {
-        $log.info("onColumnChange", bindValue, id);
+        // TODO: Fix hlog usage - $log.info("onColumnChange", bindValue, id);
         let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id);
         let opId: number = columnElement.dataSource[columnElement.bindValue];
-        $log.info("onColumnChange.opId = " + opId);
+        // TODO: Fix hlog usage - $log.info("onColumnChange.opId = " + opId);
 
         let field: QueryFieldType = id >= 0 ? this.getColumnById(opId) : this.getQuickColumnById(opId);
         let ogName: string = field.qOpGroupName;
-        $log.info("ogName: " + ogName);
+        // TODO: Fix hlog usage - $log.info("ogName: " + ogName);
 
         if (isTraceableElement(field.name)) {
             lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
@@ -1314,7 +1311,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                             let listColField: QueryFieldType = this.getColumnField(id);
                             element.elementType = listColField.forceUpper ? "QBfindtextUpper" : "QBfindtext";
                             element.ngClickEvent2 = this[listColField.modalName].bind(this);
-                            $log.info(op.valueType + ": ", element);
+                            // TODO: Fix hlog usage - $log.info(op.valueType + ": ", element);
                             break;
                         default:
                             let colField: QueryFieldType = this.getColumnField(id);
@@ -1343,10 +1340,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     onOperationChange(bindValue: string, id: number, preventClearingDataSource?: boolean) {
-        $log.info("onOperationChange", bindValue, id);
+        // TODO: Fix hlog usage - $log.info("onOperationChange", bindValue, id);
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id);
         let opId: string = opElement.dataSource[opElement.bindValue];
-        $log.info("onOperationChange.opId = " + opId);
+        // TODO: Fix hlog usage - $log.info("onOperationChange.opId = " + opId);
         if (opId) {
             this.updateOperationFieldOnChange(opId, id, preventClearingDataSource);
         }
@@ -1391,7 +1388,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     captureConditions(): QueryDetailsType {
-        $log.info("captureConditions");
+        // TODO: Fix hlog usage - $log.info("captureConditions");
         this.index = 0;
 
         let queryDetails: QueryDetailsType = null;
@@ -1411,7 +1408,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             case "listtextfind":
             case "listtextfindmru": {
                 let str = element.dataSource[element.bindValue];
-                $log.info("str: " + str);
+                // TODO: Fix hlog usage - $log.info("str: " + str);
                 if(this.appDomain.currentScreenName == "Supplier Master" && this.findFormLoad["supplierName"]){
                     this.delimiters = "[" + ";" + "]";
                     this.splitRegEx = new RegExp(this.delimiters);
@@ -1468,7 +1465,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     newCriteriaRow(level: number, rowIndex: number): void {
-        $log.info('newCriteriaRow:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let blankElement: TipQaUiElement = this.getBlankElement();
         let columnField: TipQaUiElement  = {
@@ -1512,7 +1509,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.rows.splice(rowIndex, 0, row);
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
-        $log.info('newCriteriaRow:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('newCriteriaRow:counter: ', this.counter);
     }
 
     deleteCondition(id: number|string): void {
@@ -1587,13 +1584,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         };
 
         this.angularDataService.saveUserQuery(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if ( data.message ) {
 				this.showWarningMessage(data.message);
             } else {
                 this.querySaveComplete = true;
                 let savedId: number = data.id;
-                $log.info("savedId: " + savedId);
+                // TODO: Fix hlog usage - $log.info("savedId: " + savedId);
                 if (this.internalUser && this.isDefault) {
                     this.defaultSuppliers();
                 }
@@ -1613,7 +1610,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             if (data.message) {
 				this.showWarningMessage(data.message);
             } else {
-                $log.info('query deleted successfully');
+                // TODO: Fix hlog usage - $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
                     if (data) {
                         if (this.defaultQuery) {
@@ -1627,11 +1624,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     defaultSuppliers() {
         this.angularDataService.getDefaultVNumbers().subscribe(data =>{
-            $log.info("defaultSuppliers: " + data);
+            // TODO: Fix hlog usage - $log.info("defaultSuppliers: " + data);
             if (data) {
-                $log.info("vnumbers: " + data.vnumbers.length);
+                // TODO: Fix hlog usage - $log.info("vnumbers: " + data.vnumbers.length);
                 this.angularDataService.getUser().getUserData().suppliers = data.vnumbers;
-                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
+                // TODO: Fix hlog usage - $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             }
         });
     }
@@ -1649,7 +1646,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     validateQueryBuilderRequiredFields(): boolean {
-        $log.info("validateQueryBuilderRequiredFields");
+        // TODO: Fix hlog usage - $log.info("validateQueryBuilderRequiredFields");
         let isValid: boolean = true;
         let critCount: number = 0;
         try {
@@ -1661,10 +1658,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
                 critCount++;
                 let columnValue = row.elements[0].dataSource[row.elements[0].bindValue];
-                $log.info("columnValue: " + columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + columnValue);
                 let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
-                $log.info("operationValue: " + operationValue);
-
+                // TODO: Fix hlog usage - $log.info("operationValue: " + operationValue);
 
                 if ( !columnValue || !operationValue ) {
                     isValid = false;
@@ -1674,7 +1670,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 let operation: QueryOperationType = this.getOpById(operationValue);
                 if (operation && operation.valueAllowed == "T") {
                     let criteriaValue = this.captureValue(row.elements[2], operation);
-                    $log.info("criteriaValue: " + criteriaValue);
+                    // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                     isValid = this.validateCriteriaValueBasedOnValidationType(operation.valueType, criteriaValue, operation.name);
                     if (!isValid) {
                         break;
@@ -1682,7 +1678,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 }
             } 
         } catch (e) {
-            $log.info("catch block");
+            // TODO: Fix hlog usage - $log.info("catch block");
             isValid = false;
         }
 
@@ -1712,7 +1708,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     validateCriteriaValueBasedOnValidationType(valType: string, criteriaValue: any, opName: string): boolean {
         let isValid: boolean = true;
         let dateRegExp: RegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
-        $log.info("validate dateRegExp: " + dateRegExp);
+        // TODO: Fix hlog usage - $log.info("validate dateRegExp: " + dateRegExp);
 
         if (!criteriaValue || criteriaValue.length == 0) {
             isValid = false;
@@ -1774,7 +1770,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 break;
         }
     }
-
 
     approvalFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
@@ -2061,7 +2056,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-   
     processCodeFindFormGridClickOK(rows: ProcessFindFormEvent) {
         let res = rows.map(item => item.processCode).join();
         this.setFindValue(res);

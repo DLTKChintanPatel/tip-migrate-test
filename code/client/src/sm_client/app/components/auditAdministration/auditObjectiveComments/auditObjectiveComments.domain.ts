@@ -8,6 +8,7 @@ import { AmObjComments } from '../../../common/dataservice/domain/amObjComments.
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AuditObjectiveCommentsDomainEventTypes = DomainEventTypes;
 

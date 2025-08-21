@@ -1,15 +1,19 @@
 'use strict';
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { WorkOrderStepRelationComponent } from "./workOrderStepRelation.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { WorkOrderStepRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { WorkOrderStepWorkOrderApprovalModule } from "./workOrderStepWorkOrderApproval/workOrderStepWorkOrderApproval.module";
 import { WorkOrderStepSpecificInstructionsModule } from "./workOrderStepSpecificInstructions/workOrderStepSpecificInstructions.module";
@@ -21,8 +25,8 @@ import { DepartmentFindFormModule } from "../../common/findFormAngular/departmen
 import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { DxTextBoxModule } from "devextreme-angular";
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -46,8 +50,7 @@ import { DxTextBoxModule } from "devextreme-angular";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [WorkOrderStepRelationComponent],
-  })
+    declarations: [WorkOrderStepRelationComponent],})
 
 class WorkOrderStepRelationModule { }
 

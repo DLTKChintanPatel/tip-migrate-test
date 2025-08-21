@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {NcReportsPareto} from './ncReportsPareto.component';
 
 export const ncReportsParetoState: Ng2StateDeclaration = { 

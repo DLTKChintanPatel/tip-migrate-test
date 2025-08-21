@@ -54,7 +54,6 @@ export class DefaultCalibrationDetailService {
         );
     }
 
-
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns:TipGridColumn[] = [
             {

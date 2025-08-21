@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtPmHistoryService} from './gtPmHistory.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -75,7 +75,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     constructor(private gtPmHistoryService: GtPmHistoryService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtPmHistory", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }
@@ -236,7 +236,6 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
             this.record.workCenter = selectedRows[0].workCenter;
         }
     }
-
 
     openAssetCategoryFindForm() {
         this.assetCategoryFindForm.loadComponent().then(component => {

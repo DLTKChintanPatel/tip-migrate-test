@@ -4,7 +4,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams } from '@uirouter/core';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
@@ -20,7 +19,8 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 	templateUrl: './riCommonCriteriaQuery.html'
   })
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	accountabilityArray: string[];
 	activeDeactive: boolean;
 	commonCriteriaFindFormComponent:  LazyLoadedChildHelper<CommonCriteriaFindFormComponent> = new LazyLoadedChildHelper();
@@ -51,7 +51,7 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
 
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.uiRouter.globals.params;
+		this.stateParams = this.navigationService.getCurrentParams();
 		this.domain.queryObject = this.domain.queryObject ? this.domain.queryObject : {};
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;

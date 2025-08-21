@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -56,7 +56,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         super.onInit();
         super.activate();
         this.disObsoleteBtn(true);
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.warningMessage = "";
         this.domain.sName = this.stateName;
         this.dmActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_ACTION_HISTORY_GRID_CONTAINER;
@@ -78,7 +78,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
-            this.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getPreviousState() ); 
+            this.navigationService.goToState( this.tipSharedService.stateInfoService.getPreviousState() ); 
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
@@ -87,11 +87,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 } );
             }
            this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+                this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
             });
         }
        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
         });
     }
 
@@ -112,7 +112,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             }
             this.loadData();
         } else {
-            this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+            this.navigationService.goToState(this.tipSharedService.stateInfoService.getPreviousState());
         }
         this.setEditorConfig();
     }
@@ -156,7 +156,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
 
             if (this.dmActionHistoryData.length > 0 && this.firstLoad) {
@@ -183,7 +183,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedListRow = e.data;
                 this.getActionHistoryComments( this.selectedListRow );
@@ -216,9 +216,9 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.dmActionHistoryService.getComments( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigationService.goToState( 'error', { "data": data.message } );
                 } else {
                     this.currentActionHistoryComments = data.text;
                 }
@@ -261,7 +261,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -276,7 +276,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -284,7 +284,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument(false);
                 }

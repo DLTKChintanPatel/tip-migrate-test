@@ -166,4 +166,4 @@ export class CourseTemplateFindFormComponent implements OnInit {
 type CourseTemplateFindFormData = {
     courseId?: string;
     courseDesc?: string;
-}
+}// Missing CommonModule export

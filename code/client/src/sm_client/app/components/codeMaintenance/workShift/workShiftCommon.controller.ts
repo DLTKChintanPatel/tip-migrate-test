@@ -1,19 +1,21 @@
 'use strict';
 
 import BaseComponentController from "../../baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/core";
- import {WorkShiftDomain} from "./workShift.domain";
+import {WorkShiftDomain} from "./workShift.domain";
 
 export class WorkShiftCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: WorkShiftDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, workShiftDomain: WorkShiftDomain,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workShiftDomain: WorkShiftDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, workShiftDomain, tipSharedService);
-        this.uiRouter = uiRouter;
+        super(name, angularDataService, navigationService, workShiftDomain, tipSharedService);
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain = workShiftDomain;
     }
 

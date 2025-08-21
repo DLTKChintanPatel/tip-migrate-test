@@ -1,9 +1,8 @@
 // LINT_TAG 5B0C8D6CA356B416A2B30A9FD6D687DB8DB64678637E1A63133CCB217CBE1B0B
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -12,6 +11,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupService } from '../acSecurityGroup.service';
 import { ItemMasterUiConfigDomain } from './itemMasterUiConfig.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'item-master-ui-config',
@@ -83,7 +83,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //             $(`#${id}`).focus();
     //         }, 100);
     //     } else {
-    //         this.$state.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+    //         this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
     //     }
     // }
 
@@ -209,7 +209,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     // createNewUiConfig() {
     //     this.itemmasteruiconfigdomain.setDefaults(this.userData);
     //     this.dataModified();
-    //     this.$state.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+    //     this.navigationService.goToState( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
     // }
 
     // deleteRecord() {
@@ -247,7 +247,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //                     this.itemmasteruiconfigdomain.uiConfigListGridData.splice( rowIndex, 1 );
     //                 }
     //                 this.itemmasteruiconfigdomain.uiConfig = null;
-    //                 this.$state.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+    //                 this.navigationService.goToState( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
     //             }
     //         }
     //     });
@@ -383,7 +383,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //     this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
     //     angular.element("#parentWarningMess").modal("show");
     //     this.preventWarningMessageClickOk = function() {
-    //         this.$state.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+    //         this.navigationService.goToState( 'app.nctypesetup.nctypesetupcodeusage.force');
     //     };
     //     return false;
     // }

@@ -2,13 +2,14 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FmeTrackingReportService} from './fmeTrackingReport.service';
 import { FmeReportsDomain } from '../fmeReports.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeReportsCommonController } from '../fmeReportsCommon.controller';
 import { FmeReportsService } from '../fmeReports.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -108,8 +109,8 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
     }
 
     constructor(private fmeTrackingReportService: FmeTrackingReportService, angularDataService: AngularDataService, fmeReportsService: FmeReportsService, 
-        fmeReportsDomain: FmeReportsDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeTrackingReport", fmeReportsService, angularDataService, uiRouter, fmeReportsDomain, tipSharedService);
+        fmeReportsDomain: FmeReportsDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("fmeTrackingReport", fmeReportsService, angularDataService, navigationService, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
     }
@@ -493,4 +494,4 @@ type QueryValues = {
 type FmeStatus = {
     value: string; 
     text: string; 
-}
+}// Missing CommonModule export

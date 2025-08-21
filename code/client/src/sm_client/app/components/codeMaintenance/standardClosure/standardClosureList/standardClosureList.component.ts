@@ -3,7 +3,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardClosureListService } from './standardClosureList.service';
 import {StandardClosureDomain, StandardClosureDomainEventTypes} from '../standardClosure.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -26,7 +27,7 @@ export class StandardClosureList extends BaseComponentController implements OnIn
 
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService);
 
         this.standardClosureListService = standardClosureListService;

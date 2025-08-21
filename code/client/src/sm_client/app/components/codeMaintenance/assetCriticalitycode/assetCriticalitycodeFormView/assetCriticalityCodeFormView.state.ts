@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AssetCriticalityCodeFormView} from './assetCriticalityCodeFormView.component';
 
 export const assetCriticalityCodeFormViewState: Ng2StateDeclaration = { 

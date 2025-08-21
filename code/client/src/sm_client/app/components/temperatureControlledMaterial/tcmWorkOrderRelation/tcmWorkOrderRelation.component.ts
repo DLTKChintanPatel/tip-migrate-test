@@ -1,5 +1,5 @@
 'use restrict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

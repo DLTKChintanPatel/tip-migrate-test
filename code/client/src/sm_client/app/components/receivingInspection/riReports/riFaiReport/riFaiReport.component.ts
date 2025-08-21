@@ -3,10 +3,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiFaiReportService} from './riFaiReport.service';
-
 
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -16,9 +15,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
-
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
@@ -55,9 +53,8 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
 
     constructor(riFaiReportService: RiFaiReportService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riFaiReport", angularDataService, navigationService, null, tipSharedService);
-
 
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -196,7 +193,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
                 };
             }
             this.riFaiReportService.getSupplierName(params).subscribe(data => {
-                $log.info("getSupplierName result: ", data);
+                // TODO: Fix hlog usage - $log.info("getSupplierName result: ", data);
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
             });
         } else {

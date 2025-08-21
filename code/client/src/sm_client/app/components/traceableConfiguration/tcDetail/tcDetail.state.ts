@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TcDetail } from "./tcDetail.component";
 export const TcDetailState: Ng2StateDeclaration = { 
   name: "app.traceableconfiguration.tcdetail",

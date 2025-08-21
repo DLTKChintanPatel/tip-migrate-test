@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
@@ -7,8 +7,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'end-use-part-model-query',
@@ -19,7 +20,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("endUsePartModelQuery", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
@@ -37,14 +38,14 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.queryData.usingChildren = false;
         this.domain.queryData.active = true;
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             "modelNumber":  this.domain.queryData.modelNumber,
             "modelDesc":    this.domain.queryData.modelDesc,
@@ -55,14 +56,14 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
         };
         this.endUsePartModelQueryService.getEndUsePartModelList(params)
             .subscribe(data => {
-                $log.info('endUsePartModelList: ', data);
+                // TODO: Fix hlog usage - $log.info('endUsePartModelList: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodellist');
                 }
             });
     }

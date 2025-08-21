@@ -9,7 +9,6 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dt
 @Injectable({
   providedIn: 'root'
 })
-  
 
 export class PlanningTypeService {
     angularDataService: AngularDataService;

@@ -1,8 +1,8 @@
 // LINT_TAG DABB9834E95C4123EF0B30E644D106CF7AECE18135D26BE43BF9742A67711757
 'use strict';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -37,7 +37,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
  
@@ -45,9 +45,8 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         super.onDestroy();
     }
 
-
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             designAuthority: null,
             description: null,
@@ -57,7 +56,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "designAuthority": this.domain.queryData.designAuthority,
             "description":     this.domain.queryData.description,
@@ -67,7 +66,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         };
         this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise()
             .then( data => {
-                $log.info( 'getDesignAuthorityList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -79,4 +78,4 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
                 }
             } );
     }
-}
+}// Missing CommonModule export

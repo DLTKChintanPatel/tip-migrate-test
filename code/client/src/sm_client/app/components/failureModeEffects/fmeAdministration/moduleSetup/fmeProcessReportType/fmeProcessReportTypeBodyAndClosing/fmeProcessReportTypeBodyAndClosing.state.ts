@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {FmeProcessReportTypeBodyAndClosing} from "./fmeProcessReportTypeBodyAndClosing.component";
 
 export const fmeProcessReportTypeBodyAndClosingState: Ng2StateDeclaration = {

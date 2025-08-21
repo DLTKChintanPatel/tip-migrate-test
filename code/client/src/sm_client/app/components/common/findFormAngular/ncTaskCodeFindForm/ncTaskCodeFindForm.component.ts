@@ -148,4 +148,4 @@ type NcTaskCodeFindFormType = {
     skillLevel?: string;
 }
 
-export type NcTaskCodeFindFormEvent = TaskPlanTemplateLowerDTO[];
+export type NcTaskCodeFindFormEvent = TaskPlanTemplateLowerDTO[];// Missing CommonModule export

@@ -2,19 +2,17 @@
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {UIRouter} from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { NcReportsDomain } from './ncReports.domain';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-
-
-
 
 export class NcReportsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -22,8 +20,8 @@ export class NcReportsCommonController extends BaseComponentController {
     domain: NcReportsDomain;
     supplierRestricted: any;
 
-    constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, null, tipSharedService);
+    constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, null, tipSharedService);
         this.ncReportsService = ncReportsService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.supplierRestrictionObj = this.getSupplierRestrictionInformation();
@@ -53,7 +51,7 @@ export class NcReportsCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.ncReportsService.getNcTypesForReport(params).subscribe(data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

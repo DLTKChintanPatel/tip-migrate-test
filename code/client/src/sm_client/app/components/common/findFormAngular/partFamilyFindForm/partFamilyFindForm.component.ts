@@ -117,4 +117,4 @@ type PartFamilyFindFormType = {
     partFamily?: string;
 }
 
-export type PartFamilyFindFormEvent = GItemMaster[];
+export type PartFamilyFindFormEvent = GItemMaster[];// Missing CommonModule export

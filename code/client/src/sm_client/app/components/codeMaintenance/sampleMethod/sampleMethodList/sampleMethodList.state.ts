@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SampleMethodList} from './sampleMethodList.component';
 
 export const sampleMethodListState: Ng2StateDeclaration = { 

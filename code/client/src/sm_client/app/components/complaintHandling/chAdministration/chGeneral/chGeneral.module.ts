@@ -1,12 +1,11 @@
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
-import { ChVoidComplaintModule } from "./chVoidComplaint/chVoidComplaint.module";
+import { ChVoidComplaintModule } from './chVoidComplaint/chVoidComplaint.module';
 
 @NgModule({
   imports: [
     BrowserModule,
-    ChVoidComplaintModule,
-  ],
+    ChVoidComplaintModule],
   
 })
 class ChGeneralModule { }

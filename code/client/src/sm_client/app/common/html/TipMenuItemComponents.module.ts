@@ -16,7 +16,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { GridModule } from "../../components/tipBasicComponents/grid/grid.module";
-import { EnabledModulesComponent } from "./admin/userpref/enabledModules.component";
+import { EnabledModulesComponent  } from './admin/userpref/enabledModules.component';
 
 @NgModule({
     imports: [
@@ -54,7 +54,7 @@ import { EnabledModulesComponent } from "./admin/userpref/enabledModules.compone
         LicenseVerificationComponent,
         ClockONOFFhandlerComponent,
         EnabledModulesComponent
-    ]
+    ],
 })
 class TipMenuItemComponentsModule { }
 

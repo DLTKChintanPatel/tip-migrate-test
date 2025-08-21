@@ -8,6 +8,7 @@ import { GSkillsToEmp } from '../../../common/dataservice/domain/GSkillsToEmp.mo
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmEscalationDomainEventTypes = DomainEventTypes;
 
@@ -163,7 +164,6 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
     }
 
 }
-
 
 interface QueryType {
     active?: boolean;

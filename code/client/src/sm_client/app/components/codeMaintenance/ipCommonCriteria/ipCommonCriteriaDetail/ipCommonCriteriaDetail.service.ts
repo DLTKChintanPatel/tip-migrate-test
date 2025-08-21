@@ -3,8 +3,6 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
 @Injectable({
     providedIn : 'root'
 })
@@ -50,7 +48,6 @@ export class IpCommonCriteriaDetailService {
     getInspectMachineFuncResponse(url?: string, params?: any) {
         return this.angularDataService.getInspectMachineFuncResponse(url, params);
     }
-
 
     getListGridColumns ( lang ) {
         let columns:TipGridColumn[] = [
@@ -286,7 +283,6 @@ export class IpCommonCriteriaDetailService {
         return columns;
     }
 
-
     getCustomDataCalcGridColumns(lang, retrievalMethods) {
         let columns: TipGridColumn[] = [
             {
@@ -384,5 +380,4 @@ export class IpCommonCriteriaDetailService {
         return columns;
     }
 
-    
 }

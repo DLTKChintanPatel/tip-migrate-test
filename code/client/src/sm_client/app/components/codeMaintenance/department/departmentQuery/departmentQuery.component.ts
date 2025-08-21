@@ -1,9 +1,9 @@
 // LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -23,7 +23,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("departmentquery", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentQueryService = departmentQueryService;
@@ -37,7 +37,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -46,7 +46,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     }
 
     clearQuery(){
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             deptNumber: "",
             deptCode: "",
@@ -57,7 +57,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : CodeMaintenanceDepartmentListRequestDTO = {
             deptCode: this.domain.queryData.deptCode,
             deptNumber: this.domain.queryData.deptNumber,
@@ -68,7 +68,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
         };
         this.departmentQueryService.getDepartmentList( params )
             .subscribe( data => {
-                $log.info( 'departmentList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'departmentList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

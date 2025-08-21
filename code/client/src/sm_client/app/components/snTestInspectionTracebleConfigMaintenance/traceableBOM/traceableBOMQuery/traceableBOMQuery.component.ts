@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
@@ -15,9 +16,6 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
-
-
-
 
 @Component({
     selector: 'traceableBOM-query',
@@ -50,29 +48,22 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     constructor(traceableBOMQueryService: TraceableBOMQueryService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
         super("traceableBOM", traceableBOMService, domain, tipSharedService);
 
-
         this.traceableBOMQueryService = traceableBOMQueryService;
         this.domain = domain;
         super.activate();
 
     }
 
-
-
-
     ngOnInit(): void {
         super.onInit();
 
         this.setState(true, false, false);
-        
-        
+
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     performQuery() {
         if (this.domain.query.ulWorkOrder) {
@@ -115,7 +106,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.tipSharedService.uiRouter.stateService.go('app.traceablebom.traceablebomupperlist');
+                this.navigationService.goToState('app.traceablebom.traceablebomupperlist');
                 this.loadTraceableConfiguration();
             }
         });
@@ -171,8 +162,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         })
     }
 
-  
-
     partNumberFindFormGridClickOK( row: GItemMaster[] ) {
         this.domain.query[this.domain.queryPartNumberSelector] = row[0].partNumber;
         if (this.domain.queryPartCriticalitySelector) {
@@ -199,7 +188,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         })
     }
 
-
     partCriticalityFindFormGridClickOK (row: FindFormPartCriticalityResponseDTO[]) {
         this.domain.query[this.domain.queryPartCriticalitySelector] = row[0].partCriticalityCode;
     }
@@ -214,4 +202,4 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-}
+}// Missing CommonModule export

@@ -1,13 +1,13 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CmProcessReportTypeGeneralService } from './cmProcessReportTypeGeneral.service';
 import { CmProcessReportTypeDomain } from '../cmProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.controller";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'cm-process-report-type-general',
@@ -24,7 +24,7 @@ export class CmProcessReportTypeGeneral extends CmProcessReportTypeCommonControl
     constructor(cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("cmProcessReportTypeGeneral", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("cmProcessReportTypeGeneral", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.cmProcessReportTypeGeneralService = cmProcessReportTypeGeneralService;
         this.domain = cmProcessReportTypeDomain;

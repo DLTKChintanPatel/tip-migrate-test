@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ManufacturerSiteService} from './manufacturerSite.service';
 import {ManufacturerSiteDomain} from './manufacturerSite.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
 
     constructor(manufacturerSiteService: ManufacturerSiteService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("manufacturerSite", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService);
 
         this.domain = manufacturerSiteDomain;
@@ -63,7 +64,6 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ManufacturerSiteUpdateRequestDTO = {

@@ -42,4 +42,4 @@ export class FmeTypeValidationComponent extends FmeTypeCommonController implemen
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

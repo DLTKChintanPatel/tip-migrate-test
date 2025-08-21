@@ -1,17 +1,20 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupActivationGeneral }  from './ncTypeSetupActivationGeneral.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncTypeSetupActivationGeneralState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-
 
 @NgModule({
   imports: [
@@ -23,9 +26,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ NcTypeSetupActivationGeneral ],
-  
-})
+  declarations: [ NcTypeSetupActivationGeneral ],})
 class NcTypeSetupActivationGeneralModule { }
 
 export { NcTypeSetupActivationGeneralModule };

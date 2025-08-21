@@ -8,6 +8,7 @@ import { AmCommCrit } from '../../../common/dataservice/domain/AmCommCrit.model'
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmCommonCriteriaDomainEventTypes = DomainEventTypes;
 
@@ -41,7 +42,6 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     ipDto: string;
     critCode: string;
     critDesc: string;
-   
 
     constructor () {
         super();
@@ -192,7 +192,6 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
 }
-
 
 interface QueryType {
     critCode?: string;

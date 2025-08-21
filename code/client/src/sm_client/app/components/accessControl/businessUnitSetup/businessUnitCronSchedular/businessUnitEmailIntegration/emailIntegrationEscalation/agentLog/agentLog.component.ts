@@ -8,8 +8,8 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 import { AgentLogService } from "./agentLog.service";
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
@@ -19,7 +19,6 @@ import { BusinessUnitSetupDomain } from "../../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailIntegration.domain";
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'ESCALATION';
@@ -139,7 +138,6 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
 
     }
 
-
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
@@ -162,7 +160,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -232,4 +230,4 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
                 }
             });
     }
-}
+}// Missing CommonModule export

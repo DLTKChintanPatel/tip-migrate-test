@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { TmClassSchedulingDomain } from './tmClassScheduling.domain';
@@ -165,7 +166,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.tipSharedService.uiRouter.stateService.go("app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
+        this.navigationService.goToState('app.trainingmanagement.tmclassscheduling.tmclass', {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }
@@ -188,7 +189,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         params.tmClassScheduleDTO.RStatus = "I";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-            $log.info('saveUpdateClassScheduling: ', data);
+            // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
                 this.handleValidationErrors(data.message, this.domain.currentSelectedRecord);
                 params.tmClassScheduleDTO.RStatus = "A";
@@ -228,7 +229,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         params.tmClassScheduleDTO.RStatus = "A";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-            $log.info('saveUpdateClassScheduling: ', data);
+            // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -351,7 +352,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: TmTrainingClassHist[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -362,13 +363,13 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setAuditMemo(e.data);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
@@ -413,4 +414,4 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
             this.tmTrainingClassHistPurposeMemo = "";
         }
     }
-}
+}// Missing CommonModule export

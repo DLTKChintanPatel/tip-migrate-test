@@ -139,4 +139,4 @@ type AuditTypeFindFormDataType = {
     description?: string;
 }
 
-export type AuditTypeFindFormEvent = AmType[];
+export type AuditTypeFindFormEvent = AmType[];// Missing CommonModule export

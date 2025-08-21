@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -135,7 +135,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         };
 
         this.tipSharedService.angularDataService.saveConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info('saveConditionalFormat: ', data);
+            // TODO: Fix hlog usage - $log.info('saveConditionalFormat: ', data);
             if (data.message) {
                 this.showWarningModal(data.message);
             } else {
@@ -568,4 +568,4 @@ export class TipConditionFormatComponent implements AfterViewInit {
         this.warningMessage = this.lang[message] ? this.lang[message] : message;
         showModal("#cfWarningMess");
     }
-}
+}// Missing CommonModule export

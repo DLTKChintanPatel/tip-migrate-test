@@ -7,8 +7,7 @@ import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/fi
 import { WorkOrderTypeFindFormComponent } from "./workOrderTypeFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -18,14 +17,13 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         FindFormButtonRowModule,
         FindFormGridModule,
         DxCheckBoxModule,
-        TipAttributeDirectivesModule,
-    ],
+        TipAttributeDirectivesModule],
     declarations: [
         WorkOrderTypeFindFormComponent
     ],
     exports: [
         WorkOrderTypeFindFormComponent
-    ]
+    ],
 })
 class WorkOrderTypeFindFormModule { }
 

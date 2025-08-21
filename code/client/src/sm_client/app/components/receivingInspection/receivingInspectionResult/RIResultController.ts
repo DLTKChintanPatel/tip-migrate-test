@@ -1,7 +1,7 @@
 // LINT_TAG DC4A1C92386755AA0F99340C626359EFB4CC26F9B9276AE65040335A375A0363
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -120,7 +120,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild("inspectorsRemarksAttachment") inspectorsRemarksAttachment: TipAttachmentBarComponent;
     @ViewChild("faiScopeAttachment") faiScopeAttachment: TipAttachmentBarComponent;
-    
 
     constructor(public receivingInspectionService: ReceivingInspectionService, 
         public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -260,11 +259,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                         (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.traceableresult');
+                        this.navigationService.goToState('app.receivinginspection.traceableresult');
                     }
                 } else {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.nontraceableresult');
+                        this.navigationService.goToState('app.receivinginspection.nontraceableresult');
                     }
                 }
                 this.updateGrid();
@@ -363,12 +362,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         if (result && lodash.isString(result.layoutObject)) {
                             let uiView = JSON.parse(result.layoutObject);
                             if (result.layoutObject) {
-                                $log.info("Loading custom layout from server");
+                                // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                                 this.processUILayoutString(uiView);
                             }
                         } else {
                             if (result && result.message) {
-                                $log.warn("Error from server on uiLoad: ", result.message);
+                                // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                             }
                         }
                         resolve([]);
@@ -1404,7 +1403,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
             }
-            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
 
         this.receivingInspectionService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).subscribe(result => {
@@ -1440,7 +1439,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "risn":         this.domain.currentSelectedRI.risn
         };
         return firstValueFrom(this.receivingInspectionService.getRiCriteriaList(params)).then(data => {
-            $log.info("getRiCriteriaList result: ", data);
+            // TODO: Fix hlog usage - $log.info("getRiCriteriaList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1516,7 +1515,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -1524,10 +1523,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, true);
             }
@@ -1538,8 +1537,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // };
         gridConfig.stateStoring = this.failedCriteriaListGridHelper?.initGridStateStoring();
         gridConfig.toolbar = this.failedCriteriaListGridHelper?.getToolBarConfig(gridConfig.columns);
-        
-
 
         return gridConfig;
     }
@@ -1921,7 +1918,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.saveRiResult(this);
         this.loadData();
         setTimeout(() => {
-            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }, 0);
     }
 
@@ -1966,7 +1963,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.risn = this.tipSharedService.stateInfoService.stateInfo.currentStateParams.risn;
         }
         return firstValueFrom(this.receivingInspectionService.getRIIdent(params)).then(data => {
-            $log.info("getRIIdent results: ", data);
+            // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 // angular.element('#warningMessRiIdent').modal('show');
@@ -2056,7 +2053,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;

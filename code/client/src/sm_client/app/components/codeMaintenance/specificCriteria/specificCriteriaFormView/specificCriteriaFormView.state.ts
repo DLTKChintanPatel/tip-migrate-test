@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SpecificCriteriaFormView} from './specificCriteriaFormView.component';
 
 export const specificCriteriaFormViewState: Ng2StateDeclaration = { 

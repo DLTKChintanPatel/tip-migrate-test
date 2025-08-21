@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caDiscrepancyState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaDiscrepancyComponent } from "./caDiscrepancy.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -19,7 +23,7 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
-import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module";
+import { CaSupplierRecoveryPopUpModule } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module';
 
 @NgModule({
   imports: [
@@ -41,12 +45,11 @@ import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupp
     CaSupplierRecoveryPopUpModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   declarations: [
     CaDiscrepancyComponent
   ],
   exports: [
     CaDiscrepancyComponent
-  ]
-})
+  ],})
 export class CaDiscrepancyModule { }

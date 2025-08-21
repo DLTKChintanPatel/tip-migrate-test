@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetCategoryQueryService } from './assetCategoryQuery.service';
 import {AssetCategoryDomain} from '../assetCategory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +24,7 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCategoryQueryService: AssetCategoryQueryService, angularDataService: AngularDataService, 
-        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetCategoryQuery", angularDataService, navigationService, assetCategoryDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -41,7 +42,7 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "category":     this.domain.queryData.category,
             "categoryDesc": this.domain.queryData.categoryDesc,
@@ -51,7 +52,7 @@ export class AssetCategoryQuery extends BaseComponentController implements OnIni
         };
         this.assetCategoryQueryService.listAssetCategory(params)
             .subscribe( data => {
-                $log.info( 'assetCategoryList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'assetCategoryList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

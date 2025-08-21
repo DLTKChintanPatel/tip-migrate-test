@@ -58,7 +58,7 @@ export class ProgramToProjectRelationProjectCodeService {
             {
 				"id":	'programToProjectRelationProjectCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'projectDesc' ? 'projectDesc' : null,
+                "dataField":    'projectDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -66,7 +66,7 @@ export class ProgramToProjectRelationProjectCodeService {
             {
 				"id":	'programToProjectRelationProjectCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -74,7 +74,7 @@ export class ProgramToProjectRelationProjectCodeService {
             {
 				"id":	'programToProjectRelationProjectCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'

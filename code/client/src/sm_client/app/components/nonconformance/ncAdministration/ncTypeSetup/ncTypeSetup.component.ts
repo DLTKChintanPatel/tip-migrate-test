@@ -1,9 +1,9 @@
 // LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,7 +18,6 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-
 
 @Component({
 	selector: 'nc-type-setup',
@@ -39,7 +38,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         this.domain = ncTypeSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -60,7 +59,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.nctypesetup.nctypesetupuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -93,12 +92,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     }
 
     focusIntegrationModuleField(id) {
-        if (this.uiRouter.globals.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
+        if (this.navigationService.getCurrentState().name == 'app.nctypesetup.nctypesetupintegration.module') {
             setTimeout(() => {
                 this.doFocus(id);
             }, 100);
         } else {
-            this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+            this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
         }
     }
 
@@ -197,7 +196,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 } else if (data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
                     warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
-                        this.uiRouter.stateService.go('app.nctypesetup.nctypesetupcodeusage.general');
+                        this.navigationService.goToState('app.nctypesetup.nctypesetupcodeusage.general');
                     });
                 } else if (data.message) {
                     warningMessage = data.message;
@@ -262,7 +261,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             this.domain.dispatchEvent('CANCEL_DATA');
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
-            if (this.uiRouter.globals.current.name.includes('uiconfig')) {
+            if (this.navigationService.getCurrentState().name.includes('uiconfig')) {
                 this.domain.dispatchEvent('RECORD_CHANGED');
             }
         });
@@ -271,7 +270,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     createNewNcType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+        this.navigationService.goToState( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
     }
 
     deleteRecord() {
@@ -310,7 +309,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         this.domain.ncTypeListGridData.splice( rowIndex, 1 );
                     }
 					this.domain.ncTypeListGridData = [];
-                    this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+                    this.navigationService.goToState( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
                 }
             }
         });
@@ -385,12 +384,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         if (memoText) {
             let htmlText = memoText;
-            $log.info( 'Original text :' + htmlText );
+            // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
             wrapped.find( "meta" ).remove();
             wrapped.find( "title" ).remove();
             memoText = wrapped.html();
-            $log.info( 'Modified text with Head and Body removed :' + memoText );
+            // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
         } else {
             return memoText;
@@ -410,7 +409,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             return true;
         }
         this.showWarningMessage('DISPOSITION_CODE_REQUIRED').then(() => {
-            this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupcodeusage.force');
+            this.navigationService.goToState( 'app.nctypesetup.nctypesetupcodeusage.force');
         });
         return false;
     }
@@ -435,7 +434,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         };
         this.ncTypeSetupService.getPopupCodeSetupData(params)
             .subscribe(data => {
-                $log.info('popupCodeSetupData: ', data);
+                // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -444,11 +443,10 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             });
     }
 
-    
     checkValidityBeforeSaving() {
         if (this.domain.ncType.activateGtFieldSection === 'T' && this.domain.ncType.appliesToGt === 'F') {
             this.showWarningMessage('TYPE_INTEGRATION_MUST_HAVE_GENERATE_FROM_GT_ENABLED').then(() => {
-                this.uiRouter.stateService.go('app.nctypesetup.nctypesetupintegration.type');
+                this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.type');
             });
             return false;
         }

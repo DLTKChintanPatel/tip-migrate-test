@@ -3,14 +3,15 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RskReports } from "./rskReports.component";
+// import { Ng2StateDeclaration } from '@uirouter/angular';
 
-export const rskReportsState : Ng2StateDeclaration = {
-    /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
+export const rskReportsState : any = {
+    // Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js
     name: 'app.rskreports',
     url: '/rskreports',
-    component: RskReports
-}*/
+    component: RskReports,
+};
+*/
 
 // TODO: Convert to Angular Router route in centralized routing configuration

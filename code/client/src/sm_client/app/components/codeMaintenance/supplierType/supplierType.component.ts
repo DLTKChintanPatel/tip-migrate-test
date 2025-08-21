@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SupplierTypeService} from './supplierType.service';
 import {SupplierTypeDomain} from './supplierType.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
 
     constructor(supplierTypeService: SupplierTypeService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("supplierType", angularDataService, navigationService, supplierTypeDomain, tipSharedService);
 
         this.domain = supplierTypeDomain;
@@ -63,7 +64,6 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         if (isReactivating) {

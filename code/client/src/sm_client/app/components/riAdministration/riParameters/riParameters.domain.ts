@@ -21,7 +21,7 @@ import { SkipLotService } from './skipLot/skipLot.service';
 import { ValidationService } from './validation/validation.service';
 import { RiParametersService } from './riParameters.service';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
@@ -159,11 +159,9 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
 
 export type AllRiParametersServiceTypes = RiParametersService | ActivationService | CodeusageService | CommentsService |  CriteriaService |  DefaultService |  IntegrationService | ReportSetupService | RevisionHistoryService | GeneralService | AutomaticSamplingService | SkipLotService | ValidationService;
 
-
 export interface ExtendedRiSetup extends RiSetup  {
     commentsText?: string,
     pageHeaderText?: string,
     pageFooterText?: string
 };
-
 

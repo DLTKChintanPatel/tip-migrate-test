@@ -5,7 +5,7 @@ import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";
 import { frequencyTypeList } from "../../../common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -77,7 +77,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
     }
 
     lookupAssignedTo(): void {
-        $log.info("lookupAssignedTo");
+        // TODO: Fix hlog usage - $log.info("lookupAssignedTo");
         this.reassignFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm();
         });
@@ -93,7 +93,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
             "businessUnit": this.userData.businessUnit
         };
         this.dmTypeActivationService.getDmProcessHeaderList(params).subscribe( data => {
-            $log.info("getDmProcessHeaderList result: ", data);
+            // TODO: Fix hlog usage - $log.info("getDmProcessHeaderList result: ", data);
             if (data.message) {
                 let warnMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -132,11 +132,11 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -146,4 +146,4 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         }
         return true;
     }
-}
+}// Missing CommonModule export

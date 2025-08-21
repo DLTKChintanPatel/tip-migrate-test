@@ -7,11 +7,10 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
 
 @Component({
   selector: 'tip-record-lock-find-form',
@@ -185,4 +184,4 @@ type FindFormDataType = {
     lockedForOffline?: string;
     lockDateTo?: Date;
     lockDateFrom?: Date;
-}
+}// Missing CommonModule export

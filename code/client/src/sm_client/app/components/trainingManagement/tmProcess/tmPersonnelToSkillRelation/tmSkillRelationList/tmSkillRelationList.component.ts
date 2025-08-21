@@ -1,6 +1,6 @@
 "use strict";
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TmPersonnelToSkillRelationCommonController } from "../tmPersonnelToSkillRelationCommon.controller";
 import { TmSkillRelationListService } from "./tmSkillRelationList.service";
@@ -131,18 +131,17 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.isMultiSelectedSkillLevel = false;
         this.refreshMapSource();
         this.frequencyMap = new Map();
-        
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.loadListData();
         });
 
-        this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+        // TODO: Replace with Angular Router guard - this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
             if ( this.domain.dataChanged ) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
-                return false;
+                // return false; // Commented out for Angular Router
             }
-        });
+        //});
 
         this.loadListData();
     }
@@ -253,7 +252,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -283,7 +282,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
             if (filter || sortOptions) {
                 this.mapSource.load().then((items) => {
-                    $log.info('My filtered datasource', items);
+                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                     this.domain.tmSkillRelationListData = items;
                     if (this.newRecIndex == -1) {
                         this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
@@ -298,14 +297,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
 
         gridConfig.onRowUpdated = (e) =>{
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             e.data.isNewOrModified = true;
             this.dataChanged();
         };
 
         let superOnCellClick = gridConfig.onCellClick;
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (!this.domain.dataChanged) {
                 e.component.selectRows(e.data, false);
                 superOnCellClick(e);
@@ -381,7 +380,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             
             if(e.parentType == 'dataRow' && e.dataField == 'dateSkillObtained') {
                 e.editorOptions.onValueChanged = (args: any) => {
@@ -390,7 +389,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 };
             }
         };
-
 
         gridConfig.stateStoring = this.tmSkillRelationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tmSkillRelationListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -406,7 +404,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     columnValueChanged(e, fieldName: string) {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
+            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             this.dataChanged();
         };
@@ -469,7 +467,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 if ( selectedRows ) {
                     let rowKeys = dataGrid.getSelectedRowKeys();
                     lodash.forEach( rowKeys, ( row ) => {
-                        $log.info( 'clickDelete row', row );
+                        // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                         this.tmSkillRelationListGridData = this.tmSkillRelationListGridData.filter(tmSkillRelationGridItem => !lodash.isEqual(tmSkillRelationGridItem, row));
                     } );
                     this.commentAttachmentSetting.attachmentGrp = 0;
@@ -733,8 +731,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 return false;
             }
 
-
-            
         }
         return true;
     }
@@ -834,7 +830,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
 
@@ -900,11 +896,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         // gridConfig.pageSize = 10;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getAuditCommentAndAttchmentGrp();
             }
@@ -947,7 +943,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {

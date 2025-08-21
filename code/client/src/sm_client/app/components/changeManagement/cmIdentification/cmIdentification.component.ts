@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -8,7 +8,7 @@ import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "..
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
@@ -124,7 +124,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     @ViewChild("attachmentGrpForCm") attachmentGrpForCm: TipAttachmentBarComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    
     isOwnerValid: boolean;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
@@ -136,7 +135,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -389,12 +388,12 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -549,7 +548,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -1867,4 +1866,4 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

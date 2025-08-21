@@ -9,7 +9,7 @@ export class IpSkipLotCommonController extends BaseComponentController {
 
     domain: IpSkipLotDomain;
     constructor(name: string, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService,) {
-        super("ipSkipLot", tipSharedService.angularDataService, tipSharedService.uiRouter, ipSkipLotDomain, tipSharedService);
+        super("ipSkipLot", tipSharedService.angularDataService, tipSharedService.navigationService, ipSkipLotDomain, tipSharedService);
         this.domain = ipSkipLotDomain;
     }
     onInit(): void {
@@ -18,16 +18,16 @@ export class IpSkipLotCommonController extends BaseComponentController {
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.ipskiplot.ipskiplotquery');
+        this.navigationService.goToState('app.ipskiplot.ipskiplotquery');
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.ipskiplot.ipskiplotlist');
+        this.navigationService.goToState('app.ipskiplot.ipskiplotlist');
     }
 
     navToFormViewTab() {
         this.domain.resetAuditTrail();
-        this.uiRouter.stateService.go('app.ipskiplot.ipskiplotformview');
+        this.navigationService.goToState('app.ipskiplot.ipskiplotformview');
     }
 
     formatRecordToView(record: IpSkipLot): IpSkipLot {

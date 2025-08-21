@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedChildDocumentService } from './dmAssociatedChildDocument.service';
@@ -114,7 +114,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         this.updateParentDocument();
     }
 
@@ -159,18 +159,18 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         };
         this.dmProcessService.documentProcessToNextStatus(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmapprovals");
+                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     }
                 }
             });
@@ -197,7 +197,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
                 e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
                     e.key.childTitile = docTitle;
@@ -295,7 +295,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
             if (selectedRecord.childDmsn) {
                 this.tipSharedService.angularDataService.saveOrUpdateDmChildDocument(params).subscribe(data => {
-                    $log.info("saveOrUpdateDmChildDocument: ", data);
+                    // TODO: Fix hlog usage - $log.info("saveOrUpdateDmChildDocument: ", data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -353,7 +353,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -368,7 +368,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -376,7 +376,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
@@ -441,7 +441,6 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         });
     }
 
-    
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {

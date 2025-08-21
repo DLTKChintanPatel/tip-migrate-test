@@ -14,5 +14,4 @@ export class CaVoidService {
     this.angularDataService = angularDataService;
   }
 
-
 }

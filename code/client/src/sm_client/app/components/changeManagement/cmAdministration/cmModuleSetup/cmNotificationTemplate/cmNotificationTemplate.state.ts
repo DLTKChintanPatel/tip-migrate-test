@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 
 export const cmNotificationTemplateState: Ng2StateDeclaration = { 

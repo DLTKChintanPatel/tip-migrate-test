@@ -1,10 +1,9 @@
 // LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaTypeRelApprovalGroupService } from './caTypeRelApprovalGroup.service';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -19,6 +18,7 @@ import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.co
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
 
 @Component({
 	selector: 'ca-type-rel-approval-group',
@@ -52,7 +52,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 
 	constructor(relationService: CaTypeRelApprovalGroupService, caTypeDomain: CaTypeDomain,
 		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("caTypeRelApprovalGroup", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		super("caTypeRelApprovalGroup", caTypeService, caTypeDomain, navigationService, tipSharedService);
         this.relationService = relationService;
         this.domain = caTypeDomain;
 	}
@@ -163,7 +163,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 		gridConfig.onEditorPreparing = (e) => {
 			if (e.dataField == 'asmntOrder') {
 				e.editorOptions.onValueChanged = (args) => {
-					$log.info('onValueChanged', args);
+					// TODO: Fix hlog usage - $log.info('onValueChanged', args);
 					if (e.row) {
 						e.row.data.asmntOrder = args.value;
 						this.domain.relationDataEdited = true;
@@ -363,3 +363,4 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	}
 
 }
+export class LocationFindFormModule {}

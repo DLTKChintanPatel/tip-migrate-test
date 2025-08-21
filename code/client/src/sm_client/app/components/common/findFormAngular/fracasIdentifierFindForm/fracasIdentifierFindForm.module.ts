@@ -6,8 +6,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FracasIdentifierFindFormComponent } from "./fracasIdentifierFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -23,7 +22,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
     ],
     exports: [
         FracasIdentifierFindFormComponent
-    ]
+    ],
 })
 class FracasIdentifierFindFormModule { }
 

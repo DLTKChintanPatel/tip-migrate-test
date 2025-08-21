@@ -1,10 +1,10 @@
 // LINT_TAG B4F528567738F48E5A0EE356B20DF5856AA42E38A3C86263FDC03A476767E967
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +26,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService);
 
         this.defectCodeQueryService = defectCodeQueryService;
@@ -43,7 +43,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     }
 
     clearQuery(): void {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.queryData = {
             "usingChildren": false
@@ -51,7 +51,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     }
 
     queryData(): void {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : DefectCodeFindFormRequestDTO = {
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "defectCode":               this.domain.queryData.defectCode,
@@ -78,7 +78,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
         };
         this.defectCodeQueryService.getDefectCodesList( params )
             .subscribe(data => {
-                $log.info( 'getDefectCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getDefectCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

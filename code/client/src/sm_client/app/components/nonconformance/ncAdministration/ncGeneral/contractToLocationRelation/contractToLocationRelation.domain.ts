@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCo
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from "../../../../common/enums-angular";
 import { ContractLocationRelDTO } from '../../../../../common/dataservice/dto/contractLocationRelDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({

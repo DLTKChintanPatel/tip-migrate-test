@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiPriorityByProjectService} from './riPriorityByProject.service';
 import {RiPriorityByProjectDomain} from './riPriorityByProject.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class RiPriorityByProject extends BaseComponentController implements OnIn
 
     constructor(riPriorityByProjectService: RiPriorityByProjectService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByProject", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService);
 
         this.domain = riPriorityByProjectDomain;
@@ -52,11 +53,9 @@ export class RiPriorityByProject extends BaseComponentController implements OnIn
         super.onDestroy();
     }
 
-
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

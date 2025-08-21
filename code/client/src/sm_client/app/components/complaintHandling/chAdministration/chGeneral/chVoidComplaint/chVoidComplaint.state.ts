@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ChVoidComplaint} from './chVoidComplaint.component';
 
 export const chVoidComplaintState: Ng2StateDeclaration = { 

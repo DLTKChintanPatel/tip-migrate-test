@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiMaintainLocByInspection} from './riMaintainLocByInspection.component';
 
 export const riMaintainLocByInspectionState: Ng2StateDeclaration = { 

@@ -6,7 +6,8 @@ import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manu
 //import {RITraceability}// from "../../../receivingInspection/receivingInspectionModals/RITraceability/RITraceability";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RITraceability } from "./RITraceability.component";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -15,11 +16,8 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     GridModule,
     ManufacturerFindFormModule,
     TipDateFieldModule
-],
-  declarations: [RITraceability],
-  
-  exports:[RITraceability]
+    ],
+  declarations: [RITraceability],exports:[RITraceability]
 })
-export class RITraceabilityModule { }
-
+export class RITraceabilityModule {}
 

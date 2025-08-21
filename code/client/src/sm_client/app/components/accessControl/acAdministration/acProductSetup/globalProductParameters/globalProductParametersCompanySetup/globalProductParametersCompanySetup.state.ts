@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {GlobalProductParametersCompanySetupComponent} from "./globalProductParametersCompanySetup.component";
 
 export const globalProductParametersCompanySetupState: Ng2StateDeclaration = {

@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 'use strict';
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 
 export const traceableBOMQueryState: Ng2StateDeclaration = { 

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SourceCodeList} from './sourceCodeList.component';
 
 export const sourceCodeListState: Ng2StateDeclaration = { 

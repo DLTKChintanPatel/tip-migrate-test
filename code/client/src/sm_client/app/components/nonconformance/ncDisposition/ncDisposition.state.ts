@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NcDispositionComponent } from "./ncDisposition.component";
 
 export const NcDispositionState: Ng2StateDeclaration = {

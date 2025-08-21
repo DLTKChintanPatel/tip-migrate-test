@@ -1,10 +1,11 @@
 // LINT_TAG A8134E30DB1874ECF43728F23CECEB655F57572EEA27463765F02D76B778B257
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams, UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+import { ActivatedRoute } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
@@ -22,13 +23,15 @@ import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
     templateUrl: './assetTransactionGridview.html'
 })
 export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: StateParams;
+    // MIGRATION: StateParams replaced with Angular Router params
+    fromState: any;
     assetTransactionGridViewService: AssetTransactionGridviewService;
     assetTransactionservice: AssetTransactionService;
     domain: AssetTransactionDomain;
@@ -42,9 +45,10 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
-    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute){
         super("assetTransactiongridview", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
-        this.fromState = this.uiRouter.globals.params.fromState;
+        // MIGRATION: UI-Router StateParams replaced with Angular Router params
+        this.fromState = this.activatedRoute.snapshot.queryParams;
         this.assetTransactionGridViewService = assetTransactionGridviewService;
         this.assetTransactionservice = assetTransactionService;
         this.domain = assetTransactionDomain;
@@ -53,7 +57,6 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GENERIC_NAME;
-        
 
         this.queryArg = {
             "queryType":    'GT_AT',
@@ -85,7 +88,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
         });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            $log.info("Broadcast for prep_querybuilder");
+            // TODO: Fix hlog usage - $log.info("Broadcast for prep_querybuilder");
             this.domain.dispatchEvent('PREP_QUERYBUILDER', self.queryArg);
         });
 
@@ -126,12 +129,12 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 let filter = e.component.getCombinedFilter();
-                $log.info('filter', e.component);
+                // TODO: Fix hlog usage - $log.info('filter', e.component);
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (keys.length == 0 && objectIsEmpty(self.domain.currentSelectedRecord)) {
                     e.component.selectRowsByIndexes([0]);
@@ -158,12 +161,12 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
@@ -188,7 +191,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
             params.skippable = this.userData.gtData.stockRoom;
             //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
             this.angularDataService.queryGtAssetTrans(params).pipe(map(response => response.body )).subscribe(result => {
-                $log.info("queryGtAssetTrans result: ", result);
+                // TODO: Fix hlog usage - $log.info("queryGtAssetTrans result: ", result);
                 let data = result;
                 if (data.message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -522,5 +525,4 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
         return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
     }
 }
-
 

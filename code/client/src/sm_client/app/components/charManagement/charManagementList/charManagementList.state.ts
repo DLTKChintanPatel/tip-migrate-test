@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CharManagementList} from './charManagementList.component';
 
 export const charManagementListState: Ng2StateDeclaration = { 

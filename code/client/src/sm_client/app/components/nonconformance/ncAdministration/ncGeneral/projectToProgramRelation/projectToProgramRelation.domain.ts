@@ -10,7 +10,7 @@ import { DomainEventTypes, TabInfo } from "../../../../codeMaintenance/genericCo
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProjectToProgramRelationDomainEventTypes = DomainEventTypes | "PROJECT_CHANGED";
 

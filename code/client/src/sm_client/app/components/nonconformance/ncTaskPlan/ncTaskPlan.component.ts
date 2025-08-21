@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -12,9 +12,9 @@ import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipA
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
@@ -88,7 +88,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
 	canCompleteReopen: boolean = true;
 	ncDomainData: ExtendedNonconformanceDTO;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	recordIsViewOnly: boolean;
 	gridCanEdit: boolean;
 	isRowUpdated: boolean = false;
@@ -161,7 +162,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.ncDomainData = this.domain.getNcData();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.recordIsViewOnly = this.stateParams.recordIsViewOnly != null ? this.stateParams.recordIsViewOnly : true;//fromState Params
         if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD' || this.ncDomainData.ncRecord.ncStatus == 'WA')) { // Badri sent email to fix in NC and CA on WA status
             this.recordIsViewOnly = true;
@@ -279,7 +280,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.refreshMapsource();
         this.firstLoad = true;
     }
-
 
     clickOnTaskPlanOrResultText() {
         if (this.isRowUpdated) {
@@ -415,7 +415,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
-
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
@@ -691,7 +690,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
-                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    // TODO: Fix hlog usage - $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -708,7 +707,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
-                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                    // TODO: Fix hlog usage - $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -778,7 +777,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
+                    this.tipSharedService.navigationService.goToState(this.fromState, params);
                 }
             }
 
@@ -788,7 +787,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.tipSharedService.uiRouter.stateService.go(this.fromState);
+            this.tipSharedService.navigationService.goToState(this.fromState);
         });
     }
 
@@ -1600,7 +1599,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         return true;
     }
 
-
     openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.setZoomElementReadOnlyState();
@@ -1948,7 +1946,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 return true;
             }
         }
-
 
         return false;
     }

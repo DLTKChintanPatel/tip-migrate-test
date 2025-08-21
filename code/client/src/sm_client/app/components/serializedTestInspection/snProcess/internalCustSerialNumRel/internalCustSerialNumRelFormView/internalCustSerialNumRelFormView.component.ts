@@ -1,6 +1,6 @@
 // LINT_TAG 793990A1C1AB1BCE8E8453B13825F69283E04371D9ABDF2898D0524427C69D5B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
@@ -15,7 +15,7 @@ import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/da
 import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
 import {GSerialAssignAudit} from "../../../../../common/dataservice/domain/gSerialAssignAudit.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
@@ -125,7 +125,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             this.historyListGenericName, this.dataGrid.getGridInstance());
         this.loadCommentData();
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -359,7 +358,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "mode": "virtual"
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentAuditTrailSelectedRow = e.selectedRowsData[0];  
             this.loadAuditTrailCommentsTextData();
         };
@@ -367,7 +366,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         gridConfig["pageSize"] = 10;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             this.initAuditTrailAttachmentBars(); 
@@ -380,12 +379,12 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged  && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.tipSharedService.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -398,7 +397,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -436,6 +435,5 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         };
         setHtmlConfigToComponent(this.auditCommentsTextEditor, editorConfig);
     }
-
 
 }

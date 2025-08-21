@@ -127,4 +127,4 @@ type FindFormDataType = {
     workShiftDesc?: string;
 }
 
-export type WorkShiftFindFormEvent = TmWorkShift[];
+export type WorkShiftFindFormEvent = TmWorkShift[];// Missing CommonModule export

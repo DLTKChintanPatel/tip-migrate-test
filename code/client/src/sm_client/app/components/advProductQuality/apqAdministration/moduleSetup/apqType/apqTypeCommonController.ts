@@ -1,8 +1,10 @@
 // LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { UIRouter } from '@uirouter/angular';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -18,17 +20,19 @@ class ApqTypeCommonController extends BaseComponentController {
     domain: ApqTypeDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     templateList: any[];
     stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, apqTypeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, navigationService, apqTypeDomain, tipSharedService);
         this.apqTypeService = apqTypeService;
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.navigationService = navigationService;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
@@ -115,11 +119,11 @@ class ApqTypeCommonController extends BaseComponentController {
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
@@ -134,7 +138,7 @@ class ApqTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigationService.goToState(goingToState, goingToStateParams);
                         });
                         return false; 
                     }

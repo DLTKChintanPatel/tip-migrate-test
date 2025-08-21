@@ -8,8 +8,7 @@ import { DefectCodeFindFormComponent } from "./defectCodeFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
@@ -20,14 +19,13 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         DxCheckBoxModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule,
-    ],
+        TipAttributeDirectivesModule],
     declarations: [
         DefectCodeFindFormComponent
     ],
     exports: [
         DefectCodeFindFormComponent
-    ]
+    ],
 })
 class DefectCodeFindFormModule { }
 

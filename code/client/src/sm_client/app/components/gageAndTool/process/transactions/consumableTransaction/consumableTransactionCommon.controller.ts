@@ -14,7 +14,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,
 		public consumableTransactionService: ConsumableTransactionService) {
-			super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 	}
 
     getCurrentLoggedInUserData() {

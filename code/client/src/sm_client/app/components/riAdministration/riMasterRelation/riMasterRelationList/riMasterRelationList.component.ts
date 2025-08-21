@@ -140,4 +140,4 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
             this.doFocus("skipChngReasonFld");
         }
     }
-}
+}// Missing CommonModule export

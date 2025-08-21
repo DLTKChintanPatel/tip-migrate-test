@@ -1,17 +1,18 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {CauseCodeDomain} from './causeCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
-
 
 export class CauseCodeCommonController extends BaseComponentController {
     domain: CauseCodeDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, causeCodeDomain: CauseCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, causeCodeDomain: CauseCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, causeCodeDomain, tipSharedService);
 
         this.domain = causeCodeDomain;
     }
@@ -33,15 +34,15 @@ export class CauseCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.causecode.causecodelist');
+        this.navigationService.goToState('app.codemaintenance.causecode.causecodelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.causecode.causecodequery');
+        this.navigationService.goToState('app.codemaintenance.causecode.causecodequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.causecode.causecodeformview');
+        this.navigationService.goToState('app.codemaintenance.causecode.causecodeformview');
     }
 
     setAccess() {

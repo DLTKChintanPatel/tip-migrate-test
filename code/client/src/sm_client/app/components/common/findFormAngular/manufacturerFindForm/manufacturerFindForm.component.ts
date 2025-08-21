@@ -223,4 +223,4 @@ type ManufacturerFindFormType = {
     city?: string;
     state?: string;
     country?: string;
-}
+}// Missing CommonModule export

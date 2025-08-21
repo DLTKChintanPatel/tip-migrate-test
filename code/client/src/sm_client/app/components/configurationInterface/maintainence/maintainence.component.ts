@@ -5,8 +5,8 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
-import  $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
@@ -58,13 +58,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
 
-    
-      
     constructor(private maintainenceService: MaintainenceService, public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
         super("maintainence",configurationInterfaceService,  domain, tipSharedService);
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -118,7 +115,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.allSelected = false;
         this.editedGridRows = new Map();
         this.getActiveRecords();
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
@@ -136,13 +133,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
  
     }
 
-
     getActiveRecords() {
         this.getServerInfo();
     }
-
-
-  
 
     getServerInfo() {
         this.maintainenceService.getAgentServers().subscribe(data => {
@@ -279,9 +272,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
           
         };
 
-    
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             let index = this.agentMaintenanceGrid[agent].indexOf(e.data);
             let editedIndex = this.editedGridRows.get(agent);
             if (editedIndex != null && editedIndex != index) {
@@ -295,7 +287,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             if (agent === this.agentGrids[0].grid) {
                 let columnChooserView = (e.component as any).getView("columnChooserView"); // to do
                 if (!columnChooserView._popupContainer) {
@@ -1327,7 +1319,6 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     initializeGridPaginatedDataSource() {
-     
 
         let gridComponentList = this.gridComponents.toArray();
         for (let i = 0; i < this.agentParentGrids.length; i++) {
@@ -1768,8 +1759,5 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return dataSource;
     }
 
-
-
-    
 }
 

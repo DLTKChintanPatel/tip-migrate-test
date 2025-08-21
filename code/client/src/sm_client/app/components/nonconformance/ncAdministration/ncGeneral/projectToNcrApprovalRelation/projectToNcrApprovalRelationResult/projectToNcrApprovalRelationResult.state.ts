@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ProjectToNcrApprovalRelationResult } from "./projectToNcrApprovalRelationResult.component";
 
 export const projectToNcrApprovalRelationResultState: Ng2StateDeclaration = { 

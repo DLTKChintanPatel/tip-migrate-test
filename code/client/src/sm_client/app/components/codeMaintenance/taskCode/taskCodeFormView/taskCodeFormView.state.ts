@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TaskCodeFormView} from './taskCodeFormView.component';
 
 export const TaskCodeFormViewState: Ng2StateDeclaration = { 

@@ -11,6 +11,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
@@ -56,8 +57,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
         super();
         this.clear();
     }
-    
-    
+
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
     }
@@ -65,7 +65,6 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
     shouldClear(userData: any): boolean {
         return this.businessUnit && userData && this.businessUnit != userData.businessUnit;
     }
-    
 
     getSelectedListRow (): WorkOrderQueryResultMod {
         return this.selectedListRow;
@@ -141,13 +140,10 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
         this.initGridStateInfo();
     }
 
-
-
 }
 
 type dateField = "adddate" | "jobdate" | "schCompleteDate" 
            | "configEffDate" | "dateModifiedRouting" | "hostLastImportDate";
-
 
 export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, dateField> {
     prioritySn?: number;
@@ -165,12 +161,10 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
 
 }
 
-
 type WoDataType = {
     isWoCreating?: boolean,
     isWoUpdating?: boolean,
 }
-
 
 export type QueryType = {
     mdWOStatus?: string[]

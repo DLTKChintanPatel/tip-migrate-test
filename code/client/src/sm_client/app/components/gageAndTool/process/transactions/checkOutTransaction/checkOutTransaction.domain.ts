@@ -1,6 +1,6 @@
 // LINT_TAG EB7A5908ED0383C5A525416392C41B276891A3C17F3DD4B9AC2C0F2E93C141E9
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
@@ -20,6 +20,7 @@ import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.m
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 const AP = new WeakMap();
 
 export type CheckOutTransactionDomainEventTypes =
@@ -208,6 +209,6 @@ export class CheckOutTransactionDomain extends EventQueueService<CheckOutTransac
     }
 
     dumpToLog () {
-        $log.info( 'checkInTransactionDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'checkInTransactionDomain ', AP.get( this ) );
     }
 }

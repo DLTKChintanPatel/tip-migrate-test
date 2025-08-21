@@ -1,17 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
 import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chTypeRelComplaintCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { ComplaintCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/complaintCodeFindForm/complaintCodeFindForm.module";
+import { ComplaintCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/complaintCodeFindForm/complaintCodeFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -22,11 +26,12 @@ import { ComplaintCodeFindFormModule } from "src/sm_client/app/components/common
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        ComplaintCodeFindFormModule,
-  ],
-  declarations: [ChTypeRelComplaintCodeComponent],
-  
-})
+        ComplaintCodeFindFormModule],
+  declarations: [ChTypeRelComplaintCodeComponent],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class ChTypeRelComplaintCodeModule { }
 
 export { ChTypeRelComplaintCodeModule };

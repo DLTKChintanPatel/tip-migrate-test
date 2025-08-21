@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SfeOperationsComponent } from "./sfeOperations.component";
 
 export const sfeOperationsState: Ng2StateDeclaration = {

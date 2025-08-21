@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
@@ -12,8 +12,6 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { overwriteSettingsService } from "./overwriteSettings.service";
-
-
 
 @Component({
     selector: 'over-write-settings',
@@ -31,7 +29,6 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
         super("overwriteSettings",configurationInterfaceService,  domain, tipSharedService);
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -52,7 +49,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         this.userData = this.angularDataService.getUser().getUserData();
         this.queryData = {};
         this.gridAgentOverwriteSettingsContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
         } 
@@ -121,4 +118,4 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
             });
     }
 
-}
+}// Missing CommonModule export

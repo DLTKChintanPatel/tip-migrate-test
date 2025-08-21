@@ -2,12 +2,12 @@ import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {ItemMasterControlService} from "./itemMasterControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/itemMasterHoldRequestDTO.model";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {
@@ -69,7 +69,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     auditTrailGridSetting: any;
     itemMasterControlGridSetting: any;
 
-
     @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
     @ViewChild("itemHoldAttachment") itemHoldAttachment: TipAttachmentBarComponent;
     @ViewChild("itemHoldAuditAttachment") itemHoldAuditAttachment: TipAttachmentBarComponent;
@@ -102,7 +101,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         this.itemMasterControlAuditListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER;
         this.itemMasterControlAuditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_CONTROL_AUDIT_LIST_GENERIC_NAME;
         this.itemMasterControlAuditList = [];
-
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.currentRecord = {};
@@ -233,7 +231,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.itemMasterControlDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -249,7 +247,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.loadMemoText(e.currentSelectedRowKeys);
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
                 this.currentRecord = e.currentSelectedRowKeys[0];
@@ -262,10 +260,10 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
         };
         gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getItemMasterControlGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -315,7 +313,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.auditTrailDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -324,7 +322,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.loadAuditMemoText(e.currentSelectedRowKeys);
             this.currentAuditRecord = {};
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
@@ -486,11 +484,11 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
 
                 break;
             case "unloadHandler":

@@ -1,15 +1,18 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { SpecificCalibrationCopyWizardModalComponent } from "./specificCalibrationCopyWizardModal.component";
+import { SpecificCalibrationCopyWizardModalComponent  } from './specificCalibrationCopyWizardModal.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -21,9 +24,8 @@ import { SpecificCalibrationCopyWizardModalComponent } from "./specificCalibrati
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
 
-        AssetNumberFindFormModule,],
+        AssetNumberFindFormModule],
     declarations: [SpecificCalibrationCopyWizardModalComponent],
-    exports: [SpecificCalibrationCopyWizardModalComponent],
-})
+    exports: [SpecificCalibrationCopyWizardModalComponent],})
 
-export class SpecificCalibrationCopyWizardModalModule {  }
+export class SpecificCalibrationCopyWizardModalModule {}

@@ -4,14 +4,15 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {PreventionControlService} from './preventionControl.service';
 import {PreventionControlDomain} from './preventionControl.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'prevention-control',
@@ -28,7 +29,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     constructor(preventionControlService: PreventionControlService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("preventionControl", angularDataService, navigationService, preventionControlDomain, tipSharedService);
 
         this.domain = preventionControlDomain;
@@ -63,7 +64,6 @@ export class PreventionControl extends BaseComponentController implements OnInit
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -74,7 +74,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         };
         params.preventionControl.RStatus = isReactivating ? "A" : "I";
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].PREVENTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

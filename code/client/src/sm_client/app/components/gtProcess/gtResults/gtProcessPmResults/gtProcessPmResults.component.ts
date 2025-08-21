@@ -1,7 +1,8 @@
 // LINT_TAG 3338E19B6F46CDB86ACFEC03557D2504C2BE5256DE468039130816A43E6CE69E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GtResultsCommonController } from '../gtResultsCommon.controller';
 import { GtProcessPmResultsService } from './gtProcessPmResults.service';
 import { GtResultsService } from '../gtResults.service';
@@ -12,7 +13,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -154,7 +155,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,  'GT_PROCESS_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         } );
 
         this.initializeData();
@@ -240,13 +241,13 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.loadCalResults();
                     this.loadUILayouts();
                     this.loadResultRemarks();
-                    if (this.tipSharedService.uiRouter.globals.params.ncNumber && this.tipSharedService.uiRouter.globals.params.ncStatus && this.loadDataFlag) {
+                    if (this.tipSharedService.navigationService.getCurrentParams().ncNumber && this.tipSharedService.navigationService.getCurrentParams().ncStatus && this.loadDataFlag) {
                         this.loadDataFlag = false;
                         let eventParams: LinkedNcEmittedEventsType = {
                             ncRecord: {
-                                ncNumber: this.tipSharedService.uiRouter.globals.params.ncNumber,
-                                ncStatus: this.tipSharedService.uiRouter.globals.params.ncStatus,
-                                ncsn: this.tipSharedService.uiRouter.globals.params.ncsn,
+                                ncNumber: this.tipSharedService.navigationService.getCurrentParams().ncNumber,
+                                ncStatus: this.tipSharedService.navigationService.getCurrentParams().ncStatus,
+                                ncsn: this.tipSharedService.navigationService.getCurrentParams().ncsn,
                             },
                             selectedLetters: null
                         }
@@ -377,7 +378,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
 
@@ -393,7 +394,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             this.toolGridDataModified();
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
         gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
@@ -948,7 +949,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "mtsn":         calResult.calResultMtsn
         };
         return firstValueFrom(this.gtResultsService.getMemoText(params)).then(data => {
-            $log.info("getMemoText result: ", data);
+            // TODO: Fix hlog usage - $log.info("getMemoText result: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#gtPrevMaintResultsWarningModal");
@@ -1206,7 +1207,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
         return gridConfig;
@@ -1255,12 +1256,12 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal('#gtPrevMaintResultsWarningModal');
@@ -1298,7 +1299,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source: string) => {

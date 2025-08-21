@@ -9,7 +9,6 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
-
 @Component({
   selector: 'tip-security-group-find-form',
   templateUrl: './securityGroupFindForm.html'
@@ -125,4 +124,4 @@ type FindFormDataType = {
     licForViewOnlyAccess?: string;
 }
 
-export type SecurityGroupFindFormEvent = AcSecurityGroupDTO[];
+export type SecurityGroupFindFormEvent = AcSecurityGroupDTO[];// Missing CommonModule export

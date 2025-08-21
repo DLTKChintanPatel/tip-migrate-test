@@ -10,6 +10,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DmType } from '../../../common/dataservice/domain/dmType.model';
 import { DmDocument } from '../../../common/dataservice/domain/dmDocument.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DmVoidDocumentDomainEventTypes = DomainEventTypes;
 
@@ -193,7 +194,6 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
             selectedStatus: [ "WE", "WA", "WR" ],
         };
 
-        
         this.toggleBtn = this.toggleBtns[0];
         this.toggleBtn2 = this.toggleBtns[1];
         this.allOpenStatusSelected = true;

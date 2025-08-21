@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from "./genericCodeMaintenanceHeaderButtonRow.component";
+import { GenericCodeMaintenanceHeaderButtonRowComponent  } from './genericCodeMaintenanceHeaderButtonRow.component';
 
 @NgModule({
   imports: [
@@ -11,6 +11,4 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from "./genericCodeMai
   declarations: [GenericCodeMaintenanceHeaderButtonRowComponent],
   exports: [GenericCodeMaintenanceHeaderButtonRowComponent]
 })
-class GenericCodeMaintenanceHeaderButtonRowModule { }
-
-export { GenericCodeMaintenanceHeaderButtonRowModule };
+export class GenericCodeMaintenanceHeaderButtonRowModule { }

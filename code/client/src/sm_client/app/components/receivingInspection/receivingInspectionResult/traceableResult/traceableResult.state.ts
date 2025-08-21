@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TraceableResult } from "./traceableResult.component";
 
 export const TraceableResultState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'

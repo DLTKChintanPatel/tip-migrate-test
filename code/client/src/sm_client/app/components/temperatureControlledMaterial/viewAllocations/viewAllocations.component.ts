@@ -4,7 +4,9 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: Replaced NavigationService with NavigationService
+// // MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ViewAllocationsService} from './viewAllocations.service';
 import {ViewAllocationsDomain} from './viewAllocations.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

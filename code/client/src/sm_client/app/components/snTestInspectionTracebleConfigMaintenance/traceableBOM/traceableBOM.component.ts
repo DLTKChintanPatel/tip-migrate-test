@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
@@ -10,7 +10,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -71,7 +71,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     @ViewChild("modifyKeyMemoContainer") modifyKeyMemoEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ulHistoryMemoContainer") ulHistoryMemoEditorComponent: DxHtmlEditorComponent;
 
-
     @ViewChild("ulAttachment") ulAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("ulHistoryAttachment") ulHistoryAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("llHistoryAttachment") llHistoryAttachmentBar: TipAttachmentBarComponent;
@@ -88,7 +87,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.vari = this.angularDataService.returnLanguage();
         });
 
-      
     }
 
     ngOnInit(): void {
@@ -175,15 +173,13 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.upperAttachmentBarComponents = [ this.ulAttachmentBar ];
     }
 
-
-
     getUpperAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMUpperHistoryGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.traceableBOMService.getTraceableBOMUpperHistoryColumns(this.vari[0]);
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
             this.ulHistoryMemoText = "";
             this.llHistoryMemoText = "";
@@ -206,7 +202,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentSelectedLowerHistoryRecord = e.selectedRowsData[0];
             this.llHistoryMemoText = "";
             if(this.currentSelectedLowerHistoryRecord) {
@@ -220,7 +216,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         return gridConfig;
     }
-
 
     openAuditTrailModal() {
         this.upperHistoryGridConfig = this.getUpperAuditTrailGridConfig();
@@ -460,7 +455,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.currentSelectedRecord.workOrder = rowData.workOrder;
     }
 
-
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -501,7 +495,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.dataChanged();
     }
 
-
     loadLowerHistoryData() {
         if (!this.currentSelectedUpperHistoryRecord) {
             this.traceableBOMLowerHistoryData = [];
@@ -529,7 +522,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         }
     }
 
-    
     createNew() {
        
         this.domain.memoText = '';

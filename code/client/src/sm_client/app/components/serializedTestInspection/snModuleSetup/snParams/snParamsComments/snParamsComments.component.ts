@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
@@ -20,7 +20,6 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
     snComments: string;
     @ViewChild("snParamsCommentsContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
-
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
         private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService) {
@@ -129,11 +128,11 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -143,4 +142,4 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
         }
         return true;
     }
-}
+}// Missing CommonModule export

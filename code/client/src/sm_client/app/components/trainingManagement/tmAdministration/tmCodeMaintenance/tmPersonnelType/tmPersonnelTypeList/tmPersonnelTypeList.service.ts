@@ -45,8 +45,7 @@ export class TmPersonnelTypeListService {
             }
         ];
         return columns;
-        
-       
+
     }
 }
 

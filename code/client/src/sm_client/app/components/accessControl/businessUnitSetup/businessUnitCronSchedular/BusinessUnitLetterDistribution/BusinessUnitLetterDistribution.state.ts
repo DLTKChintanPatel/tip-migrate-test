@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { BusinessUnitLetterDistributionComponent } from "./businessUnitLetterDistribution.component";
 
 export const businessUnitLetterDistributionState : Ng2StateDeclaration = {

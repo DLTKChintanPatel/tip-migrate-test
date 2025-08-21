@@ -1,4 +1,4 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { FmeApprovalsService } from './fmeApprovals.service';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -625,4 +625,4 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             null, "Approval Comments", this.fmeRecord.fmesn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
-}
+}// Missing CommonModule export

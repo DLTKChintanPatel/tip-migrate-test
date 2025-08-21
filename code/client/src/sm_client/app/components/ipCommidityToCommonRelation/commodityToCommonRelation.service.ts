@@ -17,5 +17,4 @@ export class CommodityToCommonRelationService {
     return this.angularDataService.getIpCommodityToCommonCriteriaList(params);
 }
 
-
 }

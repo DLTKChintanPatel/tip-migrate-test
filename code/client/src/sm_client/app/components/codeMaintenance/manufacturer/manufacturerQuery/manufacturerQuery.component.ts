@@ -1,7 +1,7 @@
 // LINT_TAG B16734025D5901F0414D152F4D5841DF07ABA09F835A0D1D2CCA422FFB59071B
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -9,8 +9,8 @@ import { ManufacturerQueryService } from './manufacturerQuery.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { UIRouter } from '@uirouter/core';
 import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'manufacturer-query',
@@ -57,7 +57,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {
             manufacturer: '',
             manufacturerDesc: '',
@@ -73,7 +73,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             manufacturer:         this.domain.queryData.manufacturer,
             manufacturerDesc:     this.domain.queryData.manufacturerDesc,
@@ -89,7 +89,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         }
         this.manufacturerQueryService.getManufacturerList(params)
             .subscribe(data => {
-                $log.info('manufacturerList: ', data);
+                // TODO: Fix hlog usage - $log.info('manufacturerList: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

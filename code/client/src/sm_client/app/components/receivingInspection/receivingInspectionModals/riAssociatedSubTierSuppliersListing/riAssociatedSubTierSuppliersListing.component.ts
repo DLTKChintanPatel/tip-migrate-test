@@ -1,6 +1,6 @@
 // LINT_TAG 20EFD5D8DD493A7C400E5C1C2632D8D925916880A3B964B3DEDE8024DA1DB5D6
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -16,7 +16,6 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-
 
 @Component({
     selector: 'ri-associated-subtier-suppliers-listing-modal',
@@ -124,25 +123,25 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'supplierName') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.supplierName = args.value;
                 };
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -163,7 +162,6 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         return gridConfig;
     }
 
-   
     supplierValueChanged(e, options){
         options.setValue(e.value ? e.value.toUpperCase() : '');
         let element = this.getValidSupplierName(options.row.data.supplierNumber);
@@ -359,6 +357,4 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         this.id = 0;
     }
 }
-
-
 

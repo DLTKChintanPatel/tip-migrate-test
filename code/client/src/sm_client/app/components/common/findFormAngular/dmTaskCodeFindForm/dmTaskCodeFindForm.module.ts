@@ -5,11 +5,11 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DmTaskCodeFindFormComponent } from "./dmTaskCodeFindForm.component";
 import { CommonModule } from "@angular/common";
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.module';
 
 @NgModule({
     imports: [
@@ -22,14 +22,13 @@ import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAtt
         FindFormGridModule,
         FindFormTextAttachmentModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule,
-    ],
+        DxCheckBoxModule],
     declarations: [
         DmTaskCodeFindFormComponent
     ],
     exports: [
         DmTaskCodeFindFormComponent
-    ]
+    ],
 })
 class DmTaskCodeFindFormModule { }
 

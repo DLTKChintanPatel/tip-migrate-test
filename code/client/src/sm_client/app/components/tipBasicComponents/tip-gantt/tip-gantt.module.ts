@@ -10,7 +10,7 @@ import { DxGanttModule } from 'devextreme-angular';
   imports: [
     CommonModule,
     DxGanttModule
-  ],
+    ],
   exports: [
     TipGanttComponent
   ]

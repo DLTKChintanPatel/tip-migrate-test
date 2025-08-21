@@ -1,5 +1,5 @@
-import lodash from "lodash";
-import $log from "hlog";
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -29,7 +29,7 @@ export default class TaskPlanUtil {
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info("onRowClick", e);
+            // TODO: Fix hlog usage - $log.info("onRowClick", e);
             if (e.data && e.rowType != "group" && e.rowType != "groupFooter") {
                 e.component.selectRows(e.key, true);
             }
@@ -46,7 +46,7 @@ export default class TaskPlanUtil {
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info("rowPrepared", e);
+            // TODO: Fix hlog usage - $log.info("rowPrepared", e);
             if (e.rowType != "data") {
                 return;
             }

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ConsumableItemList} from './consumableItemList.component';
 
 export const consumableItemListState: Ng2StateDeclaration = { 

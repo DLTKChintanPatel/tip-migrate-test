@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionOutDomain } from "./tcmTransactionOut.domain";
@@ -113,10 +113,10 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     constructor(private tcmTransactionOutService: TcmTransactionOutService, 
         public domain: TcmTransactionOutDomain, 
         public tipSharedService: TipSharedService) {
-        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = this.tipSharedService.angularDataService;
-        this.uiRouter = this.tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;
         this.showInventoryItemNumber = false;

@@ -7,7 +7,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmTrainingTypeListService } from './tmTrainingTypeList.service';
 import {TmTrainingTypeDomain, TmTrainingTypeDomainEventTypes} from '../tmTrainingType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class TmTrainingTypeList extends BaseComponentController implements OnIni
 
     constructor(tmTrainingTypeListService: TmTrainingTypeListService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingTypeList", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
 
         this.tmTrainingTypeListService = tmTrainingTypeListService;

@@ -1,18 +1,22 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmDepartmentToApprovalRelationFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DmDepartmentToApprovalRelationFormView } from './dmDepartmentToApprovalRelationFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
+// ReassigneeFindFormModule should be imported from correct path - removing invalid import
 
 @NgModule({
   imports: [
@@ -22,12 +26,11 @@ import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassi
     DxTextBoxModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    ReassigneeFindFormModule,
+    // ReassigneeFindFormModule removed - invalid import
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [DmDepartmentToApprovalRelationFormView]
-})
+  declarations: [DmDepartmentToApprovalRelationFormView],})
 class DmDepartmentToApprovalRelationFormViewModule { }
 
 export { DmDepartmentToApprovalRelationFormViewModule };

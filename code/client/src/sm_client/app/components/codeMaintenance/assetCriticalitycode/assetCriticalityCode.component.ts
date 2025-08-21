@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetCriticalityCodeDomain} from './assetCriticalityCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +23,7 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
 
     constructor(private assetCriticalityCodeService: AssetCriticalityCodeService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetCriticalityCode", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
         this.domain = assetCriticalityCodeDomain;
         this.angularDataService = angularDataService;
@@ -75,4 +76,4 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
                 }
             });
     }
-}
+}// Missing CommonModule export

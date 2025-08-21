@@ -1,6 +1,6 @@
 // LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -38,23 +38,23 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
         let params = this.getParamBase();
         this.letterDistributionService.getLetterSetupTypes(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.domain.letterSetupTypeList = data.letterSetupList;
-                $log.info('RESULTS: ', this.domain.letterSetupTypeList);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
 
         this.letterDistributionService.getSupplierTypeList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.domain.supplierTypeList = data.srVendorTypeList;
-                $log.info('RESULTS: ', this.domain.supplierTypeList);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.supplierTypeList);
 
                 let blankSupplierType = this.domain.supplierTypeList.find(item => item.vendorType == "" && item.vendorTypeDesc == "");
                 if (this.objectIsEmpty(blankSupplierType)) {
@@ -67,12 +67,12 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
 
         this.letterDistributionService.getsrCategoryList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.domain.srCategoryList = data.srCategoryList;
-                $log.info('RESULTS: ', this.domain.srCategoryList);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.srCategoryList);
                 this.domain.srCategoryList.push({ "srCategory": "" });
                 this.domain.srCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });

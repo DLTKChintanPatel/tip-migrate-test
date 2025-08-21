@@ -1,13 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import {IpInspectIdent} from "./ipInspectIdent.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {IpInspectIdentState} from "./IpInspectIdentState.state";
+// 
+// MIGRATION: State import disabled
+// import {IpInspectIdentState} from [state file];
 import {ProgramFindFormModule} from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import {PartNumberFindFormModule} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -19,7 +24,7 @@ import {WorkCenterFindFormModule} from "../../common/findFormAngular/workCenterF
 import {WorkOrderFindFormModule} from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import {WarehouseFindFormModule} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
 import {FactoryFindFormModule} from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -29,9 +34,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-
-
+import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 
 @NgModule({
     imports: [
@@ -62,8 +65,7 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
         DataSegmentFindFormModule
     ],
     providers: [IpInspectIdentService],
-    declarations: [IpInspectIdent]
-})
+    declarations: [IpInspectIdent],})
 class IpInspectIdentModule { }
 
 export { IpInspectIdentModule };

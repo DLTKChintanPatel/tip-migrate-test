@@ -5,6 +5,7 @@ import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
@@ -39,7 +40,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
       this.clear();
     }
 
-    
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
@@ -54,7 +54,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
             "paginate": false
         });
     }
-
 
     clear() {
         this.active = true;
@@ -88,7 +87,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-
 
     public getTaskCodeGridState(): any {
         return this.taskCodeGridState;
@@ -135,7 +133,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
 
 }
 
-
 interface Query {
     active?: boolean; 
     usingChildren?: boolean;
@@ -143,5 +140,4 @@ interface Query {
     taskDesc?: string,
     skillLevel?: string,
 }
-
 

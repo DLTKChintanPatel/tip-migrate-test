@@ -1,5 +1,6 @@
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -12,9 +13,9 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     domain: ViewMonthlyResultsDomain;
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
         tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(name, angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService);
+        super(name, angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService);
         this.domain = viewMonthlyResultsDomain;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
     }
@@ -22,7 +23,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigationService.goToState(tab.url);
         }
     }
 
@@ -30,7 +31,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
         this.viewMonthlyResultsService.resultsFilters.supplierHeader = rowData.supplier;
         this.viewMonthlyResultsService.resultsFilters.supplierNameHeader = rowData.supplierName;
         //this.service.resultsFilters.businessUnitHeader = rowData.businessUnit;
-        $log.info('rowData', rowData);
+        // TODO: Fix hlog usage - $log.info('rowData', rowData);
         this.viewMonthlyResultsService.getSelectedSupplierMonthlyResults(rowData.supplier);
     }
 }

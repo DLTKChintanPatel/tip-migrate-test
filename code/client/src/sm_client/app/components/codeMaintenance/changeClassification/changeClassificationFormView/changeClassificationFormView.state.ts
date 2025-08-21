@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ChangeClassificationFormView} from './changeClassificationFormView.component';
 
 export const changeClassificationFormViewState: Ng2StateDeclaration = { 

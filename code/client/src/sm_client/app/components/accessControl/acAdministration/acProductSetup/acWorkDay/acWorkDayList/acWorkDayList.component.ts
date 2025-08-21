@@ -6,8 +6,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcWorkDayListService } from './acWorkDayList.service';
 import {AcWorkDayDomain, AcWorkDayDomainEventTypes} from '../acWorkDay.domain';
-import {UIRouter} from '@uirouter/angular';
-import $log from 'hlog';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -36,7 +37,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
 
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("acWorkDayList", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.acWorkDayListService = acWorkDayListService;
@@ -79,7 +80,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
             params.rangeEnd = dateToFrmtDate(this.dateEnd);
         }
         this.acWorkDayListService.getAcWorkDays(params).subscribe( data => {
-            $log.info("getWorkDays: ", data);
+            // TODO: Fix hlog usage - $log.info("getWorkDays: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

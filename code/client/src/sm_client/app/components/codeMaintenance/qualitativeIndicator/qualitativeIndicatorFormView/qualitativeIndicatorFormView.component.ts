@@ -2,17 +2,17 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { QualitativeIndicatorFormViewService } from './qualitativeIndicatorFormView.service';
 import { QualitativeIndicatorDomain } from '../qualitativeIndicator.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import {CodeUpdateRequestDTO} from "../../../../common/dataservice/dto/codeUpdateRequestDTO.model";
 import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'qualitative-indicator-form-view',
@@ -81,7 +81,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
         this.qualitativeIndicatorFormViewService.createQICCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatequalitativeIndicator: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
@@ -106,7 +106,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
         this.qualitativeIndicatorFormViewService.updateQICCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatequalitativeIndicator: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
@@ -130,13 +130,12 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
         return item.qicCode == record.qicCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -13,8 +16,10 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaTaskPlanComponent } from "./caTaskPlan.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { CaTaskPlanState } from ...;
-import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
+// 
+// MIGRATION: State import disabled
+import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -36,6 +41,5 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
     ],
     exports: [
         CaTaskPlanComponent
-    ]
-})
+    ],})
 export class CaTaskPlanModule {}

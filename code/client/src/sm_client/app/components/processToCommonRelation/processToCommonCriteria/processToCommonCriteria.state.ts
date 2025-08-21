@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ProcessToCommonCriteria} from './processToCommonCriteria.component';
 
 export const processToCommonCriteriaState: Ng2StateDeclaration = { 

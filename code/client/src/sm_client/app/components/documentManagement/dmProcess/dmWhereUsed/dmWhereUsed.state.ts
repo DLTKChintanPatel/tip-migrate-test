@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { DmWhereUsedComponent } from './dmWhereUsed.component';
 
 export const dmWhereUsedState: Ng2StateDeclaration = { 

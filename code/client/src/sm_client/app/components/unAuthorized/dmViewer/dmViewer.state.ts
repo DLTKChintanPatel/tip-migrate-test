@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { DocumentViewer } from "../../documentViewer/documentViewer.component";
 
 export const unauthorizedDocumentViewerState: Ng2StateDeclaration = { 

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
@@ -19,7 +19,6 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
     @Input() showChildQueryCheckBox: boolean = true;
     
     @Output() onQuery = new EventEmitter();
-
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("genericQueryButtonRowFormView", angularDataService, navigationService, tipSharedService);

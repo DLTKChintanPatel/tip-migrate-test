@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-
+import { RouterModule } from "@angular/router";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
@@ -13,7 +16,8 @@ import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFi
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { shopFloorExecutionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
@@ -25,7 +29,7 @@ import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemM
 import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
 import { SfeListModule } from "./sfeList/sfeList.module";
 import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
@@ -44,8 +48,7 @@ import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomIm
 import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
 import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
@@ -68,7 +71,7 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         MaterialExpirationWarningMessagesModule,
         AssetNumberFindFormModule,
         TipRiTraceSelectModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         DxCheckBoxModule,
         TipDateFieldModule,
         SfeListModule,
@@ -93,7 +96,6 @@ import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirective
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ShopFloorExecutionComponent]
-})
+    declarations: [ShopFloorExecutionComponent],})
 
 export class ShopFloorExecutionModule {}

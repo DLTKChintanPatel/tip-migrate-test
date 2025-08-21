@@ -44,4 +44,4 @@ export class FmeNotificationComponent extends FmeTypeCommonController implements
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

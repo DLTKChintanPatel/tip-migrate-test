@@ -5,7 +5,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { IpRecordRequestDTO } from '../../../../common/dataservice/dto/ipRecordRequestDTO.model';
 import { map } from 'rxjs/operators';
 
-
 @Injectable({
   providedIn: 'root'
 })

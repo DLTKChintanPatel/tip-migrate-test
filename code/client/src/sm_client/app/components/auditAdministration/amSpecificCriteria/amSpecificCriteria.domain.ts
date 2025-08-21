@@ -6,7 +6,8 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;
 

@@ -166,4 +166,4 @@ type CategoryCodeFindFormDataType = {
     appliesToApq?: string;
 }
 
-export type CategoryCodeFindFormEvent = GCategory[];
+export type CategoryCodeFindFormEvent = GCategory[];// Missing CommonModule export
