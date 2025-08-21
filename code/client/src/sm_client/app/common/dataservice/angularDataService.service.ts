@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 import * as $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
-import { showModal } from '../../utils/htmlComponentUtils'
+import { ModalService } from '../services/modal.service';
 import { CountryCodeQueryRequestDTO } from './dto/countryCodeQueryRequestDTO.model';
 import { CountryCodeQueryResponseDTO } from './dto/CountryCodeQueryResponseDTO.model';
 import { SaveCountryCodeRequestDTO } from './dto/saveCountryCodeRequestDTO.model';
@@ -2970,7 +2970,7 @@ export class AngularDataService {
     lastApiCallTimeInMs: number;
     LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
-    constructor(private http: HttpClient, private restService: RestService) {
+    constructor(private http: HttpClient, private restService: RestService, private modalService: ModalService) {
         this.http = http;
         this.customElementIdCache = {};
         // MIGRATION: Direct http service usage - no WeakMap needed
@@ -3137,7 +3137,7 @@ export class AngularDataService {
                         vari = [];
                         vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
                     }
-                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    this.modalService.showLogoutModal(); //Modal will redirect user to home.html
                 }
                 this.updateResponses(hideLoadPanel);
                 return throwError(response);
@@ -3280,7 +3280,7 @@ export class AngularDataService {
                     // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
                     // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                        this.modalService.showLogoutModal(); //Modal will redirect user to home.html
                     }
                     this.updateResponses(hideLoadPanel);
                     return throwError(response);
@@ -3333,7 +3333,7 @@ export class AngularDataService {
                             this.vari = [];
                             this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
                         }
-                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                        this.modalService.showLogoutModal(); //Modal will redirect user to home.html
                     }
                 });
             }
@@ -3385,7 +3385,7 @@ export class AngularDataService {
         let firstLoginUser = window.localStorage.getItem('loginId');
 
         if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
-            showModal('#newuserDetectMessage');
+            this.modalService.showNewUserModal();
         }
     }
 
@@ -3398,7 +3398,7 @@ export class AngularDataService {
             this.sessionTimeout = setTimeout(() => {
                 this.getLastActivityTime("ServiceCall").then(time => {
                     if (time == null || time <= (this.lastUserActivity + 1000)) {
-                        showModal('#timeoutWarning');
+                        this.modalService.showSessionExpiredModal();
                     } else if (time != null) {
                         this.lastUserActivity = time;
                         this.getDateCalibration().then(dateCalibration => {
@@ -3493,7 +3493,7 @@ export class AngularDataService {
                         this.languageObject = [];
                         this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
                     }
-                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    this.modalService.showLogoutModal(); //Modal will redirect user to home.html
                 }
                 return null;
             });
@@ -3752,7 +3752,7 @@ export class AngularDataService {
             // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
             // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
-                showModal('#loggedoutMessage') //Modal will redirect user to home.html
+                this.modalService.showLogoutModal() //Modal will redirect user to home.html
             }
             this.updateResponses(hideLoadPanel);
             return throwError(response);
