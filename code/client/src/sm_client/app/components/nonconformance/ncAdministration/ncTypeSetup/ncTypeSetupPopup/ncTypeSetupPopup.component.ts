@@ -125,6 +125,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     popupModified() {
+        if (this.domain.ncType && this.domain.ncType.typeIdnPopup == 0) {
+            this.domain.ncType.frcCmpltIdnPop = "F";
+            this.domain.ncType.frcDsplyIdnPop = "F";
+            this.domain.ncType.printIdnPop = "F";
+        }
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
             this.domain.ncType.frcCmpltNewPop = "F";
