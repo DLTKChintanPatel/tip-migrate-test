@@ -211,7 +211,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
                 return ( this.itemMasterHoldData.holdBeginSfeOperation == 'T' );
             default:
-                // TODO: Fix hlog usage - log.error("Invalid ITEM_MASTER_HOLD enum ");
+                console.error("Invalid ITEM_MASTER_HOLD enum ");
                 return false;
         }
     }

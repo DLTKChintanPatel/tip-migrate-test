@@ -6,8 +6,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-// TODO: Cannot find component file
-// import { FmeNotificationTemplateModule } from ./fmeNotificationTemplateModule.component.;
+import { FmeNotificationTemplateComponent } from './fmeNotificationTemplate.component';
 
 @NgModule({
     imports: [
@@ -15,6 +14,6 @@ import { RouterModule } from "@angular/router";
         // MIGRATION: Angular Router will be configured separately,
         RouterModule.forChild([])
     ],
-    declarations: [  ],
+    declarations: [ FmeNotificationTemplateComponent ],
 })
 export class FmeNotificationTemplateModuleModule {}
