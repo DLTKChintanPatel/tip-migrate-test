@@ -191,7 +191,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     navToTestInspectDetail(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel && !this.preventNonHostStepLaborCharging()) {
             if (this.domain.clockState) {
-                //this.checkClockOn();this.checkClockOn();
                 this.performClockOn();
             } else {
                 this.checkClockOn().then (() => {
@@ -216,9 +215,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             this.skipCreatingTestInspect = true;
             return Promise.resolve();
         }
-        return this.initiateClockOn().then(res => {
-            this.createTestInspect();
-        });
+        return this.initiateClockOn();
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) : void{
