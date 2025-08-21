@@ -294,16 +294,16 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             } else if (!isPivotGridQuery && !params.exportingData) {
                 this.getPwAdmin();
             }
-            return Promise.resolve({
+            return {
                 "data": riRecords,
                 "totalCount": data.totalCount ?? 0
-            });
+            };
         } catch (err) {
             this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return Promise.resolve({
+            return {
                 "data": [],
                 "totalCount": 0
-            });
+            };
         }
     }
 
