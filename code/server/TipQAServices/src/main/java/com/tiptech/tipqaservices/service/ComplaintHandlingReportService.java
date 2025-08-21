@@ -904,8 +904,7 @@ public class ComplaintHandlingReportService {
         aRequest.setBusinessUnit(req.getBusinessUnit());
         aRequest.setForReport(true);
         ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         ChIdentification chRecord = chData.getChRecord();
         ChType chType = chTypeDAO.getChType(chRecord.getChType(),chRecord.getChTypeRev(),businessUnitList);
         chRecord = timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
