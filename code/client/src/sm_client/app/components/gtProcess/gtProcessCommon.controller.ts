@@ -83,9 +83,10 @@ export class GtProcessCommonController extends BaseComponentController {
     onInit() : void {
         super.onInit();
         
-        if (isNullOrEmpty(this.domain.gtData.gtype)) {
+        if (isNullOrEmpty(this.domain.gtData.gtype) || this.userData.gtData.gtTypeChanged) {
             this.domain.gtData.gtype = this.userData.gtData.gtype;
             this.domain.gtData.stockroom = this.userData.gtData.stockRoom;
+            this.userData.gtData.gtTypeChanged = false;
         }
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
