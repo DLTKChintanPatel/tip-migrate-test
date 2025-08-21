@@ -35,25 +35,25 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_subs_ident_query" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.subscriptionidentifier.subscriptionidentifierquery"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_subs_ident_query" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/subscriptionidentifier/query']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_subs_ident_list" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_subs_ident_list" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/subscriptionidentifier/list']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_subs_ident_form" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_subs_ident_form" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/subscriptionidentifier/formview']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].SUBSCRIPTION_IDENTIFIER}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

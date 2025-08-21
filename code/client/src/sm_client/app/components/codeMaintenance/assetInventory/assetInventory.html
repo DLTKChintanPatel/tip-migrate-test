@@ -40,20 +40,20 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventoryquery"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_0" class="inner_tab wrap-lablel" [routerLink]="['/assetinventory/query']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventorylist"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_1" class="inner_tab wrap-lablel" [routerLink]="['/assetinventory/list']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ASSET_INVENTORY}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>
 

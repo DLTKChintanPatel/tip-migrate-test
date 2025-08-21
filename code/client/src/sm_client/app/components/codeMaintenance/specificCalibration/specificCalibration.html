@@ -60,20 +60,20 @@
 <div>
 <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipTypes" role="presentation" uiSrefActive="active" style="max-width:18em">
-                <a id="iptype" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationquery"
+            <li id="ipTypes" role="presentation" routerLinkActive="active" style="max-width:18em">
+                <a id="iptype" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/specificcalibration/query']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].QUERY}}
                     </a>
             </li>
-            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:18em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationlist"
+            <li id="ipListing" role="presentation" routerLinkActive="active" style="max-width:18em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/specificcalibration/list']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LIST}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:18em">
-                <a id="ipIdent" attr.title="{{vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationdetail"
+            <li id="ipIdentification" role="presentation" routerLinkActive="active" style="max-width:18em">
+                <a id="ipIdent" attr.title="{{vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/specificcalibration/detail']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SPECIFIC_CRITERIA}}
                     </a>
@@ -81,7 +81,7 @@
         </ul>
     </div>
 </div>
-<ui-view></ui-view>
+<router-outlet></router-outlet>
 
 <div class="modal" id="specificCalibrationParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

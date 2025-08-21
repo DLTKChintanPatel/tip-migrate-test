@@ -21,7 +21,7 @@ import { AppStateComponent } from "./app-state.component";
         RouterModule, // Using Angular Router instead of UIRouterModule
     ],
     declarations: [
-        // AppStateComponent no longer needed - functionality moved to AppShellComponent
+        AppStateComponent // FIXED: Component needs to be declared to use RouterModule
     ],
     exports: [
         // Keeping module for compatibility during migration

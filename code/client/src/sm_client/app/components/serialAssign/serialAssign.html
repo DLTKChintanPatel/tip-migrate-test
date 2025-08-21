@@ -40,11 +40,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.serialassign">{{vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
+            <a [routerLink]="['/serialassign']">{{vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
         </li>
     </ul>
 </div>
