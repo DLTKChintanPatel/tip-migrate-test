@@ -51,13 +51,13 @@
     "useDefineForClassFields": false
   },
   "compileOnSave": true,
-  "angularCompilerOptions": { 
-    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
-    "fullTemplateTypeCheck": false,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "compilationMode": "full"
   },
   "include": [
     "./src/**/*.ts",
